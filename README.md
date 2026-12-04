@@ -2,110 +2,116 @@
 
 ---
 
-# Formuladora SASUD — Ecuaciones Físicas Explícitas y Código Determinista a partir de Datos
+# Formuladora SASUD
 
-**Formuladora SASUD** es una tecnología en desarrollo por **SASUD** que transforma tablas de datos experimentales, registros operacionales de planta (SCADA) o campañas de simulación numérica (FEM/CFD) en **fórmulas matemáticas explícitas, dimensionalmente consistentes y listas para ejecutarse de forma determinista en producción**.
+Tecnología en desarrollo que convierte tablas de datos experimentales, registros operacionales de planta (SCADA) o campañas de simulación numérica (FEM/CFD) en **fórmulas matemáticas explícitas, dimensionalmente consistentes y listas para ejecutarse de forma determinista en producción**.
 
-A partir de un conjunto de datos tabulares y las unidades físicas de cada variable, **Formuladora SASUD**:
-1. **Busca ecuaciones analíticas cerradas** con cierre dimensional exacto en el Sistema Internacional ($\mathbb{Q}^7$), descartando regresores irrelevantes y estimando intervalos de confianza del 95% sobre cada parámetro calibrado.
-2. **Evalúa cada ecuación fuera de muestra** (interpolación retenida y extrapolación fuera de distribución) bajo estricta simetría de filas de entrenamiento frente a modelos clásicos de *Machine Learning* (`Gradient Boosting`, `Random Forest`, redes neuronales `MLP` y regresión `Ridge`), auditando además derivadas parciales simbólicas, colinealidad (`VIF`) y continuidad matemática (ausencia de polos o raíces inválidas en la envolvente operativa).
-3. **Emite una monografía técnica auditable (`PDF`) y código fuente sin dependencias** — o **bloquea preventivamente la emisión de código** cuando los datos disponibles no sostienen una relación físicamente válida.
+A partir de una tabla de mediciones y las unidades físicas de cada columna, el sistema:
+1. **Busca ecuaciones analíticas cerradas** con cierre dimensional exacto en el Sistema Internacional ($\mathbb{Q}^7$), descartando variables irrelevantes y estimando intervalos de confianza del 95% sobre cada parámetro calibrado.
+2. **Evalúa cada candidata fuera de muestra** (interpolación retenida y extrapolación fuera de distribución) bajo estricta simetría de filas de entrenamiento frente a modelos clásicos de *Machine Learning* (`Gradient Boosting`, `Random Forest`, redes neuronales `MLP` y regresión `Ridge`), auditando derivadas parciales simbólicas, colinealidad (`VIF`) y continuidad matemática en la envolvente operativa.
+3. **Emite una monografía técnica auditable (`PDF`) y código fuente sin dependencias** — o **bloquea preventivamente la emisión de código** cuando los datos medidos no sostienen una relación físicamente válida.
 
-> **Qué contiene este repositorio:** una demostración pública e íntegra de los entregables generados automáticamente por **Formuladora SASUD** sobre **19 casos de estudio construidos con datasets públicos y benchmarks abiertos** (repositorio UCI, telemetría SCADA abierta del parque eólico Kelmarsh, banco óleo-hidráulico físico ZeMA, ensayos aeroacústicos NASA RP-1218 y simulaciones 3D por elementos finitos). Aquí no se aloja el motor interno de descubrimiento, sino exactamente los paquetes finales que produce el sistema en cada corrida (`66` monografías PDF en tres idiomas y todos los módulos ejecutables compilados y verificados).
+> **Alcance de este repositorio:** demostración pública de los paquetes reales generados automáticamente sobre **19 casos de estudio abiertos**, identificando explícitamente en cada fila **9 conjuntos de mediciones reales** (SCADA industrial y ensayos de laboratorio: UCI, parque eólico Kelmarsh, bancada hidráulica ZeMA, túnel de viento NASA RP-1218), **2 campañas de simulación 3D por elementos finitos** (`5` formulaciones acopladas) y **8 benchmarks físicos/dinámicos sintéticos de control**. Aquí no se aloja el motor interno de descubrimiento, sino exactamente los entregables finales emitidos en cada corrida.
+
+![Vista previa real de monografía generada (páginas 1 y 2 — subrogado 3D FEM)](./assets/preview_monografia_es.png)
+*Páginas 1 y 2 reales de la [monografía del subrogado 3D de elementos finitos para cimentación eólica](./03-simulacion-cae-materiales-y-destilacion/fem-wind-foundation-mrc/Formuladora_Monografia_fem_wind_foundation_mrc_es.pdf).*
 
 ---
 
 ## ¿Por qué buscar una fórmula simbólica cuando ya existe Machine Learning?
 
-Los modelos de caja negra como `XGBoost` / `Gradient Boosting` o las redes neuronales resuelven bien la interpolación estadística, pero dejan cuatro problemas abiertos en ingeniería de procesos, control embebido y simulación numérica:
+Los modelos de caja negra como `XGBoost` / `Gradient Boosting` o las redes neuronales interpolan bien dentro del histórico, pero dejan cuatro cuellos de botella prácticos en ingeniería de procesos, control embebido y simulación numérica:
 
-1. **Extrapolación física fuera del rango histórico:** Los ensambles de árboles son funciones escalonadas constantes a trozos —fuera del mínimo y máximo históricos se aplanan—, mientras que las redes neuronales suelen divergir fuera de la variedad de entrenamiento. Cuando una ecuación compacta captura el mecanismo físico con unidades cerradas, proyecta la tendencia más allá de la muestra de calibración:
-   - [*Bombas centrífugas industriales*](./01-turbomaquinaria-y-energia/centrifugal-pump-power/): una ecuación de **3 parámetros** alcanza **$R^2 = 0.9968$** en extrapolación frente a **`0.6663`** de `Gradient Boosting`.
-   - [*Subrogado 3D de elementos finitos en cimentación eólica*](./03-simulacion-cae-materiales-y-destilacion/fem-wind-foundation-mrc/): **5 parámetros** logran **$R^2 = 0.9767$** al extrapolar hacia cargas axiales mayores ($N \ge 4400\text{ kN}$) frente a **`0.8073`** de `Gradient Boosting`.
-   - [*Intercambiador de calor con tiempo muerto $\tau_d = 60\text{ s}$*](./02-procesos-mineria-y-termica/heat-exchanger-deadtime/) e [*inercia térmica transitoria*](./02-procesos-mineria-y-termica/transient-thermal-inertia/): ecuaciones dinámicas causales de **5 y 3 parámetros** alcanzan **$R^2 = 0.9783$** y **$1.0000$** frente a **`0.4390`** y **`0.2261`** de `Gradient Boosting`.
-2. **Inspeccionabilidad matemática de una sola línea:** Un ingeniero puede leer la fórmula completa, verificar el signo físico de cada derivada parcial $\partial y / \partial x_i$, revisar la incertidumbre de cada constante y archivar una memoria de cálculo formal (`PDF`) antes de conectar una inferencia a un sistema de supervisión o diseño.
-3. **Despliegue determinista sin dependencias ni memoria dinámica:** Ejecutar un entorno Python/ONNX dentro de un ciclo de barrido PLC de `10 ms`, en el bucle interno de un solver de elementos finitos o en una planilla técnica compartida suele ser inviable. Una ecuación de 2 a 5 parámetros se compila directamente en una cabecera **ISO C99 `< 2 KB`** (`0` `malloc`, ~`25 ns` por evaluación), un bloque funcional **IEC 61131-3 (`.st`)**, una unidad **`FMI 2.0` (`.fmu`)**, **`MATLAB MEX`** o una fórmula **`Excel LAMBDA`** pura.
-4. **Honestidad sobre sus límites y abstención preventiva:** Una fórmula cerrada no gana en todos los problemas, y los resultados se reportan sin maquillaje:
-   - Cuando una ecuación de 3 parámetros cede una fracción de ajuste frente a un ensamble a cambio de simplicidad analítica (p. ej., [*banco hidráulico ZeMA*](./02-procesos-mineria-y-termica/zema-hydraulic-testbench/), $R^2 = 0.9831$ vs `0.9972` de `GBM`; [*destilación aeroacústica NASA*](./03-simulacion-cae-materiales-y-destilacion/nasa-airfoil-ml-distillation/), $R^2 = 0.7948$ vs `0.8650`), ambas cifras quedan expuestas lado a lado.
-   - Cuando la ecuación es precisa interpolando pero pierde validez fuera del dominio observado (p. ej., [*SCADA eólico Kelmarsh*](./01-turbomaquinaria-y-energia/kelmarsh-wind-turbine-scada/), $R^2_{\text{interp}} = 0.9732$; [*ciclo combinado UCI 294*](./01-turbomaquinaria-y-energia/combined-cycle-power-plant/), $R^2_{\text{interp}} = 0.9275$), se clasifica como `VALIDADO SOLO EN INTERPOLACIÓN` y el código emitido retiene automáticamente la salida ante excursiones fuera de rango.
-   - Cuando las variables medidas no contienen los grados de libertad físicos gobernantes (p. ej., [*emisiones de $\mathrm{NO}_x$ en turbina de gas*](./04-compuerta-seguridad-no-validado/gas-turbine-nox-abstained/) sin temperatura de llama ni inyección de agua, $R^2 = -0.1532$) o fallan bajo extrapolación severa de mezcla ([*hormigón UCI 165*](./04-compuerta-seguridad-no-validado/concrete-compressive-strength/)), **Formuladora SASUD** emite `NO VALIDADO` y **se niega a generar código ejecutable**, entregando únicamente la monografía de diagnóstico.
+1. **Extrapolación física más allá del mínimo y máximo históricos:** Los ensambles de árboles son funciones escalonadas constantes a trozos que se aplanan fuera del dominio observado, mientras que las redes neuronales suelen divergir. Cuando una expresión compacta captura el acoplamiento gobernante con unidades cerradas, conserva la escala física en regímenes no vistos:
+   - **Simulación 3D FEM** — [*Cimentación circular eólica (`Mr_c`)*](./03-simulacion-cae-materiales-y-destilacion/fem-wind-foundation-mrc/): **`6` parámetros** alcanzan **$R^2 = 0.9767$** extrapolando hacia cargas axiales mayores ($N \ge 4400\text{ kN}$) frente a **`0.8073`** de `Gradient Boosting`.
+   - **SCADA real de planta (15,039 h)** — [*Turbina de gas industrial*](./01-turbomaquinaria-y-energia/gas-turbine-power-15k/): **`2` parámetros** alcanzan **$R^2 = 0.9892$** en horizonte futuro frente a **`0.9832`** de `Gradient Boosting`.
+   - **Benchmarks físicos y dinámicos** — [*Bombas centrífugas*](./01-turbomaquinaria-y-energia/centrifugal-pump-power/) (**`3` parám.**, **$R^2 = 0.9968$** vs `0.6663`), [*intercambiador con tiempo muerto $\tau_d = 60\text{ s}$*](./02-procesos-mineria-y-termica/heat-exchanger-deadtime/) (**`5` parám.**, **$R^2 = 0.9783$** vs `0.4390`) e [*inercia térmica transitoria*](./02-procesos-mineria-y-termica/transient-thermal-inertia/) (**`2` parám.**, **$R^2 = 1.0000$** vs `0.2261`).
+2. **Inspeccionabilidad matemática directa:** La ecuación completa cabe en un renglón; el ingeniero verifica el signo de cada derivada parcial $\partial y / \partial x_i$, la incertidumbre de cada constante y la ausencia de singularidades antes de integrar el modelo en planta o diseño.
+3. **Ejecución determinista sin dependencias ni memoria dinámica:** Desplegar un entorno Python/ONNX dentro de un barrido PLC de `10 ms` o en el bucle interno de un solver estructural suele ser inviable. Cada ecuación validada se entrega lista en **ISO C99 (`< 2 KB` en su variante `_lean.h`, cero `malloc`, ~`25 ns` por evaluación)**, **IEC 61131-3 (`.st`)**, **`FMI 2.0` (`.fmu`)**, **`MATLAB MEX`**, **`Python`** y **`Excel LAMBDA` / `VBA`**.
+4. **Transparencia sobre sus límites y abstención preventiva:** Una fórmula cerrada no gana en todos los conjuntos de datos, y cada expediente expone el compromiso exacto sin maquillaje:
+   - Donde una expresión parsimoniosa cede una fracción de ajuste a cambio de simplicidad analítica — como en la [*bancada física ZeMA*](./02-procesos-mineria-y-termica/zema-hydraulic-testbench/) (`3` parám., $R^2 = 0.9831$ vs `0.9972` de `GBM`) o la [*destilación aeroacústica NASA*](./03-simulacion-cae-materiales-y-destilacion/nasa-airfoil-ml-distillation/) ($R^2 = 0.7948$ vs `0.8650`) — ambas métricas quedan a la vista.
+   - Donde la ecuación es precisa interpolando pero pierde validez fuera del rango medido ([*SCADA eólico Kelmarsh*](./01-turbomaquinaria-y-energia/kelmarsh-wind-turbine-scada/) y [*ciclo combinado UCI 294*](./01-turbomaquinaria-y-energia/combined-cycle-power-plant/)), se restringe a `SOLO INTERPOLACIÓN` y el código emitido retiene automáticamente la salida ante excursiones fuera de rango.
+   - Donde faltan variables físicas gobernantes ([*$\mathrm{NO}_x$ en turbina de gas*](./04-compuerta-seguridad-no-validado/gas-turbine-nox-abstained/) sin temperatura de llama) o falla la extrapolación severa de mezcla ([*hormigón UCI 165*](./04-compuerta-seguridad-no-validado/concrete-compressive-strength/)), el dictamen es `NO VALIDADO` y **no se emite código ejecutable**.
 
----
-
-## Qué incluye cada paquete generado (cómo recorrer el repositorio)
-
-Al abrir cualquiera de las carpetas validadas del catálogo encontrarás el conjunto completo de artefactos emitidos en esa corrida:
-
-- **Monografías técnicas (`Formuladora_Monografia_<caso>_{es,pt_BR,en}.pdf`):** memoria de cálculo de 5 a 7 páginas con nomenclatura y conversión exacta al SI, ecuación simbólica y operativa en unidades prácticas, tabla de parámetros con IC 95%, derivadas parciales simbólicas y `VIF`, comparación simétrica frente a `GBM`/`RF`/`MLP`/`Ridge`, propagación de deriva de sensores ($\pm 1\%$) y vectores exactos IEEE-754 en 64 y 32 bits (`P10 / P50 / P90`).
-- **Módulos de código determinista verificados numéricamente:**
-  - **PLC / Automatización (`FB_*.st`):** bloque funcional en Texto Estructurado `IEC 61131-3` con colas circulares `FIFO` $\mathcal{O}(1)$ para tiempo muerto, filtros `ZOH`, guardas operativas y banderas de calidad (`CODESYS 3.5`, `TwinCAT 3`, `Studio 5000`), emitido en casos de sensores virtuales en línea.
-  - **ISO C99 (`formuladora_<caso>.h` y `*_lean.h < 2 KB`):** cabecera completa con reversión transaccional de estado y cabecera minimalista sin estado `< 2 KB` para bucles internos FEM/CFD o microcontroladores.
-  - **Co-Simulación `FMI 2.0` (`formuladora_<caso>.fmu`):** paquete binario `.fmu` con los 34 símbolos C obligatorios de la norma FMI 2.0 y `modelDescription.xml` validado (`Simulink`, `ANSYS`, `OpenModelica`, `FMPy`).
-  - **MATLAB / Simulink (`mex_*.c` + `*_matlab.m`), Python (`*.py` + `*_ctypes.dll`) y Hojas de Cálculo (`*_excel.txt` `LAMBDA` + módulo VBA `*.bas`).**
-  - **Guías `README` específicas (`es`, `pt-BR`, `en`) y manifiesto `formuladora_dossier.json`** enlazados por la misma huella criptográfica `SHA-256`.
+![Contraste simétrico fuera de muestra en extrapolación 3D FEM](./assets/hero_extrapolacion_es.png)
+*Panel diagnóstico del caso 3D FEM (`Mr_c`): paridad fuera de muestra (1a), residuos (1b), comparación simétrica de RMSE en extrapolación frente a `GBM`/`RF`/`MLP`/`Ridge` (2a) y sensibilidad univariada (2b).*
 
 ---
 
-## Catálogo de Demostración sobre Datasets Públicos
+## Jerarquía de Directorios por Corrida y Transparencia de Binarios (OT / Ciberseguridad)
+
+En cada estudio validado el primer nivel contiene únicamente el resumen del caso, las monografías `PDF` y el expediente `JSON`, agrupando cada tecnología en su propio subdirectorio (con `README.md` renderizado automáticamente al abrir la carpeta en GitHub):
+
+```text
+<caso>/
+├── README.md                                  # Síntesis, contraste vs ML y panel diagnóstico inline
+├── Formuladora_Monografia_<caso>_es.pdf       # Primer nivel: solo monografías PDF y expediente JSON
+├── Formuladora_Monografia_<caso>_pt_BR.pdf
+├── Formuladora_Monografia_<caso>_en.pdf
+├── formuladora_dossier.json                   # Manifiesto auditable + vectores IEEE-754 + SHA-256
+├── plc-iec61131/                              # Texto Estructurado .st (CODESYS / TwinCAT / Studio 5000)
+├── c99/                                       # Cabeceras ISO C99 (*.h y *_lean.h < 2 KB)
+├── fmu/                                       # Co-simulación FMI 2.0 (*.fmu con sources/ y win64)
+├── matlab-mex/                                # Pasarela vectorial C-MEX (mex_*.c) y script *.m
+├── python/                                    # Módulo autónomo *.py + subcarpeta nativa ctypes/
+└── excel-vba/                                 # Fórmulas Excel 365 LAMBDA (; y ,) + módulo *.bas
+```
+
+> **Nota para revisión de Ciberseguridad y Automatización Industrial (OT):** todo binario precompilado para Windows (`python/ctypes/*_ctypes.dll` y `binaries/win64/*.dll` dentro de `fmu/*.fmu`) incluye a su lado el código fuente ISO C99 completo y sin dependencias externas (`*_ctypes.c`, `c99/*.h` y `sources/fmu_model.c` dentro del `.fmu`), enlazado a la misma huella `SHA-256` de `formuladora_dossier.json`. En Linux (`x86_64`/`ARM64`) o entornos restringidos, cualquier `.dll` puede eliminarse y recompilarse localmente desde el `.c` fuente mediante `gcc -std=c99 -O2 -shared -fPIC`.
+
+---
+
+## Catálogo Completo de Demostración
 
 ### 1. Turbomaquinaria y Generación de Energía
 
-Bombas centrífugas, turbinas de gas y vapor, centrales de ciclo combinado (UCI 294) y telemetría SCADA abierta del parque eólico Kelmarsh.
+Turbinas de gas industriales, centrales de ciclo combinado (UCI 294), telemetría SCADA abierta del parque eólico Kelmarsh, bombas centrífugas y descarga compresible en turbinas de vapor.
 
-| Caso de Ingeniería | Dictamen | Parám. | $R^2$ Ecuación | $R^2$ GBM | Monografía PDF | Paquete Completo |
-| :--- | :--- | :---: | :---: | :---: | :---: | :---: |
-| **Bombas Centrífugas Industriales — Potencia Eléctrica de Accionamiento** | VALIDADO (Dominio y Extrapolación Evaluada) | `3` | **`0.9968`** | `0.6663` | [PDF (es)](./01-turbomaquinaria-y-energia/centrifugal-pump-power/Formuladora_Monografia_centrifugal_pump_power_es.pdf) | [Carpeta](./01-turbomaquinaria-y-energia/centrifugal-pump-power/) |
-| **Turbina de Gas Industrial — Generación Eléctrica Horaria (15,039 filas, 2011–2015)** | VALIDADO (Dominio y Extrapolación Evaluada) | `2` | **`0.9892`** | `0.9832` | [PDF (es)](./01-turbomaquinaria-y-energia/gas-turbine-power-15k/Formuladora_Monografia_gas_turbine_power_15k_es.pdf) | [Carpeta](./01-turbomaquinaria-y-energia/gas-turbine-power-15k/) |
-| **Turbomáquinas Térmicas — Descarga Compresible Elíptica con Estrangulamiento (Ley de Stodola)** | CORRELACIÓN TENDENCIAL ACOTADA | `5` | **`0.9999`** | `0.6976` | [PDF (es)](./01-turbomaquinaria-y-energia/stodola-steam-turbine/Formuladora_Monografia_stodola_steam_turbine_es.pdf) | [Carpeta](./01-turbomaquinaria-y-energia/stodola-steam-turbine/) |
-| **Central Termoeléctrica de Ciclo Combinado — Potencia Neta Horaria (UCI 294)** | VALIDADO SOLO EN INTERPOLACIÓN (Guarda Activa) | `4` | **`0.9275`** *(interp.)* | `0.9567` *(interp.)* | [PDF (es)](./01-turbomaquinaria-y-energia/combined-cycle-power-plant/Formuladora_Monografia_combined_cycle_plant_es.pdf) | [Carpeta](./01-turbomaquinaria-y-energia/combined-cycle-power-plant/) |
-| **Aerogenerador Senvion MM92 (Parque Eólico Kelmarsh) — Curva Meteorológica IEC 61400-12-1 entre Turbinas** | VALIDADO SOLO EN INTERPOLACIÓN (Guarda Activa) | `2` | **`0.9732`** *(interp.)* | `0.9754` *(interp.)* | [PDF (es)](./01-turbomaquinaria-y-energia/kelmarsh-wind-turbine-scada/Formuladora_Monografia_kelmarsh_wind_scada_es.pdf) | [Carpeta](./01-turbomaquinaria-y-energia/kelmarsh-wind-turbine-scada/) |
+| Caso de Ingeniería | Origen de Datos | Dictamen | Parám. | $R^2$ Ecuación | $R^2$ GBM | Entregables |
+| :--- | :--- | :--- | :---: | :---: | :---: | :---: |
+| **Turbina de Gas Industrial — Generación Eléctrica Horaria (15,039 filas, 2011–2015)** | `SCADA real (UCI, 15k h)` | VALIDADO | `2` | **`0.9892`** | `0.9832` | [PDF](./01-turbomaquinaria-y-energia/gas-turbine-power-15k/Formuladora_Monografia_gas_turbine_power_15k_es.pdf) · [Carpeta](./01-turbomaquinaria-y-energia/gas-turbine-power-15k/) |
+| **Central Termoeléctrica de Ciclo Combinado — Potencia Neta Horaria (UCI 294)** | `Planta real (UCI 294)` | SOLO INTERPOLACIÓN (Guarda Activa) | `4` | **`0.9275`** *(interp.)* | `0.9567` *(interp.)* | [PDF](./01-turbomaquinaria-y-energia/combined-cycle-power-plant/Formuladora_Monografia_combined_cycle_plant_es.pdf) · [Carpeta](./01-turbomaquinaria-y-energia/combined-cycle-power-plant/) |
+| **Aerogenerador Senvion MM92 (Parque Eólico Kelmarsh) — Curva Meteorológica IEC 61400-12-1 entre Turbinas** | `SCADA abierto (Kelmarsh)` | SOLO INTERPOLACIÓN (Guarda Activa) | `2` | **`0.9732`** *(interp.)* | `0.9754` *(interp.)* | [PDF](./01-turbomaquinaria-y-energia/kelmarsh-wind-turbine-scada/Formuladora_Monografia_kelmarsh_wind_scada_es.pdf) · [Carpeta](./01-turbomaquinaria-y-energia/kelmarsh-wind-turbine-scada/) |
+| **Bombas Centrífugas Industriales — Potencia Eléctrica de Accionamiento** | `Benchmark físico sintético` | VALIDADO | `3` | **`0.9968`** | `0.6663` | [PDF](./01-turbomaquinaria-y-energia/centrifugal-pump-power/Formuladora_Monografia_centrifugal_pump_power_es.pdf) · [Carpeta](./01-turbomaquinaria-y-energia/centrifugal-pump-power/) |
+| **Turbomáquinas Térmicas — Descarga Compresible Elíptica con Estrangulamiento (Ley de Stodola)** | `Benchmark físico sintético` | CORRELACIÓN TENDENCIAL | `5` | **`0.9999`** | `0.6976` | [PDF](./01-turbomaquinaria-y-energia/stodola-steam-turbine/Formuladora_Monografia_stodola_steam_turbine_es.pdf) · [Carpeta](./01-turbomaquinaria-y-energia/stodola-steam-turbine/) |
 
 ---
 
 ### 2. Procesos Industriales, Minería y Sistemas Térmicos
 
-Concentradoras mineras, intercambiadores con tiempo muerto e inercia dinámica, banco óleo-hidráulico físico ZeMA, reactores CSTR y máquinas eléctricas.
+Bancada óleo-hidráulica física ZeMA, emisiones de CO en turbina de gas, concentradoras mineras, intercambiadores con tiempo muerto, reactores CSTR, motores eléctricos e inercia térmica transitoria.
 
-| Caso de Ingeniería | Dictamen | Parám. | $R^2$ Ecuación | $R^2$ GBM | Monografía PDF | Paquete Completo |
-| :--- | :--- | :---: | :---: | :---: | :---: | :---: |
-| **Minería / Concentradora — Tonelaje Seco de Sólidos en Pulpa sin Fuente Nuclear (TMS)** | VALIDADO (Dominio y Extrapolación Evaluada) | `2` | **`0.9996`** | `0.9983` | [PDF (es)](./02-procesos-mineria-y-termica/mining-slurry-density-tms/Formuladora_Monografia_mining_slurry_tms_es.pdf) | [Carpeta](./02-procesos-mineria-y-termica/mining-slurry-density-tms/) |
-| **Procesos Térmicos — Intercambiador de Calor con Tiempo Muerto en Cañería (τ_d = 60 s)** | VALIDADO (Dominio y Extrapolación Evaluada) | `5` | **`0.9783`** | `0.4390` | [PDF (es)](./02-procesos-mineria-y-termica/heat-exchanger-deadtime/Formuladora_Monografia_heat_exchanger_deadtime_es.pdf) | [Carpeta](./02-procesos-mineria-y-termica/heat-exchanger-deadtime/) |
-| **Banco Hidráulico Físico ZeMA — Ciclo Completo y Extrapolación ante Fuga Interna + Fallo Térmico** | VALIDADO (Dominio y Extrapolación Evaluada) | `3` | **`0.9831`** | `0.9972` | [PDF (es)](./02-procesos-mineria-y-termica/zema-hydraulic-testbench/Formuladora_Monografia_zema_hydraulic_testbench_es.pdf) | [Carpeta](./02-procesos-mineria-y-termica/zema-hydraulic-testbench/) |
-| **Industria Química — Tasa Molar de Producción en Reactor Continuo CSTR** | VALIDADO (Dominio y Extrapolación Evaluada) | `3` | **`0.9997`** | `0.9957` | [PDF (es)](./02-procesos-mineria-y-termica/chemical-reactor-cstr/Formuladora_Monografia_chemical_reactor_cstr_es.pdf) | [Carpeta](./02-procesos-mineria-y-termica/chemical-reactor-cstr/) |
-| **Máquinas Eléctricas — Temperatura Estacionaria de Devanados Bajo Convección Forzada** | VALIDADO (Dominio y Extrapolación Evaluada) | `3` | **`0.9998`** | `0.8980` | [PDF (es)](./02-procesos-mineria-y-termica/electric-motor-thermal/Formuladora_Monografia_electric_motor_thermal_es.pdf) | [Carpeta](./02-procesos-mineria-y-termica/electric-motor-thermal/) |
-| **Sistemas Térmicos — Acumulación Térmica Transitoria con Inercia Dinámica** | VALIDADO (Dominio y Extrapolación Evaluada) | `2` | **`1.0000`** | `0.2261` | [PDF (es)](./02-procesos-mineria-y-termica/transient-thermal-inertia/Formuladora_Monografia_transient_thermal_inertia_es.pdf) | [Carpeta](./02-procesos-mineria-y-termica/transient-thermal-inertia/) |
-| **Turbina de Gas Industrial — Monitoreo Predictivo de Emisiones de CO en Escape** | CORRELACIÓN TENDENCIAL ACOTADA | `4` | **`0.6154`** | `0.4275` | [PDF (es)](./02-procesos-mineria-y-termica/gas-turbine-co-kinetics/Formuladora_Monografia_gas_turbine_co_kinetics_es.pdf) | [Carpeta](./02-procesos-mineria-y-termica/gas-turbine-co-kinetics/) |
+| Caso de Ingeniería | Origen de Datos | Dictamen | Parám. | $R^2$ Ecuación | $R^2$ GBM | Entregables |
+| :--- | :--- | :--- | :---: | :---: | :---: | :---: |
+| **Banco Hidráulico Físico ZeMA — Ciclo Completo y Extrapolación ante Fuga Interna + Fallo Térmico** | `Bancada física real (ZeMA)` | VALIDADO | `3` | **`0.9831`** | `0.9972` | [PDF](./02-procesos-mineria-y-termica/zema-hydraulic-testbench/Formuladora_Monografia_zema_hydraulic_testbench_es.pdf) · [Carpeta](./02-procesos-mineria-y-termica/zema-hydraulic-testbench/) |
+| **Turbina de Gas Industrial — Monitoreo Predictivo de Emisiones de CO en Escape** | `SCADA real (UCI, 15k h)` | CORRELACIÓN TENDENCIAL | `4` | **`0.6154`** | `0.4275` | [PDF](./02-procesos-mineria-y-termica/gas-turbine-co-kinetics/Formuladora_Monografia_gas_turbine_co_kinetics_es.pdf) · [Carpeta](./02-procesos-mineria-y-termica/gas-turbine-co-kinetics/) |
+| **Minería / Concentradora — Tonelaje Seco de Sólidos en Pulpa sin Fuente Nuclear (TMS)** | `Benchmark físico sintético` | VALIDADO | `2` | **`0.9996`** | `0.9983` | [PDF](./02-procesos-mineria-y-termica/mining-slurry-density-tms/Formuladora_Monografia_mining_slurry_tms_es.pdf) · [Carpeta](./02-procesos-mineria-y-termica/mining-slurry-density-tms/) |
+| **Procesos Térmicos — Intercambiador de Calor con Tiempo Muerto en Cañería (τ_d = 60 s)** | `Benchmark dinámico sintético` | VALIDADO | `5` | **`0.9783`** | `0.4390` | [PDF](./02-procesos-mineria-y-termica/heat-exchanger-deadtime/Formuladora_Monografia_heat_exchanger_deadtime_es.pdf) · [Carpeta](./02-procesos-mineria-y-termica/heat-exchanger-deadtime/) |
+| **Industria Química — Tasa Molar de Producción en Reactor Continuo CSTR** | `Benchmark físico sintético` | VALIDADO | `3` | **`0.9997`** | `0.9957` | [PDF](./02-procesos-mineria-y-termica/chemical-reactor-cstr/Formuladora_Monografia_chemical_reactor_cstr_es.pdf) · [Carpeta](./02-procesos-mineria-y-termica/chemical-reactor-cstr/) |
+| **Máquinas Eléctricas — Temperatura Estacionaria de Devanados Bajo Convección Forzada** | `Benchmark físico sintético` | VALIDADO | `3` | **`0.9998`** | `0.8980` | [PDF](./02-procesos-mineria-y-termica/electric-motor-thermal/Formuladora_Monografia_electric_motor_thermal_es.pdf) · [Carpeta](./02-procesos-mineria-y-termica/electric-motor-thermal/) |
+| **Sistemas Térmicos — Acumulación Térmica Transitoria con Inercia Dinámica** | `Benchmark dinámico sintético` | VALIDADO | `2` | **`1.0000`** | `0.2261` | [PDF](./02-procesos-mineria-y-termica/transient-thermal-inertia/Formuladora_Monografia_transient_thermal_inertia_es.pdf) · [Carpeta](./02-procesos-mineria-y-termica/transient-thermal-inertia/) |
 
 ---
 
 ### 3. Simulación CAE 3D, Hidráulica de Tuberías y Destilación de Modelos
 
-Subrogados analíticos de elementos finitos 3D (individuales y acoplados de 4 salidas), pérdida de carga en tuberías y destilación de un modelo GBDT sobre ensayos aeroacústicos NASA RP-1218 a ecuación cerrada C99.
+Subrogados analíticos de elementos finitos 3D (individuales y acoplados de 4 salidas), destilación de un GBDT entrenado sobre ensayos aeroacústicos NASA RP-1218 a ecuación cerrada C99 y pérdida de carga en tuberías.
 
-| Caso de Ingeniería | Dictamen | Parám. | $R^2$ Ecuación | $R^2$ GBM | Monografía PDF | Paquete Completo |
-| :--- | :--- | :---: | :---: | :---: | :---: | :---: |
-| **Simulación CAE / Elementos Finitos — Momento Flector Radial en Zapata Eólica Circular** | VALIDADO (Dominio y Extrapolación Evaluada) | `6` | **`0.9767`** | `0.8073` | [PDF (es)](./03-simulacion-cae-materiales-y-destilacion/fem-wind-foundation-mrc/Formuladora_Monografia_fem_wind_foundation_mrc_es.pdf) | [Carpeta](./03-simulacion-cae-materiales-y-destilacion/fem-wind-foundation-mrc/) |
-| **Tuberías Industriales — Pérdida de Carga en Líneas de Proceso** | VALIDADO SOLO EN INTERPOLACIÓN (Guarda Activa) | `2` | **`0.9823`** *(interp.)* | `0.0678` *(interp.)* | [PDF (es)](./03-simulacion-cae-materiales-y-destilacion/pipe-pressure-drop/Formuladora_Monografia_pipe_pressure_drop_es.pdf) | [Carpeta](./03-simulacion-cae-materiales-y-destilacion/pipe-pressure-drop/) |
-| **Destilación de ML a Ecuación Cerrada — NASA Airfoil Self-Noise (GBDT -> C99, OOD c = 0.3048 m)** | CORRELACIÓN TENDENCIAL ACOTADA | `4` | **`0.7948`** | `0.8650` | [PDF (es)](./03-simulacion-cae-materiales-y-destilacion/nasa-airfoil-ml-distillation/Formuladora_Monografia_nasa_airfoil_ml_distilled_es.pdf) | [Carpeta](./03-simulacion-cae-materiales-y-destilacion/nasa-airfoil-ml-distillation/) |
-| **Simulación CAE / Elementos Finitos — Subrogado Multi-Salida Acoplado (Mr_c, Mr_t, Mt_c, Mt_t)** | VALIDADO (Dominio y Extrapolación Evaluada) | `4 ec.` | **`0.972–0.988`** | `0.807` | [4 PDFs](./03-simulacion-cae-materiales-y-destilacion/fem-wind-foundation-multi4/) | [Explorar](./03-simulacion-cae-materiales-y-destilacion/fem-wind-foundation-multi4/) |
+| Caso de Ingeniería | Origen de Datos | Dictamen | Parám. | $R^2$ Ecuación | $R^2$ GBM | Entregables |
+| :--- | :--- | :--- | :---: | :---: | :---: | :---: |
+| **Simulación CAE / Elementos Finitos — Momento Flector Radial en Zapata Eólica Circular** | `Simulación 3D FEM (6,224 casos)` | VALIDADO | `6` | **`0.9767`** | `0.8073` | [PDF](./03-simulacion-cae-materiales-y-destilacion/fem-wind-foundation-mrc/Formuladora_Monografia_fem_wind_foundation_mrc_es.pdf) · [Carpeta](./03-simulacion-cae-materiales-y-destilacion/fem-wind-foundation-mrc/) |
+| **Simulación CAE / Elementos Finitos — Subrogado Multi-Salida Acoplado (Mr_c, Mr_t, Mt_c, Mt_t)** | `Simulación 3D FEM (6,224 casos)` | VALIDADO | `4 ec.` | **`0.972–0.988`** | `0.807` | [Explorar](./03-simulacion-cae-materiales-y-destilacion/fem-wind-foundation-multi4/) |
+| **Destilación de ML a Ecuación Cerrada — NASA Airfoil Self-Noise (GBDT -> C99, OOD c = 0.3048 m)** | `Túnel de viento NASA + GBDT` | CORRELACIÓN TENDENCIAL | `4` | **`0.7948`** | `0.8650` | [PDF](./03-simulacion-cae-materiales-y-destilacion/nasa-airfoil-ml-distillation/Formuladora_Monografia_nasa_airfoil_ml_distilled_es.pdf) · [Carpeta](./03-simulacion-cae-materiales-y-destilacion/nasa-airfoil-ml-distillation/) |
+| **Tuberías Industriales — Pérdida de Carga en Líneas de Proceso** | `Benchmark físico sintético` | SOLO INTERPOLACIÓN (Guarda Activa) | `2` | **`0.9823`** *(interp.)* | `0.0678` *(interp.)* | [PDF](./03-simulacion-cae-materiales-y-destilacion/pipe-pressure-drop/Formuladora_Monografia_pipe_pressure_drop_es.pdf) · [Carpeta](./03-simulacion-cae-materiales-y-destilacion/pipe-pressure-drop/) |
 
 ---
 
 ### 4. Compuerta de Seguridad e Integridad Científica (Abstención Preventiva)
 
-Casos donde los sensores disponibles no observan los grados de libertad físicos gobernantes o el ajuste falla bajo extrapolación severa fuera de muestra: Formuladora SASUD documenta la causa raíz en la monografía y bloquea preventivamente toda emisión de código ejecutable.
+Estudios reales donde las variables medidas no cierran los grados de libertad físicos gobernantes o fallan bajo extrapolación severa fuera de muestra: se entrega el diagnóstico completo en PDF y se bloquea toda emisión de código ejecutable.
 
-| Caso de Ingeniería | Dictamen | Parám. | $R^2$ Ecuación | $R^2$ GBM | Monografía PDF | Paquete Completo |
-| :--- | :--- | :---: | :---: | :---: | :---: | :---: |
-| **Dosificación Industrial de Hormigones — Resistencia a Compresión (UCI 165)** | NO VALIDADO — Emisión Ejecutable Bloqueada | `5` | **`0.2565`** | `0.5513` | [PDF (es)](./04-compuerta-seguridad-no-validado/concrete-compressive-strength/Formuladora_Monografia_concrete_strength_uci165_es.pdf) | [Carpeta](./04-compuerta-seguridad-no-validado/concrete-compressive-strength/) |
-| **Turbina de Gas Industrial — Monitoreo Predictivo de Emisiones de NOx en Escape** | NO VALIDADO — Emisión Ejecutable Bloqueada | `1` | **`-0.1532`** | `-0.2822` | [PDF (es)](./04-compuerta-seguridad-no-validado/gas-turbine-nox-abstained/Formuladora_Monografia_gas_turbine_nox_es.pdf) | [Carpeta](./04-compuerta-seguridad-no-validado/gas-turbine-nox-abstained/) |
-| **Aeroacústica NASA RP-1218 — Presión Acústica RMS en Pascales (Extrapolación a Cuerda c = 0.3048 m)** | NO VALIDADO — Emisión Ejecutable Bloqueada | `6` | **`-0.7624`** | `0.6963` | [PDF (es)](./04-compuerta-seguridad-no-validado/nasa-airfoil-pascals-abstained/Formuladora_Monografia_nasa_airfoil_pascals_ood_es.pdf) | [Carpeta](./04-compuerta-seguridad-no-validado/nasa-airfoil-pascals-abstained/) |
-
----
-
-## Trazabilidad Criptográfica (`SHA-256`)
-
-Todos los archivos de un mismo paquete comparten el resumen `dossier_sha256` calculado sobre `formuladora_dossier.json` e impreso tanto en el pie de las monografías `.pdf` como en los encabezados de `.st`, `.h`, `.c`, `.fmu`, `.py`, `.m` y `.bas`, garantizando correspondencia exacta entre la ecuación auditada en papel y el código desplegado.
-
----
-© **SASUD** · Tecnología **Formuladora SASUD**. Todos los derechos reservados.
+| Caso de Ingeniería | Origen de Datos | Dictamen | Parám. | $R^2$ Ecuación | $R^2$ GBM | Entregables |
+| :--- | :--- | :--- | :---: | :---: | :---: | :---: |
+| **Turbina de Gas Industrial — Monitoreo Predictivo de Emisiones de NOx en Escape** | `SCADA real (UCI, 15k h)` | NO VALIDADO — Código Bloqueado | `1` | **`-0.1532`** | `-0.2822` | [PDF](./04-compuerta-seguridad-no-validado/gas-turbine-nox-abstained/Formuladora_Monografia_gas_turbine_nox_es.pdf) · [Carpeta](./04-compuerta-seguridad-no-validado/gas-turbine-nox-abstained/) |
+| **Aeroacústica NASA RP-1218 — Presión Acústica RMS en Pascales (Extrapolación a Cuerda c = 0.3048 m)** | `Túnel de viento (NASA RP-1218)` | NO VALIDADO — Código Bloqueado | `6` | **`-0.7624`** | `0.6963` | [PDF](./04-compuerta-seguridad-no-validado/nasa-airfoil-pascals-abstained/Formuladora_Monografia_nasa_airfoil_pascals_ood_es.pdf) · [Carpeta](./04-compuerta-seguridad-no-validado/nasa-airfoil-pascals-abstained/) |
+| **Dosificación Industrial de Hormigones — Resistencia a Compresión (UCI 165)** | `Ensayos de laboratorio (UCI 165)` | NO VALIDADO — Código Bloqueado | `5` | **`0.2565`** | `0.5513` | [PDF](./04-compuerta-seguridad-no-validado/concrete-compressive-strength/Formuladora_Monografia_concrete_strength_uci165_es.pdf) · [Carpeta](./04-compuerta-seguridad-no-validado/concrete-compressive-strength/) |

@@ -1,7 +1,7 @@
 # SASUD — Sistemas Avanzados de Sudameira | Formuladora — Expediente Multi-Salida (`fem_wind_foundation`)
 
 - **Organización:** `SASUD — Sistemas Avanzados de Sudameira` (`Servicio: Formuladora`)
-- **SHA-256 Combinado:** `432d26ab70c5ec0fc8d6c739274ef2ab1ef62398a45829ce96bc3ad1097d3f51`
+- **SHA-256 Combinado:** `7f431b699c969d565fb15dd616546d4595b6017ae5e7a51cee5d80236c2070f8`
 - **Salidas validadas:** `4/4`
 
 | Salida | Dictamen | Parámetros | Ecuación (unidades de ingeniería) |
@@ -12,7 +12,7 @@
 | `Mt_t` | `VALIDADO` | 5 | `Mt_t [MN*m/m] = 0.000208826*N*(0.254075*sqrt(ecc) - 0.149988*ecc) + 0.417651*(0.155907*H2 - 0.01136*ecc)*log(0.00138889*Dbot**2*H1*H2) + 0.084231` |
 
 ## Artefactos Unificados Multi-Salida
-- **ISO C99:** `formuladora_fem_wind_foundation_multi.h` (26187 bytes)
-- **Python:** `formuladora_fem_wind_foundation_multi.py`
-- **MATLAB MEX:** `mex_formuladora_fem_wind_foundation_multi.c`
-- **FMI 2.0 FMU:** `formuladora_fem_wind_foundation_multi.fmu`
+- **ISO C99:** `c99/formuladora_fem_wind_foundation_multi.h` (26187 bytes)
+- **Python:** `python/formuladora_fem_wind_foundation_multi.py`
+- **MATLAB MEX:** `matlab-mex/mex_formuladora_fem_wind_foundation_multi.c`
+- **FMI 2.0 FMU:** `fmu/formuladora_fem_wind_foundation_multi.fmu`

@@ -1,7 +1,7 @@
 {
   "organization": "SASUD — Sistemas Avanzados de Sudameira",
   "service": "Formuladora",
-  "generated_utc": "2026-12-04T03:01:38.581899+00:00",
+  "generated_utc": "2026-12-04T13:04:08.755400+00:00",
   "case_id": "nasa_airfoil_ml_distilled",
   "title": "Destilación de ML a Ecuación Cerrada — NASA Airfoil Self-Noise (GBDT -> C99, OOD c = 0.3048 m)",
   "application_mode": "characterization",
@@ -614,7 +614,7 @@
       "section_1_introduction_and_phenomenology": "Airfoil self-noise arises from the interaction of turbulent boundary layers and wakes with the trailing edge of a lifting surface, governing acoustic emissions in wind turbines, helicopter rotors, and low-speed fans. In the NASA RP-1218 anechoic wind-tunnel campaign on NACA 0012 sections, the measured scaled sound pressure level $L_p$ (in $\\mathrm{dB}$) depends jointly on five governing aeroacoustic variables: the one-third octave center acoustic frequency $f$ ($\\mathrm{Hz}$), the airfoil angle of attack $\\alpha$ ($^\\circ$), the chord length $c$ ($\\mathrm{m}$), the free-stream air velocity $u_{\\mathrm{inf}}$ ($\\mathrm{m/s}$), and the suction-side boundary layer displacement thickness $\\delta^{*}$ ($\\mathrm{m}$). While modern tree ensembles such as Histogram Gradient Boosting capture complex nonlinear interactions across these five variables, their multi-hundred-tree structures are opaque, difficult to audit, and prone to piecewise-constant saturation outside the training envelope. In this characterization study, symbolic regression is applied to distill the smooth response surface of a GBDT teacher trained exclusively on $c < 0.3048\\,\\mathrm{m}$ into an explicit closed-form expression. The resulting equation is then rigorously tested against untouched physical wind-tunnel measurements in both in-distribution interpolation and out-of-distribution geometric scaling at $c = 0.3048\\,\\mathrm{m}$, establishing whether a four-parameter analytic surrogate preserves physically coherent aeroacoustic trends.",
       "section_2_mathematical_derivation_and_terms": "The closed-form structure presented in Equations (1), (2), and (3) above was discovered through two-stage symbolic regression applied to the GBDT teacher predictions rather than derived analytically from first-principles aeroacoustic theory. All five experimental descriptors ($f$, $\\alpha$, $c$, $u_{\\mathrm{inf}}$, and $\\delta^{*}$) remain active in the selected expression, governed by four calibrated dimensionless parameters $\\beta_{1}$ through $\\beta_{4}$ with zero fixed reference anchors. The primary scaling coefficient $\\beta_{1} = -11.514418$ exhibits exceptional statistical precision (relative standard error $0.085\\%$) and anchors the dominant spectral and geometric attenuation trend of $L_p$. The secondary and tertiary coefficients $\\beta_{2} = -6.948061$ (relative standard error $4.304\\%$) and $\\beta_{3} = -2.135737$ (relative standard error $8.234\\%$) modulate the coupled influence of boundary-layer thickness $\\delta^{*}$, angle of attack $\\alpha$, and free-stream velocity $u_{\\mathrm{inf}}$ on trailing-edge noise generation. Finally, the second-stage boosting term controlled by $\\beta_{4} = -0.125068$ (relative standard error $3.066\\%$) introduces a refined nonlinear residual correction that sharpens the fit across intermediate frequencies and loading regimes without introducing poles or discontinuities.",
       "section_3_sensitivity_collinearity_and_alternatives": "Collinearity diagnostics confirm that the active feature set is well-conditioned, with a maximum active variance inflation factor of $4.01$, indicating only moderate correlation among $f$, $\\alpha$, $c$, $u_{\\mathrm{inf}}$, and $\\delta^{*}$ and preventing severe parameter trade-offs. This numerical stability is reflected in the tight relative standard errors of $\\beta_{1}$ ($0.085\\%$), $\\beta_{4}$ ($3.066\\%$), $\\beta_{2}$ ($4.304\\%$), and $\\beta_{3}$ ($8.234\\%$). Across the candidate pool generated during symbolic distillation, the selected four-parameter equation strictly dominates the top three rival structures on the selection split. Specifically, the selected model achieves $R^2_{\\mathrm{sel}} = 0.76679$ and $\\mathrm{RMSE}_{\\mathrm{sel}} = 3.586512\\,\\mathrm{dB}$, outperforming the Rank 1 four-parameter rival ($R^2_{\\mathrm{sel}} = 0.76281$, $\\mathrm{RMSE}_{\\mathrm{sel}} = 3.617004\\,\\mathrm{dB}$), the Rank 2 five-parameter rival ($R^2_{\\mathrm{sel}} = 0.75851$, $\\mathrm{RMSE}_{\\mathrm{sel}} = 3.649675\\,\\mathrm{dB}$), and the Rank 3 four-parameter rival ($R^2_{\\mathrm{sel}} = 0.75848$, $\\mathrm{RMSE}_{\\mathrm{sel}} = 3.649881\\,\\mathrm{dB}$). Selecting the winning four-parameter structure therefore delivers both superior in-sample fidelity and higher parsimony than the five-parameter alternative.",
-      "section_4_statistical_validation_and_figures_walkthrough": "Figure 1a illustrates the out-of-sample parity between measured and predicted scaled sound pressure level $L_p$ on the sealed OOD extrapolation split at $c = 0.3048\\,\\mathrm{m}$. The distilled equation tracks the physical wind-tunnel measurements across the acoustic range with $R^2_{\\mathrm{ext}} = 0.7948$, $\\mathrm{RMSE}_{\\mathrm{ext}} = 2.772113\\,\\mathrm{dB}$, and $\\mathrm{MAE}_{\\mathrm{ext}} = 1.858564\\,\\mathrm{dB}$, falling just $0.0052$ short of the $0.80$ full-validation threshold and thereby earning the \\textbf{BOUNDED TREND CORRELATION} verdict. Figure 1b displays the corresponding residual distribution, where residuals are defined as $e = L_{p,\\mathrm{measured}} - L_{p,\\mathrm{predicted}}$. The distribution is well-centered with a near-zero mean bias of $+0.088537\\,\\mathrm{dB}$, indicating a slight average underestimation of measured sound pressure level without systematic drift across the OOD chord. Figure 2a and Table 5 benchmark the distilled equation against four standard machine-learning models trained on identical data rows: on the sealed OOD split, the closed-form formula ($2.772113\\,\\mathrm{dB}$) clearly outperforms Ridge regression ($3.265508\\,\\mathrm{dB}$) and the MLP neural network ($3.975363\\,\\mathrm{dB}$), although Gradient Boosting ($2.248699\\,\\mathrm{dB}$) and Random Forest ($2.506767\\,\\mathrm{dB}$) retain lower OOD RMSE, demonstrating that symbolic distillation trades roughly $0.52\\,\\mathrm{dB}$ of predictive accuracy relative to GBM in exchange for a transparent, four-parameter C99 expression. Figure 2b presents univariate \\emph{ceteris paribus} sensitivity sweeps across $f$, $\\alpha$, $c$, $u_{\\mathrm{inf}}$, and $\\delta^{*}$, confirming smooth, physically monotone local responses free of artificial step discontinuities characteristic of tree-based teachers.",
+      "section_4_statistical_validation_and_figures_walkthrough": "Figure 1a illustrates the out-of-sample parity between measured and predicted scaled sound pressure level $L_p$ on the sealed OOD extrapolation split at $c = 0.3048\\,\\mathrm{m}$. The distilled equation tracks the physical wind-tunnel measurements across the acoustic range with $R^2_{\\mathrm{ext}} = 0.7948$, $\\mathrm{RMSE}_{\\mathrm{ext}} = 2.772113\\,\\mathrm{dB}$, and $\\mathrm{MAE}_{\\mathrm{ext}} = 1.858564\\,\\mathrm{dB}$, falling just $0.0052$ short of the $0.80$ full-validation threshold and thereby earning the \\textbf{BOUNDED TREND CORRELATION} verdict. Figure 1b displays the corresponding residual distribution, where residuals are defined as $e = L_{p,\\mathrm{measured}} - L_{p,\\mathrm{predicted}}$. The distribution is well-centered with a near-zero mean bias of $+0.088537\\,\\mathrm{dB}$, indicating a slight average underestimation of measured sound pressure level without systematic drift across the OOD chord. Figure 2a and Table 5 benchmark the distilled equation against four standard machine-learning models trained on identical data rows: on the sealed OOD split, the closed-form formula ($2.772113\\,\\mathrm{dB}$) clearly outperforms Ridge regression ($3.265508\\,\\mathrm{dB}$) and the MLP neural network ($3.975363\\,\\mathrm{dB}$), although Gradient Boosting ($2.248699\\,\\mathrm{dB}$) and Random Forest ($2.506767\\,\\mathrm{dB}$) retain lower OOD RMSE, demonstrating that symbolic distillation trades roughly $0.52\\,\\mathrm{dB}$ of predictive accuracy relative to GBM in exchange for a transparent, four-parameter C99 expression. Figure 2b presents univariate \\emph{ceteris paribus} sensitivity sweeps across $f$, $\\alpha$, $c$, $u_{\\mathrm{inf}}$, and $\\delta^{*}$, confirming smooth, physically continuously differentiable local responses free of artificial step discontinuities characteristic of tree-based teachers.",
       "section_5_validity_domain_and_implementation": "From an experimental characterization standpoint, the distilled equation exhibits exemplary mathematical regularity: domain-health verification confirms zero interior failures, zero origin poles, and uninterrupted analytic continuity across a $+200\\%$ expansion beyond the nominal experimental box, with no breakdown witness encountered. Consequently, the model is cleared for auditable C99 code emission under the \\textbf{BOUNDED TREND CORRELATION} classification, with deployment restricted to engineering trend analysis, acoustic trade-off screening, and rapid surrogate evaluation within the characterized NACA 0012 aeroacoustic envelope ($c \\le 0.3048\\,\\mathrm{m}$). Because the held-out interpolation split yields $R^2_{\\mathrm{id}} = 0.64538$ and the OOD split yields $R^2_{\\mathrm{ext}} = 0.7948$, engineers must account for an expected prediction uncertainty on the order of $2.77\\,\\mathrm{dB}$ RMSE when propagating measurement tolerances from $f$, $\\alpha$, $c$, $u_{\\mathrm{inf}}$, and $\\delta^{*}$ into $L_p$ as summarized in Table 6. Exact numerical reproducibility of the distilled C99 routine across target compilers and hardware architectures should be confirmed against the double-precision verification check vectors provided in Table 7 prior to integrating the equation into aeroacoustic simulation workflows.",
       "parameter_meanings_localized": [
         {
@@ -688,37 +688,37 @@
     "cae_emitted": true,
     "out_of_range_policy": "extrapolate_warn",
     "plc_st_path": null,
-    "c_header_path": "formuladora_nasa_airfoil_ml_distilled.h",
-    "python_module_path": "formuladora_nasa_airfoil_ml_distilled.py",
+    "c_header_path": "c99/formuladora_nasa_airfoil_ml_distilled.h",
+    "python_module_path": "python/formuladora_nasa_airfoil_ml_distilled.py",
     "readme_paths": [
-      "README_C99_en.md",
-      "README_C99_es.md",
-      "README_C99_pt_BR.md",
-      "README_CTYPES_en.md",
-      "README_CTYPES_es.md",
-      "README_CTYPES_pt_BR.md",
-      "README_EXCEL_VBA_en.md",
-      "README_EXCEL_VBA_es.md",
-      "README_EXCEL_VBA_pt_BR.md",
-      "README_FMU_en.md",
-      "README_FMU_es.md",
-      "README_FMU_pt_BR.md",
-      "README_MATLAB_MEX_en.md",
-      "README_MATLAB_MEX_es.md",
-      "README_MATLAB_MEX_pt_BR.md",
-      "README_PYTHON_en.md",
-      "README_PYTHON_es.md",
-      "README_PYTHON_pt_BR.md"
+      "c99/README.en.md",
+      "c99/README.md",
+      "c99/README.pt-BR.md",
+      "excel-vba/README.en.md",
+      "excel-vba/README.md",
+      "excel-vba/README.pt-BR.md",
+      "fmu/README.en.md",
+      "fmu/README.md",
+      "fmu/README.pt-BR.md",
+      "matlab-mex/README.en.md",
+      "matlab-mex/README.md",
+      "matlab-mex/README.pt-BR.md",
+      "python/README.en.md",
+      "python/README.md",
+      "python/README.pt-BR.md",
+      "python/ctypes/README.en.md",
+      "python/ctypes/README.md",
+      "python/ctypes/README.pt-BR.md"
     ],
     "cae_artifacts": {
-      "lean_c_header_path": "formuladora_nasa_airfoil_ml_distilled_lean.h",
-      "matlab_mex_path": "mex_formuladora_nasa_airfoil_ml_distilled.c",
-      "matlab_script_path": "formuladora_nasa_airfoil_ml_distilled_matlab.m",
-      "ctypes_c_path": "formuladora_nasa_airfoil_ml_distilled_ctypes.c",
-      "ctypes_py_path": "formuladora_nasa_airfoil_ml_distilled_ctypes.py",
-      "fmu_path": "formuladora_nasa_airfoil_ml_distilled.fmu",
-      "excel_lambda_path": "formuladora_nasa_airfoil_ml_distilled_excel.txt",
-      "excel_vba_path": "formuladora_nasa_airfoil_ml_distilled.bas"
+      "lean_c_header_path": "c99/formuladora_nasa_airfoil_ml_distilled_lean.h",
+      "matlab_mex_path": "matlab-mex/mex_formuladora_nasa_airfoil_ml_distilled.c",
+      "matlab_script_path": "matlab-mex/formuladora_nasa_airfoil_ml_distilled_matlab.m",
+      "ctypes_c_path": "python/ctypes/formuladora_nasa_airfoil_ml_distilled_ctypes.c",
+      "ctypes_py_path": "python/ctypes/formuladora_nasa_airfoil_ml_distilled_ctypes.py",
+      "fmu_path": "fmu/formuladora_nasa_airfoil_ml_distilled.fmu",
+      "excel_lambda_path": "excel-vba/formuladora_nasa_airfoil_ml_distilled_excel.txt",
+      "excel_vba_path": "excel-vba/formuladora_nasa_airfoil_ml_distilled.bas"
     },
     "is_stateful": false,
     "float32_safe": true
@@ -737,5 +737,5 @@
       "pdf_path": "Formuladora_Monografia_nasa_airfoil_ml_distilled_en.pdf"
     }
   },
-  "dossier_sha256": "14e59c4bb0436b7b4d0c0da0736b58dd06ad38bd355d347de7ea388fce2c7dad"
+  "dossier_sha256": "fe2eba06be826bcdbda067602acc190a650fc90475390ead2584f5198ff16756"
 }

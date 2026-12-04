@@ -1,0 +1,36 @@
+**Idioma / Language:** **Español** · [Português (Brasil)](./README.pt-BR.md) · [English](./README.en.md)
+
+---
+
+# Guía de Integración MATLAB / Simulink MEX — `mex_formuladora_stodola_steam_turbine.c`
+
+**SASUD — Sistemas Avanzados de Sudameira | Servicio: Formuladora**  
+- **Caso:** `stodola_steam_turbine` — Turbomáquinas Térmicas — Descarga Compresible Elíptica con Estrangulamiento (Ley de Stodola)
+- **Archivos:** `mex_formuladora_stodola_steam_turbine.c`, `formuladora_stodola_steam_turbine_matlab.m`, `formuladora_stodola_steam_turbine.h`
+- **Huella SHA-256 del Expediente:** `58fdc964f6a0dac7c5ade5a27f946044710d7ca57f8ff102409caf06c068325a`
+
+---
+
+## 1. Compilación y Autocomprobación en MATLAB / GNU Octave
+Ejecute `formuladora_stodola_steam_turbine_matlab.m` para compilar la pasarela C99 MEX y verificar automáticamente los cuantiles `P10 / P50 / P90` y el manejo seguro de arreglos vacíos `[]`:
+```matlab
+run('formuladora_stodola_steam_turbine_matlab.m');
+[y, q] = mex_formuladora_stodola_steam_turbine(436297.43, 351468.01, 9.7164864, 0.0041355656);
+```
+Admite evaluación escalar (conservando estado dinámico en lazos Simulink) y evaluación vectorizada `N x 1`.
+
+## 2. Entradas y Rango Validado
+| Entrada MEX | Variable Original | Unidad | Rango Validado | Descripción |
+| :--- | :--- | :---: | :--- | :--- |
+| `in_x1` | `x1` | `Pa` | `[390042, 1.6048e+06]` | Canal anónimo x1 |
+| `in_x2` | `x2` | `Pa` | `[43859.5, 1.26563e+06]` | Canal anónimo x2 |
+| `in_x3` | `x3` | `kg/m3` | `[3.4013, 14.1031]` | Canal anónimo x3 |
+| `in_x4` | `x4` | `m2` | `[0.000765893, 0.00452802]` | Canal anónimo x4 |
+| **`out_y`** | `y` | `kg/s` | *(salida)* | Objetivo anónimo y |
+
+## 3. Vectores de Verificación Determinista
+| Cuantil | Entradas (`in_x1` [Pa], `in_x2` [Pa], `in_x3` [kg/m3], `in_x4` [m2]) | Salida `double` (`kg/s`) | Salida 32-bit (`kg/s`) |
+| :--- | :--- | ---: | ---: |
+| **P10** | `in_x1=600969.47`, `in_x2=185045.31`, `in_x3=8.0781038`, `in_x4=0.00095781523` | `1.36474391` | `1.364744` |
+| **P50** | `in_x1=436297.43`, `in_x2=351468.01`, `in_x3=9.7164864`, `in_x4=0.0041355656` | `3.42649558` | `3.426497` |
+| **P90** | `in_x1=1224402`, `in_x2=370260.48`, `in_x3=5.7883283`, `in_x4=0.0036845131` | `6.35497715` | `6.354977` |

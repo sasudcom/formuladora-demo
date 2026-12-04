@@ -2,36 +2,40 @@
 
 - **Português (Brasil):** *Dosagem Industrial de Concretos — Resistência à Compressão (UCI 165)*
 - **English:** *Industrial Concrete Mix Design — Uniaxial Compressive Strength (UCI 165)*
-- **Tecnología:** `Formuladora SASUD` *(en desarrollo por SASUD)*
+- **Origen de los datos:** `Ensayos de laboratorio (UCI 165)`
 
-**[⬅ Volver al Catálogo Principal (ES)](../../README.md)** · **[⬅ Catálogo (PT-BR)](../../README.pt-BR.md)** · **[⬅ Catalog (EN)](../../README.en.md)**
+**[⬅ Catálogo Principal (ES)](../../README.md)** · **[⬅ Catálogo (PT-BR)](../../README.pt-BR.md)** · **[⬅ Catalog (EN)](../../README.en.md)**
 
 ---
 
-## Monografías Técnicas Completas (`PDF`)
+## Monografías Técnicas y Expediente (`Primer Nivel`)
 
 - **[Monografía en Español (`Formuladora_Monografia_concrete_strength_uci165_es.pdf`)](./Formuladora_Monografia_concrete_strength_uci165_es.pdf)**
 - **[Monografia em Português do Brasil (`Formuladora_Monografia_concrete_strength_uci165_pt_BR.pdf`)](./Formuladora_Monografia_concrete_strength_uci165_pt_BR.pdf)**
 - **[Technical Monograph in English (`Formuladora_Monografia_concrete_strength_uci165_en.pdf`)](./Formuladora_Monografia_concrete_strength_uci165_en.pdf)**
-- **Expediente Auditable (`JSON` + `SHA-256`):** [`formuladora_dossier.json`](./formuladora_dossier.json) (`d7d5af3c4759270803547b6f...`)
+- **Expediente Auditable (`JSON` + `SHA-256`):** [`formuladora_dossier.json`](./formuladora_dossier.json) (`74b84eeb0b4aa9156c86badf...`)
 
-## Síntesis Física y Contraste Fuera de Muestra (`sealed_ood_extrapolation`)
+## Síntesis Física y Contraste Simétrico (`sealed_ood_extrapolation`)
 
-- **Dictamen:** `NO VALIDADO — Emisión Ejecutable Bloqueada`
-- **Parámetros Calibrados:** `5` | **Variables Gobernantes Activas:** `Age, Cement, Coarse_Agg, Fine_Agg, Slag, Superplasticizer, Water`
+- **Dictamen:** `NO VALIDADO — Código Bloqueado`
+- **Parámetros Calibrados:** `5` | **Variables Activas:** `Age, Cement, Coarse_Agg, Fine_Agg, Slag, Superplasticizer, Water`
 - **Ecuación Operativa (Unidades de Ingeniería):**
   ```text
   Strength [MPa] = 0.0308677*Slag - 2.73085*(1.38204 - 0.181818*Superplasticizer)**2 + 30515.8*(134352.0*Cement/(Coarse_Agg*Water**2) + 0.227779)/(Fine_Agg*sqrt(0.004*Cement + 0.0287474*Coarse_Agg/Age))
   ```
 
-| Estimador (Entrenamiento Simétrico) | $R^2$ Externo | RMSE | MAE | Sesgo Medio |
+| Estimador (Mismas Filas de Entrenamiento) | $R^2$ Externo | RMSE | MAE | Sesgo Medio |
 | :--- | :---: | :---: | :---: | :---: |
-| **Formuladora SASUD (5 parám.)** | **`0.2565`** | **`13.1100`** | **`9.8532`** | `2.1896` |
+| **Ecuación Seleccionada (5 parám.)** | **`0.2565`** | **`13.1100`** | **`9.8532`** | `2.1896` |
 | Gradient Boosting (`GBM`) | `0.5513` | `10.1845` | `9.0371` | `4.7784` |
 | Random Forest (`RF`) | `0.4075` | `11.7029` | `10.3172` | `7.9207` |
 | Red Neuronal (`MLP`) | `0.5269` | `10.4574` | `8.1376` | `0.1207` |
 | Regresión Lineal (`Ridge`) | `0.0538` | `14.7893` | `12.0703` | `-2.7991` |
 
+## Diagnóstico Gráfico Fuera de Muestra
+
+![Diagnóstico fuera de muestra](./assets/diagnostico.png)
+
 ## Bloqueo Preventivo de Código Ejecutable
 
-> Al no superarse la compuerta cuantitativa de validación fuera de muestra (`NO_VALIDADO`) (en interpolación interna `sealed_id_test` alcanzó $R^2 = 0.7584$, pero degradó en extrapolación sellada `sealed_ood_extrapolation` a $R^2 = 0.2565$), **Formuladora SASUD** bloqueó preventivamente la emisión de módulos ejecutables (`.st`, `.h`, `.fmu`, `.py`, `.bas`) documentando el diagnóstico físico completo en las monografías PDF.
+> Al no superarse la validación cuantitativa fuera de muestra (`NO_VALIDADO`) (en interpolación `sealed_id_test` alcanzó $R^2 = 0.7584$, pero cayó en extrapolación `sealed_ood_extrapolation` a $R^2 = 0.2565$), se bloqueó preventivamente la emisión de subdirectorios ejecutables (`plc-iec61131/`, `c99/`, `fmu/`, `matlab-mex/`, `python/`, `excel-vba/`), conservando únicamente las monografías de diagnóstico físico.

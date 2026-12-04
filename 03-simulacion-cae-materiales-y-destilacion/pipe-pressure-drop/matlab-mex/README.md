@@ -1,0 +1,38 @@
+**Idioma / Language:** **Español** · [Português (Brasil)](./README.pt-BR.md) · [English](./README.en.md)
+
+---
+
+# Guía de Integración MATLAB / Simulink MEX — `mex_formuladora_pipe_pressure_drop.c`
+
+**SASUD — Sistemas Avanzados de Sudameira | Servicio: Formuladora**  
+- **Caso:** `pipe_pressure_drop` — Tuberías Industriales — Pérdida de Carga en Líneas de Proceso
+- **Archivos:** `mex_formuladora_pipe_pressure_drop.c`, `formuladora_pipe_pressure_drop_matlab.m`, `formuladora_pipe_pressure_drop.h`
+- **Huella SHA-256 del Expediente:** `db9f7970e351a0a4efe779fa5a7e2f7d1c2ac09aecbd9dec42a1659218dcb3b6`
+
+---
+
+## 1. Compilación y Autocomprobación en MATLAB / GNU Octave
+Ejecute `formuladora_pipe_pressure_drop_matlab.m` para compilar la pasarela C99 MEX y verificar automáticamente los cuantiles `P10 / P50 / P90` y el manejo seguro de arreglos vacíos `[]`:
+```matlab
+run('formuladora_pipe_pressure_drop_matlab.m');
+[y, q] = mex_formuladora_pipe_pressure_drop(0.17214983, 80.546088, 0.072166053, 1.8515309e-05, 0.00411156, 899.96863);
+```
+Admite evaluación escalar (conservando estado dinámico en lazos Simulink) y evaluación vectorizada `N x 1`.
+
+## 2. Entradas y Rango Validado
+| Entrada MEX | Variable Original | Unidad | Rango Validado | Descripción |
+| :--- | :--- | :---: | :--- | :--- |
+| `in_D` | `D` | `m` | `[0.0820927, 0.199319]` | Diámetro interno de tubería |
+| `in_L` | `L` | `m` | `[59.8831, 236.807]` | Longitud del tramo de tubería |
+| `in_Q` | `Q` | `m**3/s` | `[0.00236067, 0.124064]` | Caudal volumétrico |
+| `in_epsilon` | `epsilon` | `m` | `[4.96346e-06, 0.000401615]` | Altura de rugosidad absoluta de pared de tubería |
+| `in_mu` | `mu` | `Pa*s` | `[0.000526163, 0.00536211]` | Viscosidad dinámica del fluido |
+| `in_rho` | `rho` | `kg/m**3` | `[876.771, 1065.91]` | Densidad del fluido |
+| **`out_delta_p`** | `delta_p` | `Pa` | *(salida)* | Pérdida de carga a lo largo de la tubería |
+
+## 3. Vectores de Verificación Determinista
+| Cuantil | Entradas (`in_D` [m], `in_L` [m], `in_Q` [m**3/s], `in_epsilon` [m], `in_mu` [Pa*s], `in_rho` [kg/m**3]) | Salida `double` (`Pa`) | Salida 32-bit (`Pa`) |
+| :--- | :--- | ---: | ---: |
+| **P10** | `in_D=0.14500255`, `in_L=235.07238`, `in_Q=0.011550758`, `in_epsilon=3.7035593e-05`, `in_mu=0.00090282183`, `in_rho=942.44496` | `6848.4606` | `6848.463` |
+| **P50** | `in_D=0.17214983`, `in_L=80.546088`, `in_Q=0.072166053`, `in_epsilon=1.8515309e-05`, `in_mu=0.00411156`, `in_rho=899.96863` | `36543.6491` | `36543.64` |
+| **P90** | `in_D=0.14500255`, `in_L=235.07238`, `in_Q=0.052352309`, `in_epsilon=3.7035593e-05`, `in_mu=0.0011733231`, `in_rho=1015.4257` | `145908.077` | `145908.1` |

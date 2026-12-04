@@ -1,0 +1,34 @@
+**Idioma / Language:** **Español** · [Português (Brasil)](./README.pt-BR.md) · [English](./README.en.md)
+
+---
+
+# Guía de Integración MATLAB / Simulink MEX — `mex_formuladora_kelmarsh_wind_scada.c`
+
+**SASUD — Sistemas Avanzados de Sudameira | Servicio: Formuladora**  
+- **Caso:** `kelmarsh_wind_scada` — Aerogenerador Senvion MM92 (Parque Eólico Kelmarsh) — Curva Meteorológica IEC 61400-12-1 entre Turbinas
+- **Archivos:** `mex_formuladora_kelmarsh_wind_scada.c`, `formuladora_kelmarsh_wind_scada_matlab.m`, `formuladora_kelmarsh_wind_scada.h`
+- **Huella SHA-256 del Expediente:** `ead4c400cba0b16f50f80e5931d5b5d64dc0d887cd8fe38a7697edfc5ddac8d0`
+
+---
+
+## 1. Compilación y Autocomprobación en MATLAB / GNU Octave
+Ejecute `formuladora_kelmarsh_wind_scada_matlab.m` para compilar la pasarela C99 MEX y verificar automáticamente los cuantiles `P10 / P50 / P90` y el manejo seguro de arreglos vacíos `[]`:
+```matlab
+run('formuladora_kelmarsh_wind_scada_matlab.m');
+[y, q] = mex_formuladora_kelmarsh_wind_scada(15.04, 6.06016);
+```
+Admite evaluación escalar (conservando estado dinámico en lazos Simulink) y evaluación vectorizada `N x 1`.
+
+## 2. Entradas y Rango Validado
+| Entrada MEX | Variable Original | Unidad | Rango Validado | Descripción |
+| :--- | :--- | :---: | :--- | :--- |
+| `in_T_amb` | `T_amb` | `degC` | `[0.960725, 35.8218]` | Temperatura del aire ambiente exterior en góndola |
+| `in_v_wind` | `v_wind` | `m/s` | `[3.44015, 9.55981]` | Velocidad horizontal de viento en anemómetro de góndola |
+| **`out_P_act`** | `P_act` | `kW` | *(salida)* | Potencia eléctrica activa en bornes del aerogenerador |
+
+## 3. Vectores de Verificación Determinista
+| Cuantil | Entradas (`in_T_amb` [degC], `in_v_wind` [m/s]) | Salida `double` (`kW`) | Salida 32-bit (`kW`) |
+| :--- | :--- | ---: | ---: |
+| **P10** | `in_T_amb=24.26111`, `in_v_wind=4.10895` | `139.015757` | `139.0158` |
+| **P50** | `in_T_amb=15.04`, `in_v_wind=6.06016` | `458.702916` | `458.7029` |
+| **P90** | `in_T_amb=13.5675`, `in_v_wind=8.63083` | `1296.26335` | `1296.263` |
