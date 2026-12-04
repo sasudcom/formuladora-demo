@@ -1,0 +1,37 @@
+SASUD — Sistemas Avanzados de Sudameira | Servicio: Formuladora
+Fórmulas Excel 365 LAMBDA — Caso: centrifugal_pump_power
+SHA-256 Expediente: f6c482abb0133ab7a3bfaaea71d988f8d40307688a3f414d5995d749be0405fa
+
+==============================================================================
+A) EXCEL EN ESPAÑOL (Hispanoamérica / España — separador ';' y coma decimal ',')
+   Fórmulas -> Administrador de nombres -> Nuevo -> Nombre: Formuladora_CentrifugalPumpPower
+==============================================================================
+=LAMBDA(in_D; in_Q; in_delta_p; in_n; LET(si_D_raw; in_D; si_Q_raw; in_Q; si_delta_p_raw; in_delta_p; si_n_raw; in_n; y_si_out; ((si_Q_raw*si_delta_p_raw)*(1,5310710834108923-(((((si_Q_raw)^3)*(((17,74543587775192-(((118,33316719148597*si_Q_raw))/((((si_D_raw)^3)*si_n_raw)))))^3)))/((((si_D_raw)^9)*((si_n_raw)^3)))))); out_plant; y_si_out; SI.ERROR(SI(O(out_plant<0;out_plant>460541791745,7853); NOD(); out_plant); NOD())))
+
+==============================================================================
+B) EXCEL EM PORTUGUÊS DO BRASIL (separador ';' e vírgula decimal ',')
+   Fórmulas -> Gerenciador de Nomes -> Novo -> Nome: Formuladora_CentrifugalPumpPower
+==============================================================================
+=LAMBDA(in_D; in_Q; in_delta_p; in_n; LET(si_D_raw; in_D; si_Q_raw; in_Q; si_delta_p_raw; in_delta_p; si_n_raw; in_n; y_si_out; ((si_Q_raw*si_delta_p_raw)*(1,5310710834108923-(((((si_Q_raw)^3)*(((17,74543587775192-(((118,33316719148597*si_Q_raw))/((((si_D_raw)^3)*si_n_raw)))))^3)))/((((si_D_raw)^9)*((si_n_raw)^3)))))); out_plant; y_si_out; SEERRO(SE(OU(out_plant<0;out_plant>460541791745,7853); NÃO.DISP(); out_plant); NÃO.DISP())))
+
+==============================================================================
+C) EXCEL IN ENGLISH / INTERNATIONAL (separator ',' and decimal point '.')
+   Formulas -> Name Manager -> New -> Name: Formuladora_CentrifugalPumpPower
+==============================================================================
+=LAMBDA(in_D, in_Q, in_delta_p, in_n, LET(si_D_raw, in_D, si_Q_raw, in_Q, si_delta_p_raw, in_delta_p, si_n_raw, in_n, y_si_out, ((si_Q_raw*si_delta_p_raw)*(1.5310710834108923-(((((si_Q_raw)^3)*(((17.74543587775192-(((118.33316719148597*si_Q_raw))/((((si_D_raw)^3)*si_n_raw)))))^3)))/((((si_D_raw)^9)*((si_n_raw)^3)))))), out_plant, y_si_out, IFERROR(IF(OR(out_plant<0,out_plant>460541791745.7853), NA(), out_plant), NA())))
+
+Entradas y unidades / Inputs & Units:
+  - in_D [m]: Impeller diameter (rango validado: [0.227449, 0.480383])
+  - in_Q [m**3/s]: Volumetric flow through pump (rango validado: [0.00429272, 0.709234])
+  - in_delta_p [Pa]: Pressure increase across pump (rango validado: [8062.97, 583181])
+  - in_n [1/s]: Shaft rotation frequency (rango validado: [19.6143, 58.3653])
+  - Salida [W]: Electrical input power
+  - Política fuera de rango: extrapolate_warn
+
+Vectores de verificación determinista (P10 / P50 / P90):
+  - P10 (EN): =Formuladora_CentrifugalPumpPower(0.28975801, 0.048114868, 37430.79, 27.160059)  -->  2228.43763 [W]
+  - P50 (EN): =Formuladora_CentrifugalPumpPower(0.27515807, 0.094909044, 142982.18, 53.736723)  -->  16982.4755 [W]
+  - P90 (EN): =Formuladora_CentrifugalPumpPower(0.36200592, 0.2977663, 281216.71, 56.312182)  -->  117242.544 [W]
+  - P10 (ES/PT-BR): =Formuladora_CentrifugalPumpPower(0,28975801; 0,048114868; 37430,79; 27,160059)  -->  2228.43763 [W]
+  - P50 (ES/PT-BR): =Formuladora_CentrifugalPumpPower(0,27515807; 0,094909044; 142982,18; 53,736723)  -->  16982.4755 [W]
+  - P90 (ES/PT-BR): =Formuladora_CentrifugalPumpPower(0,36200592; 0,2977663; 281216,71; 56,312182)  -->  117242.544 [W]

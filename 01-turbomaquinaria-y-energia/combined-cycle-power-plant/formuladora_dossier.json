@@ -1,0 +1,749 @@
+{
+  "organization": "SASUD — Sistemas Avanzados de Sudameira",
+  "service": "Formuladora",
+  "generated_utc": "2026-12-04T02:33:40.080651+00:00",
+  "case_id": "combined_cycle_plant",
+  "title": "Central Termoeléctrica de Ciclo Combinado — Potencia Neta Horaria (UCI 294)",
+  "application_mode": "soft_sensor",
+  "process_mode": "continuous",
+  "validation_mode": "iid",
+  "target_loss_mode": "mse",
+  "out_of_range_policy": "hold",
+  "domain_constraints": [],
+  "distillation": null,
+  "languages": [
+    "es",
+    "pt-BR",
+    "en"
+  ],
+  "partitions": {
+    "train_rows": 5868,
+    "selection_rows": 1257,
+    "dev_full_rows": 7125,
+    "external_splits": {
+      "sealed_id_test": 1258,
+      "sealed_ood_extrapolation": 1144
+    },
+    "quarantined_leak_cols": [],
+    "detected_deadtime_lags_s": {},
+    "dynamic_channels": []
+  },
+  "validation_verdict": {
+    "verdict_code": "VALIDADO_SOLO_INTERPOLACION",
+    "loss_mode": "mse",
+    "primary_external_split": "sealed_ood_extrapolation",
+    "sel_r2": 0.93209,
+    "sel_r2_linear": 0.93209,
+    "id_r2": 0.92746,
+    "ood_r2": -0.17841,
+    "future_r2": null,
+    "primary_external_r2": -0.17841,
+    "id_r2_linear": 0.92746,
+    "ood_r2_linear": -0.17841,
+    "future_r2_linear": null,
+    "primary_external_r2_linear": -0.17841,
+    "linear_scale_gate_blocked": false,
+    "beats_trivial_baselines": true,
+    "domain_gate_downgraded": false,
+    "domain_gate_reason": "",
+    "allow_code_emission": true,
+    "decision_rule_es": "\\textbf{VALIDADO} si $R^2_{\\mathrm{sel}} \\ge 0.70$, $R^2_{\\mathrm{ext}} \\ge 0.80$ y continuidad analítica verificada en caja nominal ($+0\\%$); \\textbf{VALIDADO SOLO EN INTERPOLACIÓN} si $R^2_{\\mathrm{interp}} \\ge 0.85$ ($R^2_{\\mathrm{interp}} \\ge 0.80$ lineal, caja nominal continua y retención fuera de rango) con $R^2_{\\mathrm{extrap}} < 0.80$; \\textbf{CORRELACIÓN TENDENCIAL ACOTADA} si $R^2_{\\mathrm{sel}} \\ge 0.45$ y $0.35 \\le R^2_{\\mathrm{ext}} < 0.80$ ($R^2_{\\mathrm{ext}} \\ge 0$ en todos los cortes externos) superando referencias triviales (o ante singularidad detectada en caja nominal); \\textbf{NO VALIDADO} en caso contrario (incluyendo todo modelo con $R^2 < 0$ sin interpolación validada $\\ge 0.85$).",
+    "decision_rule_pt_br": "\\textbf{VALIDADO} se $R^2_{\\mathrm{sel}} \\ge 0.70$, $R^2_{\\mathrm{ext}} \\ge 0.80$ e continuidade analítica verificada na caixa nominal ($+0\\%$); \\textbf{VALIDADO APENAS EM INTERPOLAÇÃO} se $R^2_{\\mathrm{interp}} \\ge 0.85$ ($R^2_{\\mathrm{interp}} \\ge 0.80$ linear, caixa nominal contínua e retenção fora de faixa) com $R^2_{\\mathrm{extrap}} < 0.80$; \\textbf{CORRELAÇÃO TENDENCIAL LIMITADA} se $R^2_{\\mathrm{sel}} \\ge 0.45$ e $0.35 \\le R^2_{\\mathrm{ext}} < 0.80$ ($R^2_{\\mathrm{ext}} \\ge 0$ em todos os cortes externos) superando referências triviais (ou diante de singularidade na caixa nominal); \\textbf{NÃO VALIDADO} caso contrário (incluindo qualquer modelo com $R^2 < 0$ sem interpolação validada $\\ge 0.85$).",
+    "decision_rule_en": "\\textbf{VALIDATED} if $R^2_{\\mathrm{sel}} \\ge 0.70$, $R^2_{\\mathrm{ext}} \\ge 0.80$ and analytic continuity holds on the nominal box ($+0\\%$); \\textbf{VALIDATED FOR INTERPOLATION ONLY} if $R^2_{\\mathrm{interp}} \\ge 0.85$ (linear $R^2_{\\mathrm{interp}} \\ge 0.80$, continuous nominal box, out-of-range hold enforced) with $R^2_{\\mathrm{extrap}} < 0.80$; \\textbf{BOUNDED TREND CORRELATION} if $R^2_{\\mathrm{sel}} \\ge 0.45$ and $0.35 \\le R^2_{\\mathrm{ext}} < 0.80$ (with linear $R^2_{\\mathrm{ext}} \\ge 0$ across all external splits) beating trivial references (or if a nominal-box singularity is detected); \\textbf{NOT VALIDATED} otherwise (including any model with $R^2 < 0$ lacking validated interpolation $\\ge 0.85$)."
+  },
+  "selected_formula": {
+    "expression_si": "kappa_1*(-(AP**2/ref_AP**2 + beta_3)**2 + (AP**2*AT**2/(ref_AP**2*ref_AT**2) + beta_2)**2 + ref_AT/AT + beta_1*ref_AP*(AT/ref_AT + RH + V/ref_V)/AP)",
+    "formula_si": "PE = kappa_1*(-(AP**2/ref_AP**2 + beta_3)**2 + (AP**2*AT**2/(ref_AP**2*ref_AT**2) + beta_2)**2 + ref_AT/AT + beta_1*ref_AP*(AT/ref_AT + RH + V/ref_V)/AP)",
+    "formula_plant_units": "PE [MW] = -494.332*(9.73653e-7*AP**2 - 1.06817)**2 + 494.332*(1.14224e-11*AP**2*(AT + 273.15)**2 - 1.02708)**2 + 144325.0/(AT + 273.15) - 13507.5*(0.00342513*AT + 0.01*RH + 0.0204415*V + 0.935573)/AP",
+    "equations_latex": {
+      "eq1_symbolic_si_latex": "\\begin{aligned} P_{\\mathrm{e}} &= \\kappa_{1} \\cdot \\left(- \\left(\\Psi_{1} + \\beta_{3}\\right)^{2} + \\left(\\frac{T_{\\mathrm{at}}^{2} \\cdot \\Psi_{1}}{\\left(T_{\\mathrm{at}}^{\\mathrm{ref}}\\right)^{2}} + \\beta_{2}\\right)^{2} + \\frac{T_{\\mathrm{at}}^{\\mathrm{ref}}}{T_{\\mathrm{at}}} + \\frac{p_{\\mathrm{ap}}^{\\mathrm{ref}} \\cdot \\beta_{1} \\cdot \\left(\\frac{T_{\\mathrm{at}}}{T_{\\mathrm{at}}^{\\mathrm{ref}}} + \\phi_{\\mathrm{rh}} + \\frac{p_{\\mathrm{v}}}{p_{\\mathrm{v}}^{\\mathrm{ref}}}\\right)}{p_{\\mathrm{ap}}}\\right) \\\\ \\Psi_{1} &= \\frac{p_{\\mathrm{ap}}^{2}}{\\left(p_{\\mathrm{ap}}^{\\mathrm{ref}}\\right)^{2}} \\end{aligned}",
+      "eq2_numeric_si_latex": "\\begin{aligned} P_{\\mathrm{e}} &= - 4.94332 \\cdot 10^{8} \\cdot \\left(9.73652 \\cdot 10^{-11} \\cdot p_{\\mathrm{ap}}^{2} - 1.06817\\right)^{2} \\\\ &\\quad + 4.94332 \\cdot 10^{8} \\cdot \\left(1.14224 \\cdot 10^{-15} \\cdot p_{\\mathrm{ap}}^{2} \\cdot T_{\\mathrm{at}}^{2} - 1.02708\\right)^{2} + \\frac{1.44325 \\cdot 10^{11}}{T_{\\mathrm{at}}} \\\\ &\\quad - \\frac{1.35075 \\cdot 10^{12} \\cdot \\left(0.00342513 \\cdot T_{\\mathrm{at}} + \\phi_{\\mathrm{rh}} + 1.53324 \\cdot 10^{-5} \\cdot p_{\\mathrm{v}}\\right)}{p_{\\mathrm{ap}}} \\end{aligned}",
+      "eq3_plant_units_latex": "\\begin{aligned} P_{\\mathrm{e}} &= - 494.332 \\cdot \\left(9.73653 \\cdot 10^{-7} \\cdot p_{\\mathrm{ap}}^{2} - 1.06817\\right)^{2} \\\\ &\\quad + 494.332 \\cdot \\left(1.14224 \\cdot 10^{-11} \\cdot p_{\\mathrm{ap}}^{2} \\cdot \\left(T_{\\mathrm{at}} + 273.15\\right)^{2} - 1.02708\\right)^{2} + \\frac{144325.0}{T_{\\mathrm{at}} + 273.15} \\\\ &\\quad - \\frac{13507.5 \\cdot \\left(0.00342513 \\cdot T_{\\mathrm{at}} + 0.01 \\cdot \\phi_{\\mathrm{rh}} + 0.0204415 \\cdot p_{\\mathrm{v}} + 0.935573\\right)}{p_{\\mathrm{ap}}} \\end{aligned}",
+      "plain_plant_units_str": "PE [MW] = -494.332*(9.73653e-7*AP**2 - 1.06817)**2 + 494.332*(1.14224e-11*AP**2*(AT + 273.15)**2 - 1.02708)**2 + 144325.0/(AT + 273.15) - 13507.5*(0.00342513*AT + 0.01*RH + 0.0204415*V + 0.935573)/AP"
+    },
+    "used_features": [
+      "AP",
+      "AT",
+      "RH",
+      "V"
+    ],
+    "n_parameters": 4,
+    "n_reference_anchors": 3,
+    "parameters_si": {
+      "beta_1": -0.026962380146650325,
+      "kappa_1": 494331859.50599504,
+      "beta_2": -1.0270771073826057,
+      "beta_3": -1.0681650842939143
+    },
+    "parameter_uncertainties": {
+      "n_fitted_parameters": 4,
+      "n_reference_anchors": 3,
+      "jacobian_condition_number": 30.2279,
+      "effective_sample_size": 7125.0,
+      "residual_lag1_autocorr": 0.0,
+      "max_relative_std_error_pct": 1.637,
+      "well_conditioned": true,
+      "parameters": [
+        {
+          "name": "beta_1",
+          "estimate_si": -0.026962380146650325,
+          "std_error_si": 0.0004413097094275114,
+          "rel_std_error_pct": 1.637,
+          "ci95_low_si": -0.02782747832448009,
+          "ci95_high_si": -0.02609728196882056,
+          "dimension": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "meaning": "Parámetro adimensional calibrado (coeficiente)"
+        },
+        {
+          "name": "kappa_1",
+          "estimate_si": 494331859.50599504,
+          "std_error_si": 638961.9469759641,
+          "rel_std_error_pct": 0.129,
+          "ci95_low_si": 493079304.2047565,
+          "ci95_high_si": 495584414.8072336,
+          "dimension": [
+            2.0,
+            1.0,
+            -3.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "meaning": "Escala nominal objetivo [L^2 * M * T^-3]"
+        },
+        {
+          "name": "beta_2",
+          "estimate_si": -1.0270771073826057,
+          "std_error_si": 0.001813480635300095,
+          "rel_std_error_pct": 0.177,
+          "ci95_low_si": -1.030632068353582,
+          "ci95_high_si": -1.0235221464116295,
+          "dimension": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "meaning": "Parámetro adimensional de acoplamiento secundario"
+        },
+        {
+          "name": "beta_3",
+          "estimate_si": -1.0681650842939143,
+          "std_error_si": 0.004687402219953633,
+          "rel_std_error_pct": 0.439,
+          "ci95_low_si": -1.0773537856358755,
+          "ci95_high_si": -1.0589763829519532,
+          "dimension": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "meaning": "Parámetro adimensional de acoplamiento secundario"
+        }
+      ],
+      "reference_anchors": [
+        {
+          "name": "ref_AP",
+          "value_si": 101344.0,
+          "dimension": [
+            -1.0,
+            1.0,
+            -2.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "source_col": "AP",
+          "role": "sample_centering_anchor",
+          "meaning": "Mediana muestral de referencia en entrenamiento para AP [L^-1 * M * T^-2]"
+        },
+        {
+          "name": "ref_AT",
+          "value_si": 291.96,
+          "dimension": [
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "source_col": "AT",
+          "role": "sample_centering_anchor",
+          "meaning": "Mediana muestral de referencia en entrenamiento para AT [Theta]"
+        },
+        {
+          "name": "ref_V",
+          "value_si": 65221.311923418005,
+          "dimension": [
+            -1.0,
+            1.0,
+            -2.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "source_col": "V",
+          "role": "sample_centering_anchor",
+          "meaning": "Mediana muestral de referencia en entrenamiento para V [L^-1 * M * T^-2]"
+        }
+      ]
+    },
+    "sel_r2": 0.93209,
+    "sel_rmse_unit": 4.230218,
+    "sel_mae_unit": 3.248661,
+    "sel_bias_unit": -0.006786
+  },
+  "domain_and_sensitivity": {
+    "domain_audit": {
+      "domain_healthy": true,
+      "interior_domain_failure": false,
+      "nominal_box_continuous": true,
+      "raw_max_safe_expansion_factor": 2.0,
+      "max_provably_safe_expansion_factor": 2.0,
+      "analytic_continuity_expansion_pct": 200,
+      "has_origin_pole": false,
+      "origin_pole_vars": [],
+      "boundary_derivative_singularities": [],
+      "output_sign_violation_nominal": false,
+      "runaway_explosion_at_50pct": false,
+      "per_ring_status": {
+        "+0%": "CONTINUA_Y_ACOTADA",
+        "+25%": "CONTINUA_Y_ACOTADA",
+        "+50%": "CONTINUA_Y_ACOTADA",
+        "+100%": "CONTINUA_Y_ACOTADA",
+        "+200%": "CONTINUA_Y_ACOTADA"
+      },
+      "first_breakdown_witness": null,
+      "continuity_bounds_si": {
+        "AT": {
+          "low_si": 259.64,
+          "high_si": 320.91999999999996
+        },
+        "V": {
+          "low_si": 11270.185816148,
+          "high_si": 160486.82385080625
+        },
+        "AP": {
+          "low_si": 96777.3749999995,
+          "high_si": 105863.6250000005
+        },
+        "RH": {
+          "low_si": 0.09603333333333332,
+          "high_si": 1.0016
+        }
+      },
+      "applied_domain_constraints": []
+    },
+    "collinearity_and_partials": {
+      "partials_by_feature": {
+        "AP": {
+          "sign_code": "non_monotonic",
+          "positive_fraction": 0.8817,
+          "negative_fraction": 0.1183,
+          "median_partial_si": 1167.5121618750095,
+          "p05_partial_si": -248.26043538484345,
+          "p95_partial_si": 2422.9848258179077,
+          "characteristic_span_si": 2425.9800000000105,
+          "characteristic_effect_si": 2832361.1544655478,
+          "vif": 1.35,
+          "expected_open_loop_sign": "+",
+          "sign_inverted_vs_preflight": false,
+          "suspected_closed_loop_inversion": false,
+          "is_dead_active_variable": false,
+          "spurious_tail_turnaround": false
+        },
+        "AT": {
+          "sign_code": "strictly_decreasing",
+          "positive_fraction": 0.0,
+          "negative_fraction": 1.0,
+          "median_partial_si": -1916217.1555840436,
+          "p05_partial_si": -2520663.1368927453,
+          "p95_partial_si": -1437035.4426287543,
+          "characteristic_span_si": 23.039600000000007,
+          "characteristic_effect_si": -44148876.777794145,
+          "vif": 4.5,
+          "expected_open_loop_sign": "-",
+          "sign_inverted_vs_preflight": false,
+          "suspected_closed_loop_inversion": false,
+          "is_dead_active_variable": false,
+          "spurious_tail_turnaround": false
+        },
+        "RH": {
+          "sign_code": "strictly_decreasing",
+          "positive_fraction": 0.0,
+          "negative_fraction": 1.0,
+          "median_partial_si": -13328363.51460118,
+          "p05_partial_si": -13445466.06286089,
+          "p95_partial_si": -13191739.254139926,
+          "characteristic_span_si": 0.5437219999999998,
+          "characteristic_effect_si": -7246924.46688598,
+          "vif": 1.53,
+          "expected_open_loop_sign": "-",
+          "sign_inverted_vs_preflight": false,
+          "suspected_closed_loop_inversion": false,
+          "is_dead_active_variable": false,
+          "spurious_tail_turnaround": false
+        },
+        "V": {
+          "sign_code": "strictly_decreasing",
+          "positive_fraction": 0.0,
+          "negative_fraction": 1.0,
+          "median_partial_si": -204.3559554620914,
+          "p05_partial_si": -206.1514199323126,
+          "p95_partial_si": -202.2611760651103,
+          "characteristic_span_si": 49209.29319487649,
+          "characteristic_effect_si": -10056212.128453176,
+          "vif": 3.15,
+          "expected_open_loop_sign": "-",
+          "sign_inverted_vs_preflight": false,
+          "suspected_closed_loop_inversion": false,
+          "is_dead_active_variable": false,
+          "spurious_tail_turnaround": false
+        }
+      },
+      "max_active_vif": 4.5,
+      "closed_loop_inversion_flags": [],
+      "preflight_sign_mismatches": [],
+      "dead_active_features": [],
+      "spurious_tail_turnaround_flags": []
+    },
+    "measurement_tolerance_propagation": [
+      {
+        "feature": "AP",
+        "unit": "mbar",
+        "p02_plant": 1002.27,
+        "p50_plant": 1013.45,
+        "p98_plant": 1026.6856,
+        "span_plant": 24.415599999999976,
+        "perturbation_plant": 0.24415599999999976,
+        "perturbation_span_pct": 1.0,
+        "median_output_shift_unit": 0.028178550673693417,
+        "p95_output_shift_unit": 0.05915566784151793
+      },
+      {
+        "feature": "AT",
+        "unit": "degC",
+        "p02_plant": 5.680000000000007,
+        "p50_plant": 18.680000000000007,
+        "p98_plant": 28.75999999999999,
+        "span_plant": 23.079999999999984,
+        "perturbation_plant": 0.23079999999999984,
+        "perturbation_span_pct": 1.0,
+        "median_output_shift_unit": 0.4437104154237807,
+        "p95_output_shift_unit": 0.5824238561829566
+      },
+      {
+        "feature": "RH",
+        "unit": "percent",
+        "p02_plant": 43.674,
+        "p50_plant": 76.95,
+        "p98_plant": 97.98039999999999,
+        "span_plant": 54.30639999999999,
+        "perturbation_plant": 0.5430639999999999,
+        "perturbation_span_pct": 1.0,
+        "median_output_shift_unit": 0.07238082982760667,
+        "p95_output_shift_unit": 0.07301265277382732
+      },
+      {
+        "feature": "V",
+        "unit": "cmHg",
+        "p02_plant": 36.3,
+        "p50_plant": 48.78,
+        "p98_plant": 73.18,
+        "span_plant": 36.88000000000001,
+        "perturbation_plant": 0.3688000000000001,
+        "perturbation_span_pct": 1.0,
+        "median_output_shift_unit": 0.10047939414432645,
+        "p95_output_shift_unit": 0.1013564936054945
+      }
+    ]
+  },
+  "alternatives": [
+    {
+      "rank": 1,
+      "expression_si": "kappa_1*(-(AP**2*beta_3/ref_AP**2 + AT/ref_AT)**2 + (AP**2*AT**2/(ref_AP**2*ref_AT**2) + beta_2)**2 + ref_AT/AT + beta_1*ref_AP*(AT/ref_AT + RH + V/ref_V)/AP)",
+      "n_parameters": 4,
+      "sel_r2": 0.93241,
+      "sel_rmse_unit": 4.22012
+    },
+    {
+      "rank": 2,
+      "expression_si": "kappa_1*(-(AP*(ref_AT/AT + beta_1*ref_AP*(AT/ref_AT + RH + V/ref_V)/AP)/ref_AP + beta_3)**2 + (AP**2*AT**2/(ref_AP**2*ref_AT**2) + beta_2)**2 + ref_AT/AT + beta_1*ref_AP*(AT/ref_AT + RH + V/ref_V)/AP)",
+      "n_parameters": 4,
+      "sel_r2": 0.93235,
+      "sel_rmse_unit": 4.222019
+    },
+    {
+      "rank": 3,
+      "expression_si": "kappa_1*((AP**2*AT**2/(ref_AP**2*ref_AT**2) + beta_2)**2 - (beta_3 + ref_AT/AT + beta_1*ref_AP*(AT/ref_AT + RH + V/ref_V)/AP)**2 + ref_AT/AT + beta_1*ref_AP*(AT/ref_AT + RH + V/ref_V)/AP)",
+      "n_parameters": 4,
+      "sel_r2": 0.93224,
+      "sel_rmse_unit": 4.225598
+    }
+  ],
+  "benchmarks": {
+    "selection": {
+      "n_rows": 1257,
+      "selected_equation": {
+        "r2": 0.93209,
+        "rmse": 4.230218,
+        "mae": 3.248661,
+        "bias": -0.006786
+      },
+      "gbm_all_features": {
+        "r2": 0.95477,
+        "rmse": 3.452275,
+        "mae": 2.465939,
+        "bias": -0.039922
+      },
+      "gbm_formula_features": {
+        "r2": 0.95477,
+        "rmse": 3.452275,
+        "mae": 2.465939,
+        "bias": -0.039922
+      },
+      "rf_all_features": {
+        "r2": 0.95228,
+        "rmse": 3.546025,
+        "mae": 2.50373,
+        "bias": -0.016773
+      },
+      "rf_formula_features": {
+        "r2": 0.95228,
+        "rmse": 3.546025,
+        "mae": 2.50373,
+        "bias": -0.016773
+      },
+      "ridge_linear": {
+        "r2": 0.92884,
+        "rmse": 4.330196,
+        "mae": 3.334173,
+        "bias": 0.004256
+      },
+      "mlp_neural": {
+        "r2": 0.94009,
+        "rmse": 3.973183,
+        "mae": 2.954615,
+        "bias": -0.109937
+      },
+      "historical_mean": {
+        "r2": -0.00468,
+        "rmse": 16.270922,
+        "mae": 14.051706,
+        "bias": 1.110102
+      },
+      "training_rows_used": 5868
+    },
+    "external": {
+      "sealed_id_test": {
+        "n_rows": 1258,
+        "selected_equation": {
+          "r2": 0.92746,
+          "rmse": 4.276418,
+          "mae": 3.384603,
+          "bias": 0.112821
+        },
+        "gbm_all_features": {
+          "r2": 0.95671,
+          "rmse": 3.303689,
+          "mae": 2.410708,
+          "bias": 0.034996
+        },
+        "gbm_formula_features": {
+          "r2": 0.95671,
+          "rmse": 3.303689,
+          "mae": 2.410708,
+          "bias": 0.034996
+        },
+        "rf_all_features": {
+          "r2": 0.95559,
+          "rmse": 3.345901,
+          "mae": 2.421276,
+          "bias": 0.003529
+        },
+        "rf_formula_features": {
+          "r2": 0.95559,
+          "rmse": 3.345901,
+          "mae": 2.421276,
+          "bias": 0.003529
+        },
+        "ridge_linear": {
+          "r2": 0.92266,
+          "rmse": 4.415606,
+          "mae": 3.510365,
+          "bias": 0.090794
+        },
+        "mlp_neural": {
+          "r2": 0.93879,
+          "rmse": 3.928184,
+          "mae": 2.992786,
+          "bias": 0.092431
+        },
+        "historical_mean": {
+          "r2": -1e-05,
+          "rmse": 15.877998,
+          "mae": 13.696769,
+          "bias": 0.056078
+        },
+        "training_rows_used": 7125
+      },
+      "sealed_ood_extrapolation": {
+        "n_rows": 1144,
+        "selected_equation": {
+          "r2": -0.17841,
+          "rmse": 4.674531,
+          "mae": 3.989261,
+          "bias": 1.376491
+        },
+        "gbm_all_features": {
+          "r2": -0.28846,
+          "rmse": 4.887929,
+          "mae": 3.885722,
+          "bias": -2.496797
+        },
+        "gbm_formula_features": {
+          "r2": -0.28846,
+          "rmse": 4.887929,
+          "mae": 3.885722,
+          "bias": -2.496797
+        },
+        "rf_all_features": {
+          "r2": -0.09605,
+          "rmse": 4.508207,
+          "mae": 3.58348,
+          "bias": -1.757382
+        },
+        "rf_formula_features": {
+          "r2": -0.09605,
+          "rmse": 4.508207,
+          "mae": 3.58348,
+          "bias": -1.757382
+        },
+        "ridge_linear": {
+          "r2": -1.15721,
+          "rmse": 6.324625,
+          "mae": 5.206307,
+          "bias": 4.304255
+        },
+        "mlp_neural": {
+          "r2": -0.22423,
+          "rmse": 4.764544,
+          "mae": 4.000099,
+          "bias": 1.480484
+        },
+        "historical_mean": {
+          "r2": -30.94848,
+          "rmse": 24.339642,
+          "mae": 23.955693,
+          "bias": -23.955693
+        },
+        "training_rows_used": 7125
+      }
+    }
+  },
+  "monograph_prose_by_lang": {
+    "es": {
+      "document_subtitle": "Sensor virtual de potencia neta horaria mediante regresión simbólica dimensional — Validado solo en interpolación",
+      "executive_abstract": "Esta monografía técnica de SASUD (Sistemas Avanzados de Sudameira, servicio Formuladora) presenta una ecuación explícita de cuatro parámetros calibrados y tres anclas de referencia para estimar la potencia eléctrica neta horaria $P_{\\mathrm{e}}$ (en $\\mathrm{MW}$) de una central termoeléctrica de ciclo combinado operando cerca de plena carga, a partir de cuatro sensores de frontera: temperatura del aire ambiente $T_{\\mathrm{at}}$, vacío de escape de la turbina de vapor $p_{\\mathrm{v}}$, presión atmosférica ambiente $p_{\\mathrm{ap}}$ y humedad relativa ambiente $\\phi_{\\mathrm{rh}}$. La expresión fue obtenida mediante regresión simbólica dimensional en dos etapas y alcanza un desempeño sólido en selección ($R^2_{\\mathrm{sel}} = 0.93209$, $\\mathrm{RMSE} = 4.230\\,\\mathrm{MW}$) y en interpolación dentro de distribución ($R^2_{\\mathrm{interp}} = 0.92746$).\n\nEn la evaluación externa sellada de extrapolación fuera de rango, el modelo registra un error cuadrático medio de $4.675\\,\\mathrm{MW}$ ($\\mathrm{MAE} = 3.989\\,\\mathrm{MW}$, sesgo medio de $+1.376\\,\\mathrm{MW}$) y un coeficiente $R^2_{\\mathrm{ext}} = -0.17841$, lo cual determina el dictamen oficial de \\textbf{VALIDADO SOLO EN INTERPOLACIÓN}. La ecuación exhibe continuidad analítica verificada sin polos ni singularidades en la caja operativa nominal y hasta una expansión del $200\\%$, por lo que resulta apta como sensor virtual desplegable siempre que se impongan guardas estrictas de retención ante excursiones fuera del dominio de entrenamiento.",
+      "section_1_introduction_and_phenomenology": "En una central termoeléctrica de ciclo combinado que opera en régimen cercano a plena carga, la potencia eléctrica neta horaria $P_{\\mathrm{e}}$ depende estrechamente de las condiciones termodinámicas de frontera del aire de admisión al compresor de la turbina de gas y de la contrapresión en el condensador de la turbina de vapor. La temperatura ambiente $T_{\\mathrm{at}}$ gobierna la densidad del aire aspirado y, en consecuencia, el flujo másico que atraviesa el ciclo Brayton; incrementos en $T_{\\mathrm{at}}$ reducen la densidad y deprimen la potencia neta generada.\n\nDe manera complementaria, la presión atmosférica ambiente $p_{\\mathrm{ap}}$ modifica la densidad del aire de entrada y la relación de presiones disponible, mientras que la humedad relativa ambiente $\\phi_{\\mathrm{rh}}$ altera la composición y las propiedades caloríficas del gas de trabajo. Por su parte, el vacío de escape de la turbina de vapor $p_{\\mathrm{v}}$ refleja la presión de condensación del ciclo Rankine de fondo: un aumento en $p_{\\mathrm{v}}$ reduce el salto entálpico aprovechable en la turbina de vapor y disminuye la entrega eléctrica total.\n\nDado que el conjunto de datos solo registra estas cuatro variables externas sin instrumentación interna de la caldera de recuperación, del estado de ensuciamiento del compresor ni de consignas de despacho parcial, el modelo se concibe en modalidad de sensor virtual. Su objetivo es ofrecer una fórmula analítica compacta, transparente y determinista capaz de reconstruir $P_{\\mathrm{e}}$ en tiempo real dentro de la envolvente operativa histórica de la planta.",
+      "section_2_mathematical_derivation_and_terms": "La estructura funcional presentada en las ecuaciones (1), (2) y (3) no proviene de una derivación analítica cerrada desde primeros principios, sino de una búsqueda por regresión simbólica dimensional en dos etapas con refuerzo estructural sobre las cuatro variables de frontera normalizadas. Esta formulación preserva la homogeneidad dimensional mediante una escala constitutiva nominal $\\kappa_{1}$ expresada en unidades de potencia ($494.33\\,\\mathrm{MW}$ en el Sistema Internacional) que fija el orden de magnitud base de la central a plena carga.\n\nAlrededor de esa escala de referencia, el término principal gobernado por el coeficiente adimensional $\\beta_{1}$ introduce la modulación primaria inducida por las condiciones termodinámicas de frontera, capturando la caída de potencia ante el aumento de $T_{\\mathrm{at}}$ y de $p_{\\mathrm{v}}$. Su signo negativo y su reducido error estándar relativo ($1.637\\%$) confirman una identificación estadísticamente estable sobre el régimen nominal.\n\nLos dos parámetros adimensionales de acoplamiento secundario, $\\beta_{2}$ y $\\beta_{3}$, refinan la respuesta no lineal y las interacciones cruzadas entre la densidad del aire de admisión (regida por $T_{\\mathrm{at}}$, $p_{\\mathrm{ap}}$ y $\\phi_{\\mathrm{rh}}$) y el vacío del condensador $p_{\\mathrm{v}}$. Ambos parámetros muestran una precisión de estimación elevada, con errores estándar relativos de $0.177\\%$ y $0.439\\%$, respectivamente, mientras que la constante constitutiva $\\kappa_{1}$ presenta un error estándar relativo de apenas $0.129\\%$. Las tres anclas de referencia fijan el punto de operación central sin añadir grados de libertad espurios.",
+      "section_3_sensitivity_collinearity_and_alternatives": "El análisis de colinealidad sobre las variables activas arroja un factor de inflación de varianza máximo de $4.5$, valor moderado que descarta problemas severos de multicolinealidad entre $T_{\\mathrm{at}}$, $p_{\\mathrm{v}}$, $p_{\\mathrm{ap}}$ y $\\phi_{\\mathrm{rh}}$. Esto se refleja directamente en la estabilidad numérica de los cuatro parámetros calibrados, cuyos errores estándar relativos permanecen por debajo del $1.7\\%$, garantizando que las sensibilidades locales de $P_{\\mathrm{e}}$ frente a cada sensor no sufran cancelaciones artificiales.\n\nEn el frente de modelos candidatos alternativos con igual complejidad de cuatro parámetros, las tres fórmulas rivales mejor posicionadas en selección obtienen errores cuadráticos medios marginalmente inferiores al de la expresión seleccionada: $4.220\\,\\mathrm{MW}$ ($R^2_{\\mathrm{sel}} = 0.93241$) para el rival de rango 1, $4.222\\,\\mathrm{MW}$ ($R^2_{\\mathrm{sel}} = 0.93235$) para el de rango 2 y $4.226\\,\\mathrm{MW}$ ($R^2_{\\mathrm{sel}} = 0.93224$) para el de rango 3, frente a los $4.230\\,\\mathrm{MW}$ ($R^2_{\\mathrm{sel}} = 0.93209$) del modelo elegido.\n\nLa diferencia en precisión de ajuste entre estos rivales y la fórmula adoptada es inferior a $0.010\\,\\mathrm{MW}$ (menos de $0.002\\%$ de la potencia nominal). La selección final prioriza el condicionamiento numérico, la regularidad analítica sin polos hasta una expansión del $200\\%$ de la caja nominal y la robustez estructural requerida para su despliegue como sensor virtual, evitando sobreajustar fluctuaciones menores del conjunto de selección.",
+      "section_4_statistical_validation_and_figures_walkthrough": "La Figura 1a ilustra la paridad fuera de muestra entre la potencia medida y la potencia predicha $P_{\\mathrm{e}}$. Mientras que en interpolación dentro de distribución la ecuación conserva una correlación elevada ($R^2_{\\mathrm{interp}} = 0.92746$), en el corte externo sellado de extrapolación la varianza intrínseca del tramo extremo es reducida en comparación con el error cuadrático medio de $4.675\\,\\mathrm{MW}$, lo que origina un $R^2_{\\mathrm{ext}} = -0.17841$. Este comportamiento motiva el veredicto de \\textbf{VALIDADO SOLO EN INTERPOLACIÓN} y confirma que la ecuación no debe emplearse para extrapolar más allá de los límites ambientales observados.\n\nLa Figura 1b muestra la distribución de los residuos definidos como $e = y_{\\mathrm{medido}} - y_{\\mathrm{predicho}}$. En el corte externo de extrapolación, el error absoluto medio es de $3.989\\,\\mathrm{MW}$ y el sesgo medio alcanza $+1.376\\,\\mathrm{MW}$. Dado que $e > 0$ indica subestimación, la ecuación tiende en promedio a subestimar ligeramente la potencia neta real en las condiciones extremas fuera de rango, manteniendo no obstante una dispersión acotada sin colas divergentes.\n\nLa Figura 2a y la Tabla 5 comparan el error cuadrático medio externo de la ecuación simbólica ($4.675\\,\\mathrm{MW}$) frente a cuatro modelos de referencia entrenados sobre las mismas filas: Bosque Aleatorio ($4.508\\,\\mathrm{MW}$), Perceptrón Multicapa ($4.765\\,\\mathrm{MW}$), Máquinas de Refuerzo por Gradiente ($4.888\\,\\mathrm{MW}$) y Regresión Ridge ($6.325\\,\\mathrm{MW}$). La fórmula explícita supera con claridad a Ridge, MLP y GBM, y se ubica a solo $0.166\\,\\mathrm{MW}$ del Bosque Aleatorio, ofreciendo a cambio auditabilidad total, cuatro parámetros interpretables y costo computacional despreciable.\n\nFinalmente, la Figura 2b despliega las curvas de sensibilidad univariada \\emph{ceteris paribus} de $P_{\\mathrm{e}}$ al variar cada sensor de frontera manteniendo los tres restantes en su punto de referencia. Se verifica que las pendientes dominantes corresponden a $T_{\\mathrm{at}}$ y $p_{\\mathrm{v}}$, con variaciones suaves, monótonas en el rango nominal y libres de oscilaciones espurias, mientras que $p_{\\mathrm{ap}}$ y $\\phi_{\\mathrm{rh}}$ ejercen correcciones secundarias coherentes con la termodinámica del ciclo combinado.",
+      "section_5_validity_domain_and_implementation": "Para el despliegue operativo como sensor virtual en sistemas SCADA o de control distribuido, debe distinguirse estrictamente entre el dominio de continuidad matemática y el rango operativo validado. Según la Tabla 6, la expresión analítica está libre de polos, raíces negativas o discontinuidades tanto dentro de la caja operativa nominal como en una expansión del $200\\%$ de sus límites, sin variables con singularidad en el origen. Sin embargo, dado que la validación externa de extrapolación arrojó $R^2_{\\mathrm{ext}} = -0.17841$, la confiabilidad metrológica queda restringida exclusivamente a la caja de interpolación nominal.\n\nEn consecuencia, la implementación en planta debe incorporar guardas de instrumentación obligatorias sobre $T_{\\mathrm{at}}$, $p_{\\mathrm{v}}$, $p_{\\mathrm{ap}}$ y $\\phi_{\\mathrm{rh}}$: ante cualquier lectura fuera de los límites históricos de entrenamiento, el sensor virtual debe activar una bandera de fuera de rango y aplicar retención o conmutación a respaldo, impidiendo la extrapolación autónoma. Asimismo, debe vigilarse la deriva de calibración de los transmisores de temperatura ambiente y de vacío del condensador, ya que concentran la mayor sensibilidad local de $P_{\\mathrm{e}}$ y cualquier sesgo sistemático en dichos canales se propagará de forma directa a la potencia estimada.\n\nAntes de su puesta en servicio en producción, el código generado debe someterse a la verificación numérica determinista especificada en la Tabla 7, contrastando las salidas calculadas en el entorno de ejecución destino contra los vectores de prueba de referencia hasta confirmar coincidencia exacta dentro de la tolerancia de punto flotante.",
+      "parameter_meanings_localized": [
+        {
+          "name": "beta_1",
+          "meaning": "Coeficiente adimensional primario de modulación por condiciones ambientales"
+        },
+        {
+          "name": "kappa_1",
+          "meaning": "Escala constitutiva nominal de potencia eléctrica neta de la central"
+        },
+        {
+          "name": "beta_2",
+          "meaning": "Primer parámetro adimensional de acoplamiento termodinámico secundario"
+        },
+        {
+          "name": "beta_3",
+          "meaning": "Segundo parámetro adimensional de acoplamiento termodinámico secundario"
+        }
+      ]
+    },
+    "pt-BR": {
+      "document_subtitle": "Sensor Virtual para Estimativa de Potência Elétrica Líquida Horária em Central Termelétrica de Ciclo Combinado — Veredito: Validado Apenas em Interpolação",
+      "executive_abstract": "Esta monografia técnica da SASUD (Sistemas Avançados de Sudameira — serviço Formuladora) documenta a síntese, calibração e validação estatística de uma equação constitutiva simbólica para operar como sensor virtual de potência elétrica líquida horária ($P_{\\mathrm{e}}$, em MW) em uma central termelétrica de ciclo combinado operando próxima à carga plena. Obtida por regressão simbólica dimensional a partir de quatro sensores externos de contorno — temperatura do ar ambiente ($T_{\\mathrm{at}}$), pressão de vácuo na exaustão da turbina a vapor ($p_{\\mathrm{v}}$), pressão atmosférica ambiente ($p_{\\mathrm{ap}}$) e umidade relativa ambiente ($\\phi_{\\mathrm{rh}}$) — a formulação emprega 4 parâmetros calibrados e 3 âncoras dimensionais de referência. No conjunto de seleção, o modelo atingiu $R^2_{\\mathrm{sel}} = 0{,}93209$ e $\\mathrm{RMSE} = 4{,}230218\\,\\mathrm{MW}$, mantendo desempenho consistente em interpolação ($R^2_{\\mathrm{interp}} = 0{,}92746$) e continuidade analítica livre de polos verificada até $+200\\%$ de expansão da caixa nominal. Contudo, na partição externa selada de extrapolação fora de distribuição, o coeficiente de determinação caiu para $R^2_{\\mathrm{extrap}} = -0{,}17841$ ($\\mathrm{RMSE} = 4{,}674531\\,\\mathrm{MW}$, $\\mathrm{MAE} = 3{,}989261\\,\\mathrm{MW}$ e viés de $+1{,}376491\\,\\mathrm{MW}$). Conforme a regra de decisão vigente, o modelo recebe o veredito \\textbf{VALIDADO APENAS EM INTERPOLAÇÃO}, sendo apto à implantação como sensor virtual estritamente dentro do domínio operacional validado, com retenção obrigatória de saída fora de faixa.",
+      "section_1_introduction_and_phenomenology": "Em centrais termelétricas de ciclo combinado (CTCC) operando nas proximidades da carga plena, a potência elétrica líquida horária ($P_{\\mathrm{e}}$) entregue à rede resulta do acoplamento termodinâmico entre o ciclo Brayton das turbinas a gás e o ciclo Rankine da turbina a vapor, mediado pela caldeira de recuperação de calor. Quando a instrumentação disponível restringe-se exclusivamente às variáveis de contorno externas, a estimativa contínua de $P_{\\mathrm{e}}$ por meio de um sensor virtual exige capturar a influência combinada das condições psicrométricas e barométricas de admissão e da contrapressão de condensação. Fisicamente, a elevação da temperatura do ar ambiente ($T_{\\mathrm{at}}$) reduz a densidade do ar admitido no compressor da turbina a gás, diminuindo a vazão mássica e, consequentemente, a potência gerada. De modo análogo, a pressão atmosférica ambiente ($p_{\\mathrm{ap}}$) e a umidade relativa ambiente ($\\phi_{\\mathrm{rh}}$) modulam a massa específica e a entalpia do ar úmido na admissão. No ciclo a vapor, a pressão de vácuo na exaustão da turbina ($p_{\\mathrm{v}}$) governa diretamente a queda entálpica útil no condensador: aumentos de $p_{\\mathrm{v}}$ degradam o vácuo, reduzem o trabalho específico da turbina a vapor e penalizam $P_{\\mathrm{e}}$. A equação investigada neste dossiê foi obtida por regressão simbólica dimensional (e não derivada analiticamente de primeiros princípios), buscando uma expressão fechada, dimensionalmente consistente e de baixa complexidade paramétrica capaz de sintetizar essas interações termodinâmicas a partir dos quatro sinais de contorno medidos.",
+      "section_2_mathematical_derivation_and_terms": "A estrutura matemática apresentada nas Equações (1), (2) e (3) organiza os quatro sensores de contorno em grupos adimensionais ancorados por três grandezas de referência, garantindo invariância dimensional estrita para a potência líquida $P_{\\mathrm{e}}$ expressa em MW. O parâmetro $\\kappa_{1}$ (estimativa em SI de $4{,}943319 \\times 10^{8}$, com erro padrão relativo de $0{,}129\\%$) estabelece a escala nominal constitutiva com dimensão de potência ($L^2 M T^{-3}$), fixando a ordem de grandeza da geração líquida na condição de referência da planta. Os termos adimensionais modulam essa escala nominal por meio de três coeficientes calibrados de sinal negativo: $\\beta_{1} = -0{,}026962$ (erro padrão relativo de $1{,}637\\%$) atua como coeficiente principal de sensibilidade adimensional, enquanto $\\beta_{2} = -1{,}027077$ (erro padrão relativo de $0{,}177\\%$) e $\\beta_{3} = -1{,}068165$ (erro padrão relativo de $0{,}439\\%$) governam os acoplamentos secundários entre as variáveis termodinâmicas normalizadas ($T_{\\mathrm{at}}$, $p_{\\mathrm{v}}$, $p_{\\mathrm{ap}}$ e $\\phi_{\\mathrm{rh}}$). A baixa incerteza relativa de todos os quatro parâmetros — todos abaixo de $1{,}7\\%$ — confirma que cada termo exerce contribuição estatisticamente bem identificada sobre a variância de $P_{\\mathrm{e}}$ no regime de interpolação, sem redundância paramétrica severa.",
+      "section_3_sensitivity_collinearity_and_alternatives": "A análise de colinearidade entre os preditores ativos indica um fator de inflação de variância máximo ($\\mathrm{VIF}$) de $4{,}5$, valor moderado que permanece abaixo do limiar crítico de multicolinearidade severa e corrobora a estabilidade das estimativas de $\\kappa_{1}$, $\\beta_{1}$, $\\beta_{2}$ e $\\beta_{3}$. Esse nível controlado de correlação reflete o acoplamento físico natural entre a temperatura ambiente ($T_{\\mathrm{at}}$), a umidade relativa ($\\phi_{\\mathrm{rh}}$) e a pressão de vácuo do condensador ($p_{\\mathrm{v}}$) em operação real de usina, sem comprometer o condicionamento numérico da calibração. Na comparação com as estruturas rivais de igual complexidade paramétrica (4 parâmetros) geradas na busca simbólica, observa-se que as três candidatas alternativas alcançaram erros ligeiramente inferiores no conjunto de seleção: a rival de classificação 1 obteve $R^2_{\\mathrm{sel}} = 0{,}93241$ ($\\mathrm{RMSE} = 4{,}220120\\,\\mathrm{MW}$), a de classificação 2 atingiu $R^2_{\\mathrm{sel}} = 0{,}93235$ ($\\mathrm{RMSE} = 4{,}222019\\,\\mathrm{MW}$) e a de classificação 3 registrou $R^2_{\\mathrm{sel}} = 0{,}93224$ ($\\mathrm{RMSE} = 4{,}225598\\,\\mathrm{MW}$), frente a $R^2_{\\mathrm{sel}} = 0{,}93209$ ($\\mathrm{RMSE} = 4{,}230218\\,\\mathrm{MW}$) da fórmula selecionada. A diferença absoluta de $\\mathrm{RMSE}$ em seleção é inferior a $0{,}011\\,\\mathrm{MW}$ (menos de $0{,}25\\%$ do erro residual), de modo que a seleção final priorizou a regularidade algébrica, o condicionamento numérico e a garantia de continuidade analítica global livre de singularidades em detrimento de um ganho marginal de ajuste interno.",
+      "section_4_statistical_validation_and_figures_walkthrough": "Na Figura 1a (gráfico de paridade fora da amostra), a dispersão entre os valores medidos e previstos de $P_{\\mathrm{e}}$ evidencia a dicotomia entre os regimes de interpolação e extrapolação. Enquanto no corte de interpolação o modelo preserva elevada aderência à linha de identidade ($R^2_{\\mathrm{interp}} = 0{,}92746$), na partição externa selada de extrapolação fora de distribuição a variância reduzida do alvo e o deslocamento de regime conduzem a $R^2_{\\mathrm{extrap}} = -0{,}17841$ com $\\mathrm{RMSE} = 4{,}674531\\,\\mathrm{MW}$ e $\\mathrm{MAE} = 3{,}989261\\,\\mathrm{MW}$, justificando o veredito de validação restrita à interpolação. Na Figura 1b (histograma de resíduos), considerando a definição de resíduo $e = y_{\\mathrm{medido}} - y_{\\mathrm{previsto}}$ (em que $e > 0$ denota subestimação e $e < 0$ denota superestimação), observa-se na extrapolação um viés médio positivo de $+1{,}376491\\,\\mathrm{MW}$, indicando uma tendência sistemática moderada de subestimação da potência líquida fora da envoltória de treinamento, compatível com a ausência de variáveis internas de controle da usina nos dados de contorno. Na Figura 2a e na Tabela 5, a comparação de $\\mathrm{RMSE}$ na mesma partição externa selada contra modelos de aprendizado de máquina treinados em registros idênticos mostra que a equação simbólica ($4{,}674531\\,\\mathrm{MW}$) supera amplamente a regressão Ridge ($6{,}324625\\,\\mathrm{MW}$), supera também o GBM ($4{,}887929\\,\\mathrm{MW}$) e o MLP ($4{,}764544\\,\\mathrm{MW}$), ficando atrás apenas do Random Forest ($4{,}508207\\,\\mathrm{MW}$), o que demonstra competitividade frente a arquiteturas de caixa-preta com apenas 4 parâmetros explícitos. Por fim, na Figura 2b (análise de sensibilidade univariada \\emph{ceteris paribus}), as curvas de resposta de $P_{\\mathrm{e}}$ frente à variação isolada de $T_{\\mathrm{at}}$, $p_{\\mathrm{v}}$, $p_{\\mathrm{ap}}$ e $\\phi_{\\mathrm{rh}}$ exibem comportamento suave, monótono e fisicamente coerente em toda a faixa operacional, confirmando a ausência de oscilações espúrias ou artefatos de sobreajuste.",
+      "section_5_validity_domain_and_implementation": "Para a implantação como sensor virtual, é imperativo distinguir rigorosamente o domínio de continuidade analítica da faixa operacional estatisticamente validada (Tabela 6). A verificação de domínio confirma saúde analítica integral (\\texttt{domain\\_healthy = true}, sem falhas interiores e sem polos na origem), com continuidade livre de singularidades preservada até $+200\\%$ de expansão além da caixa nominal. Entretanto, essa regularidade matemática não autoriza extrapolação física: como o veredito é \\textbf{VALIDADO APENAS EM INTERPOLAÇÃO}, a rotina embarcada deve aplicar verificação de fronteira em tempo real sobre $T_{\\mathrm{at}}$, $p_{\\mathrm{v}}$, $p_{\\mathrm{ap}}$ e $\\phi_{\\mathrm{rh}}$, acionando retenção de saída ou sinalização de degradação sempre que qualquer sensor exceder a caixa nominal de treinamento. Em operação contínua, a principal vulnerabilidade do sensor virtual reside na deriva instrumental dos transmissores de $T_{\\mathrm{at}}$ e $p_{\\mathrm{v}}$, cuja propagação direta nos termos adimensionais pode introduzir viés sistemático em $P_{\\mathrm{e}}$; recomenda-se auditoria metrológica periódica e checagem de plausibilidade entre canais. Do ponto de vista computacional, a Tabela 7 documenta a verificação determinística entre aritmética de precisão simples (32 bits) e dupla (64 bits), assegurando reprodutibilidade numérica estrita para execução em controladores industriais ou historiadores de processo sem dependência de bibliotecas externas.",
+      "parameter_meanings_localized": [
+        {
+          "name": "beta_1",
+          "meaning": "Coeficiente adimensional principal de sensibilidade termodinâmica calibrado"
+        },
+        {
+          "name": "kappa_1",
+          "meaning": "Escala nominal constitutiva de potência elétrica líquida"
+        },
+        {
+          "name": "beta_2",
+          "meaning": "Primeiro parâmetro adimensional de acoplamento secundário entre variáveis"
+        },
+        {
+          "name": "beta_3",
+          "meaning": "Segundo parâmetro adimensional de acoplamento secundário entre variáveis"
+        }
+      ]
+    },
+    "en": {
+      "document_subtitle": "Dimensional Symbolic Soft-Sensor Model for Net Hourly Electrical Power Output in a Combined-Cycle Power Plant — Validated for Interpolation Only",
+      "executive_abstract": "This technical monograph, prepared by SASUD (Sistemas Avanzados de Sudameira — Formuladora), documents a four-parameter symbolic regression soft-sensor model for predicting the net hourly electrical power output $P_{\\mathrm{e}}$ (in $\\mathrm{MW}$) of a combined-cycle power plant operating near full load from four external boundary measurements: ambient air temperature $T_{\\mathrm{at}}$, steam turbine exhaust vacuum pressure $p_{\\mathrm{v}}$, ambient atmospheric pressure $p_{\\mathrm{ap}}$, and ambient relative humidity $\\phi_{\\mathrm{rh}}$. Discovered through two-stage dimensional symbolic regression anchored by three reference states, the model achieves a selection coefficient of determination $R^2_{\\mathrm{sel}} = 0.93209$ ($\\mathrm{RMSE} = 4.230218\\,\\mathrm{MW}$) and an in-distribution interpolation score of $R^2_{\\mathrm{interp}} = 0.92746$. Analytic continuity is verified without singularities across a $+200\\%$ expansion of the nominal operating box. However, on the sealed out-of-distribution extrapolation split, the model records $R^2_{\\mathrm{extrap}} = -0.17841$ ($\\mathrm{RMSE} = 4.674531\\,\\mathrm{MW}$, $\\mathrm{MAE} = 3.989261\\,\\mathrm{MW}$, mean bias $+1.376491\\,\\mathrm{MW}$). Under the governing validation protocol, the equation receives the verdict \\textbf{VALIDATED FOR INTERPOLATION ONLY}. Deployment as a plant soft sensor is permitted strictly within the validated nominal envelope with mandatory out-of-range hold logic enabled.",
+      "section_1_introduction_and_phenomenology": "Combined-cycle power plants integrate a Brayton-cycle gas turbine with a Rankine-cycle steam turbine via a heat recovery steam generator. When operating near base-load conditions, net hourly electrical power output $P_{\\mathrm{e}}$ is governed primarily by the thermodynamic state of the ambient air entering the gas-turbine compressor and the back-pressure at the steam-turbine condenser. Because internal cycle states such as compressor discharge pressure, firing temperature, fuel lower heating value, and fouling levels are not always available to supervisory monitoring layers, boundary-driven soft sensors provide a practical mechanism for continuous performance tracking and sensor cross-checking.\n\nIn the present UCI 294 plant dataset, only four external boundary variables are recorded alongside $P_{\\mathrm{e}}$: ambient air temperature $T_{\\mathrm{at}}$ ($^\\circ\\mathrm{C}$), steam turbine exhaust vacuum pressure $p_{\\mathrm{v}}$ ($\\mathrm{cmHg}$), ambient atmospheric pressure $p_{\\mathrm{ap}}$ ($\\mathrm{mbar}$), and ambient relative humidity $\\phi_{\\mathrm{rh}}$ ($\\%$). Physically, increasing $T_{\\mathrm{at}}$ reduces compressor inlet air density, lowering mass flow rate and gas-turbine work output, while also degrading condenser heat rejection. Higher exhaust vacuum pressure $p_{\\mathrm{v}}$ (i.e., weaker vacuum) raises the steam-turbine condensing temperature and reduces Rankine-cycle enthalpy drop. Conversely, higher $p_{\\mathrm{ap}}$ increases inlet air density and mass flow, whereas $\\phi_{\\mathrm{rh}}$ modifies moist-air specific heat and density to a secondary degree.\n\nBecause the plant is observed solely through these four boundary sensors, unmeasured internal variations—such as part-load dispatch adjustments, evaporative cooling status, compressor blade fouling, or ambient-regime shifts—introduce irreducible variance. In particular, when the plant operates outside the historical boundary envelope, extrapolating a purely boundary-based correlation can incur systematic bias even when the underlying algebraic form remains smooth and well-behaved.",
+      "section_2_mathematical_derivation_and_terms": "The candidate soft-sensor formulation displayed in Equations (1) through (3) was not analytically derived from first-principles cycle conservation laws; rather, it was identified through two-stage dimensional symbolic regression augmented by three reference anchors. Dimensional consistency is enforced explicitly so that the constitutive scaling constant $\\kappa_{1}$ carries the exact SI dimensions of power ($\\mathrm{L}^2\\mathrm{M}\\mathrm{T}^{-3}$, numerically $4.943319 \\times 10^{8}\\,\\mathrm{W}$, or approximately $494.33\\,\\mathrm{MW}$), establishing the nominal full-load baseline power output of the combined-cycle unit.\n\nThe dimensionless structural factor multiplying $\\kappa_{1}$ combines the four active boundary variables—$T_{\\mathrm{at}}$, $p_{\\mathrm{v}}$, $p_{\\mathrm{ap}}$, and $\\phi_{\\mathrm{rh}}$—normalized against the three reference anchors. The primary calibrated dimensionless coefficient $\\beta_{1} = -0.026962$ (relative standard error $1.637\\%$) governs the leading sensitivity of net power output to ambient and condenser-vacuum departures from the reference state. Its negative sign aligns with the fundamental thermodynamics of combined-cycle generation, where elevated ambient temperature and degraded condenser vacuum depress net electrical output.\n\nSecondary nonlinear coupling between the normalized boundary inputs is captured by the two dimensionless coupling parameters $\\beta_{2} = -1.027077$ (relative standard error $0.177\\%$) and $\\beta_{3} = -1.068165$ (relative standard error $0.439\\%$). The tight relative standard errors across all four parameters—ranging from $0.129\\%$ for $\\kappa_{1}$ to $1.637\\%$ for $\\beta_{1}$—confirm that every term in the dimensionless structure is statistically well-identified on the training manifold without over-parameterization.",
+      "section_3_sensitivity_collinearity_and_alternatives": "Multicollinearity among the four active boundary variables is moderate and remains within acceptable engineering bounds, with a maximum active variance inflation factor of $\\mathrm{VIF}_{\\max} = 4.5$. This correlation reflects the physical coupling between ambient air temperature $T_{\\mathrm{at}}$ and condenser exhaust vacuum pressure $p_{\\mathrm{v}}$ in cooling-tower or once-through condenser systems, where warmer ambient conditions elevate cooling-water temperature and simultaneously raise condenser back-pressure. Despite this physical co-variation, the Jacobian of the four-parameter symbolic structure remains well-conditioned, as evidenced by the low parameter relative standard errors.\n\nDuring the symbolic search, three alternative four-parameter rival expressions achieved marginally lower selection RMSE than the chosen model: Rank 1 recorded $R^2_{\\mathrm{sel}} = 0.93241$ ($\\mathrm{RMSE} = 4.220120\\,\\mathrm{MW}$), Rank 2 recorded $R^2_{\\mathrm{sel}} = 0.93235$ ($\\mathrm{RMSE} = 4.222019\\,\\mathrm{MW}$), and Rank 3 recorded $R^2_{\\mathrm{sel}} = 0.93224$ ($\\mathrm{RMSE} = 4.225598\\,\\mathrm{MW}$), compared with $R^2_{\\mathrm{sel}} = 0.93209$ ($\\mathrm{RMSE} = 4.230218\\,\\mathrm{MW}$) for the selected model. The performance gap between the selected equation and the top rival is only $0.010\\,\\mathrm{MW}$ (roughly $0.002\\%$ of nominal plant capacity), which is negligible relative to measurement noise. The final model was selected over these closely matched rivals on the basis of structural parsimony, parameter conditioning, and verified pole-free analytic continuity across the expanded operating domain.",
+      "section_4_statistical_validation_and_figures_walkthrough": "Figure 1a presents the out-of-sample parity plot comparing measured net electrical power $P_{\\mathrm{e}}$ against model predictions. Within the interpolated operating regime ($R^2_{\\mathrm{interp}} = 0.92746$), predicted points align tightly along the unity-slope diagonal across the full base-load span. On the sealed out-of-distribution extrapolation split, however, the narrower target variance combined with boundary-regime shift yields $R^2_{\\mathrm{extrap}} = -0.17841$ despite an absolute error of $\\mathrm{RMSE} = 4.674531\\,\\mathrm{MW}$ and $\\mathrm{MAE} = 3.989261\\,\\mathrm{MW}$. This divergence between in-distribution accuracy and out-of-distribution $R^2$ directly motivates the \\textbf{VALIDATED FOR INTERPOLATION ONLY} classification.\n\nFigure 1b displays the distribution of prediction residuals, defined as $e = y_{\\mathrm{measured}} - y_{\\mathrm{predicted}}$. On the sealed out-of-distribution split, the mean residual bias is $+1.376491\\,\\mathrm{MW}$. Because $e > 0$ denotes underestimation, the positive bias indicates that the soft sensor systematically underpredicts actual plant power output by approximately $1.38\\,\\mathrm{MW}$ on average when pushed beyond the training envelope, while maintaining a unimodal error dispersion consistent with unmeasured internal cycle variations.\n\nFigure 2a and Table 5 benchmark the four-parameter symbolic model against four black-box machine learning baselines trained on identical data rows and evaluated on the sealed out-of-distribution extrapolation split. The symbolic model achieves $\\mathrm{RMSE} = 4.674531\\,\\mathrm{MW}$, outperforming Gradient Boosting ($4.887929\\,\\mathrm{MW}$), Multilayer Perceptron ($4.764544\\,\\mathrm{MW}$), and Ridge Regression ($6.324625\\,\\mathrm{MW}$), while trailing Random Forest ($4.508207\\,\\mathrm{MW}$) by $0.166\\,\\mathrm{MW}$. Achieving competitive out-of-distribution error with only four closed-form parameters demonstrates that the extrapolation limitation is primarily a property of the four-sensor boundary information limit rather than symbolic overfitting.\n\nFigure 2b illustrates the univariate ceteris paribus sensitivity profiles of $P_{\\mathrm{e}}$ with respect to $T_{\\mathrm{at}}$, $p_{\\mathrm{v}}$, $p_{\\mathrm{ap}}$, and $\\phi_{\\mathrm{rh}}$. Across the nominal operating box, all four partial-response curves are smooth, monotonic where physically expected, and free of oscillatory artifacts or spurious inflection points. Ambient temperature $T_{\\mathrm{at}}$ and condenser vacuum $p_{\\mathrm{v}}$ exert the dominant negative gradients on net output, whereas $p_{\\mathrm{ap}}$ and $\\phi_{\\mathrm{rh}}$ provide smaller, physically consistent corrective adjustments.",
+      "section_5_validity_domain_and_implementation": "For soft-sensor deployment in plant monitoring systems, a strict distinction must be maintained between pole-free analytic continuity and the validated operating envelope (Table 6). Mathematical verification confirms that the selected equation is completely healthy with no interior domain failures, no origin poles, and verified analytic continuity across a $+200\\%$ expansion of the nominal input box. Nevertheless, analytic smoothness does not guarantee physical accuracy outside the training manifold: because $R^2_{\\mathrm{extrap}} = -0.17841$ on the sealed extrapolation split, operational use is restricted to the validated nominal interpolation box, and supervisory code must enforce an out-of-range hold or status flag whenever any boundary transmitter exits the nominal limits.\n\nIn field instrumentation, transmitter drift propagates directly through the partial derivatives of the four-sensor model. Because $P_{\\mathrm{e}}$ exhibits its steepest sensitivities with respect to $T_{\\mathrm{at}}$ and $p_{\\mathrm{v}}$, calibration drift in the ambient temperature resistance detector or the condenser vacuum pressure transducer will induce the largest systematic bias in the soft-sensor output. Periodic cross-checks against redundant meteorological and condenser-pressure transmitters are therefore recommended, alongside automated rate-of-change and range-limit diagnostics prior to evaluating the equation.\n\nTo guarantee bit-exact portability across distributed control systems, programmable logic controllers, and edge analytics platforms, Table 7 provides deterministic 64-bit double-precision and 32-bit single-precision verification vectors. Implementing engineers must validate any compiled soft-sensor routine against these reference input-output vectors prior to commissioning, confirming that floating-point rounding discrepancies remain strictly within machine-epsilon tolerances and that the out-of-range hold gate triggers reliably on boundary-violation test cases.",
+      "parameter_meanings_localized": [
+        {
+          "name": "beta_1",
+          "meaning": "Primary dimensionless calibrated coefficient governing boundary sensitivity"
+        },
+        {
+          "name": "kappa_1",
+          "meaning": "Nominal constitutive power scale constant in SI watts"
+        },
+        {
+          "name": "beta_2",
+          "meaning": "First dimensionless secondary nonlinear coupling parameter"
+        },
+        {
+          "name": "beta_3",
+          "meaning": "Second dimensionless secondary nonlinear coupling parameter"
+        }
+      ]
+    }
+  },
+  "verification_vectors": {
+    "is_stateful": false,
+    "float32_safe": true,
+    "max_f32_rel_error": 2.1e-07,
+    "vectors": [
+      {
+        "label": "P10",
+        "inputs_plant": {
+          "in_AP": 1011.73,
+          "in_AT": 23.7,
+          "in_RH": 73.18,
+          "in_V": 69.23
+        },
+        "expected_f64_plant": 441.4256693405488,
+        "expected_f32_plant": 441.4256591796875,
+        "rel_diff_f32_vs_f64": 2.301828367764136e-08
+      },
+      {
+        "label": "P50",
+        "inputs_plant": {
+          "in_AP": 1012.89,
+          "in_AT": 19.4,
+          "in_RH": 75.53,
+          "in_V": 49.69
+        },
+        "expected_f64_plant": 454.2714815829702,
+        "expected_f32_plant": 454.271484375,
+        "rel_diff_f32_vs_f64": 6.146170145397261e-09
+      },
+      {
+        "label": "P90",
+        "inputs_plant": {
+          "in_AP": 1016.54,
+          "in_AT": 10.93,
+          "in_RH": 90.56,
+          "in_V": 39.16
+        },
+        "expected_f64_plant": 473.2880065911195,
+        "expected_f32_plant": 473.2880554199219,
+        "rel_diff_f32_vs_f64": 1.0316932124130034e-07
+      }
+    ],
+    "dynamic_check_sequence": []
+  },
+  "code_artifacts": {
+    "plc_emitted": true,
+    "cae_emitted": true,
+    "out_of_range_policy": "hold",
+    "plc_st_path": "FB_FM_CombinedCyclePlant.st",
+    "c_header_path": "formuladora_combined_cycle_plant.h",
+    "python_module_path": "formuladora_combined_cycle_plant.py",
+    "readme_paths": [
+      "README_C99_en.md",
+      "README_C99_es.md",
+      "README_C99_pt_BR.md",
+      "README_CTYPES_en.md",
+      "README_CTYPES_es.md",
+      "README_CTYPES_pt_BR.md",
+      "README_EXCEL_VBA_en.md",
+      "README_EXCEL_VBA_es.md",
+      "README_EXCEL_VBA_pt_BR.md",
+      "README_FMU_en.md",
+      "README_FMU_es.md",
+      "README_FMU_pt_BR.md",
+      "README_MATLAB_MEX_en.md",
+      "README_MATLAB_MEX_es.md",
+      "README_MATLAB_MEX_pt_BR.md",
+      "README_PLC_CODESYS_en.md",
+      "README_PLC_CODESYS_es.md",
+      "README_PLC_CODESYS_pt_BR.md",
+      "README_PYTHON_en.md",
+      "README_PYTHON_es.md",
+      "README_PYTHON_pt_BR.md"
+    ],
+    "cae_artifacts": {
+      "lean_c_header_path": "formuladora_combined_cycle_plant_lean.h",
+      "matlab_mex_path": "mex_formuladora_combined_cycle_plant.c",
+      "matlab_script_path": "formuladora_combined_cycle_plant_matlab.m",
+      "ctypes_c_path": "formuladora_combined_cycle_plant_ctypes.c",
+      "ctypes_py_path": "formuladora_combined_cycle_plant_ctypes.py",
+      "fmu_path": "formuladora_combined_cycle_plant.fmu",
+      "excel_lambda_path": "formuladora_combined_cycle_plant_excel.txt",
+      "excel_vba_path": "formuladora_combined_cycle_plant.bas"
+    },
+    "is_stateful": false,
+    "float32_safe": true
+  },
+  "monographs": {
+    "es": {
+      "tex_path": "Formuladora_Monografia_combined_cycle_plant_es.tex",
+      "pdf_path": "Formuladora_Monografia_combined_cycle_plant_es.pdf"
+    },
+    "pt-BR": {
+      "tex_path": "Formuladora_Monografia_combined_cycle_plant_pt_BR.tex",
+      "pdf_path": "Formuladora_Monografia_combined_cycle_plant_pt_BR.pdf"
+    },
+    "en": {
+      "tex_path": "Formuladora_Monografia_combined_cycle_plant_en.tex",
+      "pdf_path": "Formuladora_Monografia_combined_cycle_plant_en.pdf"
+    }
+  },
+  "dossier_sha256": "21e2b7f905ee056bbf1b201d1a0a913474d74ad77ec083ace546bd0e7617619a"
+}

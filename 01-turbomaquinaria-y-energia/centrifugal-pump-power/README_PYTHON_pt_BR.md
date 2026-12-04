@@ -1,0 +1,35 @@
+# Guia de Uso do Módulo Python — `formuladora_centrifugal_pump_power.py`
+
+**SASUD — Sistemas Avançados de Sudameira | Serviço: Formuladora**  
+- **Caso:** `centrifugal_pump_power` — Bombas Centrífugas Industriais — Potência Elétrica de Acionamento
+- **Módulo:** `formuladora_centrifugal_pump_power.py` (biblioteca padrão Python 3.10+, zero dependências externas)
+- **Impressão Digital SHA-256 do Dossiê:** `f6c482abb0133ab7a3bfaaea71d988f8d40307688a3f414d5995d749be0405fa`
+
+---
+
+## 1. Aplicação Científica e Industrial
+Ideal para planilhas e rotinas de caracterização laboratorial, análises de sensibilidade em lote, *notebooks* técnicos ou microsserviços em nuvem (Cloud Run / FastAPI).
+
+## 2. Argumentos e Unidades
+| Argumento Python | Tag Original | Unidade | Faixa Validada | Descrição |
+| :--- | :--- | :---: | :--- | :--- |
+| `in_D` | `D` | `m` | `[0.227449, 0.480383]` | Diâmetro do rotor |
+| `in_Q` | `Q` | `m**3/s` | `[0.00429272, 0.709234]` | Vazão volumétrica na bomba |
+| `in_delta_p` | `delta_p` | `Pa` | `[8062.97, 583181]` | Incremento de pressão na bomba |
+| `in_n` | `n` | `1/s` | `[19.6143, 58.3653]` | Frequência de rotação do eixo |
+| **`out_P_el`** | `P_el` | `W` | *(saída)* | Potência elétrica de acionamento |
+
+## 3. Exemplo Rápido
+```python
+from formuladora_centrifugal_pump_power import evaluate, init_state, step
+
+y_val, q_code = evaluate(in_D=0.27515807, in_Q=0.094909044, in_delta_p=142982.18, in_n=53.736723)
+print(f"Resultado = {y_val:.9g} [W] | quality_code = {q_code}")
+```
+
+## 4. Vetores de Verificação Determinística
+| Quantil | Entradas (`in_D` [m], `in_Q` [m**3/s], `in_delta_p` [Pa], `in_n` [1/s]) | Saída `float` 64-bit (`W`) | Referência 32-bit (`W`) |
+| :--- | :--- | ---: | ---: |
+| **P10** | `in_D=0.28975801`, `in_Q=0.048114868`, `in_delta_p=37430.79`, `in_n=27.160059` | `2228.43763` | `2228.438` |
+| **P50** | `in_D=0.27515807`, `in_Q=0.094909044`, `in_delta_p=142982.18`, `in_n=53.736723` | `16982.4755` | `16982.47` |
+| **P90** | `in_D=0.36200592`, `in_Q=0.2977663`, `in_delta_p=281216.71`, `in_n=56.312182` | `117242.544` | `117242.5` |

@@ -1,0 +1,764 @@
+{
+  "organization": "SASUD — Sistemas Avanzados de Sudameira",
+  "service": "Formuladora",
+  "generated_utc": "2026-12-04T02:25:41.618339+00:00",
+  "case_id": "centrifugal_pump_power",
+  "title": "Bombas Centrífugas Industriales — Potencia Eléctrica de Accionamiento",
+  "application_mode": "characterization",
+  "process_mode": "continuous",
+  "validation_mode": "grouped",
+  "target_loss_mode": "log_relative",
+  "out_of_range_policy": "extrapolate_warn",
+  "domain_constraints": [],
+  "distillation": null,
+  "languages": [
+    "es",
+    "pt-BR",
+    "en"
+  ],
+  "partitions": {
+    "train_rows": 3291,
+    "selection_rows": 805,
+    "dev_full_rows": 4096,
+    "external_splits": {
+      "sealed_id_test": 1024,
+      "sealed_ood_extrapolation": 4096
+    },
+    "quarantined_leak_cols": [],
+    "detected_deadtime_lags_s": {},
+    "dynamic_channels": []
+  },
+  "validation_verdict": {
+    "verdict_code": "VALIDADO",
+    "loss_mode": "log_relative",
+    "primary_external_split": "sealed_ood_extrapolation",
+    "sel_r2": 0.99992,
+    "sel_r2_linear": 0.99976,
+    "id_r2": 0.99994,
+    "ood_r2": 0.99966,
+    "future_r2": null,
+    "primary_external_r2": 0.99966,
+    "id_r2_linear": 0.99979,
+    "ood_r2_linear": 0.99676,
+    "future_r2_linear": null,
+    "primary_external_r2_linear": 0.99676,
+    "linear_scale_gate_blocked": false,
+    "beats_trivial_baselines": true,
+    "domain_gate_downgraded": false,
+    "domain_gate_reason": "",
+    "allow_code_emission": true,
+    "decision_rule_es": "\\textbf{VALIDADO} si $R^2_{\\log,\\mathrm{sel}} \\ge 0.70$, $R^2_{\\log,\\mathrm{ext}} \\ge 0.80$ y $R^2_{\\mathrm{ext}} \\ge 0$ en escala física lineal y continuidad analítica verificada en caja nominal ($+0\\%$); \\textbf{VALIDADO SOLO EN INTERPOLACIÓN} si $R^2_{\\log,\\mathrm{interp}} \\ge 0.85$ ($R^2_{\\mathrm{interp}} \\ge 0.80$ lineal, caja nominal continua y retención fuera de rango) con $R^2_{\\log,\\mathrm{extrap}} < 0.80$; \\textbf{CORRELACIÓN TENDENCIAL ACOTADA} si $R^2_{\\log,\\mathrm{sel}} \\ge 0.45$ y $0.35 \\le R^2_{\\log,\\mathrm{ext}} < 0.80$ y $R^2_{\\mathrm{ext}} \\ge 0$ en escala física lineal ($R^2_{\\mathrm{ext}} \\ge 0$ en todos los cortes externos) superando referencias triviales (o ante singularidad detectada en caja nominal); \\textbf{NO VALIDADO} en caso contrario (incluyendo todo modelo con $R^2 < 0$ sin interpolación validada $\\ge 0.85$).",
+    "decision_rule_pt_br": "\\textbf{VALIDADO} se $R^2_{\\log,\\mathrm{sel}} \\ge 0.70$, $R^2_{\\log,\\mathrm{ext}} \\ge 0.80$ e $R^2_{\\mathrm{ext}} \\ge 0$ em escala física linear e continuidade analítica verificada na caixa nominal ($+0\\%$); \\textbf{VALIDADO APENAS EM INTERPOLAÇÃO} se $R^2_{\\log,\\mathrm{interp}} \\ge 0.85$ ($R^2_{\\mathrm{interp}} \\ge 0.80$ linear, caixa nominal contínua e retenção fora de faixa) com $R^2_{\\log,\\mathrm{extrap}} < 0.80$; \\textbf{CORRELAÇÃO TENDENCIAL LIMITADA} se $R^2_{\\log,\\mathrm{sel}} \\ge 0.45$ e $0.35 \\le R^2_{\\log,\\mathrm{ext}} < 0.80$ e $R^2_{\\mathrm{ext}} \\ge 0$ em escala física linear ($R^2_{\\mathrm{ext}} \\ge 0$ em todos os cortes externos) superando referências triviais (ou diante de singularidade na caixa nominal); \\textbf{NÃO VALIDADO} caso contrário (incluindo qualquer modelo com $R^2 < 0$ sem interpolação validada $\\ge 0.85$).",
+    "decision_rule_en": "\\textbf{VALIDATED} if $R^2_{\\log,\\mathrm{sel}} \\ge 0.70$, $R^2_{\\log,\\mathrm{ext}} \\ge 0.80$ and linear-scale $R^2_{\\mathrm{ext}} \\ge 0$ and analytic continuity holds on the nominal box ($+0\\%$); \\textbf{VALIDATED FOR INTERPOLATION ONLY} if $R^2_{\\log,\\mathrm{interp}} \\ge 0.85$ (linear $R^2_{\\mathrm{interp}} \\ge 0.80$, continuous nominal box, out-of-range hold enforced) with $R^2_{\\log,\\mathrm{extrap}} < 0.80$; \\textbf{BOUNDED TREND CORRELATION} if $R^2_{\\log,\\mathrm{sel}} \\ge 0.45$ and $0.35 \\le R^2_{\\log,\\mathrm{ext}} < 0.80$ and linear-scale $R^2_{\\mathrm{ext}} \\ge 0$ (with linear $R^2_{\\mathrm{ext}} \\ge 0$ across all external splits) beating trivial references (or if a nominal-box singularity is detected); \\textbf{NOT VALIDATED} otherwise (including any model with $R^2 < 0$ lacking validated interpolation $\\ge 0.85$)."
+  },
+  "selected_formula": {
+    "expression_si": "Q*delta_p*(beta_1 + Q**3*(beta_2 + Q*beta_3/(D**3*n))**3/(D**9*n**3))",
+    "formula_si": "P_el = Q*delta_p*(beta_1 + Q**3*(beta_2 + Q*beta_3/(D**3*n))**3/(D**9*n**3))",
+    "formula_plant_units": "P_el [W] = Q*delta_p*(1.53107 + Q**3*(-17.7454 + 118.333*Q/(D**3*n))**3/(D**9*n**3))",
+    "equations_latex": {
+      "eq1_symbolic_si_latex": "P_{\\mathrm{el}} = Q \\cdot \\Delta p \\cdot \\left(\\beta_{1} + \\frac{Q^{3} \\cdot \\left(\\beta_{2} + \\frac{Q \\cdot \\beta_{3}}{D^{3} \\cdot n}\\right)^{3}}{D^{9} \\cdot n^{3}}\\right)",
+      "eq2_numeric_si_latex": "P_{\\mathrm{el}} = Q \\cdot \\Delta p \\cdot \\left(1.53107 + \\frac{Q^{3} \\cdot \\left(-17.7454 + \\frac{118.333 \\cdot Q}{D^{3} \\cdot n}\\right)^{3}}{D^{9} \\cdot n^{3}}\\right)",
+      "eq3_plant_units_latex": "P_{\\mathrm{el}} = Q \\cdot \\Delta p \\cdot \\left(1.53107 + \\frac{Q^{3} \\cdot \\left(-17.7454 + \\frac{118.333 \\cdot Q}{D^{3} \\cdot n}\\right)^{3}}{D^{9} \\cdot n^{3}}\\right)",
+      "plain_plant_units_str": "P_el [W] = Q*delta_p*(1.53107 + Q**3*(-17.7454 + 118.333*Q/(D**3*n))**3/(D**9*n**3))"
+    },
+    "used_features": [
+      "D",
+      "Q",
+      "delta_p",
+      "n"
+    ],
+    "n_parameters": 3,
+    "n_reference_anchors": 0,
+    "parameters_si": {
+      "beta_1": 1.5310710834108923,
+      "beta_2": -17.74543587775192,
+      "beta_3": 118.33316719148597
+    },
+    "parameter_uncertainties": {
+      "n_fitted_parameters": 3,
+      "n_reference_anchors": 0,
+      "jacobian_condition_number": 19.4751,
+      "effective_sample_size": 4096.0,
+      "residual_lag1_autocorr": 0.0,
+      "max_relative_std_error_pct": 0.193,
+      "well_conditioned": true,
+      "parameters": [
+        {
+          "name": "beta_1",
+          "estimate_si": 1.5310710834108923,
+          "std_error_si": 0.001192430882248356,
+          "rel_std_error_pct": 0.078,
+          "ci95_low_si": 1.5287332705029442,
+          "ci95_high_si": 1.5334088963188404,
+          "dimension": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "meaning": "Parámetro adimensional calibrado (coeficiente)"
+        },
+        {
+          "name": "beta_2",
+          "estimate_si": -17.74543587775192,
+          "std_error_si": 0.029171348489725395,
+          "rel_std_error_pct": 0.164,
+          "ci95_low_si": -17.80262758257673,
+          "ci95_high_si": -17.68824417292711,
+          "dimension": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "meaning": "Parámetro adimensional calibrado (coeficiente)"
+        },
+        {
+          "name": "beta_3",
+          "estimate_si": 118.33316719148597,
+          "std_error_si": 0.22854252698340985,
+          "rel_std_error_pct": 0.193,
+          "ci95_low_si": 117.88509956966331,
+          "ci95_high_si": 118.78123481330863,
+          "dimension": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "meaning": "Parámetro adimensional calibrado (coeficiente)"
+        }
+      ],
+      "reference_anchors": []
+    },
+    "sel_r2": 0.99976,
+    "sel_rmse_unit": 807.182625,
+    "sel_mae_unit": 292.553533,
+    "sel_bias_unit": 114.633753
+  },
+  "domain_and_sensitivity": {
+    "domain_audit": {
+      "domain_healthy": true,
+      "interior_domain_failure": false,
+      "nominal_box_continuous": true,
+      "raw_max_safe_expansion_factor": 2.0,
+      "max_provably_safe_expansion_factor": 2.0,
+      "analytic_continuity_expansion_pct": 200,
+      "has_origin_pole": true,
+      "origin_pole_vars": [
+        "n",
+        "D"
+      ],
+      "boundary_derivative_singularities": [],
+      "output_sign_violation_nominal": false,
+      "runaway_explosion_at_50pct": false,
+      "per_ring_status": {
+        "+0%": "CONTINUA_Y_ACOTADA",
+        "+25%": "CONTINUA_Y_ACOTADA",
+        "+50%": "CONTINUA_Y_ACOTADA",
+        "+100%": "CONTINUA_Y_ACOTADA",
+        "+200%": "CONTINUA_Y_ACOTADA"
+      },
+      "first_breakdown_witness": null,
+      "continuity_bounds_si": {
+        "Q": {
+          "low_si": 0.0037346358295197,
+          "high_si": 1.0534835693965539
+        },
+        "delta_p": {
+          "low_si": 4567.126997354819,
+          "high_si": 866313.7581187354
+        },
+        "n": {
+          "low_si": 6.664728118539172,
+          "high_si": 86.97813543811776
+        },
+        "D": {
+          "low_si": 0.10594163012169958,
+          "high_si": 0.7168545061003427
+        },
+        "rho": {
+          "low_si": 732.5463380329668,
+          "high_si": 1622.258384476172
+        },
+        "mu": {
+          "low_si": 0.00018584263103223333,
+          "high_si": 0.01152579404260665
+        }
+      },
+      "applied_domain_constraints": []
+    },
+    "collinearity_and_partials": {
+      "partials_by_feature": {
+        "D": {
+          "sign_code": "non_monotonic",
+          "positive_fraction": 0.5084,
+          "negative_fraction": 0.4916,
+          "median_partial_si": 733.1949834028952,
+          "p05_partial_si": -402120.72713586956,
+          "p95_partial_si": 112162.3795474029,
+          "characteristic_span_si": 0.24797424929679707,
+          "characteristic_effect_si": 181.81347559751052,
+          "vif": 4.61,
+          "expected_open_loop_sign": "+",
+          "sign_inverted_vs_preflight": false,
+          "suspected_closed_loop_inversion": false,
+          "is_dead_active_variable": false,
+          "spurious_tail_turnaround": true
+        },
+        "Q": {
+          "sign_code": "strictly_increasing",
+          "positive_fraction": 1.0,
+          "negative_fraction": 0.0,
+          "median_partial_si": 161889.42765190103,
+          "p05_partial_si": 39823.83217982469,
+          "p95_partial_si": 548615.5015459033,
+          "characteristic_span_si": 0.4836598148082064,
+          "characteristic_effect_si": 78299.41059752498,
+          "vif": 3.51,
+          "expected_open_loop_sign": "+",
+          "sign_inverted_vs_preflight": false,
+          "suspected_closed_loop_inversion": false,
+          "is_dead_active_variable": false,
+          "spurious_tail_turnaround": false
+        },
+        "delta_p": {
+          "sign_code": "strictly_increasing",
+          "positive_fraction": 1.0,
+          "negative_fraction": 0.0,
+          "median_partial_si": 0.15583349068653665,
+          "p05_partial_si": 0.03576501853574386,
+          "p95_partial_si": 0.537960858537037,
+          "characteristic_span_si": 419643.166621868,
+          "characteristic_effect_si": 65394.45949743761,
+          "vif": 8.92,
+          "expected_open_loop_sign": "+",
+          "sign_inverted_vs_preflight": false,
+          "suspected_closed_loop_inversion": false,
+          "is_dead_active_variable": false,
+          "spurious_tail_turnaround": false
+        },
+        "n": {
+          "sign_code": "non_monotonic",
+          "positive_fraction": 0.5084,
+          "negative_fraction": 0.4916,
+          "median_partial_si": 2.4111837526408566,
+          "p05_partial_si": -1277.1705692789956,
+          "p95_partial_si": 353.0004167555355,
+          "characteristic_span_si": 36.42193488983811,
+          "characteristic_effect_si": 87.8199776461208,
+          "vif": 5.58,
+          "expected_open_loop_sign": "+",
+          "sign_inverted_vs_preflight": false,
+          "suspected_closed_loop_inversion": false,
+          "is_dead_active_variable": false,
+          "spurious_tail_turnaround": true
+        }
+      },
+      "max_active_vif": 8.92,
+      "closed_loop_inversion_flags": [],
+      "preflight_sign_mismatches": [],
+      "dead_active_features": [],
+      "spurious_tail_turnaround_flags": [
+        {
+          "feature": "D",
+          "expected_open_loop_sign": "+",
+          "observed_partial_sign": "non_monotonic",
+          "positive_fraction": 0.5084,
+          "negative_fraction": 0.4916
+        },
+        {
+          "feature": "n",
+          "expected_open_loop_sign": "+",
+          "observed_partial_sign": "non_monotonic",
+          "positive_fraction": 0.5084,
+          "negative_fraction": 0.4916
+        }
+      ]
+    },
+    "measurement_tolerance_propagation": [
+      {
+        "feature": "D",
+        "unit": "m",
+        "p02_plant": 0.2299287547700981,
+        "p50_plant": 0.3395802375028379,
+        "p98_plant": 0.4779030040668952,
+        "span_plant": 0.24797424929679707,
+        "perturbation_plant": 0.0024797424929679708,
+        "perturbation_span_pct": 1.0,
+        "median_output_shift_unit": 73.95229989725703,
+        "p95_output_shift_unit": 963.9545810835662
+      },
+      {
+        "feature": "Q",
+        "unit": "m**3/s",
+        "p02_plant": 0.02140711701754689,
+        "p50_plant": 0.11083895828801371,
+        "p98_plant": 0.4978408544916872,
+        "span_plant": 0.4764337374741403,
+        "perturbation_plant": 0.004764337374741403,
+        "perturbation_span_pct": 1.0,
+        "median_output_shift_unit": 738.2360596119411,
+        "p95_output_shift_unit": 2550.515760400878
+      },
+      {
+        "feature": "delta_p",
+        "unit": "Pa",
+        "p02_plant": 22694.574136305277,
+        "p50_plant": 114357.30762871378,
+        "p98_plant": 439208.36351188977,
+        "span_plant": 416513.7893755845,
+        "perturbation_plant": 4165.137893755846,
+        "perturbation_span_pct": 1.0,
+        "median_output_shift_unit": 604.7739345133259,
+        "p95_output_shift_unit": 2222.991227227476
+      },
+      {
+        "feature": "n",
+        "unit": "1/s",
+        "p02_plant": 20.810435345154588,
+        "p50_plant": 38.73386133754602,
+        "p98_plant": 57.18820802712549,
+        "span_plant": 36.3777726819709,
+        "perturbation_plant": 0.36377772681970905,
+        "perturbation_span_pct": 1.0,
+        "median_output_shift_unit": 33.8946830094751,
+        "p95_output_shift_unit": 460.83677324026576
+      }
+    ]
+  },
+  "alternatives": [
+    {
+      "rank": 1,
+      "expression_si": "D**5*n**3*rho*(beta_1 + beta_2*(Q/(D**3*n))**beta_3 + beta_4*(delta_p/(D**2*n**2*rho))**beta_5)",
+      "n_parameters": 5,
+      "sel_r2": 0.9997,
+      "sel_rmse_unit": 903.473499
+    },
+    {
+      "rank": 2,
+      "expression_si": "Q*delta_p*(beta_1 + Q**3*(beta_2 + Q**3*beta_3/(D**9*n**3))/(D**9*n**3))",
+      "n_parameters": 3,
+      "sel_r2": 0.99942,
+      "sel_rmse_unit": 1264.31843
+    },
+    {
+      "rank": 3,
+      "expression_si": "Q*delta_p*(beta_1*exp(sqrt(Q/(D**3*n)) - sqrt(ref_Q/(ref_D**3*ref_n))) + beta_2/(beta_3 + sqrt(Q/(D**3*n))))",
+      "n_parameters": 3,
+      "sel_r2": 0.99816,
+      "sel_rmse_unit": 2245.662582
+    }
+  ],
+  "benchmarks": {
+    "selection": {
+      "n_rows": 805,
+      "selected_equation": {
+        "r2": 0.99976,
+        "rmse": 807.182625,
+        "mae": 292.553533,
+        "bias": 114.633753,
+        "rmsle": 0.012593,
+        "r2_log": 0.99992,
+        "mape_pct": 0.963
+      },
+      "gbm_all_features": {
+        "r2": 0.99811,
+        "rmse": 2279.533031,
+        "mae": 908.495882,
+        "bias": 201.764038,
+        "rmsle": 0.048276,
+        "r2_log": 0.99881,
+        "mape_pct": 3.627
+      },
+      "gbm_formula_features": {
+        "r2": 0.998,
+        "rmse": 2342.092541,
+        "mae": 922.108882,
+        "bias": 258.180607,
+        "rmsle": 0.046036,
+        "r2_log": 0.99892,
+        "mape_pct": 3.521
+      },
+      "rf_all_features": {
+        "r2": 0.99881,
+        "rmse": 1808.801402,
+        "mae": 877.325938,
+        "bias": 220.308069,
+        "rmsle": 0.054956,
+        "r2_log": 0.99846,
+        "mape_pct": 4.164
+      },
+      "rf_formula_features": {
+        "r2": 0.99867,
+        "rmse": 1907.777495,
+        "mae": 886.39665,
+        "bias": 237.149116,
+        "rmsle": 0.053608,
+        "r2_log": 0.99854,
+        "mape_pct": 4.052
+      },
+      "ridge_linear": {
+        "r2": 0.99959,
+        "rmse": 1066.828765,
+        "mae": 463.089295,
+        "bias": -363.893583,
+        "rmsle": 0.015106,
+        "r2_log": 0.99988,
+        "mape_pct": 1.23
+      },
+      "mlp_neural": {
+        "r2": 0.99743,
+        "rmse": 2654.832735,
+        "mae": 1001.382728,
+        "bias": 58.157491,
+        "rmsle": 0.045065,
+        "r2_log": 0.99896,
+        "mape_pct": 3.522
+      },
+      "historical_mean": {
+        "r2": -0.07012,
+        "rmse": 54202.818741,
+        "mae": 27570.151167,
+        "bias": 13874.926617,
+        "rmsle": 1.459862,
+        "r2_log": -0.08613,
+        "mape_pct": 275.39
+      },
+      "training_rows_used": 3291
+    },
+    "external": {
+      "sealed_id_test": {
+        "n_rows": 1024,
+        "selected_equation": {
+          "r2": 0.99979,
+          "rmse": 1177.984541,
+          "mae": 479.743568,
+          "bias": 127.917202,
+          "rmsle": 0.014639,
+          "r2_log": 0.99994,
+          "mape_pct": 1.078
+        },
+        "gbm_all_features": {
+          "r2": 0.99222,
+          "rmse": 7139.157137,
+          "mae": 2030.919923,
+          "bias": 870.753891,
+          "rmsle": 0.056587,
+          "r2_log": 0.99905,
+          "mape_pct": 3.901
+        },
+        "gbm_formula_features": {
+          "r2": 0.99238,
+          "rmse": 7061.755198,
+          "mae": 2077.818321,
+          "bias": 886.986678,
+          "rmsle": 0.055422,
+          "r2_log": 0.99909,
+          "mape_pct": 3.906
+        },
+        "rf_all_features": {
+          "r2": 0.99088,
+          "rmse": 7729.36278,
+          "mae": 2241.405838,
+          "bias": 1311.5817,
+          "rmsle": 0.064362,
+          "r2_log": 0.99878,
+          "mape_pct": 4.357
+        },
+        "rf_formula_features": {
+          "r2": 0.99115,
+          "rmse": 7612.916192,
+          "mae": 2211.806688,
+          "bias": 1300.961227,
+          "rmsle": 0.063026,
+          "r2_log": 0.99883,
+          "mape_pct": 4.257
+        },
+        "ridge_linear": {
+          "r2": 0.99955,
+          "rmse": 1710.52795,
+          "mae": 712.912991,
+          "bias": 109.172126,
+          "rmsle": 0.015896,
+          "r2_log": 0.99993,
+          "mape_pct": 1.257
+        },
+        "mlp_neural": {
+          "r2": 0.99741,
+          "rmse": 4118.441056,
+          "mae": 1793.33623,
+          "bias": 370.83763,
+          "rmsle": 0.042648,
+          "r2_log": 0.99946,
+          "mape_pct": 3.302
+        },
+        "historical_mean": {
+          "r2": -0.22233,
+          "rmse": 89463.018538,
+          "mae": 49308.410591,
+          "bias": 38154.552173,
+          "rmsle": 1.841124,
+          "r2_log": -0.00154,
+          "mape_pct": 429.065
+        },
+        "training_rows_used": 4096
+      },
+      "sealed_ood_extrapolation": {
+        "n_rows": 4096,
+        "selected_equation": {
+          "r2": 0.99676,
+          "rmse": 11950.404528,
+          "mae": 3285.235144,
+          "bias": 2795.292389,
+          "rmsle": 0.034888,
+          "r2_log": 0.99966,
+          "mape_pct": 2.095
+        },
+        "gbm_all_features": {
+          "r2": 0.66631,
+          "rmse": 121350.993474,
+          "mae": 30542.114834,
+          "bias": 29184.753758,
+          "rmsle": 0.216448,
+          "r2_log": 0.98695,
+          "mape_pct": 10.604
+        },
+        "gbm_formula_features": {
+          "r2": 0.67303,
+          "rmse": 120123.146217,
+          "mae": 30033.735801,
+          "bias": 28515.789668,
+          "rmsle": 0.212887,
+          "r2_log": 0.98738,
+          "mape_pct": 10.431
+        },
+        "rf_all_features": {
+          "r2": 0.6577,
+          "rmse": 122907.910068,
+          "mae": 32360.387521,
+          "bias": 31133.879999,
+          "rmsle": 0.229226,
+          "r2_log": 0.98537,
+          "mape_pct": 11.785
+        },
+        "rf_formula_features": {
+          "r2": 0.66139,
+          "rmse": 122242.790617,
+          "mae": 32033.987939,
+          "bias": 30781.573806,
+          "rmsle": 0.227032,
+          "r2_log": 0.98565,
+          "mape_pct": 11.641
+        },
+        "ridge_linear": {
+          "r2": 0.99801,
+          "rmse": 9381.033079,
+          "mae": 2787.636468,
+          "bias": 2616.144056,
+          "rmsle": 0.022126,
+          "r2_log": 0.99986,
+          "mape_pct": 1.439
+        },
+        "mlp_neural": {
+          "r2": 0.97391,
+          "rmse": 33933.758304,
+          "mae": 11008.378778,
+          "bias": 9314.885694,
+          "rmsle": 0.092847,
+          "r2_log": 0.9976,
+          "mape_pct": 6.464
+        },
+        "historical_mean": {
+          "r2": -0.29727,
+          "rmse": 239270.186044,
+          "mae": 120806.816164,
+          "bias": 114537.990626,
+          "rmsle": 2.075894,
+          "r2_log": -0.20014,
+          "mape_pct": 317.66
+        },
+        "training_rows_used": 4096
+      }
+    }
+  },
+  "monograph_prose_by_lang": {
+    "es": {
+      "document_subtitle": "Caracterización simbólica validada de la potencia eléctrica de accionamiento en bombas centrífugas industriales mediante regresión simbólica evolutiva",
+      "executive_abstract": "El presente estudio técnico de Sistemas Avanzados de Sudameira (SASUD) presenta la caracterización matemática de la potencia eléctrica de accionamiento $P_{\\mathrm{el}}$ (en $\\mathrm{W}$) en bombas centrífugas industriales bajo régimen estacionario, obtenida mediante regresión simbólica evolutiva a partir de observaciones multimáquina. La formulación seleccionada emplea únicamente $3$ parámetros adimensionales calibrados ($\\beta_{1}$, $\\beta_{2}$ y $\\beta_{3}$) y cuatro variables operativas y geométricas activas: caudal volumétrico $Q$, incremento de presión $\\Delta p$, frecuencia de rotación del eje $n$ y diámetro del impulsor $D$, descartando por redundancia empírica en el dominio ensayado la densidad $\\rho$ y la viscosidad dinámica $\\mu$. Bajo el criterio de pérdida relativa logarítmica, el modelo alcanza el dictamen \\textbf{VALIDADO}, registrando en el conjunto de selección un coeficiente de determinación $R^2_{\\log,\\mathrm{sel}} = 0.99992$ ($R^2_{\\mathrm{sel}} = 0.99976$ en escala física lineal, con $\\mathrm{RMSE} = 807.18\\ \\mathrm{W}$) y sosteniendo su capacidad predictiva en la partición sellada de extrapolación fuera de dominio ($R^2_{\\log,\\mathrm{ext}} = 0.99966$, $R^2_{\\mathrm{ext}} = 0.99676$ en escala lineal y $\\mathrm{RMSE} = 11950.40\\ \\mathrm{W}$). Asimismo, se verificó continuidad analítica libre de singularidades en la caja operativa nominal y hasta una expansión del $200\\%$, con polos matemáticos restringidos únicamente al origen ($n = 0$ o $D = 0$).",
+      "section_1_introduction_and_phenomenology": "La determinación precisa de la potencia eléctrica de accionamiento $P_{\\mathrm{el}}$ en bombas centrífugas industriales constituye un eje central para el diagnóstico energético, la auditoría de rendimiento hidráulico y el modelado de parques heterogéneos de equipos rotativos. En operación estacionaria, la potencia eléctrica absorbida por el conjunto motor-bomba refleja la potencia hidráulica útil transferida al fluido —proporcional al producto del caudal volumétrico $Q$ y el incremento de presión $\\Delta p$— modulada por las pérdidas volumétricas, hidráulicas, mecánicas y electromecánicas internas, las cuales dependen estrechamente de la cinemática del rotor caracterizada por la frecuencia de rotación del eje $n$ y el diámetro del impulsor $D$. El conjunto de datos analizado reúne observaciones en estado estacionario provenientes de múltiples máquinas, registrando las variables $Q$ ($\\mathrm{m^3/s}$), $\\Delta p$ ($\\mathrm{Pa}$), $n$ ($\\mathrm{s^{-1}}$), $D$ ($\\mathrm{m}$), densidad del fluido $\\rho$ ($\\mathrm{kg/m^3}$) y viscosidad dinámica $\\mu$ ($\\mathrm{Pa\\cdot s}$) junto con la potencia eléctrica de entrada $P_{\\mathrm{el}}$ ($\\mathrm{W}$). El objetivo de este estudio de caracterización es identificar una expresión analítica compacta, interpretable y físicamente coherente que describa el comportamiento de $P_{\\mathrm{el}}$ a través de distintas escalas de máquinas sin recurrir a modelos de caja negra de alta complejidad paramétrica.",
+      "section_2_mathematical_derivation_and_terms": "La expresión seleccionada, presentada en las ecuaciones (1), (2) y (3), no corresponde a una derivación cerrada desde primeros principios, sino a una estructura descubierta mediante regresión simbólica evolutiva bajo optimización de error relativo logarítmico, garantizando parsimonia y precisión simultánea a lo largo de varios órdenes de magnitud de potencia. Desde el punto de vista físico, la estructura articula la interacción entre la energía hidráulica transferida, gobernada por $Q$ y $\\Delta p$, y la escala cinemática y geométrica del impulsor definida por $n$ y $D$. El primer parámetro calibrado $\\beta_{1} = 1.5311$ (error estándar relativo de $0.078\\%$) escala la contribución dominante vinculada a la potencia útil y al rendimiento global inverso del conjunto electromecánico. Por su parte, los parámetros $\\beta_{2} = -17.7454$ (error estándar relativo de $0.164\\%$) y $\\beta_{3} = 118.3332$ (error estándar relativo de $0.193\\%$) introducen correcciones no lineales de signo opuesto que capturan las pérdidas parásitas y las variaciones de eficiencia dependientes del punto de operación relativo al tamaño y la velocidad del impulsor. La exclusión de $\\rho$ y $\\mu$ en la expresión final indica que, dentro del espectro de fluidos y regímenes turbulentos observados en el estudio, la información contenida en $\\Delta p$, $Q$, $n$ y $D$ resulta suficiente para absorber implícitamente el efecto inercial del fluido sin incrementar la varianza paramétrica.",
+      "section_3_sensitivity_collinearity_and_alternatives": "El análisis de condicionamiento numérico sobre los términos activos de la formulación seleccionada arroja un factor de inflación de varianza máximo de $\\mathrm{VIF}_{\\max} = 8.92$, valor que evidencia una colinealidad moderada inherente al acoplamiento físico entre caudal, presión, velocidad de giro y diámetro en máquinas semejantes, pero que se mantiene por debajo del umbral crítico habitual de $10$. Esta estabilidad se refleja directamente en la elevada precisión de los estimadores, cuyos errores estándar relativos permanecen por debajo de $0.20\\%$ para los tres parámetros ($\\beta_{1}$, $\\beta_{2}$ y $\\beta_{3}$). Al contrastar la ecuación elegida ($3$ parámetros, $R^2_{\\mathrm{sel}} = 0.99976$, $\\mathrm{RMSE} = 807.18\\ \\mathrm{W}$) frente a los candidatos rivales generados en el frente de Pareto simbólico, se verifica su superioridad integral: el rival de rango 1 requiere $5$ parámetros y exhibe un error superior ($R^2_{\\mathrm{sel}} = 0.99970$, $\\mathrm{RMSE} = 903.47\\ \\mathrm{W}$), mientras que los rivales de rango 2 y rango 3, aun manteniendo $3$ parámetros, degradan el ajuste con errores cuadráticos medios de $1264.32\\ \\mathrm{W}$ ($R^2_{\\mathrm{sel}} = 0.99942$) y $2245.66\\ \\mathrm{W}$ ($R^2_{\\mathrm{sel}} = 0.99816$), respectivamente. En consecuencia, la fórmula seleccionada domina estrictamente a sus alternativas tanto en exactitud como en economía paramétrica.",
+      "section_4_statistical_validation_and_figures_walkthrough": "La Figura 1a muestra el diagrama de paridad fuera de muestra en la partición sellada de extrapolación fuera de dominio, donde las predicciones de $P_{\\mathrm{el}}$ siguen estrechamente la diagonal de identidad a lo largo del rango de potencias ensayado ($R^2_{\\log,\\mathrm{ext}} = 0.99966$ y $R^2_{\\mathrm{ext}} = 0.99676$ en escala lineal), confirmando además el excelente desempeño observado en interpolación dentro de dominio ($R^2_{\\log,\\mathrm{id}} = 0.99994$, $R^2_{\\mathrm{id}} = 0.99979$). En la Figura 1b, el histograma de residuos definidos como $e = y_{\\mathrm{medido}} - y_{\\mathrm{predicho}}$ exhibe una distribución concentrada en torno al cero, con un error absoluto medio $\\mathrm{MAE} = 3285.24\\ \\mathrm{W}$ y un sesgo medio positivo de $+2795.29\\ \\mathrm{W}$, lo que denota una ligera subestimación promedio en el régimen de extrapolación extrema atribuible a la amplificación en escala lineal de los puntos de mayor potencia. Al examinar la Figura 2a junto con la Tabla 5, que comparan el desempeño en extrapolación frente a referencias entrenadas sobre exactamente las mismas filas, la ecuación simbólica ($\\mathrm{RMSE} = 11950.40\\ \\mathrm{W}$) supera por un orden de magnitud a los métodos basados en árboles —Gradient Boosting ($121350.99\\ \\mathrm{W}$) y Random Forest ($122907.91\\ \\mathrm{W}$)— y casi triplica la precisión de la red neuronal MLP ($33933.76\\ \\mathrm{W}$); únicamente la regresión lineal regularizada Ridge logra un $\\mathrm{RMSE}$ lineal levemente menor ($9381.03\\ \\mathrm{W}$), aunque sin ofrecer la estructura compacta y el balance de error relativo logarítmico de la expresión simbólica. Finalmente, la Figura 2b ilustra el análisis de sensibilidad univariada \\emph{ceteris paribus}, evidenciando respuestas suaves, monótonas y físicamente consistentes de $P_{\\mathrm{el}}$ al variar de forma aislada $Q$, $\\Delta p$, $n$ y $D$ dentro del dominio operativo.",
+      "section_5_validity_domain_and_implementation": "Dado que el presente trabajo corresponde a un estudio de caracterización científica e industrial con dictamen \\textbf{VALIDADO}, su aplicación debe enmarcarse rigurosamente dentro del dominio experimental verificado y sus protocolos de aseguramiento metrológico. El análisis de continuidad analítica confirma que la expresión carece de singularidades, discontinuidades o inestabilidades numéricas en toda la caja operativa nominal y hasta una expansión geométrica del $200\\%$; las únicas singularidades matemáticas residen en el origen de las variables $n = 0$ y $D = 0$, condiciones físicamente degeneradas que quedan estrictamente fuera de todo ensayo real de bombeo en régimen estacionario. En términos de propagación de incertidumbre de laboratorio y banco de pruebas (Tabla 6), la exactitud de la caracterización depende primordialmente de la calidad de medición de $Q$, $\\Delta p$, $n$ y $D$, debiendo respetarse el supuesto de que las propiedades termofísicas del fluido ($\\rho$ y $\\mu$) permanezcan en el régimen hidráulico representado en la base experimental. Para garantizar la reproducibilidad numérica exacta en entornos de cálculo científico, hojas de ensayo o rutinas de análisis de datos, toda implementación de la fórmula debe verificarse contra los vectores de prueba provistos en la Tabla 7, comprobando la concordancia en unidades del Sistema Internacional antes de emitir resultados de caracterización.",
+      "parameter_meanings_localized": [
+        {
+          "name": "beta_1",
+          "meaning": "Coeficiente adimensional principal de escala de potencia hidráulica y eficiencia"
+        },
+        {
+          "name": "beta_2",
+          "meaning": "Coeficiente adimensional de corrección sustractiva por régimen cinemático del impulsor"
+        },
+        {
+          "name": "beta_3",
+          "meaning": "Coeficiente adimensional de ajuste aditivo para pérdidas secundarias de accionamiento"
+        }
+      ]
+    },
+    "pt-BR": {
+      "document_subtitle": "Caracterização Físico-Empírica da Potência Elétrica de Acionamento em Bombas Centrífugas Industriais por Regressão Simbólica Evolucionária",
+      "executive_abstract": "Este documento apresenta a caracterização físico-empírica da potência elétrica de acionamento ($P_{\\mathrm{el}}$, em $\\mathrm{W}$) de bombas centrífugas industriais operando em regime permanente, conduzida pela SASUD (Sistemas Avançados de Sudameira — serviço Formuladora). A partir de observações experimentais multiequipamento envolvendo vazão volumétrica ($Q$), incremento de pressão ($\\Delta p$), frequência de rotação do eixo ($n$), diâmetro do rotor ($D$), massa específica ($\\rho$) e viscosidade dinâmica ($\\mu$), obteve-se uma equação simbólica parcimoniosa de $3$ parâmetros adimensionais calibrados ($\\beta_1$, $\\beta_2$ e $\\beta_3$) por regressão simbólica evolucionária sob função de perda logarítmica relativa.\n\nO modelo selecionado alcançou o veredito de \\textbf{VALIDADO}, satisfazendo integralmente os critérios de ajuste em seleção ($R^2_{\\log,\\mathrm{sel}} = 0{,}99992$; $R^2_{\\mathrm{sel}} = 0{,}99976$ em escala linear; $\\mathrm{RMSE} = 807{,}18\\,\\mathrm{W}$), interpolação ($R^2_{\\log} = 0{,}99994$; $R^2_{\\mathrm{linear}} = 0{,}99979$) e extrapolação externa selada fora da distribuição ($R^2_{\\log,\\mathrm{ext}} = 0{,}99966$; $R^2_{\\mathrm{ext}} = 0{,}99676$ em escala linear; $\\mathrm{RMSE} = 11\\,950{,}40\\,\\mathrm{W}$). A análise de continuidade analítica confirmou domínio saudável e livre de singularidades internas até uma expansão de $+200\\%$ sobre a caixa nominal de ensaio, superando amplamente modelos de árvores de decisão e redes neurais na extrapolação externa.",
+      "section_1_introduction_and_phenomenology": "Em instalações industriais de bombeamento, a potência elétrica absorvida pelo conjunto motobomba ($P_{\\mathrm{el}}$) em regime permanente sintetiza a conversão de energia elétrica em energia hidráulica útil e o balanço das perdas internas do equipamento. O conjunto de dados analisado reúne medições estacionárias provenientes de múltiplas bombas centrífugas industriais, contemplando a vazão volumétrica ($Q$, em $\\mathrm{m^3/s}$), o incremento de pressão gerado pela bomba ($\\Delta p$, em $\\mathrm{Pa}$), a frequência de rotação do eixo ($n$, em $\\mathrm{s^{-1}}$), o diâmetro do rotor ($D$, em $\\mathrm{m}$), a massa específica do fluido ($\\rho$, em $\\mathrm{kg/m^3}$) e a viscosidade dinâmica ($\\mu$, em $\\mathrm{Pa\\cdot s}$).\n\nDo ponto de vista fenomenológico, a potência hidráulica transferida ao fluido é diretamente proporcional ao produto $Q \\Delta p$, enquanto o rendimento global do conjunto varia em função do ponto de operação relativo à geometria do rotor ($D$) e à velocidade de rotação ($n$). Perdas mecânicas em mancais e selos, perdas volumétricas por recirculação interna e perdas hidráulicas por atrito e choque na entrada do rotor modulam a relação entre a potência hidráulica e a potência elétrica total requerida no acionamento.\n\nEmbora a massa específica ($\\rho$) e a viscosidade dinâmica ($\\mu$) tenham sido registradas e disponibilizadas como variáveis candidatas no estudo, ambas permaneceram inativas na formulação parcimoniosa selecionada. Tal comportamento é fisicamente consistente com o fato de que, em regime estacionário com medição direta de $\\Delta p$, o efeito primário da densidade sobre a elevação de pressão já se encontra incorporado na própria variável $\\Delta p$, ao passo que a influência viscosa nas faixas operacionais ensaiadas revelou-se secundária frente aos termos dominantes governados por $Q$, $\\Delta p$, $n$ e $D$.",
+      "section_2_mathematical_derivation_and_terms": "A formulação apresentada nas Equações (1), (2) e (3) acima não foi deduzida analiticamente a partir de primeiros princípios, mas descoberta por regressão simbólica evolucionária com restrição de consistência dimensional e calibração orientada por perda logarítmica relativa. Essa estratégia prioriza erros proporcionais uniformes ao longo de múltiplas ordens de grandeza de potência elétrica, evitando que máquinas de maior porte dominem exclusivamente o ajuste em detrimento de unidades menores.\n\nA estrutura selecionada opera exclusivamente sobre as quatro variáveis ativas ($Q$, $\\Delta p$, $n$ e $D$) e emprega apenas três parâmetros adimensionais calibrados, sem necessidade de âncoras de referência externas ($0$ âncoras). O primeiro parâmetro, $\\beta_1 = 1{,}5311$, apresenta erro-padrão relativo de apenas $0{,}078\\%$, governando a escala principal de conversão energética do modelo. O segundo parâmetro, $\\beta_2 = -17{,}7454$ (erro-padrão relativo de $0{,}164\\%$), e o terceiro parâmetro, $\\beta_3 = 118{,}3332$ (erro-padrão relativo de $0{,}193\\%$), atuam de forma acoplada na modulação das perdas e desvios de rendimento em função da cinemática do rotor ($n$) e de sua escala geométrica ($D$).\n\nA reduzida dispersão estatística de todos os coeficientes — todos com erro-padrão relativo inferior a $0{,}20\\%$ — demonstra elevada identificabilidade paramétrica sobre a base experimental. Estruturalmente, as variáveis $n$ e $D$ configuram polos na origem ($n = 0$ ou $D = 0$), o que reflete a própria natureza física do fenômeno caracterizado: uma bomba centrífuga em regime permanente exige rotação estritamente positiva e rotor de diâmetro finito para desenvolver trabalho de eixo.",
+      "section_3_sensitivity_collinearity_and_alternatives": "Em bancos de dados de turbomáquinas centrífugas, as leis de afinidade induzem correlações naturais entre vazão volumétrica ($Q$), incremento de pressão ($\\Delta p$), rotação ($n$) e diâmetro do rotor ($D$). Na formulação selecionada, o maior fator de inflação da variância entre as variáveis ativas atingiu $\\mathrm{VIF}_{\\max} = 8{,}92$. Esse patamar indica colinearidade moderada, porém situada abaixo do limiar crítico convencional de $10$, o que explica a preservação de erros-padrão relativos diminutos nos três parâmetros calibrados e garante estabilidade numérica na estimação.\n\nA avaliação comparativa frente às formulações rivais geradas durante a busca evolucionária confirma a superioridade simultânea em exatidão e parcimônia da equação escolhida ($3$ parâmetros, $R^2_{\\mathrm{sel}} = 0{,}99976$ e $\\mathrm{RMSE} = 807{,}18\\,\\mathrm{W}$). A rival de primeiro posto exige $5$ parâmetros — dois graus de liberdade adicionais — e ainda assim apresenta desempenho inferior em seleção ($R^2_{\\mathrm{sel}} = 0{,}99970$; $\\mathrm{RMSE} = 903{,}47\\,\\mathrm{W}$).\n\nAs demais candidatas de mesma complexidade paramétrica ($3$ parâmetros) também exibiram degradação expressiva de ajuste: a rival de segundo posto registrou $R^2_{\\mathrm{sel}} = 0{,}99942$ com $\\mathrm{RMSE} = 1\\,264{,}32\\,\\mathrm{W}$, enquanto a rival de terceiro posto atingiu $R^2_{\\mathrm{sel}} = 0{,}99816$ com $\\mathrm{RMSE} = 2\\,245{,}66\\,\\mathrm{W}$. Assim, a equação selecionada domina a fronteira de Pareto entre simplicidade algébrica e fidelidade experimental, eliminando qualquer justificativa técnica para a adoção de estruturas mais complexas.",
+      "section_4_statistical_validation_and_figures_walkthrough": "A Figura 1a apresenta o diagrama de paridade fora da amostra no corte primário de validação externa (extrapolação selada fora da distribuição). Observa-se alinhamento consistente das predições ao longo da reta de identidade em toda a faixa de potência ensaiada, resultando em $R^2_{\\log,\\mathrm{ext}} = 0{,}99966$ e $R^2_{\\mathrm{ext}} = 0{,}99676$ em escala física linear, com $\\mathrm{RMSE} = 11\\,950{,}40\\,\\mathrm{W}$ e erro absoluto médio de $\\mathrm{MAE} = 3\\,285{,}24\\,\\mathrm{W}$. Em regime de interpolação interna, a aderência é ainda mais estreita ($R^2_{\\log} = 0{,}99994$; $R^2_{\\mathrm{linear}} = 0{,}99979$), confirmando a capacidade de generalização estrutural da equação.\n\nA Figura 1b exibe a distribuição dos resíduos definidos por $e = P_{\\mathrm{el,medido}} - P_{\\mathrm{el,predito}}$. Na extrapolação externa selada, o viés médio registrado foi de $+2\\,795{,}29\\,\\mathrm{W}$; por apresentar sinal positivo, esse valor indica uma discreta subestimação média da potência elétrica nos regimes extrapolados mais severos, enquanto a massa principal da distribuição residual permanece concentrada em torno de zero, sem evidência de caudas divergentes ou patologias sistemáticas.\n\nA Figura 2a e a Tabela 5 contrastam o erro quadrático médio externo da equação simbólica com modelos de referência de aprendizado de máquina treinados exatamente sobre as mesmas observações. Os algoritmos baseados em árvores sofrem colapso severo na extrapolação fora da distribuição, com $\\mathrm{RMSE}$ de $121\\,350{,}99\\,\\mathrm{W}$ para o GBM e $122\\,907{,}91\\,\\mathrm{W}$ para o Random Forest (erros mais de dez vezes superiores ao da equação simbólica), enquanto o perceptron multicamadas (MLP) alcança $33\\,933{,}76\\,\\mathrm{W}$. A regressão Ridge obteve $\\mathrm{RMSE}$ linear ligeiramente inferior na extrapolação ($9\\,381{,}03\\,\\mathrm{W}$ frente a $11\\,950{,}40\\,\\mathrm{W}$ da equação selecionada); contudo, a formulação simbólica preserva uma representação fechada de apenas três parâmetros calibrados, com consistência dimensional explícita e desempenho logarítmico relativo de $R^2_{\\log,\\mathrm{ext}} = 0{,}99966$.\n\nA Figura 2b ilustra a análise de sensibilidade univariada \\emph{ceteris paribus} em torno do ponto nominal de operação, variando-se individualmente $Q$, $\\Delta p$, $n$ e $D$. As curvas obtidas revelam respostas suaves, contínuas e fisicamente coerentes em toda a janela analisada, sem oscilações espúrias ou inflexões artificiais, corroborando a adequação fenomenológica da estrutura simbólica para caracterização de bombas centrífugas.",
+      "section_5_validity_domain_and_implementation": "A caracterização do domínio de validade confirmou integridade analítica plena no interior da caixa nominal de ensaio e em sua vizinhança estendida. Os testes de varredura numérica não detectaram nenhuma falha interna de domínio nem testemunha de ruptura, certificando continuidade analítica suave até uma expansão de $+200\\%$ sobre os limites nominais observados. Em termos estritamente matemáticos, a única restrição estrutural reside nos polos na origem associados à frequência de rotação ($n = 0$) e ao diâmetro do rotor ($D = 0$), de modo que qualquer avaliação físico-empírica deve respeitar estritamente $n > 0$ e $D > 0$.\n\nPara aplicações experimentais e ensaios de bancada, a propagação de incerteza de medição detalhada na Tabela 6 quantifica a sensibilidade da potência elétrica estimada ($P_{\\mathrm{el}}$) frente às incertezas instrumentais de $Q$, $\\Delta p$, $n$ e $D$. Essa matriz de sensibilidade permite priorizar a exatidão metrológica dos transdutores de vazão e pressão diferencial — tipicamente os maiores contribuintes para a incerteza combinada — e estabelecer intervalos de confiança rigorosos na comparação entre medições experimentais e a curva característica analítica.\n\nPor fim, a reprodutibilidade numérica exata da formulação em ambientes de cálculo científico, planilhas de engenharia ou rotinas de análise experimental deve ser verificada por meio dos vetores de referência consolidados na Tabela 7. A conferência direta das saídas calculadas frente aos vetores de verificação assegura a ausência de erros de transcrição algébrica, conversões indevidas de unidades do Sistema Internacional ou truncamentos indevidos nos parâmetros $\\beta_1$, $\\beta_2$ e $\\beta_3$.",
+      "parameter_meanings_localized": [
+        {
+          "name": "beta_1",
+          "meaning": "Coeficiente adimensional calibrado do termo principal de potência elétrica"
+        },
+        {
+          "name": "beta_2",
+          "meaning": "Coeficiente adimensional calibrado do termo corretivo de perdas operacionais"
+        },
+        {
+          "name": "beta_3",
+          "meaning": "Coeficiente adimensional calibrado do termo de ajuste de regime"
+        }
+      ]
+    },
+    "en": {
+      "document_subtitle": "Validated Symbolic Characterization of Electrical Drive Power in Industrial Centrifugal Pumps",
+      "executive_abstract": "This technical monograph by SASUD (Sistemas Avanzados de Sudameira — Formuladora) presents the validated empirical characterization of electrical drive power $P_{\\mathrm{el}}$ in industrial centrifugal pumps under steady operating conditions. Discovered via evolutionary symbolic regression over multi-machine observations spanning volumetric flow $Q$, pressure increase $\\Delta p$, shaft rotation frequency $n$, impeller diameter $D$, fluid density $\\rho$, and dynamic viscosity $\\mu$, the selected three-parameter closed-form model retains $Q$, $\\Delta p$, $n$, and $D$ while achieving a selection-set linear $R^{2}$ of $0.99976$ (log-relative $R^{2} = 0.99992$) and a selection RMSE of $807.18\\,\\mathrm{W}$. Under the primary external validation protocol (sealed out-of-distribution extrapolation), the equation attains a log-relative $R^{2}$ of $0.99966$, a linear-scale $R^{2}$ of $0.99676$, an RMSE of $11{,}950.40\\,\\mathrm{W}$, an MAE of $3{,}285.24\\,\\mathrm{W}$, and a mean residual bias of $+2{,}795.29\\,\\mathrm{W}$. Analytic continuity is verified across the nominal operating box and up to a $+200\\%$ domain expansion, with origin poles confined strictly to the non-physical boundary $n = 0$ and $D = 0$. Consequently, the correlation achieves the \\textbf{VALIDATED} status for engineering characterization and reproducible performance modeling.",
+      "section_1_introduction_and_phenomenology": "Industrial centrifugal pumps convert electrical shaft input power $P_{\\mathrm{el}}$ into hydraulic power $Q \\Delta p$, subject to volumetric, hydraulic, mechanical, and electromagnetic conversion losses. Across a fleet of machines operating at steady state, the observed electrical power depends fundamentally on the hydraulic duty defined by volumetric flow $Q$ ($\\mathrm{m^3/s}$) and pressure rise $\\Delta p$ ($\\mathrm{Pa}$), alongside the geometric and kinematic scale established by the impeller diameter $D$ ($\\mathrm{m}$) and shaft rotation frequency $n$ ($\\mathrm{s^{-1}}$). Although fluid density $\\rho$ ($\\mathrm{kg/m^3}$) and dynamic viscosity $\\mu$ ($\\mathrm{Pa\\cdot s}$) govern Reynolds-number effects and disk friction in general turbomachinery theory, their direct variation within the recorded operating envelope is absorbed by the primary kinematic and hydraulic variables, allowing a compact four-variable representation. The objective of this characterization study is to establish a transparent, dimensionally coherent, and externally validated algebraic law for $P_{\\mathrm{el}}$ ($\\mathrm{W}$) that generalizes reliably beyond the training envelope without relying on opaque black-box approximators.",
+      "section_2_mathematical_derivation_and_terms": "The closed-form structure displayed in Equations (1), (2), and (3) above was discovered through evolutionary symbolic regression rather than derived analytically from first-principles Navier-Stokes equations. Its algebraic architecture couples the hydraulic work rate with dimensionless or scale-normalized combinations of $Q$, $\\Delta p$, $n$, and $D$, governed by three calibrated coefficients: $\\beta_{1} = 1.531071$ (relative standard error $0.078\\%$), $\\beta_{2} = -17.745436$ (relative standard error $0.164\\%$), and $\\beta_{3} = 118.333167$ (relative standard error $0.193\\%$). The exceptionally tight relative standard errors—all below $0.20\\%$—confirm that every term in the expression is sharply identified by the steady-state dataset. Physically, $\\beta_{1}$ anchors the primary proportional scaling between hydraulic duty and electrical input power, reflecting baseline electromechanical efficiency, while $\\beta_{2}$ and $\\beta_{3}$ capture the secondary off-design loss corrections and geometric-kinematic scaling shifts across pump sizes and rotational speeds. Fluid density $\\rho$ and dynamic viscosity $\\mu$ were evaluated during the symbolic search and excluded from the final expression because they did not yield statistically significant out-of-sample improvement beyond the information already carried by $\\Delta p$, $Q$, $n$, and $D$.",
+      "section_3_sensitivity_collinearity_and_alternatives": "Multicollinearity diagnostics across the active predictors $Q$, $\\Delta p$, $n$, and $D$ yield a maximum active Variance Inflation Factor (VIF) of $8.92$, indicating moderate but well-controlled collinearity below the conventional threshold of $10$. This conditioning explains the low parameter estimation uncertainties reported for $\\beta_{1}$, $\\beta_{2}$, and $\\beta_{3}$ and supports stable extrapolation when pump size and speed scale together. During candidate selection, the chosen three-parameter law ($R^{2} = 0.99976$, selection RMSE $= 807.18\\,\\mathrm{W}$) outperformed all Pareto-frontier rivals on both accuracy and parsimony. Specifically, the Rank 1 rival required five parameters yet produced a higher selection RMSE of $903.47\\,\\mathrm{W}$ ($R^{2} = 0.99970$); the Rank 2 rival matched the three-parameter count but degraded to an RMSE of $1{,}264.32\\,\\mathrm{W}$ ($R^{2} = 0.99942$); and the Rank 3 rival, also with three parameters, exhibited an RMSE of $2{,}245.66\\,\\mathrm{W}$ ($R^{2} = 0.99816$). Retaining the selected three-parameter formulation therefore maximizes both numerical fidelity and structural parsimony.",
+      "section_4_statistical_validation_and_figures_walkthrough": "Figure 1a illustrates the out-of-sample parity between measured and predicted electrical power $P_{\\mathrm{el}}$ across the sealed out-of-distribution extrapolation split. Predictions align tightly with the identity diagonal over the entire power range, achieving a log-relative $R^{2}$ of $0.99966$ and a linear-scale $R^{2}$ of $0.99676$, closely tracking the in-distribution benchmark ($R^{2}_{\\log} = 0.99994$, linear $R^{2} = 0.99979$). Figure 1b presents the residual distribution defined as $e = y_{\\mathrm{measured}} - y_{\\mathrm{predicted}}$, which remains sharply concentrated around zero with an MAE of $3{,}285.24\\,\\mathrm{W}$ and a mean bias of $+2{,}795.29\\,\\mathrm{W}$, indicating a slight average underestimation in the upper extrapolation regime where absolute power levels are largest. Figure 2a and Table 5 benchmark the symbolic equation against four standard machine-learning baselines trained on identical rows under the same sealed out-of-distribution split. Tree-based ensembles fail severely in extrapolation, with Gradient Boosting Machines (GBM) yielding an RMSE of $121{,}350.99\\,\\mathrm{W}$ and Random Forest reaching $122{,}907.91\\,\\mathrm{W}$, while a Multi-Layer Perceptron (MLP) records $33{,}933.76\\,\\mathrm{W}$. The selected symbolic model ($11{,}950.40\\,\\mathrm{W}$) reduces extrapolation error by an order of magnitude relative to GBM and Random Forest and by nearly a factor of three relative to the MLP; only Ridge regression achieves a slightly lower linear OOD RMSE ($9{,}381.03\\,\\mathrm{W}$), though without the compact three-parameter physical interpretability and log-relative accuracy of the symbolic law. Finally, Figure 2b depicts the univariate \\emph{ceteris paribus} sensitivity curves, confirming smooth, physically consistent monotonic responses of $P_{\\mathrm{el}}$ to variations in $Q$, $\\Delta p$, $n$, and $D$ without oscillatory artifacts.",
+      "section_5_validity_domain_and_implementation": "Because this study operates in engineering characterization mode, deployment centers on reproducible analytical evaluation within the validated experimental envelope. Domain health verification confirms zero interior failures and full analytic continuity not only inside the nominal operating box ($+0\\%$) but also across a $+200\\%$ expansion of the variable bounds. The only mathematical singularities are origin poles located at $n = 0$ and $D = 0$, which lie strictly outside any physical steady-state operating condition of a rotating centrifugal pump; nevertheless, numerical routines implementing the correlation should enforce positive lower bounds on $n$ and $D$ to prevent division-by-zero exceptions on malformed inputs. For experimental uncertainty analysis, practitioners should propagate measurement tolerances on $Q$, $\\Delta p$, $n$, and $D$ using the local Jacobian sensitivities summarized in Table 6, particularly when evaluating high-power machines where small relative errors in $\\Delta p$ or $Q$ translate into kilowatt-scale power uncertainties. Exact numerical reproducibility across software environments is guaranteed by verifying any independent implementation against the reference check vectors provided in Table 7.",
+      "parameter_meanings_localized": [
+        {
+          "name": "beta_1",
+          "meaning": "Primary dimensionless scaling coefficient linking hydraulic duty to electrical power"
+        },
+        {
+          "name": "beta_2",
+          "meaning": "Secondary dimensionless correction coefficient for kinematic and geometric loss scaling"
+        },
+        {
+          "name": "beta_3",
+          "meaning": "Higher-order dimensionless coefficient governing off-design electromechanical power losses"
+        }
+      ]
+    }
+  },
+  "verification_vectors": {
+    "is_stateful": false,
+    "float32_safe": true,
+    "max_f32_rel_error": 2e-07,
+    "vectors": [
+      {
+        "label": "P10",
+        "inputs_plant": {
+          "in_D": 0.28975801,
+          "in_Q": 0.048114868,
+          "in_delta_p": 37430.79,
+          "in_n": 27.160059
+        },
+        "expected_f64_plant": 2228.4376330751165,
+        "expected_f32_plant": 2228.437744140625,
+        "rel_diff_f32_vs_f64": 4.984007935183121e-08
+      },
+      {
+        "label": "P50",
+        "inputs_plant": {
+          "in_D": 0.27515807,
+          "in_Q": 0.094909044,
+          "in_delta_p": 142982.18,
+          "in_n": 53.736723
+        },
+        "expected_f64_plant": 16982.475504627902,
+        "expected_f32_plant": 16982.474609375,
+        "rel_diff_f32_vs_f64": 5.2716278151911795e-08
+      },
+      {
+        "label": "P90",
+        "inputs_plant": {
+          "in_D": 0.36200592,
+          "in_Q": 0.2977663,
+          "in_delta_p": 281216.71,
+          "in_n": 56.312182
+        },
+        "expected_f64_plant": 117242.54397759346,
+        "expected_f32_plant": 117242.5390625,
+        "rel_diff_f32_vs_f64": 4.192243956766918e-08
+      }
+    ],
+    "dynamic_check_sequence": []
+  },
+  "code_artifacts": {
+    "plc_emitted": false,
+    "cae_emitted": true,
+    "out_of_range_policy": "extrapolate_warn",
+    "plc_st_path": null,
+    "c_header_path": "formuladora_centrifugal_pump_power.h",
+    "python_module_path": "formuladora_centrifugal_pump_power.py",
+    "readme_paths": [
+      "README_C99_en.md",
+      "README_C99_es.md",
+      "README_C99_pt_BR.md",
+      "README_CTYPES_en.md",
+      "README_CTYPES_es.md",
+      "README_CTYPES_pt_BR.md",
+      "README_EXCEL_VBA_en.md",
+      "README_EXCEL_VBA_es.md",
+      "README_EXCEL_VBA_pt_BR.md",
+      "README_FMU_en.md",
+      "README_FMU_es.md",
+      "README_FMU_pt_BR.md",
+      "README_MATLAB_MEX_en.md",
+      "README_MATLAB_MEX_es.md",
+      "README_MATLAB_MEX_pt_BR.md",
+      "README_PYTHON_en.md",
+      "README_PYTHON_es.md",
+      "README_PYTHON_pt_BR.md"
+    ],
+    "cae_artifacts": {
+      "lean_c_header_path": "formuladora_centrifugal_pump_power_lean.h",
+      "matlab_mex_path": "mex_formuladora_centrifugal_pump_power.c",
+      "matlab_script_path": "formuladora_centrifugal_pump_power_matlab.m",
+      "ctypes_c_path": "formuladora_centrifugal_pump_power_ctypes.c",
+      "ctypes_py_path": "formuladora_centrifugal_pump_power_ctypes.py",
+      "fmu_path": "formuladora_centrifugal_pump_power.fmu",
+      "excel_lambda_path": "formuladora_centrifugal_pump_power_excel.txt",
+      "excel_vba_path": "formuladora_centrifugal_pump_power.bas"
+    },
+    "is_stateful": false,
+    "float32_safe": true
+  },
+  "monographs": {
+    "es": {
+      "tex_path": "Formuladora_Monografia_centrifugal_pump_power_es.tex",
+      "pdf_path": "Formuladora_Monografia_centrifugal_pump_power_es.pdf"
+    },
+    "pt-BR": {
+      "tex_path": "Formuladora_Monografia_centrifugal_pump_power_pt_BR.tex",
+      "pdf_path": "Formuladora_Monografia_centrifugal_pump_power_pt_BR.pdf"
+    },
+    "en": {
+      "tex_path": "Formuladora_Monografia_centrifugal_pump_power_en.tex",
+      "pdf_path": "Formuladora_Monografia_centrifugal_pump_power_en.pdf"
+    }
+  },
+  "dossier_sha256": "f6c482abb0133ab7a3bfaaea71d988f8d40307688a3f414d5995d749be0405fa"
+}

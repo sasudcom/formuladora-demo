@@ -1,0 +1,117 @@
+{
+  "organization": "SASUD — Sistemas Avanzados de Sudameira",
+  "service": "Formuladora",
+  "base_case_id": "fem_wind_foundation",
+  "combined_sha256": "432d26ab70c5ec0fc8d6c739274ef2ab1ef62398a45829ce96bc3ad1097d3f51",
+  "targets": [
+    {
+      "target": "Mr_c",
+      "verdict_code": "VALIDADO",
+      "n_parameters": 6,
+      "used_features": [
+        "Dbot",
+        "Esoil",
+        "H1",
+        "N",
+        "ecc"
+      ],
+      "formula_plant_units": "Mr_c [MN*m/m] = 1.34749*(1 + 2.09763/(Dbot*H1))*(2.61889e-7*Dbot**4*(0.05*Dbot + 0.00767031*ecc)**4 + 0.064554*ecc*(-0.00259451*Esoil + 2.09684e-8*N**2 + 0.0005*N))",
+      "ood_metrics": {
+        "r2": 0.97673,
+        "rmse": 0.426934,
+        "mae": 0.264052,
+        "bias": 0.078849
+      },
+      "dossier_sha256": "48234f47eb56db051bba9c60bda6b1d8bf632b1e2f51cde0c76747b6cd9babdf",
+      "audit_passed": true
+    },
+    {
+      "target": "Mr_t",
+      "verdict_code": "VALIDADO",
+      "n_parameters": 5,
+      "used_features": [
+        "Dbot",
+        "Esoil",
+        "H1",
+        "H2",
+        "N",
+        "ecc",
+        "gammaG"
+      ],
+      "formula_plant_units": "Mr_t [MN*m/m] = -0.060601*Dbot*(0.07952*H2 + 0.064554*ecc*log(0.0005*N) + 0.064554*ecc - 0.212472) - 0.00649819*H1*ecc*(0.0142072*Esoil + 0.666667*H2) + 0.0782408*ecc*(0.0142072*Esoil - 3.87995)*(-0.064554*ecc + gammaG)*log(0.05*Dbot)*log(0.0025*Dbot**2)",
+      "ood_metrics": {
+        "r2": 0.97164,
+        "rmse": 0.27774,
+        "mae": 0.20074,
+        "bias": -0.102557
+      },
+      "dossier_sha256": "335643135ebafc7740783934343fdc8a3042e1b4cc02ad4b6b0e8bc22594b903",
+      "audit_passed": true
+    },
+    {
+      "target": "Mt_c",
+      "verdict_code": "VALIDADO",
+      "n_parameters": 2,
+      "used_features": [
+        "Dbot",
+        "H1",
+        "H2",
+        "N",
+        "ecc"
+      ],
+      "formula_plant_units": "Mt_c [MN*m/m] = 0.000341889*N*sqrt(0.0032277*Dbot*ecc + 0.666667*H2)*(0.050886*H1**2*sqrt(H2) + 0.254075*sqrt(ecc))",
+      "ood_metrics": {
+        "r2": 0.98644,
+        "rmse": 0.160758,
+        "mae": 0.123154,
+        "bias": -0.102776
+      },
+      "dossier_sha256": "dee4e3fc3cca32e273b27f0c0e6b6e849737bd2b20d5f7541a84eec4c6bd12ae",
+      "audit_passed": true
+    },
+    {
+      "target": "Mt_t",
+      "verdict_code": "VALIDADO",
+      "n_parameters": 5,
+      "used_features": [
+        "Dbot",
+        "H1",
+        "H2",
+        "N",
+        "ecc"
+      ],
+      "formula_plant_units": "Mt_t [MN*m/m] = 0.000208826*N*(0.254075*sqrt(ecc) - 0.149988*ecc) + 0.417651*(0.155907*H2 - 0.01136*ecc)*log(0.00138889*Dbot**2*H1*H2) + 0.084231",
+      "ood_metrics": {
+        "r2": 0.98793,
+        "rmse": 0.109617,
+        "mae": 0.073642,
+        "bias": 0.003298
+      },
+      "dossier_sha256": "a770bfe26fa742873bd5581147cadf5d18d08539a7116b88804d52c24829f244",
+      "audit_passed": true
+    }
+  ],
+  "unified_artifacts": {
+    "c_header_path": "formuladora_fem_wind_foundation_multi.h",
+    "c_header_bytes": 26187,
+    "python_module_path": "formuladora_fem_wind_foundation_multi.py",
+    "matlab_mex_path": "mex_formuladora_fem_wind_foundation_multi.c",
+    "fmu_info": {
+      "fmu_path": "formuladora_fem_wind_foundation_multi.fmu",
+      "guid": "{d7aa5010-34c8-53af-83d0-24420ca640f8}",
+      "binary_included": true,
+      "binary_entries": [
+        "binaries/win64/formuladora_fem_wind_foundation_multi.dll"
+      ],
+      "size_bytes": 72510
+    },
+    "c99_verification": {
+      "compiled": true,
+      "executed": true,
+      "compiler_kind": "msvc",
+      "returncode": 0,
+      "stdout": "MULTI_C99_OK",
+      "stderr": ""
+    }
+  }
+}

@@ -1,0 +1,821 @@
+{
+  "organization": "SASUD — Sistemas Avanzados de Sudameira",
+  "service": "Formuladora",
+  "generated_utc": "2026-12-04T03:11:48.624556+00:00",
+  "case_id": "nasa_airfoil_pascals_ood",
+  "title": "Aeroacústica NASA RP-1218 — Presión Acústica RMS en Pascales (Extrapolación a Cuerda c = 0.3048 m)",
+  "application_mode": "characterization",
+  "process_mode": "continuous",
+  "validation_mode": "grouped",
+  "target_loss_mode": "log_relative",
+  "out_of_range_policy": "extrapolate_warn",
+  "domain_constraints": [],
+  "distillation": null,
+  "languages": [
+    "es",
+    "pt-BR",
+    "en"
+  ],
+  "partitions": {
+    "train_rows": 861,
+    "selection_rows": 290,
+    "dev_full_rows": 1151,
+    "external_splits": {
+      "sealed_id_test": 164,
+      "sealed_ood_extrapolation": 188
+    },
+    "quarantined_leak_cols": [],
+    "detected_deadtime_lags_s": {},
+    "dynamic_channels": []
+  },
+  "validation_verdict": {
+    "verdict_code": "NO_VALIDADO",
+    "loss_mode": "log_relative",
+    "primary_external_split": "sealed_ood_extrapolation",
+    "sel_r2": 0.74981,
+    "sel_r2_linear": 0.52585,
+    "id_r2": 0.5944,
+    "ood_r2": 0.4714,
+    "future_r2": null,
+    "primary_external_r2": 0.4714,
+    "id_r2_linear": 0.4843,
+    "ood_r2_linear": -0.76245,
+    "future_r2_linear": null,
+    "primary_external_r2_linear": -0.76245,
+    "linear_scale_gate_blocked": true,
+    "beats_trivial_baselines": true,
+    "domain_gate_downgraded": false,
+    "domain_gate_reason": "R² lineal negativo en validación externa (-0.7624 < 0)",
+    "allow_code_emission": false,
+    "decision_rule_es": "\\textbf{VALIDADO} si $R^2_{\\log,\\mathrm{sel}} \\ge 0.70$, $R^2_{\\log,\\mathrm{ext}} \\ge 0.80$ y $R^2_{\\mathrm{ext}} \\ge 0$ en escala física lineal y continuidad analítica verificada en caja nominal ($+0\\%$); \\textbf{VALIDADO SOLO EN INTERPOLACIÓN} si $R^2_{\\log,\\mathrm{interp}} \\ge 0.85$ ($R^2_{\\mathrm{interp}} \\ge 0.80$ lineal, caja nominal continua y retención fuera de rango) con $R^2_{\\log,\\mathrm{extrap}} < 0.80$; \\textbf{CORRELACIÓN TENDENCIAL ACOTADA} si $R^2_{\\log,\\mathrm{sel}} \\ge 0.45$ y $0.35 \\le R^2_{\\log,\\mathrm{ext}} < 0.80$ y $R^2_{\\mathrm{ext}} \\ge 0$ en escala física lineal ($R^2_{\\mathrm{ext}} \\ge 0$ en todos los cortes externos) superando referencias triviales (o ante singularidad detectada en caja nominal); \\textbf{NO VALIDADO} en caso contrario (incluyendo todo modelo con $R^2 < 0$ sin interpolación validada $\\ge 0.85$).",
+    "decision_rule_pt_br": "\\textbf{VALIDADO} se $R^2_{\\log,\\mathrm{sel}} \\ge 0.70$, $R^2_{\\log,\\mathrm{ext}} \\ge 0.80$ e $R^2_{\\mathrm{ext}} \\ge 0$ em escala física linear e continuidade analítica verificada na caixa nominal ($+0\\%$); \\textbf{VALIDADO APENAS EM INTERPOLAÇÃO} se $R^2_{\\log,\\mathrm{interp}} \\ge 0.85$ ($R^2_{\\mathrm{interp}} \\ge 0.80$ linear, caixa nominal contínua e retenção fora de faixa) com $R^2_{\\log,\\mathrm{extrap}} < 0.80$; \\textbf{CORRELAÇÃO TENDENCIAL LIMITADA} se $R^2_{\\log,\\mathrm{sel}} \\ge 0.45$ e $0.35 \\le R^2_{\\log,\\mathrm{ext}} < 0.80$ e $R^2_{\\mathrm{ext}} \\ge 0$ em escala física linear ($R^2_{\\mathrm{ext}} \\ge 0$ em todos os cortes externos) superando referências triviais (ou diante de singularidade na caixa nominal); \\textbf{NÃO VALIDADO} caso contrário (incluindo qualquer modelo com $R^2 < 0$ sem interpolação validada $\\ge 0.85$).",
+    "decision_rule_en": "\\textbf{VALIDATED} if $R^2_{\\log,\\mathrm{sel}} \\ge 0.70$, $R^2_{\\log,\\mathrm{ext}} \\ge 0.80$ and linear-scale $R^2_{\\mathrm{ext}} \\ge 0$ and analytic continuity holds on the nominal box ($+0\\%$); \\textbf{VALIDATED FOR INTERPOLATION ONLY} if $R^2_{\\log,\\mathrm{interp}} \\ge 0.85$ (linear $R^2_{\\mathrm{interp}} \\ge 0.80$, continuous nominal box, out-of-range hold enforced) with $R^2_{\\log,\\mathrm{extrap}} < 0.80$; \\textbf{BOUNDED TREND CORRELATION} if $R^2_{\\log,\\mathrm{sel}} \\ge 0.45$ and $0.35 \\le R^2_{\\log,\\mathrm{ext}} < 0.80$ and linear-scale $R^2_{\\mathrm{ext}} \\ge 0$ (with linear $R^2_{\\mathrm{ext}} \\ge 0$ across all external splits) beating trivial references (or if a nominal-box singularity is detected); \\textbf{NOT VALIDATED} otherwise (including any model with $R^2 < 0$ lacking validated interpolation $\\ge 0.85$)."
+  },
+  "selected_formula": {
+    "expression_si": "U_inf*kappa_1*(beta_1 + exp(beta_2*(beta_4 - log(c*f/U_inf) + c*f/U_inf)/((1 - alpha)*(beta_3 - c/delta_star))))*((beta_5*(beta_1 + exp(beta_2*(beta_4 - log(c*f/U_inf) + c*f/U_inf)/((1 - alpha)*(beta_3 - c/delta_star)))) + 1)**3 + 1)",
+    "formula_si": "p_rms = U_inf*kappa_1*(beta_1 + exp(beta_2*(beta_4 - log(c*f/U_inf) + c*f/U_inf)/((1 - alpha)*(beta_3 - c/delta_star))))*((beta_5*(beta_1 + exp(beta_2*(beta_4 - log(c*f/U_inf) + c*f/U_inf)/((1 - alpha)*(beta_3 - c/delta_star)))) + 1)**3 + 1)",
+    "formula_plant_units": "p_rms [Pa] = 2.29406*U_inf*((0.911963 - 1.91462*exp(9.38978*(-log(c*f/U_inf) - 0.441963 + c*f/U_inf)/((1 - 0.0174533*alpha)*(-c/delta_star - 6.15355))))**3 + 1)*(exp(9.38978*(-log(c*f/U_inf) - 0.441963 + c*f/U_inf)/((1 - 0.0174533*alpha)*(-c/delta_star - 6.15355))) + 0.0459815)",
+    "equations_latex": {
+      "eq1_symbolic_si_latex": "\\begin{aligned} p_{\\mathrm{rms}} &= u_{\\mathrm{inf}} \\cdot \\Psi_{2} \\cdot \\kappa_{1} \\cdot \\left(\\left(\\Psi_{2} \\cdot \\beta_{5} + 1\\right)^{3} + 1\\right) \\\\ \\Psi_{1} &= \\frac{c \\cdot f}{u_{\\mathrm{inf}}} \\\\ \\Psi_{2} &= \\beta_{1} + e^{\\frac{\\beta_{2} \\cdot \\left(\\Psi_{1} + \\beta_{4} - \\log{\\left(\\Psi_{1} \\right)}\\right)}{\\left(\\alpha - 1\\right) \\cdot \\left(\\frac{c}{\\delta^{*}} - \\beta_{3}\\right)}} \\end{aligned}",
+      "eq2_numeric_si_latex": "\\begin{aligned} p_{\\mathrm{rms}} &= - 2.29406 \\cdot u_{\\mathrm{inf}} \\cdot \\left(0.0459815 + e^{- \\frac{\\Psi_{1} \\cdot \\Psi_{2}}{\\alpha - 1}}\\right) \\\\ &\\quad \\cdot \\left(\\left(-0.911963 + 1.91462 \\cdot e^{- \\frac{\\Psi_{1} \\cdot \\Psi_{2}}{\\alpha - 1}}\\right)^{3} - 1\\right) \\\\ \\Psi_{1} &= \\log{\\left(\\frac{c \\cdot f}{u_{\\mathrm{inf}}} \\right)} + 0.441963 - \\frac{c \\cdot f}{u_{\\mathrm{inf}}} \\\\ \\Psi_{2} &= \\frac{9.38978}{\\frac{c}{\\delta^{*}} + 6.15355} \\end{aligned}",
+      "eq3_plant_units_latex": "\\begin{aligned} p_{\\mathrm{rms}} &= - 2.29406 \\cdot u_{\\mathrm{inf}} \\cdot \\left(0.0459815 + e^{- \\frac{\\Psi_{2} \\cdot \\Psi_{3}}{\\Psi_{1}}}\\right) \\\\ &\\quad \\cdot \\left(\\left(-0.911963 + 1.91462 \\cdot e^{- \\frac{\\Psi_{2} \\cdot \\Psi_{3}}{\\Psi_{1}}}\\right)^{3} - 1\\right) \\\\ \\Psi_{1} &= 0.0174533 \\cdot \\alpha - 1 \\\\ \\Psi_{2} &= \\log{\\left(\\frac{c \\cdot f}{u_{\\mathrm{inf}}} \\right)} + 0.441963 - \\frac{c \\cdot f}{u_{\\mathrm{inf}}} \\\\ \\Psi_{3} &= \\frac{9.38978}{\\frac{c}{\\delta^{*}} + 6.15355} \\end{aligned}",
+      "plain_plant_units_str": "p_rms [Pa] = 2.29406*U_inf*((0.911963 - 1.91462*exp(9.38978*(-log(c*f/U_inf) - 0.441963 + c*f/U_inf)/((1 - 0.0174533*alpha)*(-c/delta_star - 6.15355))))**3 + 1)*(exp(9.38978*(-log(c*f/U_inf) - 0.441963 + c*f/U_inf)/((1 - 0.0174533*alpha)*(-c/delta_star - 6.15355))) + 0.0459815)"
+    },
+    "used_features": [
+      "U_inf",
+      "alpha",
+      "c",
+      "delta_star",
+      "f"
+    ],
+    "n_parameters": 6,
+    "n_reference_anchors": 0,
+    "parameters_si": {
+      "beta_1": 0.045981485136329076,
+      "beta_2": 9.389780731755296,
+      "beta_3": -6.153549683631133,
+      "beta_4": -0.44196327279449193,
+      "kappa_1": 2.294062402287611,
+      "beta_5": -1.9146208817552055
+    },
+    "parameter_uncertainties": {
+      "n_fitted_parameters": 6,
+      "n_reference_anchors": 0,
+      "jacobian_condition_number": 9.5953,
+      "effective_sample_size": 1151.0,
+      "residual_lag1_autocorr": 0.0,
+      "max_relative_std_error_pct": 15.211,
+      "well_conditioned": true,
+      "parameters": [
+        {
+          "name": "beta_1",
+          "estimate_si": 0.045981485136329076,
+          "std_error_si": 0.0032475958439129975,
+          "rel_std_error_pct": 7.063,
+          "ci95_low_si": 0.0396095787087514,
+          "ci95_high_si": 0.052353391563906754,
+          "dimension": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "meaning": "Parámetro adimensional calibrado (coeficiente)"
+        },
+        {
+          "name": "beta_2",
+          "estimate_si": 9.389780731755296,
+          "std_error_si": 0.4880761664207539,
+          "rel_std_error_pct": 5.198,
+          "ci95_low_si": 8.432156750374443,
+          "ci95_high_si": 10.34740471313615,
+          "dimension": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "meaning": "Parámetro adimensional calibrado (coeficiente)"
+        },
+        {
+          "name": "beta_3",
+          "estimate_si": -6.153549683631133,
+          "std_error_si": 0.6908996749392633,
+          "rel_std_error_pct": 11.228,
+          "ci95_low_si": -7.509121094343518,
+          "ci95_high_si": -4.797978272918748,
+          "dimension": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "meaning": "Parámetro adimensional calibrado (coeficiente)"
+        },
+        {
+          "name": "beta_4",
+          "estimate_si": -0.44196327279449193,
+          "std_error_si": 0.06722767827160563,
+          "rel_std_error_pct": 15.211,
+          "ci95_low_si": -0.5738665316599274,
+          "ci95_high_si": -0.3100600139290565,
+          "dimension": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "meaning": "Parámetro adimensional calibrado (coeficiente)"
+        },
+        {
+          "name": "kappa_1",
+          "estimate_si": 2.294062402287611,
+          "std_error_si": 0.08703008823658567,
+          "rel_std_error_pct": 3.794,
+          "ci95_low_si": 2.123306062742853,
+          "ci95_high_si": 2.464818741832369,
+          "dimension": [
+            -2.0,
+            1.0,
+            -1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "meaning": "Constante constitutiva efectiva [L^-2 * M * T^-1]"
+        },
+        {
+          "name": "beta_5",
+          "estimate_si": -1.9146208817552055,
+          "std_error_si": 0.02803117902802572,
+          "rel_std_error_pct": 1.464,
+          "ci95_low_si": -1.9696191199614872,
+          "ci95_high_si": -1.8596226435489238,
+          "dimension": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "meaning": "Parámetro adimensional de acoplamiento secundario"
+        }
+      ],
+      "reference_anchors": []
+    },
+    "sel_r2": 0.52585,
+    "sel_rmse_unit": 27.067991,
+    "sel_mae_unit": 18.379282,
+    "sel_bias_unit": 6.628877
+  },
+  "domain_and_sensitivity": {
+    "domain_audit": {
+      "domain_healthy": true,
+      "interior_domain_failure": false,
+      "nominal_box_continuous": true,
+      "raw_max_safe_expansion_factor": 1.0,
+      "max_provably_safe_expansion_factor": 1.0,
+      "analytic_continuity_expansion_pct": 100,
+      "has_origin_pole": false,
+      "origin_pole_vars": [],
+      "boundary_derivative_singularities": [],
+      "output_sign_violation_nominal": false,
+      "runaway_explosion_at_50pct": false,
+      "per_ring_status": {
+        "+0%": "CONTINUA_Y_ACOTADA",
+        "+25%": "CONTINUA_Y_ACOTADA",
+        "+50%": "CONTINUA_Y_ACOTADA",
+        "+100%": "CONTINUA_Y_ACOTADA",
+        "+200%": "RUPTURA (cruce de polo en denominador `1 - alpha`)"
+      },
+      "first_breakdown_witness": {
+        "ring_pct": 200,
+        "reason": "cruce de polo en denominador `1 - alpha`",
+        "point_si": {
+          "f": 29946.608736213457,
+          "alpha": 1.1030306236565748,
+          "c": 0.39458953111594086,
+          "U_inf": 154.2318839864658,
+          "delta_star": 0.12794634674997754
+        },
+        "point_plant": {
+          "f": {
+            "value": 29946.608736,
+            "unit": "Hz"
+          },
+          "alpha": {
+            "value": 63.198999,
+            "unit": "deg"
+          },
+          "c": {
+            "value": 0.39459,
+            "unit": "m"
+          },
+          "U_inf": {
+            "value": 154.231884,
+            "unit": "m/s"
+          },
+          "delta_star": {
+            "value": 0.127946,
+            "unit": "m"
+          }
+        },
+        "point_formatted": {
+          "f": "29947 Hz",
+          "alpha": "63.199 deg (1.103 rad SI)",
+          "c": "0.39459 m",
+          "U_inf": "154.23 m/s",
+          "delta_star": "0.12795 m"
+        }
+      },
+      "continuity_bounds_si": {
+        "f": {
+          "low_si": 66.66666666666666,
+          "high_si": 30000.0
+        },
+        "alpha": {
+          "low_si": -0.19373154697137057,
+          "high_si": 0.5811946409141118
+        },
+        "c": {
+          "low_si": 0.008466666666666666,
+          "high_si": 0.3429
+        },
+        "U_inf": {
+          "low_si": 11.900000000000002,
+          "high_si": 106.94999999999999
+        },
+        "delta_star": {
+          "low_si": 0.00013356066666666666,
+          "high_si": 0.08761695
+        }
+      },
+      "applied_domain_constraints": []
+    },
+    "collinearity_and_partials": {
+      "partials_by_feature": {
+        "U_inf": {
+          "sign_code": "strictly_increasing",
+          "positive_fraction": 1.0,
+          "negative_fraction": 0.0,
+          "median_partial_si": 1.0529362739416452,
+          "p05_partial_si": 0.17349488676870684,
+          "p95_partial_si": 2.2207890769289715,
+          "characteristic_span_si": 39.599999999999994,
+          "characteristic_effect_si": 41.696276448089144,
+          "vif": 1.05,
+          "expected_open_loop_sign": "positive",
+          "sign_inverted_vs_preflight": false,
+          "suspected_closed_loop_inversion": false,
+          "is_dead_active_variable": false,
+          "spurious_tail_turnaround": false
+        },
+        "alpha": {
+          "sign_code": "non_monotonic",
+          "positive_fraction": 0.2184,
+          "negative_fraction": 0.7816,
+          "median_partial_si": -25.921311509993963,
+          "p05_partial_si": -66.59930580391747,
+          "p95_partial_si": 38.07483175150656,
+          "characteristic_span_si": 0.38746309394274114,
+          "characteristic_effect_si": -10.043551556715848,
+          "vif": 4.01,
+          "expected_open_loop_sign": "non_monotonic",
+          "sign_inverted_vs_preflight": false,
+          "suspected_closed_loop_inversion": false,
+          "is_dead_active_variable": false,
+          "spurious_tail_turnaround": false
+        },
+        "c": {
+          "sign_code": "non_monotonic",
+          "positive_fraction": 0.3682,
+          "negative_fraction": 0.6318,
+          "median_partial_si": -27.50060054792749,
+          "p05_partial_si": -875.091678463282,
+          "p95_partial_si": 1056.3791871780165,
+          "characteristic_span_si": 0.2032,
+          "characteristic_effect_si": -5.588122031338866,
+          "vif": 1.79,
+          "expected_open_loop_sign": "non_monotonic",
+          "sign_inverted_vs_preflight": false,
+          "suspected_closed_loop_inversion": false,
+          "is_dead_active_variable": false,
+          "spurious_tail_turnaround": false
+        },
+        "delta_star": {
+          "sign_code": "non_monotonic",
+          "positive_fraction": 0.2184,
+          "negative_fraction": 0.7816,
+          "median_partial_si": -364.39448062897503,
+          "p05_partial_si": -23008.446964494105,
+          "p95_partial_si": 27013.613703309988,
+          "characteristic_span_si": 0.052436409999999996,
+          "characteristic_effect_si": -19.10753838799799,
+          "vif": 2.8,
+          "expected_open_loop_sign": "non_monotonic",
+          "sign_inverted_vs_preflight": false,
+          "suspected_closed_loop_inversion": false,
+          "is_dead_active_variable": false,
+          "spurious_tail_turnaround": false
+        },
+        "f": {
+          "sign_code": "non_monotonic",
+          "positive_fraction": 0.4019,
+          "negative_fraction": 0.597,
+          "median_partial_si": -0.0018308015586744398,
+          "p05_partial_si": -0.03231156820707198,
+          "p95_partial_si": 0.058474864684423304,
+          "characteristic_span_si": 12300.0,
+          "characteristic_effect_si": -22.51885917169561,
+          "vif": 1.21,
+          "expected_open_loop_sign": "non_monotonic",
+          "sign_inverted_vs_preflight": false,
+          "suspected_closed_loop_inversion": false,
+          "is_dead_active_variable": false,
+          "spurious_tail_turnaround": false
+        }
+      },
+      "max_active_vif": 4.01,
+      "closed_loop_inversion_flags": [],
+      "preflight_sign_mismatches": [],
+      "dead_active_features": [],
+      "spurious_tail_turnaround_flags": []
+    },
+    "measurement_tolerance_propagation": [
+      {
+        "feature": "U_inf",
+        "unit": "m/s",
+        "p02_plant": 31.7,
+        "p50_plant": 39.6,
+        "p98_plant": 71.3,
+        "span_plant": 39.599999999999994,
+        "perturbation_plant": 0.39599999999999996,
+        "perturbation_span_pct": 1.0,
+        "median_output_shift_unit": 0.41859507851564715,
+        "p95_output_shift_unit": 0.8837555142950642
+      },
+      {
+        "feature": "alpha",
+        "unit": "deg",
+        "p02_plant": 0.0,
+        "p50_plant": 6.7,
+        "p98_plant": 22.2,
+        "span_plant": 22.2,
+        "perturbation_plant": 0.222,
+        "perturbation_span_pct": 1.0,
+        "median_output_shift_unit": 0.11488618286926489,
+        "p95_output_shift_unit": 0.2582551089457983
+      },
+      {
+        "feature": "c",
+        "unit": "m",
+        "p02_plant": 0.0254,
+        "p50_plant": 0.1016,
+        "p98_plant": 0.2286,
+        "span_plant": 0.2032,
+        "perturbation_plant": 0.002032,
+        "perturbation_span_pct": 1.0,
+        "median_output_shift_unit": 0.24729696388116018,
+        "p95_output_shift_unit": 2.387780798844279
+      },
+      {
+        "feature": "delta_star",
+        "unit": "m",
+        "p02_plant": 0.000428464,
+        "p50_plant": 0.00509068,
+        "p98_plant": 0.0528487,
+        "span_plant": 0.052420235999999995,
+        "perturbation_plant": 0.00052420236,
+        "perturbation_span_pct": 1.0,
+        "median_output_shift_unit": 1.2741361267321523,
+        "p95_output_shift_unit": 24.74606693941371
+      },
+      {
+        "feature": "f",
+        "unit": "Hz",
+        "p02_plant": 200.0,
+        "p50_plant": 1600.0,
+        "p98_plant": 12500.0,
+        "span_plant": 12300.0,
+        "perturbation_plant": 123.0,
+        "perturbation_span_pct": 1.0,
+        "median_output_shift_unit": 1.618429321753454,
+        "p95_output_shift_unit": 8.436421713858703
+      }
+    ]
+  },
+  "alternatives": [
+    {
+      "rank": 1,
+      "expression_si": "U_inf*kappa_1*(beta_1 + exp(beta_2*(-log(c*f/U_inf) + c*f/U_inf)/((1 - alpha)*(beta_3 - c/delta_star))))*(beta_4*(beta_1 + exp(beta_2*(-log(c*f/U_inf) + c*f/U_inf)/((1 - alpha)*(beta_3 - c/delta_star))))**beta_5 + 1)",
+      "n_parameters": 6,
+      "sel_r2": 0.51471,
+      "sel_rmse_unit": 27.384221
+    },
+    {
+      "rank": 2,
+      "expression_si": "U_inf*kappa_1*(beta_1 + exp(beta_2*(-log(c*f/U_inf) + c*f/U_inf)/((1 - alpha)*(beta_3 - c/delta_star))))*(beta_4*(beta_1 + exp(beta_2*(-log(c*f/U_inf) + c*f/U_inf)/((1 - alpha)*(beta_3 - c/delta_star))))**2 + 1)",
+      "n_parameters": 5,
+      "sel_r2": 0.51454,
+      "sel_rmse_unit": 27.388947
+    },
+    {
+      "rank": 3,
+      "expression_si": "U_inf*kappa_1*(beta_1 + beta_4*exp(beta_5*(-beta_1**2*exp(2*beta_2*log(ref_c*ref_f/ref_U_inf)/(-beta_3*ref_alpha + beta_3 + ref_alpha*ref_c/ref_delta_star - ref_c/ref_delta_star)) - 2*beta_1*exp(beta_2*log(ref_c*ref_f/ref_U_inf)/(-beta_3*ref_alpha + beta_3 + ref_alpha*ref_c/ref_delta_star - ref_c/ref_delta_star))*exp(beta_2*ref_c*ref_f/(-beta_3*ref_U_inf*ref_alpha + beta_3*ref_U_inf + ref_U_inf*ref_alpha*ref_c/ref_delta_star - ref_U_inf*ref_c/ref_delta_star)) + (beta_1 + exp(beta_2*(-log(c*f/U_inf) + c*f/U_inf)/((1 - alpha)*(beta_3 - c/delta_star))))**2*exp(2*beta_2*log(ref_c*ref_f/ref_U_inf)/(-beta_3*ref_alpha + beta_3 + ref_alpha*ref_c/ref_delta_star - ref_c/ref_delta_star)) - exp(2*beta_2*ref_c*ref_f/(-beta_3*ref_U_inf*ref_alpha + beta_3*ref_U_inf + ref_U_inf*ref_alpha*ref_c/ref_delta_star - ref_U_inf*ref_c/ref_delta_star)))*exp(-2*beta_2*log(ref_c*ref_f/ref_U_inf)/(-beta_3*ref_alpha + beta_3 + ref_alpha*ref_c/ref_delta_star - ref_c/ref_delta_star))) + exp(beta_2*(-log(c*f/U_inf) + c*f/U_inf)/((1 - alpha)*(beta_3 - c/delta_star))))",
+      "n_parameters": 6,
+      "sel_r2": 0.50576,
+      "sel_rmse_unit": 27.63547
+    }
+  ],
+  "benchmarks": {
+    "selection": {
+      "n_rows": 290,
+      "selected_equation": {
+        "r2": 0.52585,
+        "rmse": 27.067991,
+        "mae": 18.379282,
+        "bias": 6.628877,
+        "rmsle": 0.43422,
+        "r2_log": 0.74981,
+        "mape_pct": 35.538
+      },
+      "gbm_all_features": {
+        "r2": 0.46864,
+        "rmse": 28.654376,
+        "mae": 16.785846,
+        "bias": 8.004904,
+        "rmsle": 0.417623,
+        "r2_log": 0.76857,
+        "mape_pct": 30.265
+      },
+      "gbm_formula_features": {
+        "r2": 0.46864,
+        "rmse": 28.654376,
+        "mae": 16.785846,
+        "bias": 8.004904,
+        "rmsle": 0.417623,
+        "r2_log": 0.76857,
+        "mape_pct": 30.265
+      },
+      "rf_all_features": {
+        "r2": 0.40711,
+        "rmse": 30.268143,
+        "mae": 17.214408,
+        "bias": 7.291647,
+        "rmsle": 0.449116,
+        "r2_log": 0.73235,
+        "mape_pct": 33.494
+      },
+      "rf_formula_features": {
+        "r2": 0.40711,
+        "rmse": 30.268143,
+        "mae": 17.214408,
+        "bias": 7.291647,
+        "rmsle": 0.449116,
+        "r2_log": 0.73235,
+        "mape_pct": 33.494
+      },
+      "ridge_linear": {
+        "r2": 0.09369,
+        "rmse": 37.422847,
+        "mae": 24.102267,
+        "bias": 13.884412,
+        "rmsle": 0.604862,
+        "r2_log": 0.51452,
+        "mape_pct": 48.055
+      },
+      "mlp_neural": {
+        "r2": 0.62405,
+        "rmse": 24.102498,
+        "mae": 13.099258,
+        "bias": 0.607043,
+        "rmsle": 0.30722,
+        "r2_log": 0.87476,
+        "mape_pct": 23.321
+      },
+      "historical_mean": {
+        "r2": -0.14302,
+        "rmse": 42.026689,
+        "mae": 30.422418,
+        "bias": 14.866016,
+        "rmsle": 0.868268,
+        "r2_log": -0.00037,
+        "mape_pct": 95.777
+      },
+      "training_rows_used": 861
+    },
+    "external": {
+      "sealed_id_test": {
+        "n_rows": 164,
+        "selected_equation": {
+          "r2": 0.4843,
+          "rmse": 24.719048,
+          "mae": 19.114269,
+          "bias": -4.850264,
+          "rmsle": 0.47493,
+          "r2_log": 0.5944,
+          "mape_pct": 47.481
+        },
+        "gbm_all_features": {
+          "r2": 0.52592,
+          "rmse": 23.700502,
+          "mae": 15.64535,
+          "bias": 0.366315,
+          "rmsle": 0.3863,
+          "r2_log": 0.73166,
+          "mape_pct": 34.422
+        },
+        "gbm_formula_features": {
+          "r2": 0.52592,
+          "rmse": 23.700502,
+          "mae": 15.64535,
+          "bias": 0.366315,
+          "rmsle": 0.3863,
+          "r2_log": 0.73166,
+          "mape_pct": 34.422
+        },
+        "rf_all_features": {
+          "r2": 0.4431,
+          "rmse": 25.687416,
+          "mae": 16.808934,
+          "bias": -1.388891,
+          "rmsle": 0.42975,
+          "r2_log": 0.6679,
+          "mape_pct": 39.32
+        },
+        "rf_formula_features": {
+          "r2": 0.4431,
+          "rmse": 25.687416,
+          "mae": 16.808934,
+          "bias": -1.388891,
+          "rmsle": 0.42975,
+          "r2_log": 0.6679,
+          "mape_pct": 39.32
+        },
+        "ridge_linear": {
+          "r2": 0.16298,
+          "rmse": 31.492009,
+          "mae": 21.415738,
+          "bias": 9.381404,
+          "rmsle": 0.550703,
+          "r2_log": 0.45465,
+          "mape_pct": 47.446
+        },
+        "mlp_neural": {
+          "r2": 0.72252,
+          "rmse": 18.132197,
+          "mae": 11.910759,
+          "bias": -5.465392,
+          "rmsle": 0.290592,
+          "r2_log": 0.84815,
+          "mape_pct": 25.181
+        },
+        "historical_mean": {
+          "r2": -0.13498,
+          "rmse": 36.671469,
+          "mae": 26.632855,
+          "bias": 12.646596,
+          "rmsle": 0.747026,
+          "r2_log": -0.00349,
+          "mape_pct": 73.686
+        },
+        "training_rows_used": 1151
+      },
+      "sealed_ood_extrapolation": {
+        "n_rows": 188,
+        "selected_equation": {
+          "r2": -0.76245,
+          "rmse": 23.889974,
+          "mae": 16.818102,
+          "bias": -13.859702,
+          "rmsle": 0.512244,
+          "r2_log": 0.4714,
+          "mape_pct": 57.537
+        },
+        "gbm_all_features": {
+          "r2": 0.69628,
+          "rmse": 9.91728,
+          "mae": 6.923832,
+          "bias": -5.241155,
+          "rmsle": 0.261939,
+          "r2_log": 0.86178,
+          "mape_pct": 24.313
+        },
+        "gbm_formula_features": {
+          "r2": 0.69628,
+          "rmse": 9.91728,
+          "mae": 6.923832,
+          "bias": -5.241155,
+          "rmsle": 0.261939,
+          "r2_log": 0.86178,
+          "mape_pct": 24.313
+        },
+        "rf_all_features": {
+          "r2": 0.75908,
+          "rmse": 8.832624,
+          "mae": 6.509769,
+          "bias": -4.60279,
+          "rmsle": 0.282939,
+          "r2_log": 0.83873,
+          "mape_pct": 26.516
+        },
+        "rf_formula_features": {
+          "r2": 0.75908,
+          "rmse": 8.832624,
+          "mae": 6.509769,
+          "bias": -4.60279,
+          "rmsle": 0.282939,
+          "r2_log": 0.83873,
+          "mape_pct": 26.516
+        },
+        "ridge_linear": {
+          "r2": 0.38892,
+          "rmse": 14.067187,
+          "mae": 10.356111,
+          "bias": -3.617032,
+          "rmsle": 0.506987,
+          "r2_log": 0.48219,
+          "mape_pct": 53.659
+        },
+        "mlp_neural": {
+          "r2": 0.93635,
+          "rmse": 4.540171,
+          "mae": 3.441195,
+          "bias": -2.0603,
+          "rmsle": 0.196376,
+          "r2_log": 0.92231,
+          "mape_pct": 16.409
+        },
+        "historical_mean": {
+          "r2": -0.09829,
+          "rmse": 18.858898,
+          "mae": 16.331237,
+          "bias": -5.641768,
+          "rmsle": 0.800897,
+          "r2_log": -0.29219,
+          "mape_pct": 111.391
+        },
+        "training_rows_used": 1151
+      }
+    }
+  },
+  "monograph_prose_by_lang": {
+    "es": {
+      "document_subtitle": "Caracterización simbólica NO VALIDADA de la presión acústica RMS en perfiles NACA 0012 (NASA RP-1218) bajo extrapolación a cuerda c = 0.3048 m",
+      "executive_abstract": "El presente estudio técnico de Sistemas Avanzados de Sudameira (SASUD) evalúa una estructura simbólica candidata obtenida mediante regresión simbólica dimensional para predecir la presión acústica física $p_{\\mathrm{rms}}$ en Pascales sobre perfiles aerodinámicos NACA 0012, a partir de 1,503 ensayos en túnel de viento anecoico del informe NASA RP-1218. El dictamen de validación externa es \\textbf{NO VALIDADO}: aunque la ecuación candidata alcanza un ajuste moderado en la partición de selección ($R^2_{\\log,\\mathrm{sel}} = 0.74981$, $R^2_{\\mathrm{sel}} = 0.52585$ en escala lineal, $\\mathrm{RMSE} = 27.07\\ \\mathrm{Pa}$), al extrapolar fuera de distribución hacia la cuerda más grande reservada ($c = 0.3048\\ \\mathrm{m}$, 188 ensayos no vistos) su desempeño en escala física lineal colapsa a $R^2_{\\mathrm{ext}} = -0.76245$ ($\\mathrm{RMSE} = 23.89\\ \\mathrm{Pa}$, $\\mathrm{MAE} = 16.82\\ \\mathrm{Pa}$, sesgo de $-13.86\\ \\mathrm{Pa}$), activando el bloqueo de compuerta lineal. Este fracaso en extrapolación evidencia un cambio de régimen aeroacústico al incrementar la escala de la cuerda y la influencia de mecanismos físicos no medidos directamente en el conjunto de datos (como la intensidad turbulenta de la corriente libre, la transición de capa límite o la geometría fina del borde de fuga). En consecuencia, se desaconseja categóricamente el despliegue autónomo de esta expresión y se bloqueó preventivamente la emisión de código ejecutable.",
+      "section_1_introduction_and_phenomenology": "El ruido de borde de fuga generado por perfiles aerodinámicos inmersos en flujos subsonicos constituye un fenómeno aeroacústico clásico con impacto directo en turbinas eólicas, rotores y ventiladores industriales. El conjunto de datos NASA RP-1218 recopila 1,503 mediciones experimentales en túnel de viento anecoico sobre secciones NACA 0012, donde la variable objetivo $p_{\\mathrm{rms}}$ en $\\mathrm{Pa}$ se obtiene mediante conversión exacta desde el nivel de presión sonora escalado a partir de la referencia acústica de $20\\ \\mu\\mathrm{Pa}$. Desde el punto de vista fenomenológico, la radiación acústica resulta de la interacción de las fluctuaciones turbulentas de presión en la capa límite con la discontinuidad geométrica del borde de fuga. Las cinco variables independientes medidas —frecuencia central acústica de tercio de octava $f$ ($\\mathrm{Hz}$), ángulo de ataque $\\alpha$ ($^\\circ$), longitud de cuerda $c$ ($\\mathrm{m}$), velocidad de corriente libre $u_{\\mathrm{inf}}$ ($\\mathrm{m/s}$) y espesor de desplazamiento de la capa límite en el lado de succión $\\delta^{*}$ ($\\mathrm{m}$)— permiten conformar grupos adimensionales fundamentales como los números de Strouhal basados en el espesor de desplazamiento y en la cuerda, así como la relación geométrica de capa límite respecto de la cuerda. El protocolo de evaluación rigurosa de SASUD reserva íntegramente la mayor cuerda ensayada ($c = 0.3048\\ \\mathrm{m}$, correspondiente a 188 mediciones selladas) como prueba de extrapolación fuera de distribución, sometiendo a la estructura candidata a un cambio de escala geométrica y de número de Reynolds que pone a prueba su verdadera capacidad de generalización física.",
+      "section_2_mathematical_derivation_and_terms": "La expresión candidata analizada en las Ecuaciones (1) a (3) no proviene de una derivación analítica desde primeros principios de la analogía acústica de Lighthill o Ffowcs Williams-Hawkings, sino de un proceso de regresión simbólica dimensional de dos etapas optimizado bajo función de pérdida logarítmica relativa. La estructura resultante incorpora seis parámetros calibrados ($\\beta_{1}$, $\\beta_{2}$, $\\beta_{3}$, $\\beta_{4}$, $\\beta_{5}$ y la constante constitutiva efectiva $\\kappa_{1}$) y activa la totalidad de las cinco variables físicas medidas ($f$, $\\alpha$, $c$, $u_{\\mathrm{inf}}$ y $\\delta^{*}$). La constante constitutiva $\\kappa_{1} = 2.2941$ (error estándar relativo de $3.794\\%$) concentra las dimensiones físicas necesarias ($\\mathrm{L}^{-2}\\cdot\\mathrm{M}\\cdot\\mathrm{T}^{-1}$) para garantizar la homogeneidad dimensional en Pascales, actuando como factor de escala aeroacústico global que absorbe implícitamente la densidad del aire y la velocidad del sonido no provistas explícitamente como entradas. Los coeficientes adimensionales $\\beta_{1} = 0.04598$ ($7.063\\%$), $\\beta_{2} = 9.3898$ ($5.198\\%$) y $\\beta_{3} = -6.1535$ ($11.228\\%$) ponderan la respuesta espectral en frecuencia $f$ y el acoplamiento convectivo con $u_{\\mathrm{inf}}$, $c$ y $\\delta^{*}$, mientras que $\\beta_{4} = -0.4420$ (el parámetro de mayor incertidumbre relativa con $15.211\\%$) modula la contribución no lineal asociada al ángulo de ataque $\\alpha$. Finalmente, el parámetro de acoplamiento secundario $\\beta_{5} = -1.9146$, estimado con la mayor precisión relativa ($1.464\\%$), ajusta la curvatura global de decaimiento en alta frecuencia y grandes espesores de capa límite. Aunque todos los parámetros presentan errores estándar relativos acotados por debajo del $16\\%$, la naturaleza puramente empírica de esta combinación racional explica su fragilidad al extrapolar hacia cuerdas mayores.",
+      "section_3_sensitivity_collinearity_and_alternatives": "El diagnóstico de condicionamiento sobre los términos activos arroja un factor de inflación de la varianza máximo de $\\mathrm{VIF} = 4.01$, lo cual indica una colinealidad moderada y estadísticamente manejable entre las variables explicativas dentro de la región de entrenamiento, sin degeneración numérica severa en la matriz de diseño. Al comparar la estructura seleccionada ($6$ parámetros, $R^2_{\\mathrm{sel}} = 0.52585$, $\\mathrm{RMSE} = 27.068\\ \\mathrm{Pa}$) frente a las tres alternativas rivales generadas durante la búsqueda simbólica, se observa una meseta de desempeño muy estrecha: el Rival 1 ($6$ parámetros, $R^2_{\\mathrm{sel}} = 0.51471$, $\\mathrm{RMSE} = 27.384\\ \\mathrm{Pa}$), el Rival 2 ($5$ parámetros, $R^2_{\\mathrm{sel}} = 0.51454$, $\\mathrm{RMSE} = 27.389\\ \\mathrm{Pa}$) y el Rival 3 ($6$ parámetros, $R^2_{\\mathrm{sel}} = 0.50576$, $\\mathrm{RMSE} = 27.635\\ \\mathrm{Pa}$) presentan errores cuadráticos medios ligeramente superiores a la fórmula elegida. Nótese en particular que el Rival 2 logra prácticamente el mismo ajuste que el Rival 1 empleando un parámetro menos, lo que sugiere que la complejidad adicional en esta familia de expresiones aporta ganancias marginales en selección sin resolver la deficiencia estructural de fondo. La estrecha separación entre todos los candidatos simbólicos confirma que la limitación principal no radica en una mala elección dentro del frente de Pareto simbólico, sino en la incapacidad de esta familia compacta para capturar las interacciones no lineales complejas de la capa límite turbulenta al escalar la cuerda.",
+      "section_4_statistical_validation_and_figures_walkthrough": "En la Figura 1a (diagrama de paridad fuera de muestra sobre el corte sellado de extrapolación $c = 0.3048\\ \\mathrm{m}$) se evidencia visualmente la pérdida de calibración de la fórmula candidata: los puntos se desvían sistemáticamente por encima de la diagonal de identidad, produciendo un $R^2_{\\mathrm{ext}} = -0.76245$ en escala física lineal (pese a mantener un $R^2_{\\log,\\mathrm{ext}} = 0.4714$ en escala logarítmica) y un $\\mathrm{RMSE} = 23.890\\ \\mathrm{Pa}$ con $\\mathrm{MAE} = 16.818\\ \\mathrm{Pa}$. En la Figura 1b (histograma de residuales definidos como $e = y_{\\mathrm{medido}} - y_{\\mathrm{predicho}}$) la distribución exhibe un desplazamiento marcado hacia valores negativos con un sesgo medio de $-13.860\\ \\mathrm{Pa}$, lo que confirma una sobrestimación sistemática de la presión acústica $p_{\\mathrm{rms}}$ cuando el modelo se aplica a la cuerda mayor no vista en entrenamiento. En la Figura 2a y la Tabla 5 (comparativa de $\\mathrm{RMSE}$ externo frente a modelos de referencia entrenados sobre exactamente las mismas filas) queda de manifiesto la brecha de desempeño: la red neuronal multicapa MLP alcanza $4.540\\ \\mathrm{Pa}$, Random Forest $8.833\\ \\mathrm{Pa}$, Gradient Boosting (GBM) $9.917\\ \\mathrm{Pa}$ y regresión Ridge $14.067\\ \\mathrm{Pa}$, superando ampliamente los $23.890\\ \\mathrm{Pa}$ de la ecuación simbólica candidata y demostrando que la señal física necesaria para extrapolar con menor error está presente en las variables pero requiere representaciones no lineales más flexibles. Por último, la Figura 2b (análisis de sensibilidad univariada \\emph{ceteris paribus}) ilustra las pendientes locales de $p_{\\mathrm{rms}}$ respecto de $f$, $\\alpha$, $c$, $u_{\\mathrm{inf}}$ y $\\delta^{*}$ dentro del rango histórico, evidenciando una sensibilidad amplificada ante incrementos de $c$ y $\\alpha$ que explica tanto la sobrestimación en $c = 0.3048\\ \\mathrm{m}$ como la eventual aproximación a la singularidad polar fuera de la caja nominal.",
+      "section_5_validity_domain_and_implementation": "Desde la perspectiva de continuidad analítica, la expresión candidata resulta saludable dentro de la caja operativa nominal y mantiene continuidad sin singularidades hasta una expansión del $100\\%$ alrededor de dicha caja. El primer testigo de ruptura numérica aparece recién en el anillo de expansión del $200\\%$ debido al cruce de un polo en el denominador dependiente de $1 - \\alpha$, registrado en el punto de ingeniería $f = 29947\\ \\mathrm{Hz}$, $\\alpha = 63.199^\\circ$ ($1.103\\ \\mathrm{rad}$ en unidades del SI), $c = 0.39459\\ \\mathrm{m}$, $u_{\\mathrm{inf}} = 154.23\\ \\mathrm{m/s}$ y $\\delta^{*} = 0.12795\\ \\mathrm{m}$. No obstante esta continuidad local aceptable, el modo de aplicación del presente estudio corresponde estrictamente a caracterización exploratoria bajo veredicto \\textbf{NO VALIDADO}. En consecuencia, la Tabla 6 documenta exclusivamente el rango histórico evaluado y la sensibilidad local de la estructura candidata como referencia diagnóstica, sin constituir una especificación operativa. Se deja constancia explícita de que la emisión de módulos ejecutables (\\texttt{.st}, \\texttt{.h}, \\texttt{.py}) y de los vectores de verificación asociados fue bloqueada preventivamente al no superar el criterio de validación externa en escala física lineal ($R^2_{\\mathrm{ext}} = -0.76245 < 0$). Para futuros desarrollos en SASUD sobre esta fenomenología, se recomienda incorporar variables físicas adicionales de capa límite y evaluar formulaciones híbridas o modelos de aprendizaje automático restringidos antes de considerar cualquier implementación productiva.",
+      "parameter_meanings_localized": [
+        {
+          "name": "beta_1",
+          "meaning": "Coeficiente adimensional calibrado de acoplamiento primario"
+        },
+        {
+          "name": "beta_2",
+          "meaning": "Coeficiente adimensional calibrado de escala espectral"
+        },
+        {
+          "name": "beta_3",
+          "meaning": "Coeficiente adimensional calibrado de atenuación aeroacústica"
+        },
+        {
+          "name": "beta_4",
+          "meaning": "Coeficiente adimensional calibrado de modulación angular"
+        },
+        {
+          "name": "kappa_1",
+          "meaning": "Constante constitutiva efectiva de conversión dimensional a presión acústica"
+        },
+        {
+          "name": "beta_5",
+          "meaning": "Parámetro adimensional de acoplamiento secundario de curvatura"
+        }
+      ]
+    },
+    "pt-BR": {
+      "document_subtitle": "Caracterização Aeroacústica Empírica em Perfil NACA 0012 (NASA RP-1218) — Veredito: NÃO VALIDADO em Extrapolação de Cuerda ($c = 0{,}3048\\ \\mathrm{m}$)",
+      "executive_abstract": "Esta monografia técnica, elaborada pela SASUD (Sistemas Avançados de Sudameira — serviço Formuladora), documenta a caracterização por regressão simbólica dimensional da pressão acústica eficaz $p_{\\mathrm{rms}}$ em Pascals ($\\mathrm{Pa}$) a partir de $1.503$ ensaios experimentais em túnel de vento anecoico sobre perfis aerodinâmicos NACA 0012 (NASA RP-1218 / UCI #291). O protocolo de validação externa empregou uma partição selada fora da distribuição (OOD) retendo integralmente a maior corda ensaiada ($c = 0{,}3048\\ \\mathrm{m}$, totalizando $188$ medições inéditas). O veredito formal do modelo candidato é \\textbf{NÃO VALIDADO}: embora a equação apresente ajuste moderado em escala logarítmica na seleção ($R^2_{\\log,\\mathrm{sel}} = 0{,}7498$) e na extrapolação ($R^2_{\\log,\\mathrm{ext}} = 0{,}4714$), o desempenho em escala física linear na extrapolação externa colapsou para $R^2_{\\mathrm{ext}} = -0{,}7625$, com $\\mathrm{RMSE}_{\\mathrm{ext}} = 23{,}890\\ \\mathrm{Pa}$ e viés sistemático de superestimação ($-13{,}860\\ \\mathrm{Pa}$). Esse resultado viola o critério mandatório de $R^2_{\\mathrm{ext}} \\ge 0$ em escala física linear e fica aquém de todos os referenciais de aprendizado de máquina avaliados nas mesmas amostras. Apesar de a expressão manter continuidade analítica na caixa nominal e até $+100\\%$ de expansão geométrica, a falha de extrapolação de escala geométrica impede qualquer implantação autônoma em produção; consequentemente, a emissão de código executável e vetores de verificação foi preventivamente bloqueada.",
+      "section_1_introduction_and_phenomenology": "A previsão do ruído de bordo de fuga gerado por perfis aerodinâmicos submetidos a escoamento turbulento constitui um problema clássico de aeroacústica experimental, com relevância direta no projeto de pás de turbinas eólicas, rotores e superfícies sustentadoras. O conjunto de dados NASA RP-1218 (UCI #291) reúne $1.503$ medições reais em túnel de vento anecoico sobre seções NACA 0012, nas quais a variável-alvo física $p_{\\mathrm{rms}}$ ($\\mathrm{Pa}$) é obtida exatamente a partir do nível de pressão sonora escalado (SSPL) mediante a relação de referência acústica de $20\\ \\mu\\mathrm{Pa}$. As cinco variáveis independentes medidas compreendem a frequência central acústica de terço de octava $f$ ($\\mathrm{Hz}$), o ângulo de ataque $\\alpha$ ($^\\circ$), o comprimento de corda $c$ ($\\mathrm{m}$), a velocidade de corrente libre $u_{\\mathrm{inf}}$ ($\\mathrm{m/s}$) e a espessura de deslocamento da camada limite no lado de sucção $\\delta^{*}$ ($\\mathrm{m}$). Do ponto de vista fenomenológico, a conversão direta para pressão acústica em Pascals viabiliza o agrupamento dimensional em números de Strouhal baseados na camada limite ($f\\delta^{*}/u_{\\mathrm{inf}}$) e na corda ($fc/u_{\\mathrm{inf}}$), bem como na razão geométrica de camada limite ($\\delta^{*}/c$) acoplada ao ângulo de ataque $\\alpha$. O desafio central deste estudo em modo de caracterização reside na extrapolação de escala geométrica: ao segregar completamente a maior corda ($c = 0{,}3048\\ \\mathrm{m}$) no conjunto de teste externo selado, avalia-se se a estrutura simbólica descoberta preserva a lei de escala aeroacústica sob mudança de regime de número de Reynolds e redistribuição espectral não observadas no treinamento.",
+      "section_2_mathematical_derivation_and_terms": "A equação candidata apresentada nas Equações (1), (2) e (3) acima não foi deduzida analiticamente a partir de primeiros princípios das equações de Navier-Stokes ou da analogia acústica de Lighthill, mas sim obtida por regressão simbólica dimensional de dois estágios orientada a erro relativo logarítmico. A formulação integra todas as cinco variáveis físicas medidas ($f$, $\\alpha$, $c$, $u_{\\mathrm{inf}}$ e $\\delta^{*}$) e seis parâmetros calibrados sem âncoras de referência fixas, preservando coerência dimensional até a grandeza-alvo $p_{\\mathrm{rms}}$ em $\\mathrm{Pa}$. O parâmetro constitutivo efetivo $\\kappa_{1} = 2{,}294$ (erro padrão relativo de $3{,}79\\%$, com dimensões físicas $\\mathrm{L}^{-2}\\mathrm{M}\\mathrm{T}^{-1}$) estabelece a escala física global de conversão entre a dinâmica do escoamento e a pressão acústica irradiada. Os quatro coeficientes adimensionais do estágio primário — $\\beta_{1} = 0{,}0460$ ($7{,}06\\%$), $\\beta_{2} = 9{,}390$ ($5{,}20\\%$), $\\beta_{3} = -6{,}154$ ($11{,}23\\%$) e $\\beta_{4} = -0{,}4420$ ($15{,}21\\%$) — modulam a resposta não linear aos grupos adimensionais de frequência, geometria de camada limite e incidência aerodinâmica, observando-se maior incerteza paramétrica relativa em $\\beta_{3}$ e $\\beta_{4}$. Por fim, o parâmetro adimensional de acoplamiento secundário $\\beta_{5} = -1{,}915$ apresenta a menor incerteza relativa da estimação ($1{,}46\\%$), atuando como termo corretivo de segundo estágio sobre a estrutura principal. Estruturalmente, a presença de um denominador sensível a $1 - \\alpha$ (em radianos no Sistema Internacional) confere estabilidade dentro da faixa nominal de ângulos de ataque de ensaio, mas introduz um polo analítico intrínseco para ângulos extremos próximos a $1\\ \\mathrm{rad}$ ($57{,}3^\\circ$), o que delimita fisicamente o comportamento assintótico da expressão.",
+      "section_3_sensitivity_collinearity_and_alternatives": "A análise de condicionamento estatístico dos termos ativos da equação selecionada indica colinearidade moderada e sob controle, com fator de inflação de variância máximo igual a $\\mathrm{VIF}_{\\max} = 4{,}01$, abaixo do limiar crítico usual de $5{,}0$. Esse resultado sugere que os seis parâmetros estimados não sofrem de redundância estrutural severa na região de calibração, embora as incertezas relativas superiores a $11\\%$ em $\\beta_{3}$ e $\\beta_{4}$ reflitam sensibilidade parcial à variabilidade experimental dos regimes de alto ângulo de ataque. Na comparação com as estruturas simbólicas rivais geradas durante a busca evolutiva, a equação selecionada ($6$ parâmetros, $R^2_{\\mathrm{sel}} = 0{,}5259$, $\\mathrm{RMSE}_{\\mathrm{sel}} = 27{,}068\\ \\mathrm{Pa}$) superou ligeiramente em ajuste de seleção todas as alternativas imediatas: a primeira rival ($6$ parâmetros) registrou $R^2_{\\mathrm{sel}} = 0{,}5147$ e $\\mathrm{RMSE}_{\\mathrm{sel}} = 27{,}384\\ \\mathrm{Pa}$; a segunda rival, mais parcimoniosa com $5$ parâmetros, obteve $R^2_{\\mathrm{sel}} = 0{,}5145$ e $\\mathrm{RMSE}_{\\mathrm{sel}} = 27{,}389\\ \\mathrm{Pa}$; e a terceira rival ($6$ parâmetros) alcançou $R^2_{\\mathrm{sel}} = 0{,}5058$ e $\\mathrm{RMSE}_{\\mathrm{sel}} = 27{,}635\\ \\mathrm{Pa}$. Embora a candidata escolhida domine marginalmente a fronteira de seleção, a estreita diferença entre rivais de $5$ e $6$ parâmetros — aliada ao fracasso na extrapolação de corda — evidencia que a limitação fundamental não decorre da escolha específica entre essas expressões simbólicas, mas da incapacidade da forma funcional de capturar a mudança de regime aeroacústico em cordas maiores.",
+      "section_4_statistical_validation_and_figures_walkthrough": "A Figura 1a apresenta o diagrama de paridade fora da amostra na partição externa selada de extrapolação ($c = 0{,}3048\\ \\mathrm{m}$, $188$ medições inéditas), expondo visualmente a causa do veredito de \\textbf{NÃO VALIDADO}. Embora o coeficiente de determinação em escala logarítmica atinja $R^2_{\\log,\\mathrm{ext}} = 0{,}4714$ (frente a $R^2_{\\log,\\mathrm{id}} = 0{,}5944$ em interpolação), a transformação de volta à escala física linear revela $R^2_{\\mathrm{ext}} = -0{,}7625$ e $\\mathrm{RMSE}_{\\mathrm{ext}} = 23{,}890\\ \\mathrm{Pa}$, com dispersão pronunciada e afastamento sistemático acima da linha de identidade nos níveis mais elevados de pressão acústica. Na Figura 1b, o histograma dos resíduos definidos como $e = y_{\\mathrm{medido}} - y_{\\mathrm{previsto}}$ confirma um deslocamento acentuado para valores negativos, caracterizando superestimação sistemática da pressão acústica prevista na corda extrapolada: o viés médio alcança $-13{,}860\\ \\mathrm{Pa}$ e o erro absoluto médio (MAE) é de $16{,}818\\ \\mathrm{Pa}$, demonstrando que a calibração sob perda relativa logarítmica amplificou erros absolutos em $\\mathrm{Pa}$ ao extrapolar a escala geométrica. A Figura 2a e a Tabela 5 confrontam o desempenho externo da equação simbólica com quatro modelos de aprendizado de máquina treinados sobre exatamente as mesmas linhas de dados: todos os referenciais superaram amplamente a equação candidata na extrapolação OOD, com destaque para a rede neural MLP ($\\mathrm{RMSE} = 4{,}540\\ \\mathrm{Pa}$), seguida por Random Forest ($8{,}833\\ \\mathrm{Pa}$), GBM ($9{,}917\\ \\mathrm{Pa}$) e regressão Ridge ($14{,}067\\ \\mathrm{Pa}$), todos significativamente inferiores aos $23{,}890\\ \\mathrm{Pa}$ da expressão simbólica. Por fim, a Figura 2b ilustra a análise de sensibilidade univariada \\emph{ceteris paribus} em torno do ponto operacional de referência, evidenciando o comportamento suave das derivadas parciais em relação a $f$, $\\alpha$, $c$, $u_{\\mathrm{inf}}$ e $\\delta^{*}$ dentro da faixa nominal, mas também revelando a forte inclinação da resposta com a corda e a velocidade que provoca a superestimação quando $c$ é levado a $0{,}3048\\ \\mathrm{m}$.",
+      "section_5_validity_domain_and_implementation": "A auditoria de continuidade analítica confirma que a expressão candidata é livre de singularidades e polos na caixa operacional nominal ($+0\\%$) e permanece continuamente diferenciável até $+100\\%$ de expansão radial do domínio de ensaio, sem variáveis de polo na origem. O primeiro testemunho de quebra analítica ocorre apenas no anel de $+200\\%$ de expansão, provocado pelo cruzamento de polo no denominador $1 - \\alpha$ (em radianos SI), especificamente no ponto de engenharia $f = 29.947\\ \\mathrm{Hz}$, $\\alpha = 63{,}199^\\circ$ ($1{,}103\\ \\mathrm{rad}$ SI), $c = 0{,}39459\\ \\mathrm{m}$, $u_{\\mathrm{inf}} = 154{,}23\\ \\mathrm{m/s}$ e $\\delta^{*} = 0{,}12795\\ \\mathrm{m}$. Contudo, a integridade analítica na caixa nominal não compensa a reprovação estatística severa na validação externa ($R^2_{\\mathrm{ext}} = -0{,}7625 < 0$ em escala linear, sem interpolação validada que atinja $R^2_{\\log,\\mathrm{interp}} \\ge 0{,}85$). Neste modo de caracterização, a Tabela 6 registra exclusivamente a faixa histórica avaliada e a sensibilidade diagnóstica da equação candidata, não constituindo especificação operacional. Declara-se explicitamente que, em virtude da reprovação na validação externa, a emissão de módulos executáveis (\\texttt{.st}, \\texttt{.h}, \\texttt{.py}) e os vetores numéricos de verificação (Tabela 7) foram preventivamente \\textbf{BLOQUEADOS} pela plataforma Formuladora. Recomenda-se formalmente contra qualquer implantação autônoma desta equação; trabalhos futuros devem incorporar variáveis adimensionais adicionais de camada limite ou restringir o uso a arquiteturas não lineares validadas mediante coleta de dados cobrindo integralmente a faixa de cordas de interesse.",
+      "parameter_meanings_localized": [
+        {
+          "name": "beta_1",
+          "meaning": "Coeficiente adimensional calibrado do termo primário de escala aeroacústica"
+        },
+        {
+          "name": "beta_2",
+          "meaning": "Coeficiente adimensional calibrado de modulação espectral e geométrica"
+        },
+        {
+          "name": "beta_3",
+          "meaning": "Coeficiente adimensional calibrado de acoplamento de camada limite"
+        },
+        {
+          "name": "beta_4",
+          "meaning": "Coeficiente adimensional calibrado de resposta ao ângulo de ataque"
+        },
+        {
+          "name": "kappa_1",
+          "meaning": "Constante constitutiva efetiva de conversão para pressão acústica eficaz"
+        },
+        {
+          "name": "beta_5",
+          "meaning": "Parâmetro adimensional de acoplamiento e correção de segundo estágio"
+        }
+      ]
+    },
+    "en": {
+      "document_subtitle": "Not Validated for External Extrapolation: Dimensional Symbolic Regression Characterization of NACA 0012 RMS Acoustic Pressure (NASA RP-1218) Held Out at Chord $c = 0.3048\\,\\mathrm{m}$",
+      "executive_abstract": "This technical monograph, prepared by SASUD (Sistemas Avanzados de Sudameira) under the Formuladora characterization workflow, documents a 6-parameter symbolic regression candidate for predicting physical root-mean-square acoustic pressure $p_{\\mathrm{rms}}$ ($\\mathrm{Pa}$) generated by NACA 0012 airfoil sections in the NASA RP-1218 anechoic wind-tunnel dataset (1,503 trials). The candidate model \\textbf{DID NOT PASS} external validation (verdict: \\textbf{NOT VALIDATED}) and is \\textbf{not recommended for autonomous deployment}. Although the model achieves moderate logarithmic-scale correlation on the selection split ($R^{2}_{\\log,\\mathrm{sel}} = 0.74981$, linear $R^{2}_{\\mathrm{sel}} = 0.52585$, RMSE $= 27.068\\,\\mathrm{Pa}$) and maintains pole-free analytic continuity across the nominal operating box up to $+100\\%$ expansion, it fails the linear-scale physical gate on the sealed out-of-distribution (OOD) chord extrapolation split ($c = 0.3048\\,\\mathrm{m}$, 188 unseen trials), yielding $R^{2}_{\\mathrm{ext}} = -0.76245$ ($R^{2}_{\\log,\\mathrm{ext}} = 0.4714$), RMSE $= 23.890\\,\\mathrm{Pa}$, MAE $= 16.818\\,\\mathrm{Pa}$, and a systematic overestimation bias of $-13.860\\,\\mathrm{Pa}$. This breakdown reflects unmeasured aeroacoustic regime shifts at larger chord Reynolds numbers and trailing-edge boundary-layer interactions that are not captured by the five available predictors. Consequently, executable code emission and verification check vectors have been preventively blocked.",
+      "section_1_introduction_and_phenomenology": "Self-noise generation from lifting surfaces is a central problem in wind-turbine blade design, turbomachinery, and airframe aeroacoustics. The NASA RP-1218 benchmark (UCI dataset #291) compiles 1,503 anechoic wind-tunnel measurements on two-dimensional NACA 0012 airfoil sections across varying acoustic third-octave center frequencies $f$ ($\\mathrm{Hz}$), angles of attack $\\alpha$ ($^{\\circ}$), chord lengths $c$ ($\\mathrm{m}$), freestream velocities $u_{\\mathrm{inf}}$ ($\\mathrm{m/s}$), and suction-side boundary-layer displacement thicknesses $\\delta^{*}$ ($\\mathrm{m}$). Rather than fitting the logarithmic decibel scale directly, this study converts the scaled sound pressure level exactly into physical RMS acoustic pressure $p_{\\mathrm{rms}}$ in Pascals ($\\mathrm{Pa}$). Working in physical pressure units enables dimensionally consistent modeling using aerodynamic similarity groups, including the boundary-layer and chord Strouhal numbers ($f \\delta^{*} / u_{\\mathrm{inf}}$ and $f c / u_{\\mathrm{inf}}$), the relative displacement thickness ($\\delta^{*} / c$), and incidence $\\alpha$.\n\nTo test true physical generalization rather than mere interpolation, the experimental protocol holds out the largest airfoil chord, $c = 0.3048\\,\\mathrm{m}$ (188 wind-tunnel trials), as a sealed out-of-distribution (OOD) extrapolation split. Extrapolating acoustic pressure to a larger chord is physically demanding because trailing-edge noise, laminar-boundary-layer vortex shedding, and separation-stall noise scale nonlinearly with chord-based Reynolds number, Mach number, and spanwise correlation length. Because fluid properties (air density and kinematic viscosity), acoustic observer geometry, and turbulence intensity are not explicitly provided as input variables in the dataset, any empirical correlation calibrated on smaller chords faces an inherent risk of regime-shift bias when projected to $c = 0.3048\\,\\mathrm{m}$.",
+      "section_2_mathematical_derivation_and_terms": "The candidate formulation displayed in Equations (1), (2), and (3) was discovered via two-stage dimensional symbolic regression rather than analytically derived from first-principles aeroacoustic equations. The model combines a single dimensional constitutive constant $\\kappa_{1}$ (with effective dimensions of $\\mathrm{M}\\,\\mathrm{L}^{-2}\\,\\mathrm{T}^{-1}$, consistent with an acoustic impedance-like scaling factor when coupled with velocity and length-scale groups) with five dimensionless calibrated coefficients: $\\beta_{1}$, $\\beta_{2}$, $\\beta_{3}$, $\\beta_{4}$, and the secondary coupling parameter $\\beta_{5}$. All five physical predictors—$f$, $\\alpha$, $c$, $u_{\\mathrm{inf}}$, and $\\delta^{*}$—are active in the selected structure, with zero external reference anchors.\n\nIn the primary stage, the constitutive constant $\\kappa_{1} = 2.2941$ (relative standard error $3.794\\%$) establishes the overall dimensional magnitude of $p_{\\mathrm{rms}}$, while $\\beta_{1} = 0.04598$ ($7.063\\%$ RSE) and $\\beta_{2} = 9.3898$ ($5.198\\%$ RSE) modulate the leading acoustic-frequency and aerodynamic-loading terms. The negative coefficients $\\beta_{3} = -6.1535$ ($11.228\\%$ RSE) and $\\beta_{4} = -0.4420$ ($15.211\\%$ RSE) act as attenuation and spectral-roll-off controls across high-frequency and thick-boundary-layer regimes. The second-stage boosting term, governed by $\\beta_{5} = -1.9146$ (tightly identified at $1.464\\%$ RSE), introduces a nonlinear correction that refines the logarithmic-relative fit on the training chords. However, because this structure is trained under a logarithmic relative-error objective, small relative discrepancies at high pressure amplitudes translate into substantial absolute errors in Pascals when extrapolated to the held-out $c = 0.3048\\,\\mathrm{m}$ geometry.",
+      "section_3_sensitivity_collinearity_and_alternatives": "Parameter identifiability and multicollinearity diagnostics indicate that the six-parameter candidate is numerically well conditioned within the calibration envelope. The maximum active Variance Inflation Factor (VIF) is $4.01$, remaining below severe collinearity thresholds and confirming that the five predictors contribute distinct variance to the regression basis. Relative standard errors span from $1.464\\%$ for $\\beta_{5}$ and $3.794\\%$ for $\\kappa_{1}$ up to $15.211\\%$ for $\\beta_{4}$, indicating acceptable local curvature of the loss surface despite the limited linear-scale explanatory power ($R^{2}_{\\mathrm{sel}} = 0.52585$).\n\nDuring symbolic search, three top rival expressions were evaluated alongside the selected 6-parameter candidate ($R^{2}_{\\mathrm{sel}} = 0.52585$, RMSE $= 27.068\\,\\mathrm{Pa}$). The Rank 1 rival (6 parameters) achieved $R^{2}_{\\mathrm{sel}} = 0.51471$ (RMSE $= 27.384\\,\\mathrm{Pa}$), the Rank 2 rival (5 parameters) achieved $R^{2}_{\\mathrm{sel}} = 0.51454$ (RMSE $= 27.389\\,\\mathrm{Pa}$), and the Rank 3 rival (6 parameters) achieved $R^{2}_{\\mathrm{sel}} = 0.50576$ (RMSE $= 27.635\\,\\mathrm{Pa}$). While the selected candidate marginally outperformed all three rivals on selection RMSE and $R^{2}$, the narrow performance spread across both 5- and 6-parameter structures underscores a fundamental ceiling: compact algebraic combinations of the five available variables cannot fully resolve the multi-mechanism physics governing absolute RMS acoustic pressure across wide chord extrapolations.",
+      "section_4_statistical_validation_and_figures_walkthrough": "Figure 1a presents the out-of-sample parity plot comparing measured versus predicted $p_{\\mathrm{rms}}$ on the sealed OOD extrapolation split ($c = 0.3048\\,\\mathrm{m}$, 188 trials). The points depart systematically above the $1:1$ identity line in predicted value, demonstrating severe overestimation across moderate and high acoustic pressure levels. Quantitatively, while the model retains a modest logarithmic correlation ($R^{2}_{\\log,\\mathrm{ext}} = 0.4714$), its linear-scale coefficient of determination collapses to $R^{2}_{\\mathrm{ext}} = -0.76245$ (compared to $R^{2}_{\\mathrm{interp}} = 0.4843$ linear and $R^{2}_{\\log,\\mathrm{interp}} = 0.5944$ on the in-distribution split), meaning the predictions perform worse than a constant mean baseline in physical Pascals.\n\nFigure 1b illustrates the distribution of external residuals, defined strictly as $e = y_{\\mathrm{measured}} - y_{\\mathrm{predicted}}$ (where $e > 0$ denotes underestimation and $e < 0$ denotes overestimation). The histogram is markedly skewed toward negative residuals, with a mean bias of $-13.860\\,\\mathrm{Pa}$, a Mean Absolute Error (MAE) of $16.818\\,\\mathrm{Pa}$, and an RMSE of $23.890\\,\\mathrm{Pa}$. This persistent negative bias confirms that the candidate systematically overpredicts the radiated acoustic pressure when extrapolating to the $0.3048\\,\\mathrm{m}$ chord, likely because the empirical chord-scaling exponents fitted on smaller airfoils fail to capture boundary-layer transition and trailing-edge scattering saturation at larger scales.\n\nFigure 2a and Table 5 benchmark the symbolic candidate against four standard machine-learning baselines trained on identical rows and evaluated on the same sealed OOD split. Every benchmark model substantially outperforms the symbolic candidate's external RMSE of $23.890\\,\\mathrm{Pa}$: Ridge regression achieves $14.067\\,\\mathrm{Pa}$, Gradient Boosting Machines (GBM) achieve $9.917\\,\\mathrm{Pa}$, Random Forest achieves $8.833\\,\\mathrm{Pa}$, and a Multilayer Perceptron (MLP) achieves $4.540\\,\\mathrm{Pa}$. The large gap between the MLP ($4.540\\,\\mathrm{Pa}$) and the symbolic candidate ($23.890\\,\\mathrm{Pa}$) demonstrates that stronger predictive signal exists within the five features, but the constrained two-stage symbolic expression could not capture the nonlinear cross-interactions required for chord extrapolation.\n\nFigure 2b displays the univariate \\emph{ceteris paribus} sensitivity profiles of $p_{\\mathrm{rms}}$ across each active input variable ($f$, $\\alpha$, $c$, $u_{\\mathrm{inf}}$, and $\\delta^{*}$) held at nominal reference conditions. The sweeps confirm smooth, pole-free monotonic and curved responses across the entire nominal operating envelope, without numerical oscillations or discontinuities. However, as the OOD parity results prove, local smoothness within the nominal box does not guarantee physical accuracy when chord length $c$ is pushed beyond the training envelope.",
+      "section_5_validity_domain_and_implementation": "Analytic continuity verification confirms that the candidate expression is mathematically healthy inside the nominal operating box ($+0\\%$) and remains pole-free up to $+100\\%$ domain expansion, with no origin poles detected. The first mathematical breakdown occurs only at the $+200\\%$ expansion ring, where a pole crossing in the denominator term $1 - \\alpha$ (evaluated in SI radians) is triggered at $f = 29947\\,\\mathrm{Hz}$, $\\alpha = 63.199^{\\circ}$ ($1.103\\,\\mathrm{rad}$ SI), $c = 0.39459\\,\\mathrm{m}$, $u_{\\mathrm{inf}} = 154.23\\,\\mathrm{m/s}$, and $\\delta^{*} = 0.12795\\,\\mathrm{m}$. While this singularity lies well outside normal aerodynamic angles of attack for a NACA 0012 section, the model's failure is governed by statistical validity rather than interior domain pathology.\n\nBecause the candidate failed the linear-scale external validation gate ($R^{2}_{\\mathrm{ext}} = -0.76245 < 0$) and did not meet the interpolation-only threshold ($R^{2}_{\\log,\\mathrm{interp}} = 0.5944 < 0.85$), its formal verdict is \\textbf{NOT VALIDATED}. In accordance with SASUD characterization protocols, Table 6 documents solely the historical input envelope and candidate sensitivity for archival and diagnostic reference. Executable code generation (\\texttt{.st}, \\texttt{.h}, \\texttt{.py}) and verification check vectors (Table 7) have been preventively \\textbf{BLOCKED}. Engineers requiring acoustic pressure predictions for NACA 0012 airfoils at $c = 0.3048\\,\\mathrm{m}$ should not deploy this formula and should instead incorporate chord-Reynolds-number scaling, semi-empirical Brooks-Pope-Marcolini trailing-edge noise models, or validated nonlinear estimators.",
+      "parameter_meanings_localized": [
+        {
+          "name": "beta_1",
+          "meaning": "Calibrated dimensionless coefficient governing primary acoustic scaling"
+        },
+        {
+          "name": "beta_2",
+          "meaning": "Calibrated dimensionless coefficient modulating aerodynamic loading response"
+        },
+        {
+          "name": "beta_3",
+          "meaning": "Calibrated dimensionless coefficient controlling high-frequency acoustic attenuation"
+        },
+        {
+          "name": "beta_4",
+          "meaning": "Calibrated dimensionless coefficient adjusting boundary-layer thickness sensitivity"
+        },
+        {
+          "name": "kappa_1",
+          "meaning": "Effective dimensional constitutive constant for acoustic pressure magnitude"
+        },
+        {
+          "name": "beta_5",
+          "meaning": "Dimensionless secondary coupling parameter for second-stage residual correction"
+        }
+      ]
+    }
+  },
+  "verification_vectors": null,
+  "code_artifacts": null,
+  "monographs": {
+    "es": {
+      "tex_path": "Formuladora_Monografia_nasa_airfoil_pascals_ood_es.tex",
+      "pdf_path": "Formuladora_Monografia_nasa_airfoil_pascals_ood_es.pdf"
+    },
+    "pt-BR": {
+      "tex_path": "Formuladora_Monografia_nasa_airfoil_pascals_ood_pt_BR.tex",
+      "pdf_path": "Formuladora_Monografia_nasa_airfoil_pascals_ood_pt_BR.pdf"
+    },
+    "en": {
+      "tex_path": "Formuladora_Monografia_nasa_airfoil_pascals_ood_en.tex",
+      "pdf_path": "Formuladora_Monografia_nasa_airfoil_pascals_ood_en.pdf"
+    }
+  },
+  "dossier_sha256": "4120a526faa8cb171f060338cb0d6a25b4d1aeea8c39320c5a5ff6bc03f464e7"
+}

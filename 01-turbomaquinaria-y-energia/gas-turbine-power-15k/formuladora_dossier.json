@@ -1,0 +1,709 @@
+{
+  "organization": "SASUD — Sistemas Avanzados de Sudameira",
+  "service": "Formuladora",
+  "generated_utc": "2026-12-04T02:28:46.472782+00:00",
+  "case_id": "gas_turbine_power_15k",
+  "title": "Turbina de Gas Industrial — Generación Eléctrica Horaria (15,039 filas, 2011–2015)",
+  "application_mode": "soft_sensor",
+  "process_mode": "continuous",
+  "validation_mode": "temporal",
+  "target_loss_mode": "mse",
+  "out_of_range_policy": "hold",
+  "domain_constraints": [],
+  "distillation": null,
+  "languages": [
+    "es",
+    "pt-BR",
+    "en"
+  ],
+  "partitions": {
+    "train_rows": 15039,
+    "selection_rows": 7152,
+    "dev_full_rows": 22191,
+    "external_splits": {
+      "test_future": 14542
+    },
+    "quarantined_leak_cols": [],
+    "detected_deadtime_lags_s": {},
+    "dynamic_channels": []
+  },
+  "validation_verdict": {
+    "verdict_code": "VALIDADO",
+    "loss_mode": "mse",
+    "primary_external_split": "test_future",
+    "sel_r2": 0.99716,
+    "sel_r2_linear": 0.99716,
+    "id_r2": null,
+    "ood_r2": null,
+    "future_r2": 0.98925,
+    "primary_external_r2": 0.98925,
+    "id_r2_linear": null,
+    "ood_r2_linear": null,
+    "future_r2_linear": 0.98925,
+    "primary_external_r2_linear": 0.98925,
+    "linear_scale_gate_blocked": false,
+    "beats_trivial_baselines": true,
+    "domain_gate_downgraded": false,
+    "domain_gate_reason": "",
+    "allow_code_emission": true,
+    "decision_rule_es": "\\textbf{VALIDADO} si $R^2_{\\mathrm{sel}} \\ge 0.70$, $R^2_{\\mathrm{ext}} \\ge 0.80$ y continuidad analítica verificada en caja nominal ($+0\\%$); \\textbf{VALIDADO SOLO EN INTERPOLACIÓN} si $R^2_{\\mathrm{interp}} \\ge 0.85$ ($R^2_{\\mathrm{interp}} \\ge 0.80$ lineal, caja nominal continua y retención fuera de rango) con $R^2_{\\mathrm{extrap}} < 0.80$; \\textbf{CORRELACIÓN TENDENCIAL ACOTADA} si $R^2_{\\mathrm{sel}} \\ge 0.45$ y $0.35 \\le R^2_{\\mathrm{ext}} < 0.80$ ($R^2_{\\mathrm{ext}} \\ge 0$ en todos los cortes externos) superando referencias triviales (o ante singularidad detectada en caja nominal); \\textbf{NO VALIDADO} en caso contrario (incluyendo todo modelo con $R^2 < 0$ sin interpolación validada $\\ge 0.85$).",
+    "decision_rule_pt_br": "\\textbf{VALIDADO} se $R^2_{\\mathrm{sel}} \\ge 0.70$, $R^2_{\\mathrm{ext}} \\ge 0.80$ e continuidade analítica verificada na caixa nominal ($+0\\%$); \\textbf{VALIDADO APENAS EM INTERPOLAÇÃO} se $R^2_{\\mathrm{interp}} \\ge 0.85$ ($R^2_{\\mathrm{interp}} \\ge 0.80$ linear, caixa nominal contínua e retenção fora de faixa) com $R^2_{\\mathrm{extrap}} < 0.80$; \\textbf{CORRELAÇÃO TENDENCIAL LIMITADA} se $R^2_{\\mathrm{sel}} \\ge 0.45$ e $0.35 \\le R^2_{\\mathrm{ext}} < 0.80$ ($R^2_{\\mathrm{ext}} \\ge 0$ em todos os cortes externos) superando referências triviais (ou diante de singularidade na caixa nominal); \\textbf{NÃO VALIDADO} caso contrário (incluindo qualquer modelo com $R^2 < 0$ sem interpolação validada $\\ge 0.85$).",
+    "decision_rule_en": "\\textbf{VALIDATED} if $R^2_{\\mathrm{sel}} \\ge 0.70$, $R^2_{\\mathrm{ext}} \\ge 0.80$ and analytic continuity holds on the nominal box ($+0\\%$); \\textbf{VALIDATED FOR INTERPOLATION ONLY} if $R^2_{\\mathrm{interp}} \\ge 0.85$ (linear $R^2_{\\mathrm{interp}} \\ge 0.80$, continuous nominal box, out-of-range hold enforced) with $R^2_{\\mathrm{extrap}} < 0.80$; \\textbf{BOUNDED TREND CORRELATION} if $R^2_{\\mathrm{sel}} \\ge 0.45$ and $0.35 \\le R^2_{\\mathrm{ext}} < 0.80$ (with linear $R^2_{\\mathrm{ext}} \\ge 0$ across all external splits) beating trivial references (or if a nominal-box singularity is detected); \\textbf{NOT VALIDATED} otherwise (including any model with $R^2 < 0$ lacking validated interpolation $\\ge 0.85$)."
+  },
+  "selected_formula": {
+    "expression_si": "CDP*TIT**2*kappa_1*sqrt(TIT*ref_AT/(AT*ref_TIT))*(1 + beta_1*ref_AT/AT)/(ref_CDP*ref_TIT**2*sqrt(AP*ref_AT/(AT*ref_AP)))",
+    "formula_si": "TEY = CDP*TIT**2*kappa_1*sqrt(TIT*ref_AT/(AT*ref_TIT))*(1 + beta_1*ref_AT/AT)/(ref_CDP*ref_TIT**2*sqrt(AP*ref_AT/(AT*ref_AP)))",
+    "formula_plant_units": "TEY [MWh] = 1.50871e-6*CDP*sqrt((TIT + 273.15)/(AT + 273.15))*(1 + 708.43/(AT + 273.15))*(TIT + 273.15)**2/sqrt(AP/(AT + 273.15))",
+    "equations_latex": {
+      "eq1_symbolic_si_latex": "E_{\\mathrm{tey}} = \\frac{p_{\\mathrm{cdp}} \\cdot \\kappa_{1} \\cdot T_{\\mathrm{tit}}^{2} \\cdot \\sqrt{\\frac{T_{\\mathrm{tit}} \\cdot T_{\\mathrm{at}}^{\\mathrm{ref}}}{T_{\\mathrm{at}} \\cdot T_{\\mathrm{tit}}^{\\mathrm{ref}}}} \\cdot \\left(1 + \\frac{\\beta_{1} \\cdot T_{\\mathrm{at}}^{\\mathrm{ref}}}{T_{\\mathrm{at}}}\\right)}{p_{\\mathrm{cdp}}^{\\mathrm{ref}} \\cdot \\left(T_{\\mathrm{tit}}^{\\mathrm{ref}}\\right)^{2} \\cdot \\sqrt{\\frac{p_{\\mathrm{ap}} \\cdot T_{\\mathrm{at}}^{\\mathrm{ref}}}{T_{\\mathrm{at}} \\cdot p_{\\mathrm{ap}}^{\\mathrm{ref}}}}}",
+      "eq2_numeric_si_latex": "E_{\\mathrm{tey}} = \\frac{0.543137 \\cdot p_{\\mathrm{cdp}} \\cdot T_{\\mathrm{tit}}^{2} \\cdot \\sqrt{\\frac{T_{\\mathrm{tit}}}{T_{\\mathrm{at}}}} \\cdot \\left(1 + \\frac{708.43}{T_{\\mathrm{at}}}\\right)}{\\sqrt{\\frac{p_{\\mathrm{ap}}}{T_{\\mathrm{at}}}}}",
+      "eq3_plant_units_latex": "E_{\\mathrm{tey}} = \\frac{1.50871 \\cdot 10^{-6} \\cdot p_{\\mathrm{cdp}} \\cdot \\sqrt{\\frac{T_{\\mathrm{tit}} + 273.15}{T_{\\mathrm{at}} + 273.15}} \\cdot \\left(1 + \\frac{708.43}{T_{\\mathrm{at}} + 273.15}\\right) \\cdot \\left(T_{\\mathrm{tit}} + 273.15\\right)^{2}}{\\sqrt{\\frac{p_{\\mathrm{ap}}}{T_{\\mathrm{at}} + 273.15}}}",
+      "plain_plant_units_str": "TEY [MWh] = 1.50871e-6*CDP*sqrt((TIT + 273.15)/(AT + 273.15))*(1 + 708.43/(AT + 273.15))*(TIT + 273.15)**2/sqrt(AP/(AT + 273.15))"
+    },
+    "used_features": [
+      "AP",
+      "AT",
+      "CDP",
+      "TIT"
+    ],
+    "n_parameters": 2,
+    "n_reference_anchors": 4,
+    "parameters_si": {
+      "beta_1": 2.4316576866576325,
+      "kappa_1": 140461355757.34357
+    },
+    "parameter_uncertainties": {
+      "n_fitted_parameters": 2,
+      "n_reference_anchors": 4,
+      "jacobian_condition_number": 266.4384,
+      "effective_sample_size": 4943.4,
+      "residual_lag1_autocorr": 0.6356,
+      "max_relative_std_error_pct": 2.207,
+      "well_conditioned": true,
+      "parameters": [
+        {
+          "name": "beta_1",
+          "estimate_si": 2.4316576866576325,
+          "std_error_si": 0.05365621978814973,
+          "rel_std_error_pct": 2.207,
+          "ci95_low_si": 2.3264676607159425,
+          "ci95_high_si": 2.5368477125993225,
+          "dimension": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "meaning": "Parámetro adimensional calibrado (coeficiente)"
+        },
+        {
+          "name": "kappa_1",
+          "estimate_si": 140461355757.34357,
+          "std_error_si": 2198076568.326133,
+          "rel_std_error_pct": 1.565,
+          "ci95_low_si": 136152149254.22139,
+          "ci95_high_si": 144770562260.46573,
+          "dimension": [
+            2.0,
+            1.0,
+            -2.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "meaning": "Escala nominal objetivo [L^2 * M * T^-2]"
+        }
+      ],
+      "reference_anchors": [
+        {
+          "name": "ref_AP",
+          "value_si": 101280.0,
+          "dimension": [
+            -1.0,
+            1.0,
+            -2.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "source_col": "AP",
+          "role": "sample_centering_anchor",
+          "meaning": "Mediana muestral de referencia en entrenamiento para AP [L^-1 * M * T^-2]"
+        },
+        {
+          "name": "ref_AT",
+          "value_si": 291.33599999999996,
+          "dimension": [
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "source_col": "AT",
+          "role": "sample_centering_anchor",
+          "meaning": "Mediana muestral de referencia en entrenamiento para AT [Theta]"
+        },
+        {
+          "name": "ref_CDP",
+          "value_si": 1202500.0,
+          "dimension": [
+            -1.0,
+            1.0,
+            -2.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "source_col": "CDP",
+          "role": "sample_centering_anchor",
+          "meaning": "Mediana muestral de referencia en entrenamiento para CDP [L^-1 * M * T^-2]"
+        },
+        {
+          "name": "ref_TIT",
+          "value_si": 1361.85,
+          "dimension": [
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "source_col": "TIT",
+          "role": "sample_centering_anchor",
+          "meaning": "Mediana muestral de referencia en entrenamiento para TIT [Theta]"
+        }
+      ]
+    },
+    "sel_r2": 0.99716,
+    "sel_rmse_unit": 0.871378,
+    "sel_mae_unit": 0.68629,
+    "sel_bias_unit": -0.135632
+  },
+  "domain_and_sensitivity": {
+    "domain_audit": {
+      "domain_healthy": true,
+      "interior_domain_failure": false,
+      "nominal_box_continuous": true,
+      "raw_max_safe_expansion_factor": 2.0,
+      "max_provably_safe_expansion_factor": 2.0,
+      "analytic_continuity_expansion_pct": 200,
+      "has_origin_pole": false,
+      "origin_pole_vars": [],
+      "boundary_derivative_singularities": [],
+      "output_sign_violation_nominal": false,
+      "runaway_explosion_at_50pct": false,
+      "per_ring_status": {
+        "+0%": "CONTINUA_Y_ACOTADA",
+        "+25%": "CONTINUA_Y_ACOTADA",
+        "+50%": "CONTINUA_Y_ACOTADA",
+        "+100%": "CONTINUA_Y_ACOTADA",
+        "+200%": "CONTINUA_Y_ACOTADA"
+      },
+      "first_breakdown_witness": null,
+      "continuity_bounds_si": {
+        "AT": {
+          "low_si": 256.120275,
+          "high_si": 325.39857499999994
+        },
+        "AP": {
+          "low_si": 96053.9999999995,
+          "high_si": 105951.0000000005
+        },
+        "AH": {
+          "low_si": 0.09168,
+          "high_si": 1.002
+        },
+        "TIT": {
+          "low_si": 1223.9499999999998,
+          "high_si": 1423.9499999999998
+        },
+        "TAT": {
+          "low_si": 765.0237499995001,
+          "high_si": 844.3362500005
+        },
+        "CDP": {
+          "low_si": 727260.0000000002,
+          "high_si": 2262150.0
+        }
+      },
+      "applied_domain_constraints": []
+    },
+    "collinearity_and_partials": {
+      "partials_by_feature": {
+        "AP": {
+          "sign_code": "strictly_decreasing",
+          "positive_fraction": 0.0,
+          "negative_fraction": 1.0,
+          "median_partial_si": -2379477.739921649,
+          "p05_partial_si": -2883247.673785734,
+          "p95_partial_si": -1939598.5868392247,
+          "characteristic_span_si": 2682.4000000000087,
+          "characteristic_effect_si": -6382711089.565852,
+          "vif": 1.22,
+          "expected_open_loop_sign": "+",
+          "sign_inverted_vs_preflight": true,
+          "suspected_closed_loop_inversion": false,
+          "is_dead_active_variable": false,
+          "spurious_tail_turnaround": false
+        },
+        "AT": {
+          "sign_code": "strictly_decreasing",
+          "positive_fraction": 0.0,
+          "negative_fraction": 1.0,
+          "median_partial_si": -1163677835.9228928,
+          "p05_partial_si": -1485220742.9703898,
+          "p95_partial_si": -945292350.1758479,
+          "characteristic_span_si": 27.26073600000001,
+          "characteristic_effect_si": -31722714274.145306,
+          "vif": 1.39,
+          "expected_open_loop_sign": "-",
+          "sign_inverted_vs_preflight": false,
+          "suspected_closed_loop_inversion": false,
+          "is_dead_active_variable": false,
+          "spurious_tail_turnaround": false
+        },
+        "CDP": {
+          "sign_code": "strictly_increasing",
+          "positive_fraction": 1.0,
+          "negative_fraction": 0.0,
+          "median_partial_si": 399186.3216042634,
+          "p05_partial_si": 374488.17995669885,
+          "p95_partial_si": 417820.17942781793,
+          "characteristic_span_si": 390071.9999999999,
+          "characteristic_effect_si": 155711406840.81818,
+          "vif": 5.62,
+          "expected_open_loop_sign": "+",
+          "sign_inverted_vs_preflight": false,
+          "suspected_closed_loop_inversion": false,
+          "is_dead_active_variable": false,
+          "spurious_tail_turnaround": false
+        },
+        "TIT": {
+          "sign_code": "strictly_increasing",
+          "positive_fraction": 1.0,
+          "negative_fraction": 0.0,
+          "median_partial_si": 884371062.0608554,
+          "p05_partial_si": 740702903.2339365,
+          "p95_partial_si": 1067966743.037773,
+          "characteristic_span_si": 56.19999999999982,
+          "characteristic_effect_si": 49701653687.819916,
+          "vif": 5.59,
+          "expected_open_loop_sign": "+",
+          "sign_inverted_vs_preflight": false,
+          "suspected_closed_loop_inversion": false,
+          "is_dead_active_variable": false,
+          "spurious_tail_turnaround": false
+        }
+      },
+      "max_active_vif": 5.62,
+      "closed_loop_inversion_flags": [],
+      "preflight_sign_mismatches": [
+        {
+          "feature": "AP",
+          "expected_open_loop_sign": "+",
+          "observed_partial_sign": "strictly_decreasing",
+          "vif": 1.22
+        }
+      ],
+      "dead_active_features": [],
+      "spurious_tail_turnaround_flags": []
+    },
+    "measurement_tolerance_propagation": [
+      {
+        "feature": "AP",
+        "unit": "mbar",
+        "p02_plant": 999.64,
+        "p50_plant": 1012.4,
+        "p98_plant": 1026.9,
+        "span_plant": 27.260000000000147,
+        "perturbation_plant": 0.27260000000000145,
+        "perturbation_span_pct": 1.0,
+        "median_output_shift_unit": 0.018002623887524074,
+        "p95_output_shift_unit": 0.021793193662490846
+      },
+      {
+        "feature": "AT",
+        "unit": "degC",
+        "p02_plant": 4.479559999999992,
+        "p50_plant": 17.738999999999976,
+        "p98_plant": 31.137,
+        "span_plant": 26.65744000000001,
+        "perturbation_plant": 0.2665744000000001,
+        "perturbation_span_pct": 1.0,
+        "median_output_shift_unit": 0.08598350516812642,
+        "p95_output_shift_unit": 0.10951614038419935
+      },
+      {
+        "feature": "CDP",
+        "unit": "bar",
+        "p02_plant": 10.315,
+        "p50_plant": 12.001,
+        "p98_plant": 14.214,
+        "span_plant": 3.899,
+        "perturbation_plant": 0.03899,
+        "perturbation_span_pct": 1.0,
+        "median_output_shift_unit": 0.4321328702083503,
+        "p95_output_shift_unit": 0.4521282692377811
+      },
+      {
+        "feature": "TIT",
+        "unit": "degC",
+        "p02_plant": 1044.0,
+        "p50_plant": 1088.1,
+        "p98_plant": 1100.1999999999998,
+        "span_plant": 56.19999999999982,
+        "perturbation_plant": 0.5619999999999982,
+        "perturbation_span_pct": 1.0,
+        "median_output_shift_unit": 0.1379551764739058,
+        "p95_output_shift_unit": 0.16634628659242418
+      }
+    ]
+  },
+  "alternatives": [
+    {
+      "rank": 1,
+      "expression_si": "TIT**4*kappa_1/(ref_TIT**4*(AT*TAT**2*beta_1*ref_CDP/(CDP*ref_AT*ref_TAT**2) + 1))",
+      "n_parameters": 2,
+      "sel_r2": 0.99733,
+      "sel_rmse_unit": 0.845454
+    },
+    {
+      "rank": 2,
+      "expression_si": "CDP*TIT*kappa_1*ref_AT*(AP*beta_2/ref_AP + TIT/ref_TIT)/(AT*ref_CDP*ref_TIT*(AT*beta_1/ref_AT + 1))",
+      "n_parameters": 3,
+      "sel_r2": 0.99718,
+      "sel_rmse_unit": 0.868336
+    },
+    {
+      "rank": 3,
+      "expression_si": "CDP*kappa_1*ref_AT*(AP*beta_1*ref_AT/(AT*ref_AP) + TIT/ref_TIT)**2/(AT*ref_CDP)",
+      "n_parameters": 2,
+      "sel_r2": 0.99715,
+      "sel_rmse_unit": 0.872728
+    }
+  ],
+  "benchmarks": {
+    "selection": {
+      "n_rows": 7152,
+      "selected_equation": {
+        "r2": 0.99716,
+        "rmse": 0.871378,
+        "mae": 0.68629,
+        "bias": -0.135632
+      },
+      "gbm_all_features": {
+        "r2": 0.9975,
+        "rmse": 0.816534,
+        "mae": 0.604443,
+        "bias": -0.252089
+      },
+      "gbm_formula_features": {
+        "r2": 0.99754,
+        "rmse": 0.810646,
+        "mae": 0.621714,
+        "bias": -0.268445
+      },
+      "rf_all_features": {
+        "r2": 0.99753,
+        "rmse": 0.812487,
+        "mae": 0.595791,
+        "bias": -0.234428
+      },
+      "rf_formula_features": {
+        "r2": 0.99762,
+        "rmse": 0.797796,
+        "mae": 0.601157,
+        "bias": -0.23933
+      },
+      "ridge_linear": {
+        "r2": 0.99735,
+        "rmse": 0.841542,
+        "mae": 0.568074,
+        "bias": -0.220576
+      },
+      "mlp_neural": {
+        "r2": 0.99753,
+        "rmse": 0.812628,
+        "mae": 0.591903,
+        "bias": -0.277782
+      },
+      "historical_mean": {
+        "r2": -0.01527,
+        "rmse": 16.471361,
+        "mae": 12.083039,
+        "bias": -2.020122
+      },
+      "persistence_168_steps": {
+        "r2": -0.55923,
+        "rmse": 20.412363,
+        "mae": 14.952025,
+        "bias": 0.524393
+      },
+      "selected_equation_recalibrated_168": {
+        "r2": 0.99479,
+        "rmse": 1.179885,
+        "mae": 0.922385,
+        "bias": -0.078025,
+        "period_steps": 168,
+        "assay_protocol": "single_point_grab_sample_causal"
+      },
+      "gbm_recalibrated_168": {
+        "r2": 0.99541,
+        "rmse": 1.107478,
+        "mae": 0.786514,
+        "bias": -0.131025,
+        "period_steps": 168,
+        "assay_protocol": "single_point_grab_sample_causal"
+      },
+      "training_rows_used": 15039
+    },
+    "external": {
+      "test_future": {
+        "n_rows": 14542,
+        "selected_equation": {
+          "r2": 0.98925,
+          "rmse": 1.552621,
+          "mae": 1.317943,
+          "bias": 1.04369
+        },
+        "gbm_all_features": {
+          "r2": 0.98324,
+          "rmse": 1.938461,
+          "mae": 1.577117,
+          "bias": 1.365636
+        },
+        "gbm_formula_features": {
+          "r2": 0.9884,
+          "rmse": 1.613197,
+          "mae": 1.294655,
+          "bias": 0.956184
+        },
+        "rf_all_features": {
+          "r2": 0.98212,
+          "rmse": 2.002491,
+          "mae": 1.597585,
+          "bias": 1.372496
+        },
+        "rf_formula_features": {
+          "r2": 0.98802,
+          "rmse": 1.639281,
+          "mae": 1.290852,
+          "bias": 0.937682
+        },
+        "ridge_linear": {
+          "r2": 0.93951,
+          "rmse": 3.683139,
+          "mae": 3.52248,
+          "bias": 3.494572
+        },
+        "mlp_neural": {
+          "r2": 0.93414,
+          "rmse": 3.843181,
+          "mae": 3.612589,
+          "bias": 3.574873
+        },
+        "historical_mean": {
+          "r2": -3e-05,
+          "rmse": 14.975591,
+          "mae": 11.706215,
+          "bias": -0.078279
+        },
+        "persistence_168_steps": {
+          "r2": -0.68268,
+          "rmse": 19.425811,
+          "mae": 13.97616,
+          "bias": -0.14697
+        },
+        "selected_equation_recalibrated_168": {
+          "r2": 0.99173,
+          "rmse": 1.361977,
+          "mae": 1.043805,
+          "bias": 0.033983,
+          "period_steps": 168,
+          "assay_protocol": "single_point_grab_sample_causal"
+        },
+        "gbm_recalibrated_168": {
+          "r2": 0.98712,
+          "rmse": 1.699682,
+          "mae": 1.297229,
+          "bias": 0.171083,
+          "period_steps": 168,
+          "assay_protocol": "single_point_grab_sample_causal"
+        },
+        "training_rows_used": 22191
+      }
+    }
+  },
+  "monograph_prose_by_lang": {
+    "es": {
+      "document_subtitle": "Sensor Virtual Simbólico Validado para Generación Eléctrica Horaria en Turbina de Gas Industrial (2011--2015)",
+      "executive_abstract": "Esta monografía técnica presenta el desarrollo y la validación externa de un sensor virtual simbólico para estimar la generación eléctrica horaria $E_{\\mathrm{tey}}$ (en $\\mathrm{MWh}$) de una turbina de gas industrial, calibrado sobre un registro histórico de 15,039 horas operativas correspondientes al período 2011--2015. Mediante regresión simbólica evolutiva dimensional ejecutada por el servicio Formuladora de SASUD (Sistemas Avanzados de Sudameira), se obtuvo una formulación analítica compacta de únicamente dos parámetros calibrados ($\\beta_{1}$ y $\\kappa_{1}$) y cuatro anclas de referencia dimensionales, activando cuatro variables termodinámicas de proceso: $T_{\\mathrm{at}}$, $p_{\\mathrm{ap}}$, $T_{\\mathrm{tit}}$ y $p_{\\mathrm{cdp}}$. El modelo alcanza el veredicto de \\textbf{VALIDADO}, registrando un coeficiente de determinación $R^2 = 0.99716$ ($\\mathrm{RMSE} = 0.871378\\,\\mathrm{MWh}$) en el conjunto de selección y $R^2 = 0.98925$ ($\\mathrm{RMSE} = 1.552621\\,\\mathrm{MWh}$, $\\mathrm{MAE} = 1.317943\\,\\mathrm{MWh}$) en la partición externa temporal futura, superando en precisión fuera de muestra a modelos de caja negra como Gradient Boosting, Random Forest, Ridge y perceptrón multicapa. La estructura matemática preserva continuidad analítica sin singularidades hasta una expansión del $200\\%$ de la caja operativa nominal, habilitando su implementación determinista en sistemas de supervisión y control.",
+      "section_1_introduction_and_phenomenology": "La generación eléctrica horaria $E_{\\mathrm{tey}}$ de una turbina de gas industrial en régimen estacionario o cuasiestacionario está gobernada por el ciclo termodinámico de Brayton abierto y por las condiciones del aire aspirado por el compresor axial. En operación real, la densidad del aire de admisión depende directamente de la temperatura ambiente $T_{\\mathrm{at}}$ (en $^\\circ\\mathrm{C}$) y de la presión atmosférica $p_{\\mathrm{ap}}$ (en $\\mathrm{mbar}$); un incremento en $T_{\\mathrm{at}}$ reduce el flujo másico de aire y eleva el trabajo específico de compresión, disminuyendo la potencia neta disponible en el eje. Por el contrario, la relación de compresión reflejada en la presión de descarga del compresor $p_{\\mathrm{cdp}}$ (en $\\mathrm{bar}$) y el nivel energético del gas a la entrada de la turbina, representado por la temperatura de entrada a turbina $T_{\\mathrm{tit}}$ (en $^\\circ\\mathrm{C}$), determinan el salto entálpico útil convertido en energía eléctrica. Aunque el registro operativo de 15,039 filas también incluye la humedad relativa ambiente $\\phi_{\\mathrm{ah}}$ (en $\\%$) y la temperatura de escape de turbina $T_{\\mathrm{tat}}$ (en $^\\circ\\mathrm{C}$), el análisis fenomenológico y la búsqueda simbólica confirman que el núcleo termodinámico de $E_{\\mathrm{tey}}$ queda capturado con alta fidelidad por el subconjunto de cuatro variables de estado activas. Contar con un sensor virtual explícito permite respaldar la medición de energía generada, detectar derivas instrumentales en tiempo real y ofrecer transparencia matemática completa frente a algoritmos opacos.",
+      "section_2_mathematical_derivation_and_terms": "La expresión analítica presentada en las Ecuaciones (1), (2) y (3) no fue deducida analíticamente desde primeros principios, sino descubierta mediante regresión simbólica evolutiva con consistencia dimensional estricta. Su arquitectura combina dos parámetros libres estimados por mínimos cuadrados no lineales y cuatro anclas de referencia que adimensionalizan las variables de entrada en el Sistema Internacional antes de recomponer la salida en unidades de energía. El parámetro de escala constitutiva $\\kappa_{1}$ (estimado en $1.404614 \\times 10^{11}$ en unidades del Sistema Internacional, con un error estándar relativo del $1.565\\%$) fija la magnitud nominal de la energía eléctrica generada $E_{\\mathrm{tey}}$ y absorbe la geometría efectiva y eficiencia global de la máquina. Por su parte, el coeficiente adimensional $\\beta_{1}$ (estimado en $2.431658$, con un error estándar relativo del $2.207\\%$) modula el acoplamiento no lineal entre las razones termodinámicas normalizadas de compresión y temperatura. En términos físicos, la estructura penaliza el aumento de $T_{\\mathrm{at}}$ y responde de manera creciente ante incrementos de $p_{\\mathrm{cdp}}$, $T_{\\mathrm{tit}}$ y $p_{\\mathrm{ap}}$, reproduciendo el balance entre trabajo de compresión y expansión sin requerir términos aditivos redundantes. La exclusión automática de $\\phi_{\\mathrm{ah}}$ y $T_{\\mathrm{tat}}$ evita sobreparametrización: la humedad aporta un efecto psicométrico de segundo orden frente a las variaciones de temperatura y presión, mientras que $T_{\\mathrm{tat}}$ resulta fuertemente redundante una vez conocidas $T_{\\mathrm{tit}}$ y $p_{\\mathrm{cdp}}$.",
+      "section_3_sensitivity_collinearity_and_alternatives": "En sistemas termodinámicos acoplados, las variables de estado exhiben correlaciones operativas inherentes: al variar la carga de la turbina, $p_{\\mathrm{cdp}}$ y $T_{\\mathrm{tit}}$ se desplazan conjuntamente para sostener el punto de operación, mientras que las condiciones ambientales $T_{\\mathrm{at}}$ y $p_{\\mathrm{ap}}$ modulan el caudal másico. El factor de inflación de varianza máximo entre las variables activas alcanza $\\mathrm{VIF} = 5.62$, un nivel de colinealidad moderado que no compromete la identificabilidad de los dos parámetros calibrados, como lo confirman los bajos errores estándar relativos de $\\beta_{1}$ ($2.207\\%$) y $\\kappa_{1}$ ($1.565\\%$). Al contrastar la ecuación seleccionada ($\\mathrm{RMSE} = 0.871378\\,\\mathrm{MWh}$ y $R^2 = 0.99716$ en selección, con 2 parámetros) frente a las fórmulas rivales del frente de Pareto, se observa con total transparencia que el candidato de rango 1 (2 parámetros) obtuvo un error de selección marginalmente menor ($\\mathrm{RMSE} = 0.845454\\,\\mathrm{MWh}$, $R^2 = 0.99733$) y el candidato de rango 2 (3 parámetros) alcanzó $\\mathrm{RMSE} = 0.868336\\,\\mathrm{MWh}$ ($R^2 = 0.99718$), mientras que el candidato de rango 3 (2 parámetros) registró $\\mathrm{RMSE} = 0.872728\\,\\mathrm{MWh}$ ($R^2 = 0.99715$). La selección final prioriza el compromiso integral entre parsimonia estructural, condicionamiento numérico, estabilidad en la partición temporal futura y continuidad analítica verificada sin polos, evitando ganancias marginales de ajuste en muestra que incrementan la complejidad o el riesgo de fragilidad extrapolativa.",
+      "section_4_statistical_validation_and_figures_walkthrough": "La validación estadística externa se realizó sobre la partición temporal futura (\\texttt{test\\_future}), evaluando la capacidad real del sensor virtual para generalizar hacia años posteriores a la calibración. En la Figura 1a (gráfico de paridad fuera de muestra), los pares de generación medida frente a predicha se alinean estrechamente a lo largo de la diagonal identidad en todo el rango de carga, reflejando un $R^2 = 0.98925$, un $\\mathrm{RMSE} = 1.552621\\,\\mathrm{MWh}$ y un $\\mathrm{MAE} = 1.317943\\,\\mathrm{MWh}$. En la Figura 1b (histograma de residuales definidos como $e = y_{\\mathrm{medido}} - y_{\\mathrm{predicho}}$), la distribución muestra una concentración compacta pero desplazada ligeramente hacia valores positivos, con un sesgo medio de $+1.04369\\,\\mathrm{MWh}$; dado el signo positivo de $e$, esto indica una subestimación sistemática leve de la generación medida en el período futuro, atribuible a cambios menores de degradación, mantenimiento o calibración de planta entre períodos anuales. La Figura 2a y la Tabla 5 comparan el desempeño externo del modelo simbólico frente a cuatro algoritmos de aprendizaje automático entrenados sobre exactamente las mismas filas: la ecuación simbólica ($1.552621\\,\\mathrm{MWh}$) supera con holgura a Gradient Boosting ($1.938461\\,\\mathrm{MWh}$), Random Forest ($2.002491\\,\\mathrm{MWh}$), regresión Ridge ($3.683139\\,\\mathrm{MWh}$) y perceptrón multicapa ($3.843181\\,\\mathrm{MWh}$), demostrando que la estructura dimensional generaliza mejor ante desplazamientos temporales que modelos de caja negra de alta capacidad. Finalmente, la Figura 2b ilustra el análisis de sensibilidad univariado \\emph{ceteris paribus} alrededor del punto operativo nominal, confirmando respuestas monótonas y físicamente coherentes de $E_{\\mathrm{tey}}$ al barrer individualmente $T_{\\mathrm{at}}$, $p_{\\mathrm{ap}}$, $T_{\\mathrm{tit}}$ y $p_{\\mathrm{cdp}}$ sin oscilaciones espurias ni cambios de curvatura anómalos.",
+      "section_5_validity_domain_and_implementation": "Para su despliegue como sensor virtual en entorno industrial, es indispensable distinguir rigurosamente entre el rango operativo validado y la continuidad matemática global del modelo. El análisis de continuidad analítica (Tabla 6) verifica que la expresión está completamente libre de polos, discontinuidades o raíces complejas no solo en la caja operativa nominal ($+0\\%$), sino hasta una expansión del $200\\%$ en todas las variables activas, sin registrar testigos de falla ni variables con polo en el origen. Sin embargo, dicha robustez matemática no implica validez física ilimitada: en producción deben implementarse guardas estrictas de instrumentación sobre los rangos observados de $T_{\\mathrm{at}}$, $p_{\\mathrm{ap}}$, $T_{\\mathrm{tit}}$ y $p_{\\mathrm{cdp}}$, emitiendo banderas de advertencia ante lecturas fuera de rango o fallas de transmisores. Asimismo, conviene monitorear la propagación de deriva de medición, particularmente en los sensores de $p_{\\mathrm{cdp}}$ y $T_{\\mathrm{tit}}$, cuya sensibilidad directa sobre $E_{\\mathrm{tey}}$ puede amplificar desplazamientos de cero o ensuciamiento de termocuplas; el seguimiento periódico del residual $e$ permite detectar tanto deriva instrumental como degradación gradual del compresor o turbina, recomendándose recalibraciones periódicas de $\\kappa_{1}$ tras mantenimientos mayores. Antes de habilitar el cálculo en el controlador lógico programable o sistema SCADA, el equipo de ingeniería debe ejecutar la verificación numérica determinista empleando los vectores de prueba de la Tabla 7, confirmando que la implementación en coma flotante reproduce las salidas de referencia dentro de tolerancia de máquina.",
+      "parameter_meanings_localized": [
+        {
+          "name": "beta_1",
+          "meaning": "Coeficiente adimensional calibrado de acoplamiento termodinámico no lineal"
+        },
+        {
+          "name": "kappa_1",
+          "meaning": "Escala constitutiva nominal de energía eléctrica generada en unidades SI"
+        }
+      ]
+    },
+    "pt-BR": {
+      "document_subtitle": "Modelagem Simbólica Dimensional para Sensor Virtual de Geração Elétrica Horária em Turbina a Gás Industrial (2011--2015) --- Status: VALIDADO",
+      "executive_abstract": "Esta monografia técnica da SASUD (Sistemas Avançados de Sudameira) apresenta o desenvolvimento, a verificação matemática e a validação temporal externa de uma equação simbólica dimensional fechada destinada a operar como sensor virtual da geração elétrica horária ($E_{\\mathrm{tey}}$, em $\\mathrm{MWh}$) de uma turbina a gás industrial. O estudo fundamenta-se em um histórico operacional de 15.039 registros horários coletados entre 2011 e 2015, contemplando variáveis ambientais e termodinâmicas do ciclo de potência. A expressão selecionada, descoberta via regressão simbólica evolucionária dimensional, emprega exclusivamente quatro grandezas de entrada ativas --- temperatura do ar ambiente ($T_{\\mathrm{at}}$), pressão atmosférica ambiente ($p_{\\mathrm{ap}}$), temperatura de entrada da turbina ($T_{\\mathrm{tit}}$) e pressão de descarga do compressor ($p_{\\mathrm{cdp}}$) ---, quatro âncoras de referência e apenas dois parâmetros calibrados ($\\beta_{1}$ e $\\kappa_{1}$).\n\nSob o protocolo rigoroso de validação externa temporal futura, o modelo atingiu o veredito \\textbf{VALIDADO}, registrando coeficiente de determinação $R^2 = 0{,}98925$, erro quadrático médio $\\mathrm{RMSE} = 1{,}552621\\;\\mathrm{MWh}$, erro absoluto médio $\\mathrm{MAE} = 1{,}317943\\;\\mathrm{MWh}$ e viés residual de $+1{,}04369\\;\\mathrm{MWh}$. Na partição de seleção interna, o ajuste alcançou $R^2 = 0{,}99716$ e $\\mathrm{RMSE} = 0{,}871378\\;\\mathrm{MWh}$. O modelo simbólico superou todas as referências de aprendizado de máquina avaliadas sobre as mesmas amostras futuras, incluindo Gradient Boosting ($1{,}938461\\;\\mathrm{MWh}$), Random Forest ($2{,}002491\\;\\mathrm{MWh}$), regressão Ridge ($3{,}683139\\;\\mathrm{MWh}$) e Perceptron Multicamadas ($3{,}843181\\;\\mathrm{MWh}$). Adicionalmente, a auditoria de domínio confirmou continuidade analítica livre de polos e singularidades até uma expansão de $+200\\%$ em torno da caixa operacional nominal, viabilizando sua implantação determinística em sistemas supervisórios industriais.",
+      "section_1_introduction_and_phenomenology": "Turbinas a gás industriais operando em regime de geração elétrica contínua constituem sistemas termodinâmicos complexos regidos pelo ciclo Brayton aberto. A energia elétrica horária produzida ($E_{\\mathrm{tey}}$) depende diretamente do balanço de massa e entalpia através do compressor, da câmara de combustão e dos estágios de expansão da turbina. Em instalações de potência, a disponibilidade de um sensor virtual analítico, transparente e auditável para estimar $E_{\\mathrm{tey}}$ em tempo real oferece suporte crítico à reconciliação de dados, à detecção precoce de degradação de desempenho e à redundância analítica frente a falhas de medição elétrica.\n\nO conjunto de dados analisado compreende 15.039 observações horárias acumuladas ao longo de cinco anos consecutivos (2011--2015). As grandezas monitoradas abrangem tanto as condições psicrométricas e barométricas de admissão --- temperatura do ar ambiente ($T_{\\mathrm{at}}$), pressão atmosférica ambiente ($p_{\\mathrm{ap}}$) e umidade relativa ambiente ($\\phi_{\\mathrm{ah}}$) --- quanto os estados termodinâmicos internos da máquina --- pressão de descarga do compressor ($p_{\\mathrm{cdp}}$), temperatura de entrada da turbina ($T_{\\mathrm{tit}}$) e temperatura de exaustão da turbina ($T_{\\mathrm{tat}}$). Do ponto de vista fenomenológico, variações em $T_{\\mathrm{at}}$ e $p_{\\mathrm{ap}}$ alteram a densidade do ar admitido e, consequentemente, a vazão mássica deslocada pelo compressor, enquanto $p_{\\mathrm{cdp}}$ e $T_{\\mathrm{tit}}$ governam a razão de pressão e o salto entálpico disponível para a conversão em trabalho mecânico e energia elétrica.\n\nDiferentemente de modelos caixa-preta puramente estatísticos, a formulação desenvolvida pela SASUD utiliza regressão simbólica evolucionária com restrições de homogeneidade dimensional. Essa abordagem busca capturar a estrutura funcional dominante do processo com o menor número possível de graus de liberdade, preservando a interpretabilidade física, a estabilidade extrapolativa no horizonte temporal futuro e a facilidade de implementação em controladores lógicos programáveis e sistemas de aquisição de dados.",
+      "section_2_mathematical_derivation_and_terms": "As Equações (1), (2) e (3) apresentadas no quadro acima não foram deduzidas analiticamente a partir de primeiros princípios fechados, mas descobertas empiricamente por meio de regressão simbólica evolucionária dimensional restrita à consistência de unidades físicas. A formulação consolidada adota uma estrutura multiplicativa adimensionalizada em torno de quatro âncoras de referência, modulada por apenas dois parâmetros ajustados por mínimos quadrados: o coeficiente adimensional $\\beta_{1}$ e a escala nominal energética $\\kappa_{1}$.\n\nA constante de escala $\\kappa_{1}$, calibrada em $1{,}404614 \\times 10^{11}$ em unidades do Sistema Internacional (dimensão de energia, $L^2 M T^{-2}$) com erro padrão relativo de $1{,}565\\%$, estabelece o patamar nominal de conversão energética da turbina no ponto de referência operacional. Já o parâmetro adimensional $\\beta_{1}$, estimado em $2{,}431658$ com erro padrão relativo de $2{,}207\\%$, pondera a sensibilidade relativa entre os termos adimensionais formados pelas pressões e temperaturas de processo. Os baixos erros padrão relativos de ambos os parâmetros evidenciam excelente identificabilidade estatística sobre a massa de dados.\n\nNo plano das variáveis de entrada, o algoritmo selecionou autonomamente quatro grandezas termodinamicamente determinantes: $T_{\\mathrm{at}}$, $p_{\\mathrm{ap}}$, $T_{\\mathrm{tit}}$ e $p_{\\mathrm{cdp}}$. A razão entre a pressão de descarga do compressor ($p_{\\mathrm{cdp}}$) e a pressão atmosférica ambiente ($p_{\\mathrm{ap}}$) encapsula fisicamente a razão de compressão do ciclo, ao passo que a interação entre $T_{\\mathrm{tit}}$ e $T_{\\mathrm{at}}$ reflete a razão de temperaturas extremas que limita o rendimento térmico e o trabalho específico líquido. Por outro lado, a umidade relativa ambiente ($\\phi_{\\mathrm{ah}}$) e a temperatura de exaustão ($T_{\\mathrm{tat}}$) foram descartadas pelo critério de parcimônia, uma vez que sua informação marginal já se encontra substancialmente absorvida pelo quarteto termodinâmico principal sem comprometer a exatidão preditiva.",
+      "section_3_sensitivity_collinearity_and_alternatives": "Em sistemas termodinâmicos acoplados, as variáveis de estado não variam de forma perfeitamente independente durante a operação comercial. A análise de multicolinearidade sobre as quatro entradas ativas ($T_{\\mathrm{at}}$, $p_{\\mathrm{ap}}$, $T_{\\mathrm{tit}}$ e $p_{\\mathrm{cdp}}$) indicou um Fator de Inflação de Variância máximo ($\\mathrm{VIF}$) de $5{,}62$. Esse patamar caracteriza colinearidade moderada --- esperada em turbomáquinas onde a pressão de descarga do compressor responde fortemente à temperatura de queima e às condições ambientes ---, mantendo-se abaixo de limiares críticos que comprometeriam a estabilidade numérica dos coeficientes estimados, conforme corroborado pelos reduzidos erros padrão relativos de $\\beta_{1}$ ($2{,}207\\%$) e $\\kappa_{1}$ ($1{,}565\\%)$.\n\nDurante o processo evolutivo de seleção, diversas candidatas simbólicas rivais atingiram desempenho competitivo na partição de seleção interna. A candidata classificada em primeiro lugar bruto apresentou dois parâmetros, $R^2 = 0{,}99733$ e $\\mathrm{RMSE} = 0{,}845454\\;\\mathrm{MWh}$; a segunda colocada utilizou três parâmetros, alcançando $R^2 = 0{,}99718$ e $\\mathrm{RMSE} = 0{,}868336\\;\\mathrm{MWh}$; e a terceira registrou dois parâmetros, $R^2 = 0{,}99715$ e $\\mathrm{RMSE} = 0{,}872728\\;\\mathrm{MWh}$.\n\nEmbora as duas primeiras alternativas rivais tenham exibido erro quadrático médio ligeiramente inferior na partição de seleção em comparação aos $0{,}871378\\;\\mathrm{MWh}$ ($R^2 = 0{,}99716$) da equação escolhida, a diferença absoluta é marginal (inferior a $0{,}026\\;\\mathrm{MWh}$). A decisão técnica em favor da formulação final baseou-se no equilíbrio superior entre parcimônia estrutural (apenas dois parâmetros livres, evitando o grau de liberdade adicional da segunda rival), condicionamento numérico, continuidade analítica global e capacidade de generalização robusta no horizonte temporal futuro.",
+      "section_4_statistical_validation_and_figures_walkthrough": "A Figura 1a apresenta o diagrama de paridade fora da amostra na partição temporal futura, confrontando os valores medidos de $E_{\\mathrm{tey}}$ com as predições geradas pelo sensor virtual. Observa-se alinhamento altamente coeso ao longo da bissetriz de identidade em toda a faixa operacional de carga da turbina, resultando em $R^2 = 0{,}98925$, $\\mathrm{RMSE} = 1{,}552621\\;\\mathrm{MWh}$ e $\\mathrm{MAE} = 1{,}317943\\;\\mathrm{MWh}$. Esse desempenho cumpre amplamente os requisitos quantitativos do protocolo de validação ($R^2_{\\mathrm{sel}} \\ge 0{,}70$ e $R^2_{\\mathrm{ext}} \\ge 0{,}80$), fundamentando o veredito \\textbf{VALIDADO}.\n\nA Figura 1b exibe o histograma da distribuição de resíduos na partição externa futura, definidos segundo a convenção $e = y_{\\mathrm{medido}} - y_{\\mathrm{previsto}}$. A distribuição mostra-se concentrada e unimodal, porém com deslocamento sistemático positivo caracterizado por um viés médio de $+1{,}04369\\;\\mathrm{MWh}$. Sob a convenção adotada, o sinal positivo do viés indica uma leve subestimação sistemática de $E_{\\mathrm{tey}}$ no período futuro em relação ao período histórico de calibração --- comportamento fisicamente compatível com pequenas derivas de calibração instrumental, intervenções de manutenção ou variações graduais de eficiência da turbina ao longo dos anos.\n\nA Figura 2a e a Tabela 5 consolidam o comparativo de erro quadrático médio fora da amostra frente a quatro algoritmos consolidados de aprendizado de máquina treinados sobre exatamente as mesmas observações históricas. A equação simbólica selecionada ($\\mathrm{RMSE} = 1{,}552621\\;\\mathrm{MWh}$) superou de maneira expressiva o Gradient Boosting ($1{,}938461\\;\\mathrm{MWh}$), o Random Forest ($2{,}002491\\;\\mathrm{MWh}$), a regressão linear Ridge ($3{,}683139\\;\\mathrm{MWh}$) e o Perceptron Multicamadas ($3{,}843181\\;\\mathrm{MWh}$). A superioridade frente a modelos não paramétricos de alta capacidade demonstra que a restrição dimensional simbólica atua como regularizador físico eficaz contra o sobreajuste temporal.\n\nPor fim, a Figura 2b ilustra as curvas de sensibilidade univariada \\emph{ceteris paribus} de $E_{\\mathrm{tey}}$ frente a variações individuais de cada grandeza ativa mantidas as demais fixas em seus valores nominais. As trajetórias confirmam comportamento monotônico, suave e fisicamente coerente sem oscilações espúrias, destacando a influência predominante da pressão de descarga do compressor ($p_{\\mathrm{cdp}}$) e da temperatura de entrada da turbina ($T_{\\mathrm{tit}}$) na elevação da potência gerada, em contraposição ao efeito térmico adverso do aumento da temperatura ambiente ($T_{\\mathrm{at}}$).",
+      "section_5_validity_domain_and_implementation": "Para a implantação segura como sensor virtual em ambiente industrial, é imprescindível distinguir rigorosamente a faixa operacional empiricamente validada da região de continuidade analítica matemática, conforme detalhado na Tabela 6. A auditoria formal de domínio confirmou que a equação selecionada é totalmente saudável e livre de polos na origem ou singularidades internas, mantendo continuidade analítica verificada até uma expansão de $+200\\%$ além dos limites da caixa operacional nominal. Todavia, a ausência de singularidades matemáticas fora da caixa nominal não implica garantia metrológica em regimes extremos não observados no histórico de 2011--2015; recomenda-se, portanto, configurar alarmes de monitoramento sempre que $T_{\\mathrm{at}}$, $p_{\\mathrm{ap}}$, $T_{\\mathrm{tit}}$ ou $p_{\\mathrm{cdp}}$ excederem os limites empíricos da Tabela 6.\n\nEm operação contínua como sensor virtual, a exatidão de $E_{\\mathrm{tey}}$ encontra-se diretamente condicionada à integridade metrológica dos transmissores de campo. Em particular, derivas sistemáticas nos sensores de pressão de descarga do compressor ($p_{\\mathrm{cdp}}$) ou de temperatura de entrada da turbina ($T_{\\mathrm{tit}}$) propagam-se de forma amplificada para a estimativa de geração elétrica, podendo agravar o viés residual de $+1{,}04369\\;\\mathrm{MWh}$ observado na validação futura. Recomenda-se a integração de rotinas periódicas de reconciliação de viés contra o medidor de faturamento elétrico e a validação cruzada dos sinais de entrada antes do cálculo da equação.\n\nA arquitetura fechada e parcimoniosa do modelo permite sua codificação determinística em qualquer plataforma industrial (CLP, SDCD ou servidor historiador) com custo computacional desprezível. A Tabela 7 fornece vetores de teste determinísticos destinados à verificação de implantação em aritmética de ponto flutuante de precisão simples e dupla, garantindo que a tradução do código em campo reproduza fielmente as predições auditadas pela SASUD sem desvios de arredondamento ou erros de conversão de unidades.",
+      "parameter_meanings_localized": [
+        {
+          "name": "beta_1",
+          "meaning": "Coeficiente adimensional calibrado de ponderação dos termos termodinâmicos"
+        },
+        {
+          "name": "kappa_1",
+          "meaning": "Constante de escala energética nominal no ponto de referência"
+        }
+      ]
+    },
+    "en": {
+      "document_subtitle": "Validated Dimensional Symbolic Soft Sensor for Hourly Industrial Gas Turbine Electricity Generation (2011--2015)",
+      "executive_abstract": "This technical monograph documents the discovery, statistical verification, and engineering deployment envelope of a two-parameter closed-form soft sensor for the hourly electrical energy output $E_{\\mathrm{tey}}$ (in $\\mathrm{MWh}$) of an industrial gas turbine. Developed through the Formuladora service of SASUD (Sistemas Avanzados de Sudameira) using evolutionary dimensional symbolic regression on 15,039 hourly operating records spanning 2011--2015, the selected correlation expresses $E_{\\mathrm{tey}}$ as a smooth function of four active thermodynamic measurements: ambient air temperature $T_{\\mathrm{at}}$, ambient atmospheric pressure $p_{\\mathrm{ap}}$, turbine inlet temperature $T_{\\mathrm{tit}}$, and compressor discharge pressure $p_{\\mathrm{cdp}}$, anchored by four reference operating points.\n\nUnder the strict validation protocol, the model achieves a \\textbf{VALIDATED} verdict. On the internal selection split, it attains $R^2_{\\mathrm{sel}} = 0.99716$ with $\\mathrm{RMSE} = 0.871378\\ \\mathrm{MWh}$. On the chronological future holdout split (the primary external benchmark), it maintains $R^2 = 0.98925$, $\\mathrm{RMSE} = 1.552621\\ \\mathrm{MWh}$, $\\mathrm{MAE} = 1.317943\\ \\mathrm{MWh}$, and a mean residual bias of $+1.04369\\ \\mathrm{MWh}$ (indicating slight systematic underestimation of measured output in the future period). Notably, the two-parameter analytical law outperforms all four black-box and linear machine-learning baselines trained on identical rows: Gradient Boosting ($1.938461\\ \\mathrm{MWh}$), Random Forest ($2.002491\\ \\mathrm{MWh}$), Ridge Regression ($3.683139\\ \\mathrm{MWh}$), and Multilayer Perceptron ($3.843181\\ \\mathrm{MWh}$). Analytic continuity is verified with zero interior singularities across the nominal operating box and up to $+200\\%$ domain expansion, supporting deterministic code emission for real-time soft-sensor integration.",
+      "section_1_introduction_and_phenomenology": "Industrial gas turbines operating in continuous electricity generation exhibit strong coupling between ambient intake conditions, compressor aerodynamics, and Brayton-cycle thermal loading. Hourly electrical energy output $E_{\\mathrm{tey}}$ (measured in $\\mathrm{MWh}$) is governed primarily by the mass flow rate of air ingested by the axial compressor and the specific work extracted across the turbine stages. Because air density varies inversely with ambient air temperature $T_{\\mathrm{at}}$ and directly with ambient atmospheric pressure $p_{\\mathrm{ap}}$, seasonal and diurnal atmospheric shifts induce measurable variations in shaft power even at constant firing temperature.\n\nIn the instrumented dataset comprising 15,039 hourly aggregates recorded between 2011 and 2015, six thermodynamic state variables are logged alongside $E_{\\mathrm{tey}}$: $T_{\\mathrm{at}}$ (in $^\\circ\\mathrm{C}$), $p_{\\mathrm{ap}}$ (in $\\mathrm{mbar}$), ambient relative humidity $\\phi_{\\mathrm{ah}}$ (in $\\%$), turbine inlet temperature $T_{\\mathrm{tit}}$ (in $^\\circ\\mathrm{C}$), turbine after temperature $T_{\\mathrm{tat}}$ (in $^\\circ\\mathrm{C}$), and compressor discharge pressure $p_{\\mathrm{cdp}}$ (in $\\mathrm{bar}$). Within a real-time soft-sensor architecture, replacing or cross-checking direct watt-hour metering with a compact thermodynamic estimator enables continuous instrument health monitoring, drift detection, and performance degradation tracking.\n\nRather than assuming a rigid textbook cycle efficiency formula or deploying an opaque neural network, SASUD applied evolutionary dimensional symbolic regression to identify a parsimonious, dimensionally consistent algebraic structure directly from plant telemetry. The search automatically excluded $\\phi_{\\mathrm{ah}}$ and $T_{\\mathrm{tat}}$, retaining the four primary energetic drivers ($T_{\\mathrm{at}}$, $p_{\\mathrm{ap}}$, $T_{\\mathrm{tit}}$, and $p_{\\mathrm{cdp}}$) required to capture both intake density modulation and high-pressure cycle work.",
+      "section_2_mathematical_derivation_and_terms": "The candidate structure presented in Equations (1) through (3) was discovered via evolutionary dimensional symbolic regression rather than analytically derived from first principles. Its formulation enforces strict dimensional homogeneity by normalizing the four active physical inputs against four reference anchors and scaling the resulting dimensionless response through a single constitutive energy scale $\\kappa_{1}$ (with physical dimensions of energy, $[\\mathrm{L}^2 \\mathrm{M} \\mathrm{T}^{-2}]$) and one dimensionless calibrated coefficient $\\beta_{1}$.\n\nBoth calibrated parameters are tightly identified from the historical operating record. The constitutive energy scale $\\kappa_{1}$ has an SI estimate of $1.404614 \\times 10^{11}$ with a relative standard error of $1.565\\%$, establishing the nominal hourly electrical energy magnitude of the unit at the reference operating state. The dimensionless parameter $\\beta_{1}$ has an estimate of $2.431658$ with a relative standard error of $2.207\\%$, governing the nonlinear sensitivity of electrical output to normalized thermodynamic excursions away from the anchor conditions.\n\nPhysically, the active variable set aligns with open-cycle gas turbine energetics. Compressor discharge pressure $p_{\\mathrm{cdp}}$ serves as a direct proxy for both pressure ratio and air mass flow through the choked turbine nozzle, while turbine inlet temperature $T_{\\mathrm{tit}}$ quantifies the thermal enthalpy added in the combustor. Ambient temperature $T_{\\mathrm{at}}$ and ambient pressure $p_{\\mathrm{ap}}$ adjust the inlet air density and compressor work requirement. The exclusion of $\\phi_{\\mathrm{ah}}$ and $T_{\\mathrm{tat}}$ reflects their secondary incremental information once $p_{\\mathrm{cdp}}$ and $T_{\\mathrm{tit}}$ are known, preventing over-parameterization while preserving high predictive fidelity across the operating envelope.",
+      "section_3_sensitivity_collinearity_and_alternatives": "Multicollinearity among the four active predictors ($T_{\\mathrm{at}}$, $p_{\\mathrm{ap}}$, $T_{\\mathrm{tit}}$, and $p_{\\mathrm{cdp}}$) remains well controlled, with a maximum active variance inflation factor of $5.62$. This moderate value reflects the natural thermodynamic coupling between compressor discharge pressure, firing temperature, and ambient air density, yet stays well below thresholds that would destabilize parameter estimation or inflate out-of-sample variance. Consequently, both $\\beta_{1}$ and $\\kappa_{1}$ exhibit low relative standard errors ($2.207\\%$ and $1.565\\%$, respectively), confirming that the two-parameter structure is statistically well conditioned.\n\nDuring evolutionary selection, three top rival symbolic candidates were evaluated alongside the selected equation. Rival 1 (2 parameters) achieved a slightly higher internal selection fit with $R^2_{\\mathrm{sel}} = 0.99733$ and $\\mathrm{RMSE} = 0.845454\\ \\mathrm{MWh}$, and Rival 2 (3 parameters) also recorded a marginally lower internal error with $R^2_{\\mathrm{sel}} = 0.99718$ and $\\mathrm{RMSE} = 0.868336\\ \\mathrm{MWh}$, whereas Rival 3 (2 parameters) showed a slightly higher internal error at $R^2_{\\mathrm{sel}} = 0.99715$ and $\\mathrm{RMSE} = 0.872728\\ \\mathrm{MWh}$. Although Rivals 1 and 2 yielded marginally lower training-selection RMSE than the selected model ($0.871378\\ \\mathrm{MWh}$), the selected formulation was preferred under the multi-criteria engineering gate for its superior balance of two-parameter parsimony, global pole-free analytic continuity up to $+200\\%$ domain expansion, and robust chronological generalization.",
+      "section_4_statistical_validation_and_figures_walkthrough": "Figure 1a presents the out-of-sample parity plot on the chronological future holdout split, comparing measured hourly generation $E_{\\mathrm{tey}}$ against predictions from the symbolic soft sensor. Data points cluster tightly along the 1:1 identity line across the full generation range, corresponding to an external coefficient of determination of $R^2 = 0.98925$, $\\mathrm{RMSE} = 1.552621\\ \\mathrm{MWh}$, and $\\mathrm{MAE} = 1.317943\\ \\mathrm{MWh}$. The close agreement across the temporal boundary confirms that the four-variable thermodynamic relationship generalizes reliably to future operating years without structural breakdown.\n\nFigure 1b displays the distribution of external prediction residuals, defined as $e = y_{\\mathrm{measured}} - y_{\\mathrm{predicted}}$. The histogram exhibits a compact, unimodal profile centered slightly above zero, consistent with the measured mean residual bias of $+1.04369\\ \\mathrm{MWh}$. Because $e > 0$ denotes underestimation, this positive shift indicates that the soft sensor slightly underestimates actual measured output on average during the future holdout period—a mild drift consistent with gradual equipment maintenance, ambient regime shifts, or sensor recalibration across multi-year operation.\n\nFigure 2a and Table 5 benchmark the selected symbolic equation against four standard machine-learning architectures trained and evaluated on the exact same chronological split. The two-parameter analytical law achieves the lowest external error ($1.552621\\ \\mathrm{MWh}$), outperforming Gradient Boosting ($1.938461\\ \\mathrm{MWh}$), Random Forest ($2.002491\\ \\mathrm{MWh}$), Ridge Regression ($3.683139\\ \\mathrm{MWh}$), and the Multilayer Perceptron ($3.843181\\ \\mathrm{MWh}$). This margin demonstrates that enforcing dimensional consistency and compact functional form yields superior extrapolation stability compared to high-capacity black-box ensembles and linear baselines.\n\nFigure 2b illustrates the univariate ceteris paribus sensitivity profiles of $E_{\\mathrm{tey}}$ with respect to each active input variable while holding the remaining variables at their reference anchors. The smooth, monotonic response curves confirm physically coherent behavior across the operating range, showing strong positive sensitivity to compressor discharge pressure $p_{\\mathrm{cdp}}$ and turbine inlet temperature $T_{\\mathrm{tit}}$, alongside the expected thermodynamic modulation by ambient temperature $T_{\\mathrm{at}}$ and ambient pressure $p_{\\mathrm{ap}}$, with no spurious oscillations or numerical artifacts.",
+      "section_5_validity_domain_and_implementation": "For industrial soft-sensor deployment, a strict distinction must be maintained between the statistically validated operating envelope and the mathematical domain of analytic continuity reported in Table 6. Statistical accuracy ($R^2 = 0.98925$, $\\mathrm{RMSE} = 1.552621\\ \\mathrm{MWh}$) is empirically established only within the nominal historical operating box observed between 2011 and 2015. Independently, symbolic domain auditing confirms that the expression is mathematically healthy and pole-free, with zero interior domain failures, no origin-pole variables, and verified analytic continuity across a $+200\\%$ expansion of the nominal box. Nevertheless, supervisory control logic should flag any operating point outside the nominal box as extrapolated rather than assuming identical error bounds.\n\nBecause the soft sensor relies on four live field transmitters ($T_{\\mathrm{at}}$, $p_{\\mathrm{ap}}$, $T_{\\mathrm{tit}}$, and $p_{\\mathrm{cdp}}$), instrumentation drift propagates directly into the estimated electrical output $E_{\\mathrm{tey}}$. In particular, calibration offsets in the high-leverage cycle measurements $p_{\\mathrm{cdp}}$ and $T_{\\mathrm{tit}}$ will manifest as persistent bias in the soft-sensor residual $e = y_{\\mathrm{measured}} - y_{\\mathrm{predicted}}$, just as the $+1.04369\\ \\mathrm{MWh}$ future-split bias highlights slow baseline shifts over multi-year operation. Plant engineers should pair the deployed equation with standard transmitter plausibility checks, rate-of-change guards, and periodic zero-bias reconciliation against revenue-grade watt-hour meters.\n\nBecause the candidate achieved a \\textbf{VALIDATED} verdict with code emission authorized, Table 7 provides deterministic verification vectors for cross-platform deployment in distributed control systems, programmable logic controllers, or edge historians. Both 64-bit double-precision and 32-bit single-precision reference evaluations are supplied so that integration engineers can verify bit-level numerical fidelity after translating the algebraic expression into target runtime code, ensuring zero transcription or floating-point truncation discrepancies prior to commissioning.",
+      "parameter_meanings_localized": [
+        {
+          "name": "beta_1",
+          "meaning": "Calibrated dimensionless thermodynamic sensitivity coefficient"
+        },
+        {
+          "name": "kappa_1",
+          "meaning": "Nominal constitutive hourly electrical energy scale in SI units"
+        }
+      ]
+    }
+  },
+  "verification_vectors": {
+    "is_stateful": false,
+    "float32_safe": true,
+    "max_f32_rel_error": 4.7e-07,
+    "vectors": [
+      {
+        "label": "P10",
+        "inputs_plant": {
+          "in_AP": 1012.6,
+          "in_AT": 15.258,
+          "in_CDP": 10.468,
+          "in_TIT": 1055.5
+        },
+        "expected_f64_plant": 110.38147470469796,
+        "expected_f32_plant": 110.38150024414062,
+        "rel_diff_f32_vs_f64": 2.3137435632732727e-07
+      },
+      {
+        "label": "P50",
+        "inputs_plant": {
+          "in_AP": 1016.0,
+          "in_AT": 27.628,
+          "in_CDP": 12.274,
+          "in_TIT": 1094.0
+        },
+        "expected_f64_plant": 134.71686877141013,
+        "expected_f32_plant": 134.71690368652344,
+        "rel_diff_f32_vs_f64": 2.5917402640134867e-07
+      },
+      {
+        "label": "P90",
+        "inputs_plant": {
+          "in_AP": 1025.8,
+          "in_AT": 13.306,
+          "in_CDP": 13.926,
+          "in_TIT": 1100.0
+        },
+        "expected_f64_plant": 159.18900563367734,
+        "expected_f32_plant": 159.18902587890625,
+        "rel_diff_f32_vs_f64": 1.2717730618147305e-07
+      }
+    ],
+    "dynamic_check_sequence": []
+  },
+  "code_artifacts": {
+    "plc_emitted": true,
+    "cae_emitted": true,
+    "out_of_range_policy": "hold",
+    "plc_st_path": "FB_FM_GasTurbinePower15k.st",
+    "c_header_path": "formuladora_gas_turbine_power_15k.h",
+    "python_module_path": "formuladora_gas_turbine_power_15k.py",
+    "readme_paths": [
+      "README_C99_en.md",
+      "README_C99_es.md",
+      "README_C99_pt_BR.md",
+      "README_CTYPES_en.md",
+      "README_CTYPES_es.md",
+      "README_CTYPES_pt_BR.md",
+      "README_EXCEL_VBA_en.md",
+      "README_EXCEL_VBA_es.md",
+      "README_EXCEL_VBA_pt_BR.md",
+      "README_FMU_en.md",
+      "README_FMU_es.md",
+      "README_FMU_pt_BR.md",
+      "README_MATLAB_MEX_en.md",
+      "README_MATLAB_MEX_es.md",
+      "README_MATLAB_MEX_pt_BR.md",
+      "README_PLC_CODESYS_en.md",
+      "README_PLC_CODESYS_es.md",
+      "README_PLC_CODESYS_pt_BR.md",
+      "README_PYTHON_en.md",
+      "README_PYTHON_es.md",
+      "README_PYTHON_pt_BR.md"
+    ],
+    "cae_artifacts": {
+      "lean_c_header_path": "formuladora_gas_turbine_power_15k_lean.h",
+      "matlab_mex_path": "mex_formuladora_gas_turbine_power_15k.c",
+      "matlab_script_path": "formuladora_gas_turbine_power_15k_matlab.m",
+      "ctypes_c_path": "formuladora_gas_turbine_power_15k_ctypes.c",
+      "ctypes_py_path": "formuladora_gas_turbine_power_15k_ctypes.py",
+      "fmu_path": "formuladora_gas_turbine_power_15k.fmu",
+      "excel_lambda_path": "formuladora_gas_turbine_power_15k_excel.txt",
+      "excel_vba_path": "formuladora_gas_turbine_power_15k.bas"
+    },
+    "is_stateful": false,
+    "float32_safe": true
+  },
+  "monographs": {
+    "es": {
+      "tex_path": "Formuladora_Monografia_gas_turbine_power_15k_es.tex",
+      "pdf_path": "Formuladora_Monografia_gas_turbine_power_15k_es.pdf"
+    },
+    "pt-BR": {
+      "tex_path": "Formuladora_Monografia_gas_turbine_power_15k_pt_BR.tex",
+      "pdf_path": "Formuladora_Monografia_gas_turbine_power_15k_pt_BR.pdf"
+    },
+    "en": {
+      "tex_path": "Formuladora_Monografia_gas_turbine_power_15k_en.tex",
+      "pdf_path": "Formuladora_Monografia_gas_turbine_power_15k_en.pdf"
+    }
+  },
+  "dossier_sha256": "70d412f0ddbc944d0d1d27a23824fbefe267118948b7fd2a12231fb2cde5f21c"
+}

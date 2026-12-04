@@ -1,0 +1,864 @@
+{
+  "organization": "SASUD — Sistemas Avanzados de Sudameira",
+  "service": "Formuladora",
+  "generated_utc": "2026-12-04T03:44:32.263170+00:00",
+  "case_id": "concrete_strength_uci165",
+  "title": "Dosificación Industrial de Hormigones — Resistencia a Compresión (UCI 165)",
+  "application_mode": "characterization",
+  "process_mode": "batch",
+  "validation_mode": "grouped",
+  "target_loss_mode": "mse",
+  "out_of_range_policy": "extrapolate_warn",
+  "domain_constraints": [],
+  "distillation": null,
+  "languages": [
+    "es",
+    "pt-BR",
+    "en"
+  ],
+  "partitions": {
+    "train_rows": 621,
+    "selection_rows": 136,
+    "dev_full_rows": 757,
+    "external_splits": {
+      "sealed_id_test": 145,
+      "sealed_ood_extrapolation": 128
+    },
+    "quarantined_leak_cols": [],
+    "detected_deadtime_lags_s": {},
+    "dynamic_channels": []
+  },
+  "validation_verdict": {
+    "verdict_code": "NO_VALIDADO",
+    "loss_mode": "mse",
+    "primary_external_split": "sealed_ood_extrapolation",
+    "sel_r2": 0.84342,
+    "sel_r2_linear": 0.84342,
+    "id_r2": 0.75845,
+    "ood_r2": 0.25646,
+    "future_r2": null,
+    "primary_external_r2": 0.25646,
+    "id_r2_linear": 0.75845,
+    "ood_r2_linear": 0.25646,
+    "future_r2_linear": null,
+    "primary_external_r2_linear": 0.25646,
+    "linear_scale_gate_blocked": false,
+    "beats_trivial_baselines": true,
+    "domain_gate_downgraded": false,
+    "domain_gate_reason": "",
+    "allow_code_emission": false,
+    "decision_rule_es": "\\textbf{VALIDADO} si $R^2_{\\mathrm{sel}} \\ge 0.70$, $R^2_{\\mathrm{ext}} \\ge 0.80$ y continuidad analítica verificada en caja nominal ($+0\\%$); \\textbf{VALIDADO SOLO EN INTERPOLACIÓN} si $R^2_{\\mathrm{interp}} \\ge 0.85$ ($R^2_{\\mathrm{interp}} \\ge 0.80$ lineal, caja nominal continua y retención fuera de rango) con $R^2_{\\mathrm{extrap}} < 0.80$; \\textbf{CORRELACIÓN TENDENCIAL ACOTADA} si $R^2_{\\mathrm{sel}} \\ge 0.45$ y $0.35 \\le R^2_{\\mathrm{ext}} < 0.80$ ($R^2_{\\mathrm{ext}} \\ge 0$ en todos los cortes externos) superando referencias triviales (o ante singularidad detectada en caja nominal); \\textbf{NO VALIDADO} en caso contrario (incluyendo todo modelo con $R^2 < 0$ sin interpolación validada $\\ge 0.85$).",
+    "decision_rule_pt_br": "\\textbf{VALIDADO} se $R^2_{\\mathrm{sel}} \\ge 0.70$, $R^2_{\\mathrm{ext}} \\ge 0.80$ e continuidade analítica verificada na caixa nominal ($+0\\%$); \\textbf{VALIDADO APENAS EM INTERPOLAÇÃO} se $R^2_{\\mathrm{interp}} \\ge 0.85$ ($R^2_{\\mathrm{interp}} \\ge 0.80$ linear, caixa nominal contínua e retenção fora de faixa) com $R^2_{\\mathrm{extrap}} < 0.80$; \\textbf{CORRELAÇÃO TENDENCIAL LIMITADA} se $R^2_{\\mathrm{sel}} \\ge 0.45$ e $0.35 \\le R^2_{\\mathrm{ext}} < 0.80$ ($R^2_{\\mathrm{ext}} \\ge 0$ em todos os cortes externos) superando referências triviais (ou diante de singularidade na caixa nominal); \\textbf{NÃO VALIDADO} caso contrário (incluindo qualquer modelo com $R^2 < 0$ sem interpolação validada $\\ge 0.85$).",
+    "decision_rule_en": "\\textbf{VALIDATED} if $R^2_{\\mathrm{sel}} \\ge 0.70$, $R^2_{\\mathrm{ext}} \\ge 0.80$ and analytic continuity holds on the nominal box ($+0\\%$); \\textbf{VALIDATED FOR INTERPOLATION ONLY} if $R^2_{\\mathrm{interp}} \\ge 0.85$ (linear $R^2_{\\mathrm{interp}} \\ge 0.80$, continuous nominal box, out-of-range hold enforced) with $R^2_{\\mathrm{extrap}} < 0.80$; \\textbf{BOUNDED TREND CORRELATION} if $R^2_{\\mathrm{sel}} \\ge 0.45$ and $0.35 \\le R^2_{\\mathrm{ext}} < 0.80$ (with linear $R^2_{\\mathrm{ext}} \\ge 0$ across all external splits) beating trivial references (or if a nominal-box singularity is detected); \\textbf{NOT VALIDATED} otherwise (including any model with $R^2 < 0$ lacking validated interpolation $\\ge 0.85$)."
+  },
+  "selected_formula": {
+    "expression_si": "kappa_1*(Slag*beta_2/ref_Slag + beta_3*(-Superplasticizer/ref_Superplasticizer + beta_4)**2 + ref_Fine_Agg*(Cement*ref_Coarse_Agg*ref_Water**2/(Coarse_Agg*Water**2*ref_Cement) + beta_1)/(Fine_Agg*sqrt(Cement/ref_Cement + Coarse_Agg*ref_Age/(Age*ref_Coarse_Agg))))",
+    "formula_si": "Strength = kappa_1*(Slag*beta_2/ref_Slag + beta_3*(-Superplasticizer/ref_Superplasticizer + beta_4)**2 + ref_Fine_Agg*(Cement*ref_Coarse_Agg*ref_Water**2/(Coarse_Agg*Water**2*ref_Cement) + beta_1)/(Fine_Agg*sqrt(Cement/ref_Cement + Coarse_Agg*ref_Age/(Age*ref_Coarse_Agg))))",
+    "formula_plant_units": "Strength [MPa] = 0.0308677*Slag - 2.73085*(1.38204 - 0.181818*Superplasticizer)**2 + 30515.8*(134352.0*Cement/(Coarse_Agg*Water**2) + 0.227779)/(Fine_Agg*sqrt(0.004*Cement + 0.0287474*Coarse_Agg/Age))",
+    "equations_latex": {
+      "eq1_symbolic_si_latex": "\\sigma_{\\mathrm{c}} = \\kappa_{1} \\cdot \\left(\\frac{m_{\\mathrm{slag}} \\cdot \\beta_{2}}{m_{\\mathrm{slag}}^{\\mathrm{ref}}} + \\beta_{3} \\cdot \\left(- \\frac{m_{\\mathrm{superp}}}{m_{\\mathrm{superp}}^{\\mathrm{ref}}} + \\beta_{4}\\right)^{2} + \\frac{m_{\\mathrm{fineag}}^{\\mathrm{ref}} \\cdot \\left(\\frac{m_{\\mathrm{cement}} \\cdot m_{\\mathrm{coarse}}^{\\mathrm{ref}} \\cdot \\left(m_{\\mathrm{water}}^{\\mathrm{ref}}\\right)^{2}}{m_{\\mathrm{coarse}} \\cdot m_{\\mathrm{water}}^{2} \\cdot m_{\\mathrm{cement}}^{\\mathrm{ref}}} + \\beta_{1}\\right)}{m_{\\mathrm{fineag}} \\cdot \\sqrt{\\frac{m_{\\mathrm{cement}}}{m_{\\mathrm{cement}}^{\\mathrm{ref}}} + \\frac{m_{\\mathrm{coarse}} \\cdot t_{\\mathrm{age}}^{\\mathrm{ref}}}{t_{\\mathrm{age}} \\cdot m_{\\mathrm{coarse}}^{\\mathrm{ref}}}}}\\right)",
+      "eq2_numeric_si_latex": "\\sigma_{\\mathrm{c}} = 30867.7 \\cdot m_{\\mathrm{slag}} - 2.73085 \\cdot 10^{6} \\cdot \\left(1.38204 - 0.181818 \\cdot m_{\\mathrm{superp}}\\right)^{2} + \\frac{3.05158 \\cdot 10^{10} \\cdot \\left(\\frac{134352.0 \\cdot m_{\\mathrm{cement}}}{m_{\\mathrm{coarse}} \\cdot m_{\\mathrm{water}}^{2}} + 0.227779\\right)}{m_{\\mathrm{fineag}} \\cdot \\sqrt{0.004 \\cdot m_{\\mathrm{cement}} + \\frac{2483.78 \\cdot m_{\\mathrm{coarse}}}{t_{\\mathrm{age}}}}}",
+      "eq3_plant_units_latex": "\\sigma_{\\mathrm{c}} = 0.0308677 \\cdot m_{\\mathrm{slag}} - 2.73085 \\cdot \\left(1.38204 - 0.181818 \\cdot m_{\\mathrm{superp}}\\right)^{2} + \\frac{30515.8 \\cdot \\left(\\frac{134352.0 \\cdot m_{\\mathrm{cement}}}{m_{\\mathrm{coarse}} \\cdot m_{\\mathrm{water}}^{2}} + 0.227779\\right)}{m_{\\mathrm{fineag}} \\cdot \\sqrt{0.004 \\cdot m_{\\mathrm{cement}} + \\frac{0.0287474 \\cdot m_{\\mathrm{coarse}}}{t_{\\mathrm{age}}}}}",
+      "plain_plant_units_str": "Strength [MPa] = 0.0308677*Slag - 2.73085*(1.38204 - 0.181818*Superplasticizer)**2 + 30515.8*(134352.0*Cement/(Coarse_Agg*Water**2) + 0.227779)/(Fine_Agg*sqrt(0.004*Cement + 0.0287474*Coarse_Agg/Age))"
+    },
+    "used_features": [
+      "Age",
+      "Cement",
+      "Coarse_Agg",
+      "Fine_Agg",
+      "Slag",
+      "Superplasticizer",
+      "Water"
+    ],
+    "n_parameters": 5,
+    "n_reference_anchors": 7,
+    "parameters_si": {
+      "beta_1": 0.22777935090295734,
+      "kappa_1": 39117826.51930494,
+      "beta_2": 0.01073167627704437,
+      "beta_3": -0.06981099634452405,
+      "beta_4": 1.382041422657144
+    },
+    "parameter_uncertainties": {
+      "n_fitted_parameters": 5,
+      "n_reference_anchors": 7,
+      "jacobian_condition_number": 9.2294,
+      "effective_sample_size": 757.0,
+      "residual_lag1_autocorr": 0.0,
+      "max_relative_std_error_pct": 17.515,
+      "well_conditioned": true,
+      "parameters": [
+        {
+          "name": "beta_1",
+          "estimate_si": 0.22777935090295734,
+          "std_error_si": 0.039894726532631535,
+          "rel_std_error_pct": 17.515,
+          "ci95_low_si": 0.14946107182402202,
+          "ci95_high_si": 0.30609762998189266,
+          "dimension": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "meaning": "Parámetro adimensional calibrado (coeficiente)"
+        },
+        {
+          "name": "kappa_1",
+          "estimate_si": 39117826.51930494,
+          "std_error_si": 1112753.334636359,
+          "rel_std_error_pct": 2.845,
+          "ci95_low_si": 36933354.18969056,
+          "ci95_high_si": 41302298.84891932,
+          "dimension": [
+            -1.0,
+            1.0,
+            -2.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "meaning": "Escala nominal objetivo [L^-1 * M * T^-2]"
+        },
+        {
+          "name": "beta_2",
+          "estimate_si": 0.01073167627704437,
+          "std_error_si": 0.0009983655994066864,
+          "rel_std_error_pct": 9.303,
+          "ci95_low_si": 0.008771761209743776,
+          "ci95_high_si": 0.012691591344344966,
+          "dimension": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "meaning": "Parámetro adimensional de acoplamiento secundario"
+        },
+        {
+          "name": "beta_3",
+          "estimate_si": -0.06981099634452405,
+          "std_error_si": 0.006990579382476849,
+          "rel_std_error_pct": 10.014,
+          "ci95_low_si": -0.08353436769167337,
+          "ci95_high_si": -0.056087624997374734,
+          "dimension": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "meaning": "Parámetro adimensional de acoplamiento secundario"
+        },
+        {
+          "name": "beta_4",
+          "estimate_si": 1.382041422657144,
+          "std_error_si": 0.055228383057064144,
+          "rel_std_error_pct": 3.996,
+          "ci95_low_si": 1.2736212806164766,
+          "ci95_high_si": 1.4904615646978114,
+          "dimension": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "meaning": "Parámetro adimensional de acoplamiento secundario"
+        }
+      ],
+      "reference_anchors": [
+        {
+          "name": "ref_Age",
+          "value_si": 2419200.0,
+          "dimension": [
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "source_col": "Age",
+          "role": "sample_centering_anchor",
+          "meaning": "Mediana muestral de referencia en entrenamiento para Age [T]"
+        },
+        {
+          "name": "ref_Cement",
+          "value_si": 250.0,
+          "dimension": [
+            -3.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "source_col": "Cement",
+          "role": "sample_centering_anchor",
+          "meaning": "Mediana muestral de referencia en entrenamiento para Cement [L^-3 * M]"
+        },
+        {
+          "name": "ref_Coarse_Agg",
+          "value_si": 974.0,
+          "dimension": [
+            -3.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "source_col": "Coarse_Agg",
+          "role": "sample_centering_anchor",
+          "meaning": "Mediana muestral de referencia en entrenamiento para Coarse_Agg [L^-3 * M]"
+        },
+        {
+          "name": "ref_Fine_Agg",
+          "value_si": 780.1,
+          "dimension": [
+            -3.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "source_col": "Fine_Agg",
+          "role": "sample_centering_anchor",
+          "meaning": "Mediana muestral de referencia en entrenamiento para Fine_Agg [L^-3 * M]"
+        },
+        {
+          "name": "ref_Slag",
+          "value_si": 13.6,
+          "dimension": [
+            -3.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "source_col": "Slag",
+          "role": "sample_centering_anchor",
+          "meaning": "Mediana muestral de referencia en entrenamiento para Slag [L^-3 * M]"
+        },
+        {
+          "name": "ref_Superplasticizer",
+          "value_si": 5.5,
+          "dimension": [
+            -3.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "source_col": "Superplasticizer",
+          "role": "sample_centering_anchor",
+          "meaning": "Mediana muestral de referencia en entrenamiento para Superplasticizer [L^-3 * M]"
+        },
+        {
+          "name": "ref_Water",
+          "value_si": 185.7,
+          "dimension": [
+            -3.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "source_col": "Water",
+          "role": "sample_centering_anchor",
+          "meaning": "Mediana muestral de referencia en entrenamiento para Water [L^-3 * M]"
+        }
+      ]
+    },
+    "sel_r2": 0.84342,
+    "sel_rmse_unit": 6.010144,
+    "sel_mae_unit": 4.769539,
+    "sel_bias_unit": 0.114272
+  },
+  "domain_and_sensitivity": {
+    "domain_audit": {
+      "domain_healthy": true,
+      "interior_domain_failure": false,
+      "nominal_box_continuous": true,
+      "raw_max_safe_expansion_factor": 2.0,
+      "max_provably_safe_expansion_factor": 2.0,
+      "analytic_continuity_expansion_pct": 200,
+      "has_origin_pole": true,
+      "origin_pole_vars": [
+        "Water"
+      ],
+      "boundary_derivative_singularities": [],
+      "output_sign_violation_nominal": false,
+      "runaway_explosion_at_50pct": false,
+      "per_ring_status": {
+        "+0%": "CONTINUA_Y_ACOTADA",
+        "+25%": "CONTINUA_Y_ACOTADA",
+        "+50%": "CONTINUA_Y_ACOTADA",
+        "+100%": "CONTINUA_Y_ACOTADA",
+        "+200%": "CONTINUA_Y_ACOTADA"
+      },
+      "first_breakdown_witness": null,
+      "continuity_bounds_si": {
+        "Cement": {
+          "low_si": 34.0,
+          "high_si": 792.0
+        },
+        "Slag": {
+          "low_si": 0.0,
+          "high_si": 539.0999999999999
+        },
+        "Fly_Ash": {
+          "low_si": 0.0,
+          "high_si": 300.15
+        },
+        "Water": {
+          "low_si": 59.199999999999996,
+          "high_si": 370.5
+        },
+        "Superplasticizer": {
+          "low_si": 0.0,
+          "high_si": 33.150000000000006
+        },
+        "Coarse_Agg": {
+          "low_si": 629.0,
+          "high_si": 1717.5
+        },
+        "Fine_Agg": {
+          "low_si": 418.5,
+          "high_si": 1417.5
+        },
+        "Age": {
+          "low_si": 28800.0,
+          "high_si": 47304000.0
+        }
+      },
+      "applied_domain_constraints": []
+    },
+    "collinearity_and_partials": {
+      "partials_by_feature": {
+        "Age": {
+          "sign_code": "strictly_increasing",
+          "positive_fraction": 1.0,
+          "negative_fraction": 0.0,
+          "median_partial_si": 3.6485845923731386,
+          "p05_partial_si": 0.16566721209807836,
+          "p95_partial_si": 27.358806132506487,
+          "characteristic_span_si": 23068800.0,
+          "characteristic_effect_si": 84168468.24453746,
+          "vif": 1.09,
+          "expected_open_loop_sign": "+",
+          "sign_inverted_vs_preflight": false,
+          "suspected_closed_loop_inversion": false,
+          "is_dead_active_variable": false,
+          "spurious_tail_turnaround": false
+        },
+        "Cement": {
+          "sign_code": "strictly_increasing",
+          "positive_fraction": 1.0,
+          "negative_fraction": 0.0,
+          "median_partial_si": 70838.74940639979,
+          "p05_partial_si": 42389.65314590952,
+          "p95_partial_si": 113252.75700837455,
+          "characteristic_span_si": 368.0,
+          "characteristic_effect_si": 26068659.781555124,
+          "vif": 2.01,
+          "expected_open_loop_sign": "+",
+          "sign_inverted_vs_preflight": false,
+          "suspected_closed_loop_inversion": false,
+          "is_dead_active_variable": false,
+          "spurious_tail_turnaround": false
+        },
+        "Coarse_Agg": {
+          "sign_code": "strictly_decreasing",
+          "positive_fraction": 0.0,
+          "negative_fraction": 1.0,
+          "median_partial_si": -35166.83166314641,
+          "p05_partial_si": -61739.3798645201,
+          "p95_partial_si": -16032.66089995707,
+          "characteristic_span_si": 303.0,
+          "characteristic_effect_si": -10655549.993933363,
+          "vif": 2.43,
+          "expected_open_loop_sign": "non_monotonic",
+          "sign_inverted_vs_preflight": false,
+          "suspected_closed_loop_inversion": false,
+          "is_dead_active_variable": false,
+          "spurious_tail_turnaround": false
+        },
+        "Fine_Agg": {
+          "sign_code": "strictly_decreasing",
+          "positive_fraction": 0.0,
+          "negative_fraction": 1.0,
+          "median_partial_si": -43137.29486267262,
+          "p05_partial_si": -77946.09185246828,
+          "p95_partial_si": -16015.590352175157,
+          "characteristic_span_si": 313.9000000000001,
+          "characteristic_effect_si": -13540796.857392939,
+          "vif": 2.81,
+          "expected_open_loop_sign": "non_monotonic",
+          "sign_inverted_vs_preflight": false,
+          "suspected_closed_loop_inversion": false,
+          "is_dead_active_variable": false,
+          "spurious_tail_turnaround": false
+        },
+        "Slag": {
+          "sign_code": "strictly_increasing",
+          "positive_fraction": 1.0,
+          "negative_fraction": 0.0,
+          "median_partial_si": 30867.63609314426,
+          "p05_partial_si": 30867.63609314426,
+          "p95_partial_si": 30867.63609314426,
+          "characteristic_span_si": 282.8,
+          "characteristic_effect_si": 8729367.487141198,
+          "vif": 2.37,
+          "expected_open_loop_sign": "+",
+          "sign_inverted_vs_preflight": false,
+          "suspected_closed_loop_inversion": false,
+          "is_dead_active_variable": false,
+          "spurious_tail_turnaround": false
+        },
+        "Superplasticizer": {
+          "sign_code": "non_monotonic",
+          "positive_fraction": 0.6425,
+          "negative_fraction": 0.3575,
+          "median_partial_si": 379381.64251298597,
+          "p05_partial_si": -974761.0570630091,
+          "p95_partial_si": 1372419.622202049,
+          "characteristic_span_si": 15.0,
+          "characteristic_effect_si": 5690724.637694789,
+          "vif": 2.49,
+          "expected_open_loop_sign": "regime_dependent",
+          "sign_inverted_vs_preflight": false,
+          "suspected_closed_loop_inversion": false,
+          "is_dead_active_variable": false,
+          "spurious_tail_turnaround": false
+        },
+        "Water": {
+          "sign_code": "strictly_decreasing",
+          "positive_fraction": 0.0,
+          "negative_fraction": 1.0,
+          "median_partial_si": -280337.2228996188,
+          "p05_partial_si": -610971.4712634167,
+          "p95_partial_si": -111948.43471608566,
+          "characteristic_span_si": 84.69999999999999,
+          "characteristic_effect_si": -23744562.779597707,
+          "vif": 3.3,
+          "expected_open_loop_sign": "-",
+          "sign_inverted_vs_preflight": false,
+          "suspected_closed_loop_inversion": false,
+          "is_dead_active_variable": false,
+          "spurious_tail_turnaround": false
+        }
+      },
+      "max_active_vif": 3.3,
+      "closed_loop_inversion_flags": [],
+      "preflight_sign_mismatches": [],
+      "dead_active_features": [],
+      "spurious_tail_turnaround_flags": []
+    },
+    "measurement_tolerance_propagation": [
+      {
+        "feature": "Age",
+        "unit": "d",
+        "p02_plant": 3.0,
+        "p50_plant": 28.0,
+        "p98_plant": 270.0,
+        "span_plant": 267.0,
+        "perturbation_plant": 2.67,
+        "perturbation_span_pct": 1.0,
+        "median_output_shift_unit": 0.8506604099866822,
+        "p95_output_shift_unit": 8.18168474568485
+      },
+      {
+        "feature": "Cement",
+        "unit": "kg/m**3",
+        "p02_plant": 133.0,
+        "p50_plant": 251.4,
+        "p98_plant": 500.0,
+        "span_plant": 367.0,
+        "perturbation_plant": 3.67,
+        "perturbation_span_pct": 1.0,
+        "median_output_shift_unit": 0.2601038674806841,
+        "p95_output_shift_unit": 0.4101032836515217
+      },
+      {
+        "feature": "Coarse_Agg",
+        "unit": "kg/m**3",
+        "p02_plant": 822.0,
+        "p50_plant": 972.6,
+        "p98_plant": 1125.0,
+        "span_plant": 303.0,
+        "perturbation_plant": 3.0300000000000002,
+        "perturbation_span_pct": 1.0,
+        "median_output_shift_unit": 0.10716510052255168,
+        "p95_output_shift_unit": 0.19084750185871197
+      },
+      {
+        "feature": "Fine_Agg",
+        "unit": "kg/m**3",
+        "p02_plant": 594.0,
+        "p50_plant": 780.1,
+        "p98_plant": 925.7,
+        "span_plant": 331.70000000000005,
+        "perturbation_plant": 3.3170000000000006,
+        "perturbation_span_pct": 1.0,
+        "median_output_shift_unit": 0.1445826164733097,
+        "p95_output_shift_unit": 0.26300362441186687
+      },
+      {
+        "feature": "Slag",
+        "unit": "kg/m**3",
+        "p02_plant": 0.0,
+        "p50_plant": 11.0,
+        "p98_plant": 271.52799999999996,
+        "span_plant": 271.52799999999996,
+        "perturbation_plant": 2.7152799999999995,
+        "perturbation_span_pct": 1.0,
+        "median_output_shift_unit": 0.0838142749309931,
+        "p95_output_shift_unit": 0.08381427493099869
+      },
+      {
+        "feature": "Superplasticizer",
+        "unit": "kg/m**3",
+        "p02_plant": 0.0,
+        "p50_plant": 5.8,
+        "p98_plant": 15.0,
+        "span_plant": 15.0,
+        "perturbation_plant": 0.15,
+        "perturbation_span_pct": 1.0,
+        "median_output_shift_unit": 0.11642301916878112,
+        "p95_output_shift_unit": 0.20383172928094864
+      },
+      {
+        "feature": "Water",
+        "unit": "kg/m**3",
+        "p02_plant": 145.0,
+        "p50_plant": 185.7,
+        "p98_plant": 228.0,
+        "span_plant": 83.0,
+        "perturbation_plant": 0.8300000000000001,
+        "perturbation_span_pct": 1.0,
+        "median_output_shift_unit": 0.23582496912277118,
+        "p95_output_shift_unit": 0.5082910025738865
+      }
+    ]
+  },
+  "alternatives": [
+    {
+      "rank": 1,
+      "expression_si": "kappa_1*(beta_2*log(Superplasticizer/ref_Superplasticizer + beta_3) + beta_4*exp((Superplasticizer - ref_Superplasticizer)/ref_Superplasticizer) + beta_5*ref_Fine_Agg*(Slag/ref_Slag + ref_Fine_Agg*(Cement*ref_Coarse_Agg*ref_Water**2/(Coarse_Agg*Water**2*ref_Cement) + beta_1)/(Fine_Agg*sqrt(Cement/ref_Cement + Coarse_Agg*ref_Age/(Age*ref_Coarse_Agg))))*(Cement*ref_Coarse_Agg*ref_Water**2/(Coarse_Agg*Water**2*ref_Cement) + beta_1)/(Fine_Agg*sqrt(Cement/ref_Cement + Coarse_Agg*ref_Age/(Age*ref_Coarse_Agg))) + ref_Fine_Agg*(Cement*ref_Coarse_Agg*ref_Water**2/(Coarse_Agg*Water**2*ref_Cement) + beta_1)/(Fine_Agg*sqrt(Cement/ref_Cement + Coarse_Agg*ref_Age/(Age*ref_Coarse_Agg))))",
+      "n_parameters": 6,
+      "sel_r2": 0.84672,
+      "sel_rmse_unit": 5.946441
+    },
+    {
+      "rank": 2,
+      "expression_si": "kappa_1*(Superplasticizer**2*beta_4/ref_Superplasticizer**2 + beta_2*log(Superplasticizer/ref_Superplasticizer + beta_3) + Slag*beta_5*ref_Fine_Agg*(Cement*ref_Coarse_Agg*ref_Water**2/(Coarse_Agg*Water**2*ref_Cement) + beta_1)/(Fine_Agg*ref_Slag*sqrt(Cement/ref_Cement + Coarse_Agg*ref_Age/(Age*ref_Coarse_Agg))) + ref_Fine_Agg*(Cement*ref_Coarse_Agg*ref_Water**2/(Coarse_Agg*Water**2*ref_Cement) + beta_1)/(Fine_Agg*sqrt(Cement/ref_Cement + Coarse_Agg*ref_Age/(Age*ref_Coarse_Agg))))",
+      "n_parameters": 6,
+      "sel_r2": 0.83759,
+      "sel_rmse_unit": 6.120912
+    },
+    {
+      "rank": 3,
+      "expression_si": "kappa_1*(beta_2*log(Superplasticizer/ref_Superplasticizer + beta_3) + beta_4*ref_Fine_Agg*(Slag/ref_Slag - Superplasticizer**2/ref_Superplasticizer**2)*(Cement*ref_Coarse_Agg*ref_Water**2/(Coarse_Agg*Water**2*ref_Cement) + beta_1)/(Fine_Agg*sqrt(Cement/ref_Cement + Coarse_Agg*ref_Age/(Age*ref_Coarse_Agg))) + ref_Fine_Agg*(Cement*ref_Coarse_Agg*ref_Water**2/(Coarse_Agg*Water**2*ref_Cement) + beta_1)/(Fine_Agg*sqrt(Cement/ref_Cement + Coarse_Agg*ref_Age/(Age*ref_Coarse_Agg))))",
+      "n_parameters": 5,
+      "sel_r2": 0.82951,
+      "sel_rmse_unit": 6.271303
+    }
+  ],
+  "benchmarks": {
+    "selection": {
+      "n_rows": 136,
+      "selected_equation": {
+        "r2": 0.84342,
+        "rmse": 6.010144,
+        "mae": 4.769539,
+        "bias": 0.114272
+      },
+      "gbm_all_features": {
+        "r2": 0.89284,
+        "rmse": 4.972031,
+        "mae": 3.73064,
+        "bias": 0.882775
+      },
+      "gbm_formula_features": {
+        "r2": 0.89216,
+        "rmse": 4.987643,
+        "mae": 3.768631,
+        "bias": 1.037546
+      },
+      "rf_all_features": {
+        "r2": 0.87055,
+        "rmse": 5.464688,
+        "mae": 4.174551,
+        "bias": 0.654096
+      },
+      "rf_formula_features": {
+        "r2": 0.86895,
+        "rmse": 5.498403,
+        "mae": 4.212919,
+        "bias": 0.671406
+      },
+      "ridge_linear": {
+        "r2": 0.53363,
+        "rmse": 10.372312,
+        "mae": 8.512957,
+        "bias": 0.452835
+      },
+      "mlp_neural": {
+        "r2": 0.89139,
+        "rmse": 5.005507,
+        "mae": 4.098206,
+        "bias": 0.258516
+      },
+      "historical_mean": {
+        "r2": -0.0087,
+        "rmse": 15.254343,
+        "mae": 12.615237,
+        "bias": 1.417055
+      },
+      "training_rows_used": 621
+    },
+    "external": {
+      "sealed_id_test": {
+        "n_rows": 145,
+        "selected_equation": {
+          "r2": 0.75845,
+          "rmse": 7.056363,
+          "mae": 5.71779,
+          "bias": 0.097476
+        },
+        "gbm_all_features": {
+          "r2": 0.92918,
+          "rmse": 3.820868,
+          "mae": 2.919485,
+          "bias": -0.277417
+        },
+        "gbm_formula_features": {
+          "r2": 0.92978,
+          "rmse": 3.80457,
+          "mae": 2.957185,
+          "bias": -0.16648
+        },
+        "rf_all_features": {
+          "r2": 0.89243,
+          "rmse": 4.708902,
+          "mae": 3.592522,
+          "bias": -0.202853
+        },
+        "rf_formula_features": {
+          "r2": 0.89371,
+          "rmse": 4.680891,
+          "mae": 3.596014,
+          "bias": -0.190275
+        },
+        "ridge_linear": {
+          "r2": 0.55649,
+          "rmse": 9.561549,
+          "mae": 7.638522,
+          "bias": 0.454482
+        },
+        "mlp_neural": {
+          "r2": 0.91011,
+          "rmse": 4.304495,
+          "mae": 3.285702,
+          "bias": 0.499544
+        },
+        "historical_mean": {
+          "r2": -0.01926,
+          "rmse": 14.494979,
+          "mae": 12.212133,
+          "bias": -1.992328
+        },
+        "training_rows_used": 757
+      },
+      "sealed_ood_extrapolation": {
+        "n_rows": 128,
+        "selected_equation": {
+          "r2": 0.25646,
+          "rmse": 13.110045,
+          "mae": 9.853163,
+          "bias": 2.18964
+        },
+        "gbm_all_features": {
+          "r2": 0.55128,
+          "rmse": 10.184535,
+          "mae": 9.037066,
+          "bias": 4.778395
+        },
+        "gbm_formula_features": {
+          "r2": 0.5481,
+          "rmse": 10.220553,
+          "mae": 9.076883,
+          "bias": 4.497431
+        },
+        "rf_all_features": {
+          "r2": 0.40752,
+          "rmse": 11.702852,
+          "mae": 10.317202,
+          "bias": 7.920655
+        },
+        "rf_formula_features": {
+          "r2": 0.40786,
+          "rmse": 11.699429,
+          "mae": 10.325185,
+          "bias": 7.765304
+        },
+        "ridge_linear": {
+          "r2": 0.05378,
+          "rmse": 14.789347,
+          "mae": 12.070305,
+          "bias": -2.799053
+        },
+        "mlp_neural": {
+          "r2": 0.52692,
+          "rmse": 10.457359,
+          "mae": 8.137555,
+          "bias": 0.120733
+        },
+        "historical_mean": {
+          "r2": -2.3725,
+          "rmse": 27.920905,
+          "mae": 24.259737,
+          "bias": 23.418372
+        },
+        "training_rows_used": 757
+      }
+    }
+  },
+  "monograph_prose_by_lang": {
+    "es": {
+      "document_subtitle": "Caracterización simbólica de la resistencia a compresión del hormigón — Veredicto: NO VALIDADO en extrapolación externa",
+      "executive_abstract": "La presente monografía técnica, elaborada por el servicio Formuladora de SASUD (Sistemas Avanzados de Sudameira), documenta la caracterización mediante regresión simbólica dimensional de la resistencia a compresión del hormigón $\\sigma_{\\mathrm{c}}$ a partir de ensayos destructivos con distintas dosificaciones y edades de curado. Se advierte de forma explícita desde el inicio que la estructura candidata de 5 parámetros y 7 anclajes de referencia recibió el veredicto de \\textbf{NO VALIDADO} al no superar el umbral de validación externa en régimen de extrapolación sellada ($R^2_{\\mathrm{ext}} = 0.25646$, $\\mathrm{RMSE} = 13.110\\;\\mathrm{MPa}$), pese a exhibir un ajuste interno de $R^2_{\\mathrm{sel}} = 0.84342$ ($\\mathrm{RMSE} = 6.010\\;\\mathrm{MPa}$) y una interpolación de $R^2_{\\mathrm{interp}} = 0.75845$.\n\nLa degradación predictiva fuera del dominio de calibración refleja la ausencia de variables gobernantes no medidas en el conjunto de datos —como el tipo de cemento, la granulometría de los áridos, la humedad ambiente y la temperatura de curado— así como cambios de régimen físico en mezclas extremas. Aunque la expresión mantiene continuidad analítica verificada hasta una expansión del $200\\%$ de la caja nominal (con un polo en el origen para $m_{\\mathrm{water}}$), su desempeño externo queda por debajo de modelos no paramétricos de referencia como GBM ($10.185\\;\\mathrm{MPa}$) y MLP ($10.457\\;\\mathrm{MPa}$). En consecuencia, se desaconseja categóricamente su despliegue autónomo en control o dosificación industrial, y la emisión de código ejecutable fue bloqueada preventivamente.",
+      "section_1_introduction_and_phenomenology": "La resistencia a compresión uniaxial del hormigón endurecido, denotada por $\\sigma_{\\mathrm{c}}$ (en $\\mathrm{MPa}$), constituye el parámetro mecánico fundamental para el diseño estructural y el control de calidad en planta. Desde el punto de vista fenomenológico, $\\sigma_{\\mathrm{c}}$ está gobernada por la porosidad capilar de la pasta cementicia, la relación agua/ligante, el grado de hidratación alcanzado en función de la edad de curado $t_{\\mathrm{age}}$ y la calidad de la zona de transición interfacial entre la matriz y los áridos.\n\nEn el conjunto experimental analizado se registran las dosificaciones másicas por metro cúbico de mezcla de cemento Portland ($m_{\\mathrm{cement}}$), escoria de alto horno ($m_{\\mathrm{slag}}$), ceniza volante ($m_{\\mathrm{flyash}}$), agua de amasado ($m_{\\mathrm{water}}$), superplastificante ($m_{\\mathrm{superp}}$), árido grueso ($m_{\\mathrm{coarse}}$) y árido fino ($m_{\\mathrm{fineag}}$), junto con la edad de curado al momento del ensayo ($t_{\\mathrm{age}}$). La interacción entre estos componentes es fuertemente no lineal: la escoria aporta resistencia tardía mediante reacciones hidráulicas latentes, el superplastificante permite reducir $m_{\\mathrm{water}}$ manteniendo la trabajabilidad y el incremento de $t_{\\mathrm{age}}$ produce un crecimiento logarítmico o asintótico de la resistencia.\n\nEl objetivo de este estudio de caracterización es explorar si una expresión cerrada obtenida mediante regresión simbólica dimensional logra capturar dicha fenomenología con parsimonia suficiente para generalizar fuera de la envolvente de entrenamiento. Dado que el conjunto de datos omite factores críticos como la clase resistente del cemento, la química exacta de las adiciones minerales y el historial térmico de curado, la capacidad de extrapolación queda inherentemente condicionada por la variabilidad latente no observada.",
+      "section_2_mathematical_derivation_and_terms": "La formulación candidata presentada en las Ecuaciones (1) a (3) no proviene de una derivación analítica desde primeros principios, sino de una búsqueda por regresión simbólica dimensional asistida por refuerzo en dos etapas. El algoritmo seleccionó 7 variables activas ($m_{\\mathrm{cement}}$, $m_{\\mathrm{slag}}$, $m_{\\mathrm{water}}$, $m_{\\mathrm{superp}}$, $m_{\\mathrm{coarse}}$, $m_{\\mathrm{fineag}}$ y $t_{\\mathrm{age}}$), descartando $m_{\\mathrm{flyash}}$ por su menor aporte marginal bajo el criterio de parsimonia, y consolidó la respuesta en torno a 5 parámetros calibrados.\n\nEl parámetro dimensional principal $\\kappa_{1}$ (estimado en $39.12\\;\\mathrm{MPa}$, con un error estándar relativo del $2.845\\%$) fija la escala constitutiva nominal de esfuerzo del material en el punto de referencia. Su bajo error relativo indica que el nivel medio de resistencia dentro del dominio calibrado está bien determinado por los datos de entrenamiento.\n\nEl coeficiente adimensional $\\beta_{1}$ ($0.2278$, con error estándar relativo del $17.515\\%$) modula la contribución de la primera etapa estructural, mientras que los parámetros de acoplamiento secundario $\\beta_{2}$ ($0.01073$, error relativo del $9.303\\%$), $\\beta_{3}$ ($-0.06981$, error relativo del $10.014\\%$) y $\\beta_{4}$ ($1.3820$, error relativo del $3.996\\%$) ajustan las correcciones no lineales asociadas a las proporciones de ligantes, áridos y envejecimiento. El signo negativo de $\\beta_{3}$ captura efectos de dilución o saturación donde el exceso relativo de ciertos componentes penaliza la resistencia final. Asimismo, la presencia de $m_{\\mathrm{water}}$ en el denominador introduce un polo en el origen ($m_{\\mathrm{water}} \\to 0$), coherente con la ley clásica de Abrams en el rango físico donde reducir el agua incrementa $\\sigma_{\\mathrm{c}}$, aunque físicamente inválido en ausencia real de agua de hidratación.",
+      "section_3_sensitivity_collinearity_and_alternatives": "El análisis de colinealidad sobre las variables activas arroja un factor de inflación de la varianza máximo de $\\mathrm{VIF}_{\\max} = 3.3$. Este valor se ubica cómodamente por debajo del umbral crítico de colinealidad severa, lo que confirma que las dosificaciones activas y la edad de curado aportan información suficientemente diferenciada para estimar los 5 parámetros sin inestabilidad numérica severa, aunque $\\beta_{1}$ presenta una incertidumbre relativa moderada del $17.515\\%$.\n\nDurante la fase de selección se evaluaron estructuras rivales en el frente de Pareto precisión-complejidad. El rival de rango 1, con 6 parámetros, alcanzó $R^2_{\\mathrm{sel}} = 0.84672$ y $\\mathrm{RMSE} = 5.946\\;\\mathrm{MPa}$, superando marginalmente en error de entrenamiento a la fórmula seleccionada ($\\mathrm{RMSE} = 6.010\\;\\mathrm{MPa}$ con 5 parámetros). Sin embargo, la ganancia de apenas $0.064\\;\\mathrm{MPa}$ no justificó incorporar un grado de libertad adicional, priorizándose la parsimonia y el condicionamiento paramétrico.\n\nPor su parte, el rival de rango 2 (6 parámetros) obtuvo un desempeño inferior tanto en ajuste ($R^2_{\\mathrm{sel}} = 0.83759$, $\\mathrm{RMSE} = 6.121\\;\\mathrm{MPa}$) como en economía paramétrica, mientras que el rival de rango 3 (5 parámetros) registró $R^2_{\\mathrm{sel}} = 0.82951$ y $\\mathrm{RMSE} = 6.271\\;\\mathrm{MPa}$. La exclusión de $m_{\\mathrm{flyash}}$ en la candidata final evidencia que, dentro del subconjunto de entrenamiento, su efecto fue absorbido parcialmente por la variación combinada de cemento, escoria y agua, aunque dicha omisión puede contribuir al deterioro observado cuando se extrapola hacia mezclas con alta sustitución puzolánica.",
+      "section_4_statistical_validation_and_figures_walkthrough": "La Figura 1a presenta el diagrama de paridad fuera de muestra correspondiente al corte primario de extrapolación sellada. Se observa una marcada dispersión alrededor de la recta identidad, reflejada en un coeficiente de determinación externo de $R^2_{\\mathrm{ext}} = 0.25646$ y un error cuadrático medio de $\\mathrm{RMSE} = 13.110\\;\\mathrm{MPa}$ ($\\mathrm{MAE} = 9.853\\;\\mathrm{MPa}$). Si bien en interpolación el modelo alcanza $R^2_{\\mathrm{interp}} = 0.75845$, el colapso de precisión en extrapolación confirma que la estructura simbólica no logra generalizar ante combinaciones extremas de dosificación o edad.\n\nLa Figura 1b muestra la distribución de residuos definidos como $e = \\sigma_{\\mathrm{c,medido}} - \\sigma_{\\mathrm{c,predicho}}$. El sesgo medio externo resulta positivo ($+2.190\\;\\mathrm{MPa}$), lo que indica una tendencia neta a la subestimación de la resistencia real en el régimen de extrapolación ($e > 0$), acompañada de colas amplias que evidencian errores individuales elevados tanto por subestimación como por sobreestimación ($e < 0$) en regiones no cubiertas durante la calibración.\n\nLa Figura 2a y la Tabla 5 comparan el desempeño en extrapolación sellada frente a algoritmos de referencia entrenados sobre idénticas filas. La fórmula simbólica ($\\mathrm{RMSE} = 13.110\\;\\mathrm{MPa}$) únicamente supera a la regresión lineal regularizada Ridge ($14.789\\;\\mathrm{MPa}$), quedando claramente rezagada respecto de Gradient Boosting ($10.185\\;\\mathrm{MPa}$), el perceptrón multicapa MLP ($10.457\\;\\mathrm{MPa}$) y Random Forest ($11.703\\;\\mathrm{MPa}$). Esto demuestra que existen no linealidades residuales de orden superior que los modelos de caja negra capturan mejor, aunque incluso estos mantienen errores absolutos superiores a $10\\;\\mathrm{MPa}$ en extrapolación.\n\nFinalmente, la Figura 2b ilustra el análisis de sensibilidad univariada \\emph{ceteris paribus} en torno al punto nominal de operación. Las curvas permiten inspeccionar la respuesta monotónica o curvada de $\\sigma_{\\mathrm{c}}$ frente a perturbaciones aisladas de cada variable activa, destacando el fuerte gradiente inverso respecto de $m_{\\mathrm{water}}$ y el crecimiento progresivo con $m_{\\mathrm{cement}}$ y $t_{\\mathrm{age}}$, sin manifestar oscilaciones espurias dentro de la caja evaluada.",
+      "section_5_validity_domain_and_implementation": "El diagnóstico de continuidad analítica confirma que la expresión candidata se mantiene libre de singularidades y fallas internas tanto en la caja nominal de operación como en una expansión simétrica de hasta el $200\\%$ de dicho dominio, sin haberse detectado testigos de ruptura en el interior del rango evaluado. La única singularidad estructural identificada corresponde al polo en el origen asociado a $m_{\\mathrm{water}} \\to 0$, condición físicamente inalcanzable en mezclas reales de hormigón pero que exige acotar estrictamente el denominador en cualquier evaluación numérica exploratoria.\n\nEn el marco del presente estudio de caracterización, la Tabla 6 documenta exclusivamente el rango histórico de las variables evaluadas y la sensibilidad local de la estructura candidata, sin conferir habilitación operativa alguna. De acuerdo con la regla de decisión vigente, al haberse obtenido un veredicto de \\textbf{NO VALIDADO} ($R^2_{\\mathrm{ext}} = 0.25646 < 0.35$ y $R^2_{\\mathrm{interp}} = 0.75845 < 0.85$), se deja constancia explícita de que la emisión de módulos ejecutables (\\texttt{.st}, \\texttt{.h}, \\texttt{.py}) y la generación de vectores de verificación (Tabla 7) fueron bloqueadas preventivamente.\n\nPara avanzar hacia un modelo apto para asistencia en planta o diseño de mezclas, se recomienda incorporar mediciones directas de la clase resistente del cemento, finura Blaine, módulo de finura de los áridos y temperatura de curado, además de reentrenar la caracterización incluyendo explícitamente el efecto de $m_{\\mathrm{flyash}}$ sobre una matriz experimental que cubra el régimen de extrapolación hoy deficitario.",
+      "parameter_meanings_localized": [
+        {
+          "name": "beta_1",
+          "meaning": "Coeficiente adimensional calibrado de la primera etapa estructural"
+        },
+        {
+          "name": "kappa_1",
+          "meaning": "Escala constitutiva nominal de resistencia a compresión del hormigón"
+        },
+        {
+          "name": "beta_2",
+          "meaning": "Parámetro adimensional de acoplamiento secundario de dosificación"
+        },
+        {
+          "name": "beta_3",
+          "meaning": "Parámetro adimensional corrector negativo de acoplamiento secundario"
+        },
+        {
+          "name": "beta_4",
+          "meaning": "Parámetro adimensional amplificador de acoplamiento secundario"
+        }
+      ]
+    },
+    "pt-BR": {
+      "document_subtitle": "Caracterização por Regressão Simbólica Dimensional da Resistência à Compressão de Concretos (UCI 165) — Equação Candidata NÃO VALIDADA em Extrapolação Externa",
+      "executive_abstract": "Esta monografia técnica da SASUD (Sistemas Avançados de Sudameira — serviço Formuladora) documenta a caracterização empírica da resistência à compressão uniaxial $\\sigma_{\\mathrm{c}}$ de concretos industriais a partir de ensaios destrutivos de corpos de prova sob diferentes proporções de mistura e idades de cura. A equação candidata, obtida por regressão simbólica dimensional com cinco parâmetros calibrados ($\\kappa_{1}$, $\\beta_{1}$, $\\beta_{2}$, $\\beta_{3}$ e $\\beta_{4}$) e sete âncoras de referência, atingiu $R^2_{\\mathrm{sel}} = 0{,}84342$ ($\\mathrm{RMSE} = 6{,}010144\\;\\mathrm{MPa}$) no conjunto de seleção e $R^2_{\\mathrm{interp}} = 0{,}75845$ em interpolação interna.\n\nContudo, sob o critério formal de validação externa em regime de extrapolação fora de distribuição selada, o modelo apresentou degradação severa, alcançando $R^2_{\\mathrm{ext}} = 0{,}25646$, $\\mathrm{RMSE} = 13{,}110045\\;\\mathrm{MPa}$, $\\mathrm{MAE} = 9{,}853163\\;\\mathrm{MPa}$ e viés médio de $2{,}18964\\;\\mathrm{MPa}$. Em conformidade com a regra de decisão vigente, o veredito oficial é \\textbf{NÃO VALIDADO}. Essa perda de capacidade preditiva fora da faixa de calibração reflete mudanças de regime físico-químico da hidratação cimentícia e a ausência de variáveis governantes não medidas no conjunto de dados, como a finura do cimento, a granulometria detalhada dos agregados e as condições termohigrométricas de cura. Embora a fórmula mantenha continuidade analítica sem singularidades interiores até uma expansão de $200\\%$ da caixa nominal (com polo estritamente restrito à origem de $m_{\\mathrm{water}}$), recomenda-se categoricamente contra qualquer implantação autônoma em controle de dosagem ou engenharia de produção, tendo sido bloqueada a emissão de código executável.",
+      "section_1_introduction_and_phenomenology": "A resistência à compressão $\\sigma_{\\mathrm{c}}$ (expressa em $\\mathrm{MPa}$) constitui o principal indicador mecânico de desempenho estrutural de concretos de cimento Portland. Do ponto de vista fenomenológico, o desenvolvimento dessa resistência resulta da hidratação progressiva dos silicatos e aluminatos de cálcio em presença de água, formando uma matriz porosa de silicato de cálcio hidratado (C-S-H) que envolve os agregados minerais. O conjunto de dados avaliado reúne ensaios destrutivos de compressão realizados em corpos de prova confeccionados com variações sistemáticas de dosagem por metro cúbico de mistura: cimento Portland ($m_{\\mathrm{cement}}$), escória de alto-forno ($m_{\\mathrm{slag}}$), cinza volante ($m_{\\mathrm{flyash}}$), água de amassamento ($m_{\\mathrm{water}}$), aditivo superplastificante ($m_{\\mathrm{superp}}$), agregado graúdo ($m_{\\mathrm{coarse}}$) e agregado miúdo ($m_{\\mathrm{fineag}}$), todos em $\\mathrm{kg/m^3}$, além da idade de cura no momento do ensaio ($t_{\\mathrm{age}}$, em $\\mathrm{d}$).\n\nNa tecnologia do concreto, a relação água/aglomerante governa a porosidade capilar da pasta endurecida, exercendo influência inversamente proporcional sobre $\\sigma_{\\mathrm{c}}$, enquanto adições minerais como $m_{\\mathrm{slag}}$ e $m_{\\mathrm{flyash}}$ contribuem por meio de reações pozolânicas e hidráulicas latentes, geralmente mais lentas ao longo de $t_{\\mathrm{age}}$. O aditivo $m_{\\mathrm{superp}}$ atua na dispersão das partículas finas, permitindo reduzir $m_{\\mathrm{water}}$ sem comprometer a trabalhabilidade. Entretanto, a resposta mecânica real depende também de fatores microestruturais e ambientais não registrados neste conjunto experimental — entre eles o tipo químico e a área específica do cimento, a mineralogia e a forma dos agregados, o teor de ar incorporado e o histórico de temperatura e umidade durante a cura. O presente estudo foi conduzido em modo de caracterização, buscando identificar uma expressão analítica compacta e dimensionalmente consistente via regressão simbólica, sem a pretensão de substituir leis constitutivas deduzidas de primeiros princípios.",
+      "section_2_mathematical_derivation_and_terms": "A expressão candidata apresentada no quadro de equações acima não foi deduzida analiticamente a partir de primeiros princípios da mecânica dos meios contínuos; ela foi descoberta por meio de regressão simbólica dimensional em dois estágios, estruturada sobre sete âncoras de referência para garantir homogeneidade física. A arquitetura resultante combina uma escala constitutiva de tensão $\\kappa_{1}$, com dimensão física $[\\mathrm{L}^{-1}\\mathrm{M}\\mathrm{T}^{-2}]$ e estimativa nominal de $39{,}117827 \\times 10^{6}\\;\\mathrm{Pa}$ (erro-padrão relativo de $2{,}845\\%$), com fatores adimensionais que agregam sete das oito variáveis de entrada disponíveis: $m_{\\mathrm{cement}}$, $m_{\\mathrm{slag}}$, $m_{\\mathrm{water}}$, $m_{\\mathrm{superp}}$, $m_{\\mathrm{coarse}}$, $m_{\\mathrm{fineag}}$ e $t_{\\mathrm{age}}$. A dosagem de cinza volante ($m_{\\mathrm{flyash}}$) foi descartada pelo algoritmo de seleção por não oferecer ganho parcimonioso de ajuste no conjunto de calibração.\n\nNo núcleo estrutural da formulação, os cinco parâmetros livres desempenham papéis distintos na modulação da resposta mecânica. O coeficiente adimensional principal $\\beta_{1} = 0{,}227779$ apresenta a maior incerteza relativa da calibração ($17{,}515\\%$), refletindo sensibilidade moderada à dispersão amostral dos ensaios. Em contrapartida, o parâmetro de acoplamento secundário $\\beta_{4} = 1{,}382041$ exibe elevada precisão estatística (erro-padrão relativo de $3{,}996\\%$), controlando a curvatura dominante da dependência em relação às proporções da mistura e à evolução temporal $t_{\\mathrm{age}}$. Os demais coeficientes de acoplamento secundário, $\\beta_{2} = 0{,}010732$ (erro-padrão relativo de $9{,}303\\%$) e $\\beta_{3} = -0{,}069811$ (erro-padrão relativo de $10{,}014\\%$), introduzem correções de segunda ordem com sinais opostos que ajustam o balanço entre aglomerantes, água e esqueleto granular.\n\nA análise de regularidade algébrica confirma que a dependência inversa em relação à água de amassamento introduz um polo matemático estritamente na origem ($m_{\\mathrm{water}} \\to 0$). Tal comportamento é fisicamente coerente com a divergência teórica da relação aglomerante/água na ausência de fluido de hidratação, mas impõe a condição necessária de manter $m_{\\mathrm{water}}$ estritamente positivo durante qualquer avaliação numérica. Dentro de toda a caixa operacional nominal e mesmo sob expansão de até $200\\%$ de suas fronteiras, não foram detectadas descontinuidades ou singularidades interiores.",
+      "section_3_sensitivity_collinearity_and_alternatives": "A estabilidade paramétrica de uma equação empírica multivariada depende diretamente do grau de colinearidade entre suas variáveis ativas. Na formulação selecionada, o maior fator de inflação de variância (VIF) observado entre as sete variáveis ativas é de $3{,}3$. Esse valor situa-se bem abaixo dos limiares críticos usuais de multicolinearidade severa, indicando que as variações de $m_{\\mathrm{cement}}$, $m_{\\mathrm{slag}}$, $m_{\\mathrm{water}}$, $m_{\\mathrm{superp}}$, $m_{\\mathrm{coarse}}$, $m_{\\mathrm{fineag}}$ e $t_{\\mathrm{age}}$ no conjunto de calibração fornecem informação suficientemente independente para sustentar a identificabilidade dos cinco parâmetros, ainda que $\\beta_{1}$ retenha um erro-padrão relativo de $17{,}515\\%$ em função da variabilidade intrínseca dos ensaios destrutivos.\n\nDurante a exploração da fronteira de Pareto entre precisão de ajuste e complexidade paramétrica, três estruturas simbólicas rivais destacaram-se como alternativas diretas à equação candidata (5 parâmetros, $R^2_{\\mathrm{sel}} = 0{,}84342$, $\\mathrm{RMSE}_{\\mathrm{sel}} = 6{,}010144\\;\\mathrm{MPa}$). A alternativa de primeiro posto emprega 6 parâmetros e obteve um ajuste marginalmente superior na seleção ($R^2_{\\mathrm{sel}} = 0{,}84672$ e $\\mathrm{RMSE}_{\\mathrm{sel}} = 5{,}946441\\;\\mathrm{MPa}$); contudo, a redução de apenas $0{,}063703\\;\\mathrm{MPa}$ no erro quadrático médio não justificou o acréscimo de um grau de liberdade adicional sob o critério de parcimônia adotado. A segunda alternativa rival, também com 6 parâmetros, apresentou desempenho inferior tanto em precisão quanto em simplicidade ($R^2_{\\mathrm{sel}} = 0{,}83759$, $\\mathrm{RMSE}_{\\mathrm{sel}} = 6{,}120912\\;\\mathrm{MPa}$). Por fim, a terceira alternativa, com os mesmos 5 parâmetros da equação escolhida, registrou $R^2_{\\mathrm{sel}} = 0{,}82951$ e $\\mathrm{RMSE}_{\\mathrm{sel}} = 6{,}271303\\;\\mathrm{MPa}$. Assim, a escolha da equação candidata baseou-se estritamente no equilíbrio entre parcimônia e ajuste em seleção, sem que nenhuma das alternativas tenha superado a limitação estrutural de extrapolação verificada na etapa externa.",
+      "section_4_statistical_validation_and_figures_walkthrough": "A Figura 1a apresenta o gráfico de paridade fora da amostra no corte de extrapolação fora de distribuição selada, confrontando os valores medidos de $\\sigma_{\\mathrm{c}}$ com as predições da equação candidata. Observa-se uma dispersão acentuada em torno da linha de identidade, refletida pelo baixo coeficiente de determinação externo ($R^2_{\\mathrm{ext}} = 0{,}25646$) e pelo erro quadrático médio de $13{,}110045\\;\\mathrm{MPa}$ (mais que o dobro do $\\mathrm{RMSE}_{\\mathrm{sel}} = 6{,}010144\\;\\mathrm{MPa}$ obtido na seleção). Esse afastamento evidencia que, embora o modelo capture razoavelmente a tendência em interpolação interna ($R^2_{\\mathrm{interp}} = 0{,}75845$), sua estrutura funcional não generaliza com confiabilidade para combinações de dosagem e cura situadas fora do envoltório de treinamento.\n\nA Figura 1b exibe o histograma dos resíduos externos, definidos segundo a convenção $e = y_{\\mathrm{medido}} - y_{\\mathrm{predito}}$, de modo que valores positivos ($e > 0$) correspondem à subestimação da resistência real e valores negativos ($e < 0$) indicam superestimação. A distribuição revela caudas largas, compatíveis com o erro médio absoluto de $9{,}853163\\;\\mathrm{MPa}$, e um deslocamento sistemático positivo caracterizado pelo viés médio de $2{,}18964\\;\\mathrm{MPa}$. Em termos práticos, a equação tende a subestimar, em média, a resistência medida no regime de extrapolação, mas com dispersão excessiva que também produz superestimações locais relevantes e incompatíveis com critérios de segurança estrutural.\n\nA Figura 2a e a Tabela 5 comparam o desempenho preditivo externo da equação simbólica frente a quatro modelos de referência treinados exatamente sobre as mesmas observações. Todos os modelos não lineares de aprendizado de máquina superaram a fórmula candidata no corte selado: o Gradient Boosting Machine (GBM) alcançou $\\mathrm{RMSE} = 10{,}184535\\;\\mathrm{MPa}$, o Perceptron Multicamadas (MLP) obteve $10{,}457359\\;\\mathrm{MPa}$ e a Floresta Aleatória (Random Forest) registrou $11{,}702852\\;\\mathrm{MPa}$, frente aos $13{,}110045\\;\\mathrm{MPa}$ da equação simbólica. Apenas a regressão linear regularizada (Ridge), com $\\mathrm{RMSE} = 14{,}789347\\;\\mathrm{MPa}$, apresentou erro superior. O fato de mesmo algoritmos flexíveis exibirem erros acima de $10\\;\\mathrm{MPa}$ em extrapolação confirma a presença de mudanças de regime e de variáveis latentes não capturadas no conjunto de dados.\n\nA Figura 2b ilustra a análise de sensibilidade univariada \\emph{ceteris paribus}, variando cada variável ativa individualmente ao longo de sua faixa observada enquanto as demais permanecem fixas em suas âncoras nominais. As curvas permitem inspecionar a monotonicidade e a curvatura induzidas pela expressão simbólica para $m_{\\mathrm{cement}}$, $m_{\\mathrm{slag}}$, $m_{\\mathrm{water}}$, $m_{\\mathrm{superp}}$, $m_{\\mathrm{coarse}}$, $m_{\\mathrm{fineag}}$ e $t_{\\mathrm{age}}$, confirmando transições suaves e ausência de oscilações espúrias no interior do domínio nominal. Ainda assim, a regularidade geométrica dessas trajetórias univariadas não compensa a reprovação quantitativa na validação externa, consolidando o veredito de \\textbf{NÃO VALIDADO}.",
+      "section_5_validity_domain_and_implementation": "Os testes de integridade de domínio confirmam que a equação candidata permanece contínua e finita em toda a caixa operacional nominal e em sua extensão até $200\\%$ de expansão, sem ocorrência de singularidades interiores. A única restrição algébrica estrutural reside no polo na origem associado à água de amassamento ($m_{\\mathrm{water}} \\to 0$), o que exige que $m_{\\mathrm{water}}$ seja mantido estritamente positivo em qualquer avaliação exploratória. No modo de caracterização adotado neste estudo, a Tabela 6 registra exclusivamente a faixa histórica avaliada das variáveis de entrada e o perfil de sensibilidade da equação candidata, não devendo ser interpretada como envelope operacional aprovado para uso produtivo.\n\nEm virtude do veredito oficial \\textbf{NÃO VALIDADO} ($R^2_{\\mathrm{ext}} = 0{,}25646 < 0{,}80$ em extrapolação externa e $R^2_{\\mathrm{interp}} = 0{,}75845 < 0{,}85$ em interpolação interna), o protocolo de governança técnica da SASUD bloqueou preventivamente a emissão de módulos de código executável (\\texttt{.st}, \\texttt{.h} e \\texttt{.py}) bem como a geração de vetores de verificação (Tabela 7). Consequentemente, não há código-fonte anexo nem tabela de vetores de teste nesta monografia. A expressão documentada deve permanecer restrita à análise exploratória e ao diagnóstico fenomenológico em ambiente de pesquisa, sendo expressamente desaconselhada sua integração em sistemas de controle industrial, automação de centrais dosadoras ou dimensionamento estrutural.",
+      "parameter_meanings_localized": [
+        {
+          "name": "beta_1",
+          "meaning": "Coeficiente adimensional principal calibrado da formulação simbólica"
+        },
+        {
+          "name": "kappa_1",
+          "meaning": "Escala constitutiva nominal de tensão da resistência à compressão"
+        },
+        {
+          "name": "beta_2",
+          "meaning": "Primeiro coeficiente adimensional de acoplamento secundário da mistura"
+        },
+        {
+          "name": "beta_3",
+          "meaning": "Segundo coeficiente adimensional de acoplamento secundário da mistura"
+        },
+        {
+          "name": "beta_4",
+          "meaning": "Terceiro coeficiente adimensional de acoplamento secundário e curvatura"
+        }
+      ]
+    },
+    "en": {
+      "document_subtitle": "Dimensional Symbolic Characterization of Concrete Compressive Strength (NOT VALIDATED for External Extrapolation)",
+      "executive_abstract": "This engineering monograph documents the dimensional symbolic regression characterization of concrete compressive strength $\\sigma_{\\mathrm{c}}$ (in $\\mathrm{MPa}$) across industrial mix proportions and curing ages, conducted under the Formuladora service of SASUD (Sistemas Avanzados de Sudameira). The selected five-parameter symbolic candidate achieves a selection coefficient of determination $R^2_{\\mathrm{sel}} = 0.8434$ ($\\mathrm{RMSE} = 6.010\\,\\mathrm{MPa}$) and an in-distribution interpolation score of $R^2_{\\mathrm{interp}} = 0.7585$. However, on the primary sealed out-of-distribution extrapolation split, predictive performance degrades sharply to $R^2_{\\mathrm{ext}} = 0.2565$ ($\\mathrm{RMSE} = 13.110\\,\\mathrm{MPa}$, $\\mathrm{MAE} = 9.853\\,\\mathrm{MPa}$, mean residual bias $+2.190\\,\\mathrm{MPa}$). Consequently, the candidate equation receives a formal verdict of \\textbf{NOT VALIDATED}. Although the expression is analytically continuous across a $+200\\%$ expansion of the nominal operating box (with a physical origin pole only as $m_{\\mathrm{water}} \\to 0$), the pronounced extrapolation breakdown reflects unmeasured governing variables—such as cement clinker mineralogy, aggregate gradation, air entrainment, and curing thermohygrometry—and regime shifts outside the historical mix envelope. Autonomous deployment in batching or quality-control systems is strictly discouraged, and executable code emission has been preventively blocked.",
+      "section_1_introduction_and_phenomenology": "Concrete compressive strength $\\sigma_{\\mathrm{c}}$ is a macroscopic mechanical property governed by cementitious hydration kinetics, capillary porosity, and the interfacial transition zone between paste and aggregate. In industrial mix design, destructive compression tests are routinely paired with gravimetric mix proportions per cubic meter—specifically Portland cement dosage $m_{\\mathrm{cement}}$, blast furnace slag dosage $m_{\\mathrm{slag}}$, fly ash dosage $m_{\\mathrm{flyash}}$, mixing water dosage $m_{\\mathrm{water}}$, superplasticizer dosage $m_{\\mathrm{superp}}$, coarse aggregate dosage $m_{\\mathrm{coarse}}$, and fine aggregate dosage $m_{\\mathrm{fineag}}$ (all in $\\mathrm{kg/m^3}$)—alongside the specimen curing age $t_{\\mathrm{age}}$ (in $\\mathrm{d}$). In classical concrete technology, the water-to-binder ratio controls gel-space porosity, supplementary cementitious materials modify late-age pozzolanic strength gain, and superplasticizers enable workability at reduced water content. Because these interactions are highly nonlinear and coupled across curing timescales, empirical characterization via dimensional symbolic regression was performed to identify a compact, dimensionally consistent constitutive surrogate. Crucially, the available dataset omits several first-order physical covariates, including cement fineness and clinker phase composition, aggregate shape and absorption, admixture chemistry, compaction energy, and curing temperature history. These unmeasured factors establish an irreducible epistemic floor when extrapolating beyond the historical mix envelope.",
+      "section_2_mathematical_derivation_and_terms": "The candidate constitutive law presented in Equations (1), (2), and (3) was discovered through two-stage dimensional symbolic regression rather than analytically derived from first principles. Equation (1) establishes the primary constitutive scaling of compressive strength $\\sigma_{\\mathrm{c}}$ around the nominal stress scale parameter $\\kappa_{1} = 39.118\\,\\mathrm{MPa}$ (relative standard error $2.845\\%$), modulated by the dimensionless stage-one coupling coefficient $\\beta_{1} = 0.2278$ (relative standard error $17.515\\%$). Equation (2) defines the dimensionless composite structural factor constructed from seven active process variables—$m_{\\mathrm{cement}}$, $m_{\\mathrm{slag}}$, $m_{\\mathrm{water}}$, $m_{\\mathrm{superp}}$, $m_{\\mathrm{coarse}}$, $m_{\\mathrm{fineag}}$, and $t_{\\mathrm{age}}$—normalized against seven reference anchors, while excluding fly ash dosage $m_{\\mathrm{flyash}}$ as statistically redundant within the selection split. Equation (3) incorporates the secondary dimensionless boosting corrections governed by $\\beta_{2} = 0.01073$ ($9.303\\%$ relative standard error), $\\beta_{3} = -0.06981$ ($10.014\\%$ relative standard error), and $\\beta_{4} = 1.3820$ ($3.996\\%$ relative standard error). From a physical standpoint, the inverse dependence on $m_{\\mathrm{water}}$ captures the classical porosity penalty of excess mixing water, while creating a mathematical origin pole as $m_{\\mathrm{water}} \\to 0$ that lies safely outside physically realizable concrete mixes. The relatively elevated uncertainty on $\\beta_{1}$ ($17.515\\%$) indicates partial trade-off between the primary structural term and the secondary coupling parameters $\\beta_{2}$, $\\beta_{3}$, and $\\beta_{4}$.",
+      "section_3_sensitivity_collinearity_and_alternatives": "Multicollinearity diagnostics across the seven active input variables confirm a maximum active Variance Inflation Factor of $\\mathrm{VIF} = 3.3$, indicating low-to-moderate linear correlation and well-conditioned parameter identifiability within the calibration envelope. During symbolic model selection, three Pareto-frontier rivals were evaluated alongside the chosen five-parameter candidate ($R^2_{\\mathrm{sel}} = 0.8434$, $\\mathrm{RMSE} = 6.010\\,\\mathrm{MPa}$). The Rank 1 rival achieved a marginally lower selection error ($R^2_{\\mathrm{sel}} = 0.8467$, $\\mathrm{RMSE} = 5.946\\,\\mathrm{MPa}$), but required six parameters rather than five; the selected five-parameter structure was preferred for superior parsimony and tighter parameter conditioning without sacrificing meaningful in-sample fidelity. The Rank 2 rival (six parameters, $R^2_{\\mathrm{sel}} = 0.8376$, $\\mathrm{RMSE} = 6.121\\,\\mathrm{MPa}$) and Rank 3 rival (five parameters, $R^2_{\\mathrm{sel}} = 0.8295$, $\\mathrm{RMSE} = 6.271\\,\\mathrm{MPa}$) were strictly dominated in selection accuracy. Notably, the exclusion of $m_{\\mathrm{flyash}}$ across the selected formulation highlights a potential blind spot when evaluating high-volume fly ash mixes outside the training distribution.",
+      "section_4_statistical_validation_and_figures_walkthrough": "Figure 1a displays the out-of-sample parity plot comparing measured versus predicted compressive strength $\\sigma_{\\mathrm{c}}$ on the sealed out-of-distribution extrapolation split. While predictions broadly track the positive strength trend ($R^2_{\\mathrm{ext}} = 0.2565$), substantial scatter appears around the identity line, yielding an external $\\mathrm{RMSE}$ of $13.110\\,\\mathrm{MPa}$ and $\\mathrm{MAE}$ of $9.853\\,\\mathrm{MPa}$—more than double the selection $\\mathrm{RMSE}$ of $6.010\\,\\mathrm{MPa}$. This severe degradation confirms that the symbolic structure fails to generalize across shifted mix regimes, preventing the model from reaching either the $R^2_{\\mathrm{ext}} \\ge 0.80$ validation threshold or the $R^2_{\\mathrm{interp}} \\ge 0.85$ interpolation-only threshold (with $R^2_{\\mathrm{interp}} = 0.7585$). Figure 1b presents the corresponding external residual histogram, where the residual is defined as $e = y_{\\mathrm{measured}} - y_{\\mathrm{predicted}}$. The distribution exhibits a positive mean bias of $+2.190\\,\\mathrm{MPa}$, indicating systematic net underestimation of actual compressive strength in the extrapolated regime, accompanied by heavy tails reflecting unmodeled mix-design interactions. Figure 2a and Table 5 benchmark the selected symbolic candidate against four black-box and regularized reference models trained on identical rows. On the sealed extrapolation split, the symbolic candidate ($\\mathrm{RMSE} = 13.110\\,\\mathrm{MPa}$) outperforms Ridge regression ($14.789\\,\\mathrm{MPa}$) and trivial baselines, yet trails Gradient Boosting ($10.185\\,\\mathrm{MPa}$), Multilayer Perceptron ($10.457\\,\\mathrm{MPa}$), and Random Forest ($11.703\\,\\mathrm{MPa}$). The fact that even flexible nonlinear benchmarks suffer external errors exceeding $10\\,\\mathrm{MPa}$ corroborates that the extrapolation deficit stems from both structural misspecification and unmeasured physical covariates. Figure 2b illustrates the univariate \\emph{ceteris paribus} sensitivity profiles across the active variables, confirming smooth, pole-free local response surfaces within the nominal operating box, with strength responding most strongly to variations in $m_{\\mathrm{cement}}$, $m_{\\mathrm{water}}$, and $t_{\\mathrm{age}}$.",
+      "section_5_validity_domain_and_implementation": "Analytic continuity verification confirms that the candidate expression remains mathematically finite and smooth across a $+200\\%$ expansion of the nominal operating box, with no interior domain failures detected. The sole structural singularity is an origin pole as $m_{\\mathrm{water}} \\to 0$, which lies far outside physically feasible hydraulic concrete mixes. Nevertheless, because the candidate received a formal verdict of \\textbf{NOT VALIDATED} ($R^2_{\\mathrm{ext}} = 0.2565$, $R^2_{\\mathrm{interp}} = 0.7585$), it must be restricted strictly to exploratory characterization and post-hoc diagnostic analysis. Table 6 documents solely the historical input envelope and local candidate sensitivity observed during characterization; it does not constitute an approved operating envelope for production batching. In accordance with SASUD engineering governance, automated generation of executable software modules (\\texttt{.st}, \\texttt{.h}, \\texttt{.py}) and numerical verification check vectors (Table 7) has been preventively \\textbf{BLOCKED}. Future modeling efforts aimed at achieving external validation should incorporate explicit clinker chemistry, aggregate gradation metrics, water-to-binder physical priors, and controlled curing temperature measurements.",
+      "parameter_meanings_localized": [
+        {
+          "name": "beta_1",
+          "meaning": "Calibrated dimensionless primary structural coupling coefficient"
+        },
+        {
+          "name": "kappa_1",
+          "meaning": "Nominal constitutive compressive stress scale factor"
+        },
+        {
+          "name": "beta_2",
+          "meaning": "Dimensionless secondary boosting coupling coefficient"
+        },
+        {
+          "name": "beta_3",
+          "meaning": "Dimensionless secondary negative interaction coefficient"
+        },
+        {
+          "name": "beta_4",
+          "meaning": "Dimensionless secondary nonlinear scaling parameter"
+        }
+      ]
+    }
+  },
+  "verification_vectors": null,
+  "code_artifacts": null,
+  "monographs": {
+    "es": {
+      "tex_path": "Formuladora_Monografia_concrete_strength_uci165_es.tex",
+      "pdf_path": "Formuladora_Monografia_concrete_strength_uci165_es.pdf"
+    },
+    "pt-BR": {
+      "tex_path": "Formuladora_Monografia_concrete_strength_uci165_pt_BR.tex",
+      "pdf_path": "Formuladora_Monografia_concrete_strength_uci165_pt_BR.pdf"
+    },
+    "en": {
+      "tex_path": "Formuladora_Monografia_concrete_strength_uci165_en.tex",
+      "pdf_path": "Formuladora_Monografia_concrete_strength_uci165_en.pdf"
+    }
+  },
+  "dossier_sha256": "d7d5af3c4759270803547b6fe4f58910b3bc4edae275cfa5ec63d7e8e3e16db0"
+}

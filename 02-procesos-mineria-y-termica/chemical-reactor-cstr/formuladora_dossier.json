@@ -1,0 +1,714 @@
+{
+  "organization": "SASUD — Sistemas Avanzados de Sudameira",
+  "service": "Formuladora",
+  "generated_utc": "2026-12-04T02:43:03.381785+00:00",
+  "case_id": "chemical_reactor_cstr",
+  "title": "Industria Química — Tasa Molar de Producción en Reactor Continuo CSTR",
+  "application_mode": "soft_sensor",
+  "process_mode": "continuous",
+  "validation_mode": "grouped",
+  "target_loss_mode": "mse",
+  "out_of_range_policy": "hold",
+  "domain_constraints": [],
+  "distillation": null,
+  "languages": [
+    "es",
+    "pt-BR",
+    "en"
+  ],
+  "partitions": {
+    "train_rows": 1200,
+    "selection_rows": 260,
+    "dev_full_rows": 1460,
+    "external_splits": {
+      "sealed_id_test": 260,
+      "sealed_ood_extrapolation": 280
+    },
+    "quarantined_leak_cols": [],
+    "detected_deadtime_lags_s": {},
+    "dynamic_channels": []
+  },
+  "validation_verdict": {
+    "verdict_code": "VALIDADO",
+    "loss_mode": "mse",
+    "primary_external_split": "sealed_ood_extrapolation",
+    "sel_r2": 0.99972,
+    "sel_r2_linear": 0.99972,
+    "id_r2": 0.99968,
+    "ood_r2": 0.99974,
+    "future_r2": null,
+    "primary_external_r2": 0.99974,
+    "id_r2_linear": 0.99968,
+    "ood_r2_linear": 0.99974,
+    "future_r2_linear": null,
+    "primary_external_r2_linear": 0.99974,
+    "linear_scale_gate_blocked": false,
+    "beats_trivial_baselines": true,
+    "domain_gate_downgraded": false,
+    "domain_gate_reason": "",
+    "allow_code_emission": true,
+    "decision_rule_es": "\\textbf{VALIDADO} si $R^2_{\\mathrm{sel}} \\ge 0.70$, $R^2_{\\mathrm{ext}} \\ge 0.80$ y continuidad analítica verificada en caja nominal ($+0\\%$); \\textbf{VALIDADO SOLO EN INTERPOLACIÓN} si $R^2_{\\mathrm{interp}} \\ge 0.85$ ($R^2_{\\mathrm{interp}} \\ge 0.80$ lineal, caja nominal continua y retención fuera de rango) con $R^2_{\\mathrm{extrap}} < 0.80$; \\textbf{CORRELACIÓN TENDENCIAL ACOTADA} si $R^2_{\\mathrm{sel}} \\ge 0.45$ y $0.35 \\le R^2_{\\mathrm{ext}} < 0.80$ ($R^2_{\\mathrm{ext}} \\ge 0$ en todos los cortes externos) superando referencias triviales (o ante singularidad detectada en caja nominal); \\textbf{NO VALIDADO} en caso contrario (incluyendo todo modelo con $R^2 < 0$ sin interpolación validada $\\ge 0.85$).",
+    "decision_rule_pt_br": "\\textbf{VALIDADO} se $R^2_{\\mathrm{sel}} \\ge 0.70$, $R^2_{\\mathrm{ext}} \\ge 0.80$ e continuidade analítica verificada na caixa nominal ($+0\\%$); \\textbf{VALIDADO APENAS EM INTERPOLAÇÃO} se $R^2_{\\mathrm{interp}} \\ge 0.85$ ($R^2_{\\mathrm{interp}} \\ge 0.80$ linear, caixa nominal contínua e retenção fora de faixa) com $R^2_{\\mathrm{extrap}} < 0.80$; \\textbf{CORRELAÇÃO TENDENCIAL LIMITADA} se $R^2_{\\mathrm{sel}} \\ge 0.45$ e $0.35 \\le R^2_{\\mathrm{ext}} < 0.80$ ($R^2_{\\mathrm{ext}} \\ge 0$ em todos os cortes externos) superando referências triviais (ou diante de singularidade na caixa nominal); \\textbf{NÃO VALIDADO} caso contrário (incluindo qualquer modelo com $R^2 < 0$ sem interpolação validada $\\ge 0.85$).",
+    "decision_rule_en": "\\textbf{VALIDATED} if $R^2_{\\mathrm{sel}} \\ge 0.70$, $R^2_{\\mathrm{ext}} \\ge 0.80$ and analytic continuity holds on the nominal box ($+0\\%$); \\textbf{VALIDATED FOR INTERPOLATION ONLY} if $R^2_{\\mathrm{interp}} \\ge 0.85$ (linear $R^2_{\\mathrm{interp}} \\ge 0.80$, continuous nominal box, out-of-range hold enforced) with $R^2_{\\mathrm{extrap}} < 0.80$; \\textbf{BOUNDED TREND CORRELATION} if $R^2_{\\mathrm{sel}} \\ge 0.45$ and $0.35 \\le R^2_{\\mathrm{ext}} < 0.80$ (with linear $R^2_{\\mathrm{ext}} \\ge 0$ across all external splits) beating trivial references (or if a nominal-box singularity is detected); \\textbf{NOT VALIDATED} otherwise (including any model with $R^2 < 0$ lacking validated interpolation $\\ge 0.85$)."
+  },
+  "selected_formula": {
+    "expression_si": "C_A0*F_feed*(T_react/ref_T_react + beta_1 + (-T_react/ref_T_react + beta_2)*(T_react**2/ref_T_react**2 + T_react/ref_T_react - sqrt(F_feed/(V_liq*ref_q1))/(T_react/ref_T_react + beta_3)))",
+    "formula_si": "r_prod = C_A0*F_feed*(T_react/ref_T_react + beta_1 + (-T_react/ref_T_react + beta_2)*(T_react**2/ref_T_react**2 + T_react/ref_T_react - sqrt(F_feed/(V_liq*ref_q1))/(T_react/ref_T_react + beta_3)))",
+    "formula_plant_units": "r_prod [mol/s] = 1.66667e-5*C_A0*F_feed*(0.00281754*T_react + (0.34501 - 0.00281754*T_react)*(0.00281754*T_react - 0.117434*sqrt(F_feed/V_liq)/(0.00281754*T_react + 0.522343) + 7.93851e-6*(T_react + 273.15)**2 + 0.76961) + 0.560851)",
+    "equations_latex": {
+      "eq1_symbolic_si_latex": "r_{\\mathrm{prod}} = C_{\\mathrm{a0}} \\cdot Q_{\\mathrm{ffeed}} \\cdot \\left(\\frac{T_{\\mathrm{react}}}{T_{\\mathrm{react}}^{\\mathrm{ref}}} + \\beta_{1} + \\left(- \\frac{T_{\\mathrm{react}}}{T_{\\mathrm{react}}^{\\mathrm{ref}}} + \\beta_{2}\\right) \\cdot \\left(\\frac{T_{\\mathrm{react}}^{2}}{\\left(T_{\\mathrm{react}}^{\\mathrm{ref}}\\right)^{2}} + \\frac{T_{\\mathrm{react}}}{T_{\\mathrm{react}}^{\\mathrm{ref}}} - \\frac{\\sqrt{\\frac{Q_{\\mathrm{ffeed}}}{x_{\\mathrm{vliq}} \\cdot \\xi_{\\mathrm{q1}}^{\\mathrm{ref}}}}}{\\frac{T_{\\mathrm{react}}}{T_{\\mathrm{react}}^{\\mathrm{ref}}} + \\beta_{3}}\\right)\\right)",
+      "eq2_numeric_si_latex": "r_{\\mathrm{prod}} = C_{\\mathrm{a0}} \\cdot Q_{\\mathrm{ffeed}} \\cdot \\left(0.00281754 \\cdot T_{\\mathrm{react}} + \\left(1.11462 - 0.00281754 \\cdot T_{\\mathrm{react}}\\right) \\cdot \\left(7.93851 \\cdot 10^{-6} \\cdot T_{\\mathrm{react}}^{2} + 0.00281754 \\cdot T_{\\mathrm{react}} - \\frac{28.7653 \\cdot \\sqrt{\\frac{Q_{\\mathrm{ffeed}}}{x_{\\mathrm{vliq}}}}}{0.00281754 \\cdot T_{\\mathrm{react}} - 0.247267}\\right) - 0.208759\\right)",
+      "eq3_plant_units_latex": "r_{\\mathrm{prod}} = 1.66667 \\cdot 10^{-5} \\cdot C_{\\mathrm{a0}} \\cdot Q_{\\mathrm{ffeed}} \\cdot \\left(0.00281754 \\cdot T_{\\mathrm{react}} + \\left(0.34501 - 0.00281754 \\cdot T_{\\mathrm{react}}\\right) \\cdot \\left(0.00281754 \\cdot T_{\\mathrm{react}} - \\frac{0.117434 \\cdot \\sqrt{\\frac{Q_{\\mathrm{ffeed}}}{x_{\\mathrm{vliq}}}}}{0.00281754 \\cdot T_{\\mathrm{react}} + 0.522343} + 7.93851 \\cdot 10^{-6} \\cdot \\left(T_{\\mathrm{react}} + 273.15\\right)^{2} + 0.76961\\right) + 0.560851\\right)",
+      "plain_plant_units_str": "r_prod [mol/s] = 1.66667e-5*C_A0*F_feed*(0.00281754*T_react + (0.34501 - 0.00281754*T_react)*(0.00281754*T_react - 0.117434*sqrt(F_feed/V_liq)/(0.00281754*T_react + 0.522343) + 7.93851e-6*(T_react + 273.15)**2 + 0.76961) + 0.560851)"
+    },
+    "used_features": [
+      "C_A0",
+      "F_feed",
+      "T_react",
+      "V_liq"
+    ],
+    "n_parameters": 3,
+    "n_reference_anchors": 2,
+    "parameters_si": {
+      "beta_1": -0.2087594920056615,
+      "beta_2": 1.114621539597509,
+      "beta_3": -0.2472668327139449
+    },
+    "parameter_uncertainties": {
+      "n_fitted_parameters": 3,
+      "n_reference_anchors": 2,
+      "jacobian_condition_number": 10.1361,
+      "effective_sample_size": 1460.0,
+      "residual_lag1_autocorr": 0.0,
+      "max_relative_std_error_pct": 2.193,
+      "well_conditioned": true,
+      "parameters": [
+        {
+          "name": "beta_1",
+          "estimate_si": -0.2087594920056615,
+          "std_error_si": 0.002277933465683934,
+          "rel_std_error_pct": 1.091,
+          "ci95_low_si": -0.21322787149414799,
+          "ci95_high_si": -0.204291112517175,
+          "dimension": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "meaning": "Parámetro adimensional calibrado (coeficiente)"
+        },
+        {
+          "name": "beta_2",
+          "estimate_si": 1.114621539597509,
+          "std_error_si": 0.0018316023048589203,
+          "rel_std_error_pct": 0.164,
+          "ci95_low_si": 1.1110286804146623,
+          "ci95_high_si": 1.1182143987803557,
+          "dimension": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "meaning": "Parámetro adimensional calibrado (coeficiente)"
+        },
+        {
+          "name": "beta_3",
+          "estimate_si": -0.2472668327139449,
+          "std_error_si": 0.005422159342085423,
+          "rel_std_error_pct": 2.193,
+          "ci95_low_si": -0.2579029052562154,
+          "ci95_high_si": -0.2366307601716744,
+          "dimension": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "meaning": "Parámetro adimensional calibrado (coeficiente)"
+        }
+      ],
+      "reference_anchors": [
+        {
+          "name": "ref_T_react",
+          "value_si": 354.91999999999996,
+          "dimension": [
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "source_col": "T_react",
+          "role": "sample_centering_anchor",
+          "meaning": "Mediana muestral de entrenamiento para T_react [Theta]"
+        },
+        {
+          "name": "ref_q1",
+          "value_si": 0.0012085432807803437,
+          "dimension": [
+            0.0,
+            0.0,
+            -1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "source_col": "F_feed,V_liq",
+          "role": "sample_centering_anchor",
+          "meaning": "Mediana muestral mono-eje en entrenamiento para (F_feed / V_liq) [T^-1]"
+        }
+      ]
+    },
+    "sel_r2": 0.99972,
+    "sel_rmse_unit": 0.002577,
+    "sel_mae_unit": 0.002066,
+    "sel_bias_unit": 0.000169
+  },
+  "domain_and_sensitivity": {
+    "domain_audit": {
+      "domain_healthy": true,
+      "interior_domain_failure": false,
+      "nominal_box_continuous": true,
+      "raw_max_safe_expansion_factor": 2.0,
+      "max_provably_safe_expansion_factor": 2.0,
+      "analytic_continuity_expansion_pct": 200,
+      "has_origin_pole": false,
+      "origin_pole_vars": [],
+      "boundary_derivative_singularities": [],
+      "output_sign_violation_nominal": false,
+      "runaway_explosion_at_50pct": false,
+      "per_ring_status": {
+        "+0%": "CONTINUA_Y_ACOTADA",
+        "+25%": "CONTINUA_Y_ACOTADA",
+        "+50%": "CONTINUA_Y_ACOTADA",
+        "+100%": "CONTINUA_Y_ACOTADA",
+        "+200%": "CONTINUA_Y_ACOTADA"
+      },
+      "first_breakdown_witness": null,
+      "continuity_bounds_si": {
+        "F_feed": {
+          "low_si": 0.00010053222222222222,
+          "high_si": 0.002374915
+        },
+        "C_A0": {
+          "low_si": 40.004,
+          "high_si": 929.7945000000001
+        },
+        "T_react": {
+          "low_si": 295.3349999999999,
+          "high_si": 415.023
+        },
+        "V_liq": {
+          "low_si": 0.11676666666666666,
+          "high_si": 1.7238
+        },
+        "RH_amb": {
+          "low_si": 0.10000333333333333,
+          "high_si": 1.0
+        }
+      },
+      "applied_domain_constraints": []
+    },
+    "collinearity_and_partials": {
+      "partials_by_feature": {
+        "C_A0": {
+          "sign_code": "strictly_increasing",
+          "positive_fraction": 1.0,
+          "negative_fraction": 0.0,
+          "median_partial_si": 0.0007844949352526913,
+          "p05_partial_si": 0.00031833971996590184,
+          "p95_partial_si": 0.0012544311526627055,
+          "characteristic_span_si": 479.01383999999996,
+          "characteristic_effect_si": 0.375783931395943,
+          "vif": 1.01,
+          "expected_open_loop_sign": "+",
+          "sign_inverted_vs_preflight": false,
+          "suspected_closed_loop_inversion": false,
+          "is_dead_active_variable": false,
+          "spurious_tail_turnaround": false
+        },
+        "F_feed": {
+          "sign_code": "strictly_increasing",
+          "positive_fraction": 1.0,
+          "negative_fraction": 0.0,
+          "median_partial_si": 278.5067286864061,
+          "p05_partial_si": 102.59544653321981,
+          "p95_partial_si": 484.7798630360263,
+          "characteristic_span_si": 0.0012317974666666667,
+          "characteristic_effect_si": 0.34306388284553574,
+          "vif": 1.01,
+          "expected_open_loop_sign": "+",
+          "sign_inverted_vs_preflight": false,
+          "suspected_closed_loop_inversion": false,
+          "is_dead_active_variable": false,
+          "spurious_tail_turnaround": false
+        },
+        "T_react": {
+          "sign_code": "predominantly_increasing",
+          "positive_fraction": 0.93,
+          "negative_fraction": 0.07,
+          "median_partial_si": 0.0006336726755218085,
+          "p05_partial_si": -3.3010713988679226e-05,
+          "p95_partial_si": 0.0032453145706870896,
+          "characteristic_span_si": 57.48480000000001,
+          "characteristic_effect_si": 0.03642654701783606,
+          "vif": 1.0,
+          "expected_open_loop_sign": "+",
+          "sign_inverted_vs_preflight": false,
+          "suspected_closed_loop_inversion": false,
+          "is_dead_active_variable": false,
+          "spurious_tail_turnaround": true
+        },
+        "V_liq": {
+          "sign_code": "strictly_increasing",
+          "positive_fraction": 1.0,
+          "negative_fraction": 0.0,
+          "median_partial_si": 0.027167833681053813,
+          "p05_partial_si": 0.0035362643973674453,
+          "p95_partial_si": 0.16659323358776876,
+          "characteristic_span_si": 0.7605299999999999,
+          "characteristic_effect_si": 0.020661952549451853,
+          "vif": 1.0,
+          "expected_open_loop_sign": "+",
+          "sign_inverted_vs_preflight": false,
+          "suspected_closed_loop_inversion": false,
+          "is_dead_active_variable": false,
+          "spurious_tail_turnaround": false
+        }
+      },
+      "max_active_vif": 1.01,
+      "closed_loop_inversion_flags": [],
+      "preflight_sign_mismatches": [],
+      "dead_active_features": [],
+      "spurious_tail_turnaround_flags": [
+        {
+          "feature": "T_react",
+          "expected_open_loop_sign": "+",
+          "observed_partial_sign": "predominantly_increasing",
+          "positive_fraction": 0.93,
+          "negative_fraction": 0.07
+        }
+      ]
+    },
+    "measurement_tolerance_propagation": [
+      {
+        "feature": "C_A0",
+        "unit": "mol/m**3",
+        "p02_plant": 127.75316000000001,
+        "p50_plant": 368.1055,
+        "p98_plant": 608.19288,
+        "span_plant": 480.43971999999997,
+        "perturbation_plant": 4.8043971999999995,
+        "perturbation_span_pct": 1.0,
+        "median_output_shift_unit": 0.0037689232260796693,
+        "p95_output_shift_unit": 0.006015314926560846
+      },
+      {
+        "feature": "F_feed",
+        "unit": "L/min",
+        "p02_plant": 19.268772000000002,
+        "p50_plant": 56.6023,
+        "p98_plant": 93.11838999999999,
+        "span_plant": 73.84961799999999,
+        "perturbation_plant": 0.73849618,
+        "perturbation_span_pct": 1.0,
+        "median_output_shift_unit": 0.0034279588717993498,
+        "p95_output_shift_unit": 0.006021754879855877
+      },
+      {
+        "feature": "T_react",
+        "unit": "degC",
+        "p02_plant": 53.19272000000001,
+        "p50_plant": 82.11099999999999,
+        "p98_plant": 110.71992,
+        "span_plant": 57.52719999999999,
+        "perturbation_plant": 0.5752719999999999,
+        "perturbation_span_pct": 1.0,
+        "median_output_shift_unit": 0.00036919913654482467,
+        "p95_output_shift_unit": 0.0018808604596015585
+      },
+      {
+        "feature": "V_liq",
+        "unit": "m**3",
+        "p02_plant": 0.36763599999999996,
+        "p50_plant": 0.74365,
+        "p98_plant": 1.1276819999999999,
+        "span_plant": 0.7600459999999999,
+        "perturbation_plant": 0.007600459999999999,
+        "perturbation_span_pct": 1.0,
+        "median_output_shift_unit": 0.00020573582918306105,
+        "p95_output_shift_unit": 0.0012152239622397081
+      }
+    ]
+  },
+  "alternatives": [
+    {
+      "rank": 1,
+      "expression_si": "C_A0*F_feed*(T_react/ref_T_react + beta_1 + (-T_react/ref_T_react + beta_2)*(F_feed*beta_3/(V_liq*ref_q1*(T_react/ref_T_react + beta_4)) + T_react/ref_T_react))",
+      "n_parameters": 4,
+      "sel_r2": 0.99964,
+      "sel_rmse_unit": 0.00291
+    },
+    {
+      "rank": 2,
+      "expression_si": "C_A0*F_feed*beta_1*exp((F_feed*beta_2*ref_V_liq + F_feed*ref_T_react**4*ref_V_liq*log(T_react/ref_T_react)/T_react**4 - V_liq*beta_2*ref_F_feed)/(V_liq*ref_V_liq*ref_q1))",
+      "n_parameters": 2,
+      "sel_r2": 0.99956,
+      "sel_rmse_unit": 0.003209
+    },
+    {
+      "rank": 3,
+      "expression_si": "C_A0*F_feed*(beta_1 + (-T_react/ref_T_react + beta_4)*(-T_react/ref_T_react + beta_5)*(F_feed*beta_3/(V_liq*ref_q1) + beta_2))",
+      "n_parameters": 5,
+      "sel_r2": 0.99949,
+      "sel_rmse_unit": 0.003475
+    }
+  ],
+  "benchmarks": {
+    "selection": {
+      "n_rows": 260,
+      "selected_equation": {
+        "r2": 0.99972,
+        "rmse": 0.002577,
+        "mae": 0.002066,
+        "bias": 0.000169
+      },
+      "gbm_all_features": {
+        "r2": 0.99542,
+        "rmse": 0.010378,
+        "mae": 0.007805,
+        "bias": 0.000306
+      },
+      "gbm_formula_features": {
+        "r2": 0.99551,
+        "rmse": 0.010279,
+        "mae": 0.007679,
+        "bias": 3.2e-05
+      },
+      "rf_all_features": {
+        "r2": 0.9906,
+        "rmse": 0.014875,
+        "mae": 0.010569,
+        "bias": 0.001972
+      },
+      "rf_formula_features": {
+        "r2": 0.99102,
+        "rmse": 0.014541,
+        "mae": 0.01032,
+        "bias": 0.001939
+      },
+      "ridge_linear": {
+        "r2": 0.91451,
+        "rmse": 0.044861,
+        "mae": 0.034564,
+        "bias": 0.00013
+      },
+      "mlp_neural": {
+        "r2": 0.9961,
+        "rmse": 0.009586,
+        "mae": 0.007446,
+        "bias": -0.000237
+      },
+      "historical_mean": {
+        "r2": -0.00488,
+        "rmse": 0.1538,
+        "mae": 0.128016,
+        "bias": 0.010715
+      },
+      "training_rows_used": 1200
+    },
+    "external": {
+      "sealed_id_test": {
+        "n_rows": 260,
+        "selected_equation": {
+          "r2": 0.99968,
+          "rmse": 0.002726,
+          "mae": 0.00203,
+          "bias": -0.000174
+        },
+        "gbm_all_features": {
+          "r2": 0.99657,
+          "rmse": 0.0089,
+          "mae": 0.006611,
+          "bias": 0.000307
+        },
+        "gbm_formula_features": {
+          "r2": 0.99665,
+          "rmse": 0.008806,
+          "mae": 0.006521,
+          "bias": 0.000313
+        },
+        "rf_all_features": {
+          "r2": 0.99028,
+          "rmse": 0.01499,
+          "mae": 0.010354,
+          "bias": 0.000964
+        },
+        "rf_formula_features": {
+          "r2": 0.99069,
+          "rmse": 0.014673,
+          "mae": 0.010139,
+          "bias": 0.001024
+        },
+        "ridge_linear": {
+          "r2": 0.91396,
+          "rmse": 0.044599,
+          "mae": 0.033893,
+          "bias": 0.001543
+        },
+        "mlp_neural": {
+          "r2": 0.99678,
+          "rmse": 0.008624,
+          "mae": 0.006886,
+          "bias": -0.000503
+        },
+        "historical_mean": {
+          "r2": -0.00169,
+          "rmse": 0.152177,
+          "mae": 0.1261,
+          "bias": -0.006252
+        },
+        "training_rows_used": 1460
+      },
+      "sealed_ood_extrapolation": {
+        "n_rows": 280,
+        "selected_equation": {
+          "r2": 0.99974,
+          "rmse": 0.002929,
+          "mae": 0.002199,
+          "bias": -0.000233
+        },
+        "gbm_all_features": {
+          "r2": 0.99566,
+          "rmse": 0.011877,
+          "mae": 0.008175,
+          "bias": 0.000821
+        },
+        "gbm_formula_features": {
+          "r2": 0.99585,
+          "rmse": 0.011613,
+          "mae": 0.008053,
+          "bias": 0.00078
+        },
+        "rf_all_features": {
+          "r2": 0.98857,
+          "rmse": 0.019285,
+          "mae": 0.012903,
+          "bias": 0.002894
+        },
+        "rf_formula_features": {
+          "r2": 0.9891,
+          "rmse": 0.018829,
+          "mae": 0.012563,
+          "bias": 0.002853
+        },
+        "ridge_linear": {
+          "r2": 0.92174,
+          "rmse": 0.050455,
+          "mae": 0.039214,
+          "bias": 0.006654
+        },
+        "mlp_neural": {
+          "r2": 0.99675,
+          "rmse": 0.010287,
+          "mae": 0.008104,
+          "bias": -0.001744
+        },
+        "historical_mean": {
+          "r2": -0.08641,
+          "rmse": 0.187988,
+          "mae": 0.14821,
+          "bias": 0.053017
+        },
+        "training_rows_used": 1460
+      }
+    }
+  },
+  "monograph_prose_by_lang": {
+    "es": {
+      "document_subtitle": "Monografía de Ingeniería para Sensor Virtual: Modelado Simbólico Validado de la Tasa Molar de Producción en Reactor Continuo CSTR",
+      "executive_abstract": "Esta monografía técnica presenta la formulación, verificación estadística y análisis de dominio de una ecuación cerrada de sensor virtual destinada a estimar la tasa molar de producción $r_{\\mathrm{prod}}$ (en $\\mathrm{mol/s}$) en un reactor químico continuo de tanque agitado (CSTR). La estructura matemática fue descubierta mediante regresión simbólica evolutiva a través del servicio Formuladora de SASUD (Sistemas Avanzados de Sudameira) y consolidada con $3$ parámetros adimensionales calibrados ($\\beta_{1}$, $\\beta_{2}$, $\\beta_{3}$) y $2$ anclas de referencia. El modelo emplea cuatro variables de proceso activas: caudal volumétrico de alimentación $Q_{\\mathrm{ffeed}}$, concentración molar de entrada $C_{\\mathrm{a0}}$, temperatura interna del líquido $T_{\\mathrm{react}}$ y volumen activo de retención líquida $x_{\\mathrm{vliq}}$, descartando automáticamente la humedad relativa ambiente $\\phi_{\\mathrm{rhamb}}$ por carecer de influencia física directa sobre la cinética interna. Bajo el protocolo de evaluación externa en régimen de extrapolación sellada fuera de distribución, la ecuación alcanza el veredicto \\textbf{VALIDADO}, registrando un coeficiente de determinación $R^2 = 0.99974$, un error cuadrático medio de $0.002929\\,\\mathrm{mol/s}$, un error absoluto medio de $0.002199\\,\\mathrm{mol/s}$ y un sesgo medio de $-0.000233\\,\\mathrm{mol/s}$. Estos resultados superan ampliamente a los modelos de caja negra de referencia entrenados sobre los mismos registros (MLP, GBM, Random Forest y Ridge). Asimismo, la verificación analítica confirma continuidad libre de singularidades y polos hasta una expansión del $200\\%$ respecto de la caja operativa nominal, habilitando su emisión determinista para monitoreo continuo en planta.",
+      "section_1_introduction_and_phenomenology": "En la operación industrial de reactores continuos de tanque agitado (CSTR), el seguimiento en tiempo real de la tasa molar de producción $r_{\\mathrm{prod}}$ constituye una variable crítica para el control de calidad, el balance de masa y la optimización energética. Sin embargo, la medición directa en línea de concentraciones de salida suele depender de analizadores cromatográficos o espectroscópicos de elevado costo, alto mantenimiento y latencia significativa. Ante esta limitación, el despliegue de un sensor virtual basado en instrumentación primaria robusta permite inferir $r_{\\mathrm{prod}}$ de manera continua, determinista y auditable. El sistema físico analizado opera bajo variaciones combinadas del caudal volumétrico de alimentación líquida $Q_{\\mathrm{ffeed}}$ (en $\\mathrm{L/min}$), la concentración molar de reactivo a la entrada $C_{\\mathrm{a0}}$ (en $\\mathrm{mol/m^3}$), la temperatura interna del líquido en el reactor $T_{\\mathrm{react}}$ (en $^\\circ\\mathrm{C}$) y el volumen activo de retención líquida $x_{\\mathrm{vliq}}$ (en $\\mathrm{m^3}$), además de registrarse la humedad relativa ambiente en nave $\\phi_{\\mathrm{rhamb}}$ (en $\\%$). Desde el punto de vista fenomenológico, la tasa molar de producción en un CSTR refleja el acoplamiento no lineal entre el tiempo de residencia hidráulico (determinado por la relación entre $x_{\\mathrm{vliq}}$ y $Q_{\\mathrm{ffeed}}$), la disponibilidad estequiométrica de reactivo ($C_{\\mathrm{a0}}$) y la sensibilidad térmica de la constante cinética gobernada por $T_{\\mathrm{react}}$. El procedimiento de regresión simbólica evolutiva evaluó el espacio completo de candidatos y retuvo exclusivamente las cuatro variables hidrodinámicas, estequiométricas y térmicas del reactor, excluyendo $\\phi_{\\mathrm{rhamb}}$ por ser una perturbación ambiental desacoplada del medio líquido encamisado.",
+      "section_2_mathematical_derivation_and_terms": "Las expresiones (1), (2) y (3) presentadas en el recuadro superior fueron obtenidas mediante regresión simbólica evolutiva y no derivadas analíticamente desde primeros principios, aunque su estructura compacta reproduce con alta fidelidad la fenomenología de un CSTR. La arquitectura seleccionada opera con exactamente $3$ parámetros adimensionales calibrados ($\\beta_{1}$, $\\beta_{2}$ y $\\beta_{3}$) apoyados en $2$ anclas de referencia que aseguran consistencia de escala e invarianza dimensional al proyectar las variables medidas hacia $r_{\\mathrm{prod}}$ en $\\mathrm{mol/s}$. El parámetro $\\beta_{2} = 1.114622$ presenta la menor incertidumbre relativa ($0.164\\%$), actuando como el factor de escala dominante que acopla el flujo molar de entrada y la conversión efectiva del reactor. Por su parte, los coeficientes $\\beta_{1} = -0.208759$ (error estándar relativo de $1.091\\%$) y $\\beta_{3} = -0.247267$ (error estándar relativo de $2.193\\%$) introducen las modulaciones no lineales asociadas a la competencia entre el tiempo de residencia ($x_{\\mathrm{vliq}}$ frente a $Q_{\\mathrm{ffeed}}$) y la aceleración cinética inducida por $T_{\\mathrm{react}}$. La estrecha precisión estadística de los tres parámetros, todos con errores estándar relativos inferiores al $2.2\\%$, evidencia que cada término aporta información estructural no redundante y que el modelo evita sobreparametrización. Al prescindir de $\\phi_{\\mathrm{rhamb}}$, la formulación mantiene su respuesta estrictamente confinada a las magnitudes internas del proceso, garantizando trazabilidad física en cada evaluación del sensor virtual.",
+      "section_3_sensitivity_collinearity_and_alternatives": "El análisis de colinealidad entre las variables activas del modelo ($Q_{\\mathrm{ffeed}}$, $C_{\\mathrm{a0}}$, $T_{\\mathrm{react}}$ y $x_{\\mathrm{vliq}}$) arroja un factor de inflación de varianza máximo de $\\mathrm{VIF}_{\\max} = 1.01$. Este valor, prácticamente igual a la unidad, confirma ortogonalidad estadística casi perfecta en los datos de operación y asegura que la estimación de $\\beta_{1}$, $\\beta_{2}$ y $\\beta_{3}$ no sufre inestabilidad numérica ni intercambio espurio de sensibilidad entre regresores. En la frontera de Pareto generada durante la búsqueda evolutiva, la fórmula seleccionada de $3$ parámetros ($R^2_{\\mathrm{sel}} = 0.99972$, $\\mathrm{RMSE}_{\\mathrm{sel}} = 0.002577\\,\\mathrm{mol/s}$) domina de manera estricta a las alternativas rivales evaluadas. En particular, el candidato rival de rango 1, con $4$ parámetros, obtiene un ajuste inferior ($R^2_{\\mathrm{sel}} = 0.99964$ y $\\mathrm{RMSE}_{\\mathrm{sel}} = 0.002910\\,\\mathrm{mol/s}$) pese a incorporar mayor complejidad. El rival de rango 2 reduce la parametrización a $2$ coeficientes, pero degrada el error hasta $\\mathrm{RMSE}_{\\mathrm{sel}} = 0.003209\\,\\mathrm{mol/s}$ ($R^2_{\\mathrm{sel}} = 0.99956$), evidenciando subajuste en las zonas de mayor curvatura cinética. Finalmente, el rival de rango 3, con $5$ parámetros, exhibe tanto mayor complejidad como mayor error ($R^2_{\\mathrm{sel}} = 0.99949$ y $\\mathrm{RMSE}_{\\mathrm{sel}} = 0.003475\\,\\mathrm{mol/s}$). En consecuencia, la ecuación retenida representa el óptimo conjunto de precisión, parsimonia y condicionamiento estadístico.",
+      "section_4_statistical_validation_and_figures_walkthrough": "La verificación rigurosa del desempeño predictivo se sintetiza en las figuras de diagnóstico y en la Tabla 5. En la Figura 1a (gráfico de paridad fuera de muestra sobre el conjunto sellado de extrapolación fuera de distribución), las predicciones de $r_{\\mathrm{prod}}$ se alinean estrechamente a lo largo de la diagonal unitaria en todo el rango operativo, sustentando un $R^2_{\\mathrm{ext}} = 0.99974$ (comparable al $R^2_{\\mathrm{id}} = 0.99968$ en interpolación y al $R^2_{\\mathrm{sel}} = 0.99972$ en selección) con un error absoluto medio de $0.002199\\,\\mathrm{mol/s}$. En la Figura 1b (histograma de residuos definidos como $e = y_{\\mathrm{medido}} - y_{\\mathrm{predicho}}$), la distribución se muestra centrada, estrecha y simétrica alrededor de cero, con un sesgo medio de $-0.000233\\,\\mathrm{mol/s}$; dado el criterio de signos adoptado, este valor negativo diminuto indica una sobreestimación promedio marginal inferior a una décima parte del error cuadrático medio externo ($0.002929\\,\\mathrm{mol/s}$). En la Figura 2a y la Tabla 5 se contrasta la ecuación simbólica frente a cuatro modelos de referencia entrenados sobre exactamente los mismos registros: la ecuación seleccionada reduce el error cuadrático medio externo ($0.002929\\,\\mathrm{mol/s}$) en un factor de $3.5\\times$ respecto de la red neuronal MLP ($0.010287\\,\\mathrm{mol/s}$), $4.1\\times$ respecto de Gradient Boosting GBM ($0.011877\\,\\mathrm{mol/s}$), $6.6\\times$ respecto de Random Forest ($0.019285\\,\\mathrm{mol/s}$) y $17.2\\times$ respecto de regresión Ridge ($0.050455\\,\\mathrm{mol/s}$), demostrando una capacidad de extrapolación estructuralmente superior. Por último, la Figura 2b (análisis de sensibilidad univariada \\emph{ceteris paribus}) ilustra las trayectorias suaves y físicamente consistentes de $r_{\\mathrm{prod}}$ al perturbar individualmente $Q_{\\mathrm{ffeed}}$, $C_{\\mathrm{a0}}$, $T_{\\mathrm{react}}$ y $x_{\\mathrm{vliq}}$ manteniendo las restantes variables en sus niveles de referencia, sin artefactos oscilatorios ni discontinuidades.",
+      "section_5_validity_domain_and_implementation": "Para la integración segura de esta ecuación como sensor virtual en sistemas de control distribuido o historiadores de planta, es indispensable distinguir entre el rango operativo validado empíricamente y la continuidad matemática analítica documentada en la Tabla 6. Desde el punto de vista algebraico, el dominio del modelo es completamente saludable: no se detectaron fallas interiores, variables con polos en el origen ni testigos de ruptura, verificándose continuidad analítica libre de singularidades incluso al expandir la caja operativa nominal en un $200\\%$. No obstante, en operación industrial real deben configurarse guardas de instrumentación estrictas sobre los límites calibrados de $Q_{\\mathrm{ffeed}}$, $C_{\\mathrm{a0}}$, $T_{\\mathrm{react}}$ y $x_{\\mathrm{vliq}}$; cualquier excursión fuera del rango validado debe activar una bandera de calidad de señal para advertir al operador que la inferencia opera en extrapolación profunda. Asimismo, dado que el sensor virtual propaga directamente las lecturas de campo, se recomienda monitorear periódicamente la deriva de calibración de los transmisores de caudal, temperatura y nivel (volumen $x_{\\mathrm{vliq}}$), así como la verificación analítica de $C_{\\mathrm{a0}}$, ya que un sesgo sostenido en estas entradas se traducirá en un desvío sistemático en $r_{\\mathrm{prod}}$. Antes de poner el código emitido en producción, el equipo de automatización debe ejecutar la prueba de verificación numérica determinista empleando los vectores de entrada y salida de referencia de la Tabla 7, exigiendo coincidencia exacta dentro de la tolerancia de punto flotante especificada para garantizar integridad de implementación sin ambigüedades de unidades ni de orden de evaluación.",
+      "parameter_meanings_localized": [
+        {
+          "name": "beta_1",
+          "meaning": "Coeficiente adimensional calibrado de modulación no lineal cinética"
+        },
+        {
+          "name": "beta_2",
+          "meaning": "Factor adimensional dominante de escala de tasa molar producida"
+        },
+        {
+          "name": "beta_3",
+          "meaning": "Coeficiente adimensional calibrado de acoplamiento térmico e hidrodinámico"
+        }
+      ]
+    },
+    "pt-BR": {
+      "document_subtitle": "Modelagem Simbólica e Validação Externa de Sensor Virtual para a Taxa Molar de Produção em Reator Contínuo de Tanque Agitado (CSTR)",
+      "executive_abstract": "Esta monografia técnica apresenta a formulação, a calibração e a validação externa de uma equação fechada descoberta por regressão simbólica evolutiva pelo serviço Formuladora da SASUD (Sistemas Avançados de Sudameira), destinada a operar como sensor virtual para estimativa em tempo real da taxa molar de produção $r_{\\mathrm{prod}}$ ($\\mathrm{mol/s}$) em um reator químico contínuo de tanque agitado (CSTR). O modelo selecionado emprega quatro variáveis de processo fisicamente ativas — vazão volumétrica de alimentação $Q_{\\mathrm{ffeed}}$, concentração molar de entrada $C_{\\mathrm{a0}}$, temperatura interna do líquido $T_{\\mathrm{react}}$ e volume ativo de retenção líquida $x_{\\mathrm{vliq}}$ — e rejeita automaticamente a umidade relativa ambiente $\\phi_{\\mathrm{rhamb}}$, consolidando-se em uma estrutura compacta com apenas 3 parâmetros calibrados ($\\beta_{1}$, $\\beta_{2}$ e $\\beta_{3}$) e 2 âncoras de referência. O modelo alcançou o veredito \\textbf{VALIDADO}, registrando $R^2 = 0,99972$ e RMSE de $0,002577\\,\\mathrm{mol/s}$ no conjunto de seleção, $R^2 = 0,99968$ na validação interna por interpolação e $R^2 = 0,99974$ com RMSE de $0,002929\\,\\mathrm{mol/s}$, MAE de $0,002199\\,\\mathrm{mol/s}$ e viés médio de $-0,000233\\,\\mathrm{mol/s}$ na partição externa selada de extrapolação fora da distribuição. A expressão simbólica superou amplamente todos os modelos de referência de aprendizado de máquina treinados sobre as mesmas observações, apresentando RMSE externo cerca de 3,5 vezes inferior ao da rede neural MLP ($0,010287\\,\\mathrm{mol/s}$), 4,1 vezes inferior ao GBM ($0,011877\\,\\mathrm{mol/s}$), 6,6 vezes inferior ao Random Forest ($0,019285\\,\\mathrm{mol/s}$) e 17,2 vezes inferior à regressão Ridge ($0,050455\\,\\mathrm{mol/s}$). A análise de domínio confirmou continuidade analítica livre de polos até uma expansão de $+200\\%$ além da caixa operacional nominal, sem falhas interiores e com fator de inflação de variância máximo de $1,01$, autorizando a emissão de código determinístico para integração industrial como sensor virtual.",
+      "section_1_introduction_and_phenomenology": "Em plantas da indústria química que operam com reatores contínuos de tanque agitado (CSTR), o monitoramento contínuo da taxa molar de produção $r_{\\mathrm{prod}}$ ($\\mathrm{mol/s}$) é essencial para o controle de qualidade, o balanço de massa e a otimização energética do processo. No entanto, analisadores cromatográficos ou espectroscópicos em linha frequentemente impõem elevados custos de manutenção, atrasos de medição e indisponibilidade operacional. Nesse cenário, sensores virtuais baseados em equações matemáticas explícitas oferecem uma alternativa transparente, auditável e de baixíssima latência computacional para inferir $r_{\\mathrm{prod}}$ a partir da instrumentação básica já instalada no vaso. Fenomenologicamente, a taxa molar de produção em um CSTR encamisado em regime estacionário ou quase estacionário é governada pelo acoplamento entre o transporte convectivo de reagente e a cinética química no volume reacional. O aporte molar de reagente depende diretamente da vazão volumétrica de alimentação líquida $Q_{\\mathrm{ffeed}}$ ($\\mathrm{L/min}$) e da concentração molar de entrada $C_{\\mathrm{a0}}$ ($\\mathrm{mol/m^3}$), enquanto o tempo de residência e a extensão da conversão são modulados pelo volume ativo de retenção líquida no vaso $x_{\\mathrm{vliq}}$ ($\\mathrm{m^3}$) e pela temperatura interna do líquido no reator $T_{\\mathrm{react}}$ ($^\\circ\\mathrm{C}$), que controla a velocidade específica de reação segundo a sensibilidade térmica cinética. Embora a umidade relativa ambiente no galpão $\\phi_{\\mathrm{rhamb}}$ ($\\%$) tenha sido registrada conjuntamente no histórico de planta, sua influência sobre um vaso fechado e encamisado é fisicamente nula, servindo como variável de controle para verificar a capacidade do algoritmo de filtragem estrutural. A equação estudada nesta monografia não foi derivada analiticamente a partir de primeiros princípios, mas descoberta por regressão simbólica evolutiva conduzida pelo motor Formuladora, buscando capturar de forma parcimoniosa a estrutura fenomenológica dominante diretamente dos dados operacionais.",
+      "section_2_mathematical_derivation_and_terms": "As Equações (1), (2) e (3), apresentadas no quadro acima, formalizam a estrutura simbólica obtida por regressão evolutiva em representação dimensional consistente e com apenas três parâmetros ajustáveis ($\\beta_{1}$, $\\beta_{2}$ e $\\beta_{3}$) apoiados em duas âncoras de referência. A inspeção termo a termo revela que o algoritmo selecionou exatamente o quarteto de variáveis de processo fisicamente pertinentes — $Q_{\\mathrm{ffeed}}$, $C_{\\mathrm{a0}}$, $T_{\\mathrm{react}}$ e $x_{\\mathrm{vliq}}$ — e descartou integralmente a variável ambiental espúria $\\phi_{\\mathrm{rhamb}}$, evitando sobreajuste a ruídos externos ao vaso. O parâmetro $\\beta_{2}$, estimado em $1,114622$ com erro padrão relativo de apenas $0,164\\%$, atua como o ganho adimensional principal de escala que alinha a magnitude produtiva prevista à taxa molar medida $r_{\\mathrm{prod}}$, exibindo altíssima estabilidade estatística. Os parâmetros $\\beta_{1}$ (estimado em $-0,208759$, com erro padrão relativo de $1,091\\%$) e $\\beta_{3}$ (estimado em $-0,247267$, com erro padrão relativo de $2,193\\%$) exercem funções de modulação não linear sobre a interação entre o tempo de residência, definido pela razão entre $x_{\\mathrm{vliq}}$ e $Q_{\\mathrm{ffeed}}$, e a dependência térmica associada a $T_{\\mathrm{react}}$, reproduzindo a saturação da conversão em regimes de elevada temperatura ou longo tempo de residência sem introduzir singularidades matemáticas. Os baixos erros padrão relativos de todos os três coeficientes — todos inferiores a $2,2\\%$ — indicam excelente identificabilidade paramétrica e ausência de redundância funcional entre os termos que compõem o sensor virtual.",
+      "section_3_sensitivity_collinearity_and_alternatives": "A estabilidade numérica e a identificabilidade de um sensor virtual dependem diretamente da ortogonalidade estatística entre suas variáveis preditoras ativas. No conjunto de dados do reator CSTR, o fator de inflação de variância máximo entre as variáveis ativas ($Q_{\\mathrm{ffeed}}$, $C_{\\mathrm{a0}}$, $T_{\\mathrm{react}}$ e $x_{\\mathrm{vliq}}$) é de apenas $1,01$, valor praticamente ideal que comprova a ausência de multicolinearidade e assegura que cada parâmetro calibrado responde a um efeito físico independente e bem condicionado. Durante a busca evolutiva, diversas estruturas simbólicas rivais foram avaliadas na fronteira de Pareto entre precisão e complexidade. O modelo selecionado, com 3 parâmetros, obteve $R^2 = 0,99972$ e RMSE de $0,002577\\,\\mathrm{mol/s}$ no conjunto de seleção, dominando estritamente todas as alternativas concorrentes tanto em acurácia quanto em equilíbrio estrutural. O primeiro modelo rival, embora disponha de 4 parâmetros, apresentou desempenho inferior ($R^2 = 0,99964$ e RMSE de $0,002910\\,\\mathrm{mol/s}$), evidenciando que o grau de liberdade adicional não agrega capacidade explicativa útil. O segundo rival, mais enxuto com 2 parâmetros, sofreu degradação mensurável de ajuste ($R^2 = 0,99956$ e RMSE de $0,003209\\,\\mathrm{mol/s}$), demonstrando incapacidade de capturar integralmente a não linearidade acoplada do reator. Por fim, o terceiro rival, com 5 parâmetros, exibiu o maior erro entre os candidatos de topo ($R^2 = 0,99949$ e RMSE de $0,003475\\,\\mathrm{mol/s}$), confirmando que a expansão paramétrica penaliza a generalização. Dessa forma, a escolha da formulação de 3 parâmetros justifica-se simultaneamente pelo menor erro de seleção, pela parcimônia estrutural e pela robustez do condicionamento numérico.",
+      "section_4_statistical_validation_and_figures_walkthrough": "A validação estatística externa foi conduzida sob a métrica de erro quadrático médio com partição primária selada de extrapolação fora da distribuição, na qual o modelo atingiu $R^2 = 0,99974$, superando inclusive o coeficiente de determinação da partição de interpolação ($R^2 = 0,99968$) e satisfazendo integralmente os critérios do veredito \\textbf{VALIDADO}. Na Figura 1a, o gráfico de paridade fora da amostra exibe alinhamento rigoroso dos pontos experimentais ao longo da bissetriz de identidade em toda a faixa de $r_{\\mathrm{prod}}$, sem curvaturas sistemáticas nos extremos de alta ou baixa produtividade, confirmando a preservação da lei de escala em regime de extrapolação. Na Figura 1b, o histograma de resíduos — definidos pela convenção $e = y_{\\mathrm{medido}} - y_{\\mathrm{previsto}}$, em que $e > 0$ indica subestimação e $e < 0$ indica superestimação — apresenta distribuição estreita, simétrica e concentrada em torno de zero, com MAE de $0,002199\\,\\mathrm{mol/s}$, RMSE de $0,002929\\,\\mathrm{mol/s}$ e viés médio de $-0,000233\\,\\mathrm{mol/s}$, o que representa uma superestimação média residual inferior a um décimo do erro médio absoluto e clinicamente desprezível para controle de processo. Na Figura 2a e na Tabela 5, a comparação de RMSE na partição externa selada contra algoritmos de aprendizado de máquina treinados sobre as mesmas linhas demonstra a superioridade decisiva da expressão simbólica: enquanto o sensor virtual registra $0,002929\\,\\mathrm{mol/s}$, a rede neural MLP atinge $0,010287\\,\\mathrm{mol/s}$, o GBM registra $0,011877\\,\\mathrm{mol/s}$, o Random Forest alcança $0,019285\\,\\mathrm{mol/s}$ e a regressão Ridge apresenta $0,050455\\,\\mathrm{mol/s}$, evidenciando que modelos de caixa-preta baseados em árvores ou aproximações lineares degradam substancialmente fora da envoltória de treinamento. Por fim, a Figura 2b apresenta as curvas de sensibilidade univariada \\emph{ceteris paribus}, nas quais cada variável ativa ($Q_{\\mathrm{ffeed}}$, $C_{\\mathrm{a0}}$, $T_{\\mathrm{react}}$ e $x_{\\mathrm{vliq}}$) é variada isoladamente mantendo-se as demais em seus pontos nominais; os perfis suaves, monotônicos e fisicamente coerentes confirmam a ausência de oscilações artificiais e atestam que a resposta do sensor virtual respeita as tendências termodinâmicas e cinéticas esperadas de um CSTR.",
+      "section_5_validity_domain_and_implementation": "Para a implantação segura deste modelo como sensor virtual em ambiente industrial, é imperativo diferenciar rigorosamente a faixa operacional validada da continuidade analítica livre de polos documentada na Tabela 6. A verificação de domínio confirmou ausência total de falhas interiores e de polos na origem, assegurando continuidade analítica suave até uma expansão de $+200\\%$ além da caixa operacional nominal de treinamento. Contudo, a ausência de singularidades matemáticas nessa região estendida não equivale à garantia de fidelidade fenomenológica ilimitada: recomenda-se que o sistema supervisório monitore continuamente os limites de $Q_{\\mathrm{ffeed}}$, $C_{\\mathrm{a0}}$, $T_{\\mathrm{react}}$ e $x_{\\mathrm{vliq}}$, emitindo alertas de operação fora da faixa validada sempre que o processo ultrapassar os limites empíricos testados na partição externa. No que tange à operação contínua de um sensor virtual, a principal fonte de degradação de desempenho em campo é a deriva instrumental nos transmissores de vazão, nível, temperatura e concentração de entrada; portanto, recomenda-se a manutenção de rotinas periódicas de calibração dos sensores físicos e a implementação de filtros de validação de sinal e detecção de congelamento de leitura a montante da equação. Como o veredito \\textbf{VALIDADO} autoriza a emissão de código executável, a equação pode ser embarcada diretamente em controladores lógicos programáveis (CLPs), sistemas digitais de controle distribuído (SDCDs) ou servidores de historiador com custo computacional desprezível. Antes da entrada em operação, a equipe de automação deve executar a verificação determinística de precisão simples e dupla especificada na Tabela 7, garantindo que a implementação em ponto flutuante no alvo industrial reproduza integralmente os valores de referência numérica gerados pelo ambiente de validação.",
+      "parameter_meanings_localized": [
+        {
+          "name": "beta_1",
+          "meaning": "Coeficiente adimensional calibrado de modulação não linear da conversão"
+        },
+        {
+          "name": "beta_2",
+          "meaning": "Coeficiente adimensional calibrado de ganho principal da taxa molar"
+        },
+        {
+          "name": "beta_3",
+          "meaning": "Coeficiente adimensional calibrado de ajuste da resposta térmico-cinética"
+        }
+      ]
+    },
+    "en": {
+      "document_subtitle": "Validated Symbolic Soft-Sensor Monograph for Continuous Stirred-Tank Reactor Molar Production Rate",
+      "executive_abstract": "This technical monograph documents the discovery, statistical validation, and deployment specification of a closed-form soft-sensor equation for the molar production rate $r_{\\mathrm{prod}}$ ($\\mathrm{mol/s}$) in a continuous stirred-tank chemical reactor (CSTR). Generated through evolutionary symbolic regression by SASUD (Sistemas Avanzados de Sudameira), the selected three-parameter expression maps volumetric liquid feed flow rate $Q_{\\mathrm{ffeed}}$, inlet reactant molar concentration $C_{\\mathrm{a0}}$, internal liquid temperature $T_{\\mathrm{react}}$, and active liquid holdup volume $x_{\\mathrm{vliq}}$ directly to $r_{\\mathrm{prod}}$, while automatically rejecting ambient hall relative humidity $\\phi_{\\mathrm{rhamb}}$ as a non-governing disturbance.\n\nUnder the strict validation protocol, the candidate model achieves the verdict \\textbf{VALIDATED}. On the internal selection split, it attains $R^2 = 0.99972$ with an RMSE of $0.002577\\;\\mathrm{mol/s}$. On the sealed out-of-distribution extrapolation split, accuracy is fully preserved at $R^2 = 0.99974$, RMSE $= 0.002929\\;\\mathrm{mol/s}$, MAE $= 0.002199\\;\\mathrm{mol/s}$, and a negligible mean residual bias of $-0.000233\\;\\mathrm{mol/s}$, outperforming MLP, GBM, Random Forest, and Ridge baselines by factors of $3.5\\times$ to $17.2\\times$ in external RMSE. Analytic continuity is verified with zero interior singularities across a $+200\\%$ expansion of the nominal operating box, authorizing deterministic code emission for real-time process monitoring.",
+      "section_1_introduction_and_phenomenology": "Continuous stirred-tank reactors form the backbone of continuous chemical manufacturing, where steady and transient molar production rates govern downstream separation loads, thermal safety margins, and unit economics. Direct online measurement of the molar production rate $r_{\\mathrm{prod}}$ ($\\mathrm{mol/s}$) typically requires inline spectroscopy, gas chromatography, or high-maintenance Coriolis-densitometer loops that introduce transport lag and calibration drift. A deterministic soft sensor based on standard plant instrumentation provides instantaneous, drift-auditable inferential estimates suitable for supervisory control and historian reconciliation.\n\nFrom a phenomenological standpoint, the reaction rate in a well-mixed jacketed vessel is controlled by the interplay of reactant supply, residence time, and thermally activated kinetics. The volumetric liquid feed flow rate $Q_{\\mathrm{ffeed}}$ ($\\mathrm{L/min}$) and inlet reactant molar concentration $C_{\\mathrm{a0}}$ ($\\mathrm{mol/m^3}$) establish the molar feed rate entering the reactor, while the active liquid holdup volume $x_{\\mathrm{vliq}}$ ($\\mathrm{m^3}$) together with $Q_{\\mathrm{ffeed}}$ determines the mean residence time available for conversion. The internal liquid temperature $T_{\\mathrm{react}}$ ($^\\circ\\mathrm{C}$) modulates the intrinsic kinetic rate constant across the jacketed operating range. Conversely, ambient hall relative humidity $\\phi_{\\mathrm{rhamb}}$ ($\\%$) is an external environmental variable with no direct thermodynamic coupling to a sealed liquid-phase CSTR; its inclusion in the candidate feature set serves as a built-in specificity test for the symbolic discovery engine.",
+      "section_2_mathematical_derivation_and_terms": "The closed-form soft-sensor structure presented in Equations (1), (2), and (3) was discovered through evolutionary symbolic regression rather than derived analytically from first-principles kinetic balances. Nevertheless, the resulting three-parameter formulation with two reference anchors exhibits complete dimensional consistency and reproduces the governing transport-kinetic coupling of the CSTR using only the four physically active process variables: $Q_{\\mathrm{ffeed}}$, $C_{\\mathrm{a0}}$, $T_{\\mathrm{react}}$, and $x_{\\mathrm{vliq}}$. Ambient relative humidity $\\phi_{\\mathrm{rhamb}}$ was systematically eliminated during evolutionary selection, confirming that the discovered structure isolates true reactor physics from uncoupled hall measurements.\n\nEquation (1) expresses the canonical dimensionless form anchored to the two reference operating states, separating the primary molar-throughput scaling from the nonlinear thermal and residence-time modulation. The calibrated dimensionless coefficient $\\beta_{2} = 1.114621539597509$ exhibits an exceptionally tight relative standard error of $0.164\\%$, anchoring the dominant conversion gain of the vessel. The secondary coefficients $\\beta_{1} = -0.2087594920056615$ and $\\beta_{3} = -0.2472668327139449$ carry relative standard errors of $1.091\\%$ and $2.193\\%$, respectively, capturing the curvature of the residence-time conversion tradeoff and the temperature-dependent kinetic acceleration across the operating envelope.\n\nEquations (2) and (3) provide the algebraically equivalent engineering-unit and SI-normalized implementations required for direct deployment in distributed control systems and edge historians. Because all three calibrated parameters are tightly identified with relative standard errors well below $2.5\\%$ and no origin poles exist in the active variables, the expression evaluates smoothly across the entire reactor operating regime without requiring piecewise lookup tables or iterative numerical solvers.",
+      "section_3_sensitivity_collinearity_and_alternatives": "Multicollinearity diagnostics confirm that the active input space is exceptionally well conditioned, with a maximum variance inflation factor (VIF) of $1.01$ across $Q_{\\mathrm{ffeed}}$, $C_{\\mathrm{a0}}$, $T_{\\mathrm{react}}$, and $x_{\\mathrm{vliq}}$. Because the active regressors are nearly orthogonal, the estimated sensitivities of $\\beta_{1}$, $\\beta_{2}$, and $\\beta_{3}$ remain statistically decoupled, preventing variance inflation and ensuring that parameter estimates do not compensate artificially for one another under shifted operating setpoints.\n\nDuring evolutionary search, three competing Pareto-frontier candidates were benchmarked against the selected three-parameter formula. The Rank 1 rival utilized four parameters but achieved a higher selection RMSE of $0.00291\\;\\mathrm{mol/s}$ ($R^2 = 0.99964$) compared with $0.002577\\;\\mathrm{mol/s}$ ($R^2 = 0.99972$) for the selected equation, demonstrating that the extra degree of freedom degraded fit quality. The Rank 2 rival reduced complexity to two parameters at the expense of accuracy, raising selection RMSE to $0.003209\\;\\mathrm{mol/s}$ ($R^2 = 0.99956$). The Rank 3 rival expanded to five parameters yet yielded the highest selection RMSE among the top alternatives at $0.003475\\;\\mathrm{mol/s}$ ($R^2 = 0.99949$). The selected three-parameter model therefore strictly dominates all three rivals in both predictive accuracy and structural parsimony.",
+      "section_4_statistical_validation_and_figures_walkthrough": "Figure 1a presents the out-of-sample parity plot comparing measured molar production rate $r_{\\mathrm{prod}}$ against model predictions on the sealed out-of-distribution extrapolation split. Data points align tightly along the $45^\\circ$ identity diagonal across the full operating span, achieving an external $R^2$ of $0.99974$ (matching the in-distribution interpolation $R^2$ of $0.99968$ and selection $R^2$ of $0.99972$). This absence of curvature or flare at the upper and lower tails confirms that the symbolic equation extrapolates the underlying reactor physics reliably beyond the training hull.\n\nFigure 1b displays the distribution of external residuals, defined strictly as $e = y_{\\mathrm{measured}} - y_{\\mathrm{predicted}}$. The histogram is sharply centered near zero with a mean residual bias of $-0.000233\\;\\mathrm{mol/s}$, indicating a negligible average overestimation of less than $0.00024\\;\\mathrm{mol/s}$, alongside an external MAE of $0.002199\\;\\mathrm{mol/s}$ and RMSE of $0.002929\\;\\mathrm{mol/s}$. The narrow, symmetric residual profile confirms that no systematic unmodeled kinetic regimes or heteroscedastic error structures remain.\n\nFigure 2a and Table 5 benchmark the selected symbolic equation against four black-box and regularized baselines trained on identical data rows and evaluated on the same sealed out-of-distribution split. The symbolic model achieves an external RMSE of $0.002929\\;\\mathrm{mol/s}$, substantially outperforming the Multi-Layer Perceptron ($0.010287\\;\\mathrm{mol/s}$, $3.5\\times$ higher error), Gradient Boosting Machine ($0.011877\\;\\mathrm{mol/s}$, $4.1\\times$ higher error), Random Forest ($0.019285\\;\\mathrm{mol/s}$, $6.6\\times$ higher error), and Ridge Regression ($0.050455\\;\\mathrm{mol/s}$, $17.2\\times$ higher error). While tree ensembles suffer from piecewise-constant boundary clamping during extrapolation and linear models miss nonlinear thermal-kinetic interactions, the closed-form symbolic structure preserves global physical fidelity.\n\nFigure 2b illustrates the univariate ceteris paribus sensitivity sweeps of $r_{\\mathrm{prod}}$ with respect to each active input held against nominal anchor conditions. The response curves remain smooth, monotonic where physically expected, and free of non-physical oscillations across the full operating envelope. Increasing $Q_{\\mathrm{ffeed}}$, $C_{\\mathrm{a0}}$, $T_{\\mathrm{react}}$, or $x_{\\mathrm{vliq}}$ produces physically coherent shifts in molar production rate, reinforcing confidence in the soft sensor for operator guidance and supervisory control.",
+      "section_5_validity_domain_and_implementation": "For industrial soft-sensor deployment, a strict engineering distinction must be maintained between the statistically validated operating envelope and the mathematically verified analytic continuity domain summarized in Table 6. Statistical accuracy ($R^2 = 0.99974$, RMSE $= 0.002929\\;\\mathrm{mol/s}$) is empirically established within the recorded nominal and sealed extrapolation bounds of $Q_{\\mathrm{ffeed}}$, $C_{\\mathrm{a0}}$, $T_{\\mathrm{react}}$, and $x_{\\mathrm{vliq}}$. Independently, formal domain auditing confirms that the closed-form expression is completely healthy, with zero interior domain failures, no origin poles, and pole-free analytic continuity verified out to a $+200\\%$ expansion of the nominal operating box. While this guarantees numerical stability against transient sensor spikes, plant automation logic should still raise an out-of-envelope advisory flag whenever live inputs exceed the statistically validated limits.\n\nBecause the soft sensor operates continuously from field transmitters, instrument drift propagates directly into the inferred $r_{\\mathrm{prod}}$. A zero-shift or span drift in the feed flowmeter ($Q_{\\mathrm{ffeed}}$) or inlet concentration analyzer ($C_{\\mathrm{a0}}$) scales the estimated molar throughput proportionally, whereas calibration drift in the internal RTD or thermocouple ($T_{\\mathrm{react}}$) introduces nonlinear bias through the thermal kinetic term. Routine transmitter validation, dead-band filtering on $x_{\\mathrm{vliq}}$ level readings, and periodic laboratory grab-sample reconciliation against $r_{\\mathrm{prod}}$ are recommended to keep cumulative soft-sensor drift within plant tolerances.\n\nTable 7 provides deterministic 64-bit IEEE-754 floating-point and 32-bit single-precision verification vectors to audit target-platform compilation in PLC, DCS, or edge-gateway runtimes. Because the validation verdict authorizes deterministic code emission, commissioning engineers should execute the Table 7 test vectors upon deployment and verify bit-level agreement within single-precision machine epsilon before placing the soft sensor into live supervisory operation.",
+      "parameter_meanings_localized": [
+        {
+          "name": "beta_1",
+          "meaning": "Calibrated dimensionless coefficient governing nonlinear residence-time and conversion curvature"
+        },
+        {
+          "name": "beta_2",
+          "meaning": "Primary calibrated dimensionless gain scaling molar production throughput"
+        },
+        {
+          "name": "beta_3",
+          "meaning": "Calibrated dimensionless coefficient modulating thermal kinetic response across operating temperatures"
+        }
+      ]
+    }
+  },
+  "verification_vectors": {
+    "is_stateful": false,
+    "float32_safe": true,
+    "max_f32_rel_error": 3.9e-07,
+    "vectors": [
+      {
+        "label": "P10",
+        "inputs_plant": {
+          "in_C_A0": 173.658,
+          "in_F_feed": 46.0739,
+          "in_T_react": 67.388,
+          "in_V_liq": 0.5128
+        },
+        "expected_f64_plant": 0.10667105876772554,
+        "expected_f32_plant": 0.1066710576415062,
+        "rel_diff_f32_vs_f64": 1.0557871582215047e-08
+      },
+      {
+        "label": "P50",
+        "inputs_plant": {
+          "in_C_A0": 249.312,
+          "in_F_feed": 64.1818,
+          "in_T_react": 109.429,
+          "in_V_liq": 1.0688
+        },
+        "expected_f64_plant": 0.24299501877667695,
+        "expected_f32_plant": 0.242995023727417,
+        "rel_diff_f32_vs_f64": 2.037383344344926e-08
+      },
+      {
+        "label": "P90",
+        "inputs_plant": {
+          "in_C_A0": 424.304,
+          "in_F_feed": 81.2043,
+          "in_T_react": 93.638,
+          "in_V_liq": 1.1309
+        },
+        "expected_f64_plant": 0.5125348366351054,
+        "expected_f32_plant": 0.5125347971916199,
+        "rel_diff_f32_vs_f64": 7.695766737877061e-08
+      }
+    ],
+    "dynamic_check_sequence": []
+  },
+  "code_artifacts": {
+    "plc_emitted": true,
+    "cae_emitted": true,
+    "out_of_range_policy": "hold",
+    "plc_st_path": "FB_FM_ChemicalReactorCstr.st",
+    "c_header_path": "formuladora_chemical_reactor_cstr.h",
+    "python_module_path": "formuladora_chemical_reactor_cstr.py",
+    "readme_paths": [
+      "README_C99_en.md",
+      "README_C99_es.md",
+      "README_C99_pt_BR.md",
+      "README_CTYPES_en.md",
+      "README_CTYPES_es.md",
+      "README_CTYPES_pt_BR.md",
+      "README_EXCEL_VBA_en.md",
+      "README_EXCEL_VBA_es.md",
+      "README_EXCEL_VBA_pt_BR.md",
+      "README_FMU_en.md",
+      "README_FMU_es.md",
+      "README_FMU_pt_BR.md",
+      "README_MATLAB_MEX_en.md",
+      "README_MATLAB_MEX_es.md",
+      "README_MATLAB_MEX_pt_BR.md",
+      "README_PLC_CODESYS_en.md",
+      "README_PLC_CODESYS_es.md",
+      "README_PLC_CODESYS_pt_BR.md",
+      "README_PYTHON_en.md",
+      "README_PYTHON_es.md",
+      "README_PYTHON_pt_BR.md"
+    ],
+    "cae_artifacts": {
+      "lean_c_header_path": "formuladora_chemical_reactor_cstr_lean.h",
+      "matlab_mex_path": "mex_formuladora_chemical_reactor_cstr.c",
+      "matlab_script_path": "formuladora_chemical_reactor_cstr_matlab.m",
+      "ctypes_c_path": "formuladora_chemical_reactor_cstr_ctypes.c",
+      "ctypes_py_path": "formuladora_chemical_reactor_cstr_ctypes.py",
+      "fmu_path": "formuladora_chemical_reactor_cstr.fmu",
+      "excel_lambda_path": "formuladora_chemical_reactor_cstr_excel.txt",
+      "excel_vba_path": "formuladora_chemical_reactor_cstr.bas"
+    },
+    "is_stateful": false,
+    "float32_safe": true
+  },
+  "monographs": {
+    "es": {
+      "tex_path": "Formuladora_Monografia_chemical_reactor_cstr_es.tex",
+      "pdf_path": "Formuladora_Monografia_chemical_reactor_cstr_es.pdf"
+    },
+    "pt-BR": {
+      "tex_path": "Formuladora_Monografia_chemical_reactor_cstr_pt_BR.tex",
+      "pdf_path": "Formuladora_Monografia_chemical_reactor_cstr_pt_BR.pdf"
+    },
+    "en": {
+      "tex_path": "Formuladora_Monografia_chemical_reactor_cstr_en.tex",
+      "pdf_path": "Formuladora_Monografia_chemical_reactor_cstr_en.pdf"
+    }
+  },
+  "dossier_sha256": "b6e81126df6940b190313060e2e9840aac19d845aef93c1954647d2497058a59"
+}

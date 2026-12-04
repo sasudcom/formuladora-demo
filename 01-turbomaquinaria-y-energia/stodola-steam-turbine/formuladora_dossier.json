@@ -1,0 +1,764 @@
+{
+  "organization": "SASUD — Sistemas Avanzados de Sudameira",
+  "service": "Formuladora",
+  "generated_utc": "2026-12-04T02:30:28.510355+00:00",
+  "case_id": "stodola_steam_turbine",
+  "title": "Turbomáquinas Térmicas — Descarga Compresible Elíptica con Estrangulamiento (Ley de Stodola)",
+  "application_mode": "soft_sensor",
+  "process_mode": "continuous",
+  "validation_mode": "iid",
+  "target_loss_mode": "mse",
+  "out_of_range_policy": "hold",
+  "domain_constraints": [],
+  "distillation": null,
+  "languages": [
+    "es",
+    "pt-BR",
+    "en"
+  ],
+  "partitions": {
+    "train_rows": 660,
+    "selection_rows": 142,
+    "dev_full_rows": 802,
+    "external_splits": {
+      "sealed_id_test": 142,
+      "sealed_ood_extrapolation": 146
+    },
+    "quarantined_leak_cols": [],
+    "detected_deadtime_lags_s": {},
+    "dynamic_channels": []
+  },
+  "validation_verdict": {
+    "verdict_code": "CORRELACION_TENDENCIAL_ACOTADA",
+    "loss_mode": "mse",
+    "primary_external_split": "sealed_ood_extrapolation",
+    "sel_r2": 0.99964,
+    "sel_r2_linear": 0.99964,
+    "id_r2": 0.99982,
+    "ood_r2": 0.9999,
+    "future_r2": null,
+    "primary_external_r2": 0.9999,
+    "id_r2_linear": 0.99982,
+    "ood_r2_linear": 0.9999,
+    "future_r2_linear": null,
+    "primary_external_r2_linear": 0.9999,
+    "linear_scale_gate_blocked": false,
+    "beats_trivial_baselines": true,
+    "domain_gate_downgraded": true,
+    "domain_gate_reason": "singularidad/ruptura en caja nominal (+0%): cruce de polo en denominador `x1**2/x2**2 - 0.2795450301059121`",
+    "allow_code_emission": true,
+    "decision_rule_es": "\\textbf{VALIDADO} si $R^2_{\\mathrm{sel}} \\ge 0.70$, $R^2_{\\mathrm{ext}} \\ge 0.80$ y continuidad analítica verificada en caja nominal ($+0\\%$); \\textbf{VALIDADO SOLO EN INTERPOLACIÓN} si $R^2_{\\mathrm{interp}} \\ge 0.85$ ($R^2_{\\mathrm{interp}} \\ge 0.80$ lineal, caja nominal continua y retención fuera de rango) con $R^2_{\\mathrm{extrap}} < 0.80$; \\textbf{CORRELACIÓN TENDENCIAL ACOTADA} si $R^2_{\\mathrm{sel}} \\ge 0.45$ y $0.35 \\le R^2_{\\mathrm{ext}} < 0.80$ ($R^2_{\\mathrm{ext}} \\ge 0$ en todos los cortes externos) superando referencias triviales (o ante singularidad detectada en caja nominal); \\textbf{NO VALIDADO} en caso contrario (incluyendo todo modelo con $R^2 < 0$ sin interpolación validada $\\ge 0.85$).",
+    "decision_rule_pt_br": "\\textbf{VALIDADO} se $R^2_{\\mathrm{sel}} \\ge 0.70$, $R^2_{\\mathrm{ext}} \\ge 0.80$ e continuidade analítica verificada na caixa nominal ($+0\\%$); \\textbf{VALIDADO APENAS EM INTERPOLAÇÃO} se $R^2_{\\mathrm{interp}} \\ge 0.85$ ($R^2_{\\mathrm{interp}} \\ge 0.80$ linear, caixa nominal contínua e retenção fora de faixa) com $R^2_{\\mathrm{extrap}} < 0.80$; \\textbf{CORRELAÇÃO TENDENCIAL LIMITADA} se $R^2_{\\mathrm{sel}} \\ge 0.45$ e $0.35 \\le R^2_{\\mathrm{ext}} < 0.80$ ($R^2_{\\mathrm{ext}} \\ge 0$ em todos os cortes externos) superando referências triviais (ou diante de singularidade na caixa nominal); \\textbf{NÃO VALIDADO} caso contrário (incluindo qualquer modelo com $R^2 < 0$ sem interpolação validada $\\ge 0.85$).",
+    "decision_rule_en": "\\textbf{VALIDATED} if $R^2_{\\mathrm{sel}} \\ge 0.70$, $R^2_{\\mathrm{ext}} \\ge 0.80$ and analytic continuity holds on the nominal box ($+0\\%$); \\textbf{VALIDATED FOR INTERPOLATION ONLY} if $R^2_{\\mathrm{interp}} \\ge 0.85$ (linear $R^2_{\\mathrm{interp}} \\ge 0.80$, continuous nominal box, out-of-range hold enforced) with $R^2_{\\mathrm{extrap}} < 0.80$; \\textbf{BOUNDED TREND CORRELATION} if $R^2_{\\mathrm{sel}} \\ge 0.45$ and $0.35 \\le R^2_{\\mathrm{ext}} < 0.80$ (with linear $R^2_{\\mathrm{ext}} \\ge 0$ across all external splits) beating trivial references (or if a nominal-box singularity is detected); \\textbf{NOT VALIDATED} otherwise (including any model with $R^2 < 0$ lacking validated interpolation $\\ge 0.85$)."
+  },
+  "selected_formula": {
+    "expression_si": "sqrt(x1)*sqrt(x3)*x4*(beta_1/(beta_2 + x1**2/x2**2) + (beta_4 + beta_5*x1/x2)/(beta_3 + x1/x2))",
+    "formula_si": "y = sqrt(x1)*sqrt(x3)*x4*(beta_1/(beta_2 + x1**2/x2**2) + (beta_4 + beta_5*x1/x2)/(beta_3 + x1/x2))",
+    "formula_plant_units": "y [kg/s] = sqrt(x1)*sqrt(x3)*x4*((0.681041*x1/x2 - 0.656917)/(x1/x2 - 0.950125) - 0.308836/(x1**2/x2**2 - 0.279545))",
+    "equations_latex": {
+      "eq1_symbolic_si_latex": "\\dot{m}_{\\mathrm{y}} = \\sqrt{p_{\\mathrm{x1}}} \\cdot \\sqrt{m_{\\mathrm{x3}}} \\cdot x_{\\mathrm{x4}} \\cdot \\left(\\frac{\\beta_{1}}{\\beta_{2} + \\frac{p_{\\mathrm{x1}}^{2}}{p_{\\mathrm{x2}}^{2}}} + \\frac{\\beta_{4} + \\frac{\\beta_{5} \\cdot p_{\\mathrm{x1}}}{p_{\\mathrm{x2}}}}{\\beta_{3} + \\frac{p_{\\mathrm{x1}}}{p_{\\mathrm{x2}}}}\\right)",
+      "eq2_numeric_si_latex": "\\dot{m}_{\\mathrm{y}} = \\sqrt{p_{\\mathrm{x1}}} \\cdot \\sqrt{m_{\\mathrm{x3}}} \\cdot x_{\\mathrm{x4}} \\cdot \\left(\\frac{\\frac{0.681041 \\cdot p_{\\mathrm{x1}}}{p_{\\mathrm{x2}}} - 0.656917}{\\frac{p_{\\mathrm{x1}}}{p_{\\mathrm{x2}}} - 0.950125} - \\frac{0.308836}{\\frac{p_{\\mathrm{x1}}^{2}}{p_{\\mathrm{x2}}^{2}} - 0.279545}\\right)",
+      "eq3_plant_units_latex": "\\dot{m}_{\\mathrm{y}} = \\sqrt{p_{\\mathrm{x1}}} \\cdot \\sqrt{m_{\\mathrm{x3}}} \\cdot x_{\\mathrm{x4}} \\cdot \\left(\\frac{\\frac{0.681041 \\cdot p_{\\mathrm{x1}}}{p_{\\mathrm{x2}}} - 0.656917}{\\frac{p_{\\mathrm{x1}}}{p_{\\mathrm{x2}}} - 0.950125} - \\frac{0.308836}{\\frac{p_{\\mathrm{x1}}^{2}}{p_{\\mathrm{x2}}^{2}} - 0.279545}\\right)",
+      "plain_plant_units_str": "y [kg/s] = sqrt(x1)*sqrt(x3)*x4*((0.681041*x1/x2 - 0.656917)/(x1/x2 - 0.950125) - 0.308836/(x1**2/x2**2 - 0.279545))"
+    },
+    "used_features": [
+      "x1",
+      "x2",
+      "x3",
+      "x4"
+    ],
+    "n_parameters": 5,
+    "n_reference_anchors": 0,
+    "parameters_si": {
+      "beta_1": -0.3088361791192245,
+      "beta_2": -0.2795450301059121,
+      "beta_3": -0.9501245593975524,
+      "beta_4": -0.6569166186078269,
+      "beta_5": 0.6810405703093608
+    },
+    "parameter_uncertainties": {
+      "n_fitted_parameters": 5,
+      "n_reference_anchors": 0,
+      "jacobian_condition_number": 279.3861,
+      "effective_sample_size": 802.0,
+      "residual_lag1_autocorr": 0.0,
+      "max_relative_std_error_pct": 4.598,
+      "well_conditioned": true,
+      "parameters": [
+        {
+          "name": "beta_1",
+          "estimate_si": -0.3088361791192245,
+          "std_error_si": 0.0024735969105758823,
+          "rel_std_error_pct": 0.801,
+          "ci95_low_si": -0.31369171364341447,
+          "ci95_high_si": -0.30398064459503454,
+          "dimension": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "meaning": "Parámetro adimensional calibrado (coeficiente)"
+        },
+        {
+          "name": "beta_2",
+          "estimate_si": -0.2795450301059121,
+          "std_error_si": 0.012852739959809697,
+          "rel_std_error_pct": 4.598,
+          "ci95_low_si": -0.3047742508970889,
+          "ci95_high_si": -0.25431580931473524,
+          "dimension": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "meaning": "Parámetro adimensional calibrado (coeficiente)"
+        },
+        {
+          "name": "beta_3",
+          "estimate_si": -0.9501245593975524,
+          "std_error_si": 0.005414461968834093,
+          "rel_std_error_pct": 0.57,
+          "ci95_low_si": -0.9607528500892103,
+          "ci95_high_si": -0.9394962687058944,
+          "dimension": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "meaning": "Parámetro adimensional calibrado (coeficiente)"
+        },
+        {
+          "name": "beta_4",
+          "estimate_si": -0.6569166186078269,
+          "std_error_si": 0.0020952115463398822,
+          "rel_std_error_pct": 0.319,
+          "ci95_low_si": -0.661029403498218,
+          "ci95_high_si": -0.6528038337174358,
+          "dimension": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "meaning": "Parámetro adimensional calibrado (coeficiente)"
+        },
+        {
+          "name": "beta_5",
+          "estimate_si": 0.6810405703093608,
+          "std_error_si": 0.0005686215357711315,
+          "rel_std_error_pct": 0.083,
+          "ci95_low_si": 0.6799243975463977,
+          "ci95_high_si": 0.682156743072324,
+          "dimension": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "meaning": "Parámetro adimensional calibrado (coeficiente)"
+        }
+      ],
+      "reference_anchors": []
+    },
+    "sel_r2": 0.99964,
+    "sel_rmse_unit": 0.033955,
+    "sel_mae_unit": 0.019402,
+    "sel_bias_unit": 0.000869
+  },
+  "domain_and_sensitivity": {
+    "domain_audit": {
+      "domain_healthy": false,
+      "interior_domain_failure": true,
+      "nominal_box_continuous": false,
+      "raw_max_safe_expansion_factor": -1.0,
+      "max_provably_safe_expansion_factor": 0.0,
+      "analytic_continuity_expansion_pct": 0,
+      "has_origin_pole": false,
+      "origin_pole_vars": [],
+      "boundary_derivative_singularities": [],
+      "output_sign_violation_nominal": false,
+      "runaway_explosion_at_50pct": false,
+      "per_ring_status": {
+        "+0%": "RUPTURA (cruce de polo en denominador `x1**2/x2**2 - 0.2795450301059121`)",
+        "+25%": "HEREDA_RUPTURA (cruce de polo en denominador `x1**2/x2**2 - 0.2795450301059121`)",
+        "+50%": "HEREDA_RUPTURA (cruce de polo en denominador `x1**2/x2**2 - 0.2795450301059121`)",
+        "+100%": "HEREDA_RUPTURA (cruce de polo en denominador `x1**2/x2**2 - 0.2795450301059121`)",
+        "+200%": "HEREDA_RUPTURA (cruce de polo en denominador `x1**2/x2**2 - 0.2795450301059121`)"
+      },
+      "first_breakdown_witness": {
+        "ring_pct": 0,
+        "reason": "cruce de polo en denominador `x1**2/x2**2 - 0.2795450301059121`",
+        "point_si": {
+          "x1": 583042.5615554852,
+          "x2": 1098797.6049243317,
+          "x3": 5.770811772187257,
+          "x4": 0.003923106613960466
+        },
+        "point_plant": {
+          "x1": {
+            "value": 583042.561555,
+            "unit": "Pa"
+          },
+          "x2": {
+            "value": 1098797.604924,
+            "unit": "Pa"
+          },
+          "x3": {
+            "value": 5.770812,
+            "unit": "kg/m3"
+          },
+          "x4": {
+            "value": 0.003923,
+            "unit": "m2"
+          }
+        },
+        "point_formatted": {
+          "x1": "5.8304e+05 Pa",
+          "x2": "1.0988e+06 Pa",
+          "x3": "5.7708 kg/m3",
+          "x4": "0.0039231 m2"
+        }
+      },
+      "continuity_bounds_si": {
+        "x1": {
+          "low_si": 401951.4349301719,
+          "high_si": 1592888.1697765994
+        },
+        "x2": {
+          "low_si": 55837.588682686655,
+          "high_si": 1253649.8579008523
+        },
+        "x3": {
+          "low_si": 3.506220749988964,
+          "high_si": 13.998206435537115
+        },
+        "x4": {
+          "low_si": 0.0008027764477298,
+          "high_si": 0.0044911322891233
+        }
+      },
+      "applied_domain_constraints": []
+    },
+    "collinearity_and_partials": {
+      "partials_by_feature": {
+        "x1": {
+          "sign_code": "strictly_increasing",
+          "positive_fraction": 1.0,
+          "negative_fraction": 0.0,
+          "median_partial_si": 5.209294744025758e-06,
+          "p05_partial_si": 1.5291669359236394e-06,
+          "p95_partial_si": 1.772893951703119e-05,
+          "characteristic_span_si": 1100159.359675391,
+          "characteristic_effect_si": 5.731054369947758,
+          "vif": 1.76,
+          "expected_open_loop_sign": "unknown",
+          "sign_inverted_vs_preflight": false,
+          "suspected_closed_loop_inversion": false,
+          "is_dead_active_variable": false,
+          "spurious_tail_turnaround": false
+        },
+        "x2": {
+          "sign_code": "strictly_decreasing",
+          "positive_fraction": 0.0,
+          "negative_fraction": 1.0,
+          "median_partial_si": -4.629924193706152e-06,
+          "p05_partial_si": -1.759341937256458e-05,
+          "p95_partial_si": -9.203993972009368e-07,
+          "characteristic_span_si": 982256.8313355308,
+          "characteristic_effect_si": -4.547774667833518,
+          "vif": 1.75,
+          "expected_open_loop_sign": "unknown",
+          "sign_inverted_vs_preflight": false,
+          "suspected_closed_loop_inversion": false,
+          "is_dead_active_variable": false,
+          "spurious_tail_turnaround": false
+        },
+        "x3": {
+          "sign_code": "strictly_increasing",
+          "positive_fraction": 1.0,
+          "negative_fraction": 0.0,
+          "median_partial_si": 0.20276408958216113,
+          "p05_partial_si": 0.06419257161865712,
+          "p95_partial_si": 0.4959804899106403,
+          "characteristic_span_si": 9.94925240647511,
+          "characteristic_effect_si": 2.0173511062220517,
+          "vif": 1.01,
+          "expected_open_loop_sign": "unknown",
+          "sign_inverted_vs_preflight": false,
+          "suspected_closed_loop_inversion": false,
+          "is_dead_active_variable": false,
+          "spurious_tail_turnaround": false
+        },
+        "x4": {
+          "sign_code": "strictly_increasing",
+          "positive_fraction": 1.0,
+          "negative_fraction": 0.0,
+          "median_partial_si": 1339.3692807154162,
+          "p05_partial_si": 586.1147525207749,
+          "p95_partial_si": 2224.378675709301,
+          "characteristic_span_si": 0.0035160297739395153,
+          "characteristic_effect_si": 4.709262269295356,
+          "vif": 1.0,
+          "expected_open_loop_sign": "unknown",
+          "sign_inverted_vs_preflight": false,
+          "suspected_closed_loop_inversion": false,
+          "is_dead_active_variable": false,
+          "spurious_tail_turnaround": false
+        }
+      },
+      "max_active_vif": 1.76,
+      "closed_loop_inversion_flags": [],
+      "preflight_sign_mismatches": [],
+      "dead_active_features": [],
+      "spurious_tail_turnaround_flags": []
+    },
+    "measurement_tolerance_propagation": [
+      {
+        "feature": "x1",
+        "unit": "Pa",
+        "p02_plant": 432002.63999361516,
+        "p50_plant": 976279.419563886,
+        "p98_plant": 1532883.4445057954,
+        "span_plant": 1100880.8045121802,
+        "perturbation_plant": 11008.808045121801,
+        "perturbation_span_pct": 1.0,
+        "median_output_shift_unit": 0.05649868986752338,
+        "p95_output_shift_unit": 0.19360718121880366
+      },
+      {
+        "feature": "x2",
+        "unit": "Pa",
+        "p02_plant": 142117.6401021842,
+        "p50_plant": 600191.9154114965,
+        "p98_plant": 1135389.033629339,
+        "span_plant": 993271.3935271548,
+        "perturbation_plant": 9932.713935271548,
+        "perturbation_span_pct": 1.0,
+        "median_output_shift_unit": 0.04538457656245609,
+        "p95_output_shift_unit": 0.1708704718841372
+      },
+      {
+        "feature": "x3",
+        "unit": "kg/m3",
+        "p02_plant": 3.7801639398695444,
+        "p50_plant": 8.698270729101,
+        "p98_plant": 13.744592600345866,
+        "span_plant": 9.964428660476322,
+        "perturbation_plant": 0.09964428660476322,
+        "perturbation_span_pct": 1.0,
+        "median_output_shift_unit": 0.020216705523182332,
+        "p95_output_shift_unit": 0.048642497787778266
+      },
+      {
+        "feature": "x4",
+        "unit": "m2",
+        "p02_plant": 0.000905063734048288,
+        "p50_plant": 0.0027162114256985,
+        "p98_plant": 0.00441355608364306,
+        "span_plant": 0.003508492349594772,
+        "perturbation_plant": 3.508492349594772e-05,
+        "perturbation_span_pct": 1.0,
+        "median_output_shift_unit": 0.04685703345828063,
+        "p95_output_shift_unit": 0.0780038288180868
+      }
+    ]
+  },
+  "alternatives": [
+    {
+      "rank": 1,
+      "expression_si": "sqrt(x1)*sqrt(x3)*x4*(log((beta_3 + beta_4*x1/x2)/(beta_2 + x1/x2)) + 1/(beta_1 + x1/x2))",
+      "n_parameters": 4,
+      "sel_r2": 0.99957,
+      "sel_rmse_unit": 0.037077
+    },
+    {
+      "rank": 2,
+      "expression_si": "sqrt(x1)*sqrt(x3)*x4*(beta_3 + x1/x2)/(beta_1 + beta_2*x1/x2)",
+      "n_parameters": 3,
+      "sel_r2": 0.99946,
+      "sel_rmse_unit": 0.041487
+    },
+    {
+      "rank": 3,
+      "expression_si": "sqrt(x1)*sqrt(x3)*x4*(beta_1 - x2*(beta_2/sqrt(x1/x2) + beta_3*x2**4/x1**4)/x1)",
+      "n_parameters": 3,
+      "sel_r2": 0.99937,
+      "sel_rmse_unit": 0.044846
+    }
+  ],
+  "benchmarks": {
+    "selection": {
+      "n_rows": 142,
+      "selected_equation": {
+        "r2": 0.99964,
+        "rmse": 0.033955,
+        "mae": 0.019402,
+        "bias": 0.000869
+      },
+      "gbm_all_features": {
+        "r2": 0.93834,
+        "rmse": 0.445307,
+        "mae": 0.305704,
+        "bias": -0.009158
+      },
+      "gbm_formula_features": {
+        "r2": 0.93834,
+        "rmse": 0.445307,
+        "mae": 0.305704,
+        "bias": -0.009158
+      },
+      "rf_all_features": {
+        "r2": 0.90938,
+        "rmse": 0.539843,
+        "mae": 0.410819,
+        "bias": -0.016743
+      },
+      "rf_formula_features": {
+        "r2": 0.90938,
+        "rmse": 0.539843,
+        "mae": 0.410819,
+        "bias": -0.016743
+      },
+      "ridge_linear": {
+        "r2": 0.88576,
+        "rmse": 0.606129,
+        "mae": 0.427531,
+        "bias": -0.005279
+      },
+      "mlp_neural": {
+        "r2": 0.99339,
+        "rmse": 0.14584,
+        "mae": 0.099543,
+        "bias": -0.01067
+      },
+      "historical_mean": {
+        "r2": -0.00014,
+        "rmse": 1.793447,
+        "mae": 1.443641,
+        "bias": -0.021186
+      },
+      "training_rows_used": 660
+    },
+    "external": {
+      "sealed_id_test": {
+        "n_rows": 142,
+        "selected_equation": {
+          "r2": 0.99982,
+          "rmse": 0.029466,
+          "mae": 0.01727,
+          "bias": 0.000888
+        },
+        "gbm_all_features": {
+          "r2": 0.97038,
+          "rmse": 0.374157,
+          "mae": 0.258218,
+          "bias": 0.021801
+        },
+        "gbm_formula_features": {
+          "r2": 0.97038,
+          "rmse": 0.374157,
+          "mae": 0.258218,
+          "bias": 0.021801
+        },
+        "rf_all_features": {
+          "r2": 0.93253,
+          "rmse": 0.564714,
+          "mae": 0.422042,
+          "bias": 0.069348
+        },
+        "rf_formula_features": {
+          "r2": 0.93253,
+          "rmse": 0.564714,
+          "mae": 0.422042,
+          "bias": 0.069348
+        },
+        "ridge_linear": {
+          "r2": 0.89169,
+          "rmse": 0.715511,
+          "mae": 0.505497,
+          "bias": 0.004666
+        },
+        "mlp_neural": {
+          "r2": 0.9967,
+          "rmse": 0.124921,
+          "mae": 0.086419,
+          "bias": 0.010342
+        },
+        "historical_mean": {
+          "r2": -0.00492,
+          "rmse": 2.179448,
+          "mae": 1.692228,
+          "bias": 0.152523
+        },
+        "training_rows_used": 802
+      },
+      "sealed_ood_extrapolation": {
+        "n_rows": 146,
+        "selected_equation": {
+          "r2": 0.9999,
+          "rmse": 0.020023,
+          "mae": 0.010081,
+          "bias": -0.000528
+        },
+        "gbm_all_features": {
+          "r2": 0.6976,
+          "rmse": 1.113733,
+          "mae": 0.747988,
+          "bias": -0.511742
+        },
+        "gbm_formula_features": {
+          "r2": 0.6976,
+          "rmse": 1.113733,
+          "mae": 0.747988,
+          "bias": -0.511742
+        },
+        "rf_all_features": {
+          "r2": 0.65019,
+          "rmse": 1.197858,
+          "mae": 0.855051,
+          "bias": -0.476102
+        },
+        "rf_formula_features": {
+          "r2": 0.65019,
+          "rmse": 1.197858,
+          "mae": 0.855051,
+          "bias": -0.476102
+        },
+        "ridge_linear": {
+          "r2": 0.75839,
+          "rmse": 0.995511,
+          "mae": 0.733824,
+          "bias": -0.292368
+        },
+        "mlp_neural": {
+          "r2": 0.98437,
+          "rmse": 0.253218,
+          "mae": 0.184838,
+          "bias": -0.009992
+        },
+        "historical_mean": {
+          "r2": -0.13746,
+          "rmse": 2.160002,
+          "mae": 1.826038,
+          "bias": -0.750883
+        },
+        "training_rows_used": 802
+      }
+    }
+  },
+  "monograph_prose_by_lang": {
+    "es": {
+      "document_subtitle": "Monografía técnica de sensor virtual para descarga compresible elíptica con estrangulamiento: dictamen de correlación tendencial acotada por singularidad interior en caja nominal",
+      "executive_abstract": "El presente informe documenta la síntesis simbólica evolutiva, calibración y auditoría de un modelo algebraico compacto destinado a operar como sensor virtual del caudal másico $\\dot{m}_{\\mathrm{y}}$ (en $\\mathrm{kg/s}$) en un régimen de descarga compresible elíptica con estrangulamiento tipo Ley de Stodola, construido sobre telemetría industrial anónima en unidades canónicas del Sistema Internacional por SASUD (Sistemas Avanzados de Sudameira, servicio Formuladora). La expresión seleccionada incorpora cuatro canales físicos activos ($p_{\\mathrm{x1}}$, $p_{\\mathrm{x2}}$, $m_{\\mathrm{x3}}$ y $x_{\\mathrm{x4}}$) y cinco parámetros calibrados ($\\beta_{1}$ a $\\beta_{5}$), alcanzando un desempeño estadístico elevado tanto en el conjunto de selección ($R^2_{\\mathrm{sel}} = 0.99964$, $\\mathrm{RMSE} = 0.033955\\ \\mathrm{kg/s}$) como en la partición externa sellada de extrapolación fuera de distribución ($R^2_{\\mathrm{ext}} = 0.99990$, $\\mathrm{RMSE} = 0.020023\\ \\mathrm{kg/s}$, $\\mathrm{MAE} = 0.010081\\ \\mathrm{kg/s}$, sesgo $= -0.000528\\ \\mathrm{kg/s}$), superando en más de un orden de magnitud a referencias de aprendizaje automático entrenadas sobre las mismas filas.\n\nNo obstante la precisión predictiva observada en los datos muestreados, la auditoría de continuidad analítica detectó una falla interior dentro de la caja operativa nominal ($+0\\%$): un cruce de polo en el denominador asociado a la relación cuadrática de presiones $p_{\\mathrm{x1}}^2 / p_{\\mathrm{x2}}^2 - 0.2795450301059121$, verificado explícitamente en el punto testigo $p_{\\mathrm{x1}} = 5.8304 \\times 10^{5}\\ \\mathrm{Pa}$, $p_{\\mathrm{x2}} = 1.0988 \\times 10^{6}\\ \\mathrm{Pa}$, $m_{\\mathrm{x3}} = 5.7708\\ \\mathrm{kg/m^3}$ y $x_{\\mathrm{x4}} = 0.0039231\\ \\mathrm{m^2}$. En estricta aplicación del protocolo de validación, el dictamen fue degradado a \\textbf{CORRELACIÓN TENDENCIAL ACOTADA}. La emisión de código permanece habilitada exclusivamente bajo guardas estrictas de dominio y acotamiento de salida que impidan la evaluación en la vecindad de la hipersuperficie singular.",
+      "section_1_introduction_and_phenomenology": "En turbomáquinas térmicas de vapor y etapas de expansión compresible, la estimación continua del caudal másico $\\dot{m}_{\\mathrm{y}}$ resulta crítica para el balance energético, el seguimiento de eficiencia interna y la detección temprana de ensuciamiento o degradación mecánica. Cuando la medición directa de flujo resulta costosa, invasiva o susceptible a deriva, los sensores virtuales basados en relaciones algebraicas cerradas ofrecen una alternativa transparente y de baja latencia frente a modelos de caja negra. Fenomenológicamente, la descarga compresible a través de una serie de etapas responde a la Ley de Stodola (cono de vapor), donde el flujo queda gobernado por la presión aguas arriba, la presión aguas abajo, la densidad del fluido y el área efectiva de paso, manifestando una transición suave hacia el estrangulamiento sónico conforme disminuye la relación de presiones.\n\nPara este caso de estudio, la telemetría industrial anónima provee cuatro señales físicas en unidades del Sistema Internacional: los canales de presión $p_{\\mathrm{x1}}$ y $p_{\\mathrm{x2}}$ (ambos en $\\mathrm{Pa}$), el canal de densidad $m_{\\mathrm{x3}}$ (en $\\mathrm{kg/m^3}$) y el canal de área efectiva $x_{\\mathrm{x4}}$ (en $\\mathrm{m^2}$), con el objetivo de predecir el caudal másico $\\dot{m}_{\\mathrm{y}}$ (en $\\mathrm{kg/s}$). La estructura matemática evaluada en esta monografía no fue deducida analíticamente desde primeros principios, sino descubierta mediante regresión simbólica evolutiva y posteriormente sometida a calibración paramétrica y verificación de continuidad analítica en todo el hipercubo operativo.",
+      "section_2_mathematical_derivation_and_terms": "Las ecuaciones presentadas en el recuadro superior sintetizan la ley empírica descubierta por regresión simbólica evolutiva para estimar $\\dot{m}_{\\mathrm{y}}$ a partir de los cuatro canales instrumentados. En lugar de replicar la forma cerrada clásica de raíz cuadrada elíptica, el algoritmo evolutivo construyó una aproximación racional compuesta que combina el escalado directo de las variables extensivas con una función racional de la relación de presiones $p_{\\mathrm{x1}} / p_{\\mathrm{x2}}$. Esta arquitectura captura con alta fidelidad la curvatura de la característica de descarga en el régimen subsónico y la saturación progresiva hacia el estrangulamiento.\n\nEn el bloque de acoplamiento termodinámico y geométrico, la densidad $m_{\\mathrm{x3}}$, la presión de referencia $p_{\\mathrm{x2}}$ y el área de paso $x_{\\mathrm{x4}}$ actúan como factores de escala que confieren consistencia física a la magnitud del flujo másico, modulados por el coeficiente de ganancia global $\\beta_{5} = 0.681041$ (error estándar relativo de $0.083\\%$). Los parámetros $\\beta_{1} = -0.308836$ ($0.801\\%$), $\\beta_{3} = -0.950125$ ($0.570\\%$) y $\\beta_{4} = -0.656917$ ($0.319\\%$) regulan el desplazamiento y la pendiente de la respuesta no lineal respecto de la relación de presiones, reproduciendo la concavidad propia del cono de Stodola sobre la nube de calibración.\n\nEl término crítico desde el punto de vista analítico reside en el denominador racional gobernado por el parámetro $\\beta_{2} = -0.279545$, que exhibe la mayor incertidumbre relativa del conjunto ($4.598\\%$). Al involucrar la diferencia $p_{\\mathrm{x1}}^2 / p_{\\mathrm{x2}}^2 - 0.2795450301059121$, dicho denominador introduce una singularidad matemática exacta cuando la relación de presiones cruza el valor crítico $\\sqrt{0.2795450301059121} \\approx 0.5287$. Aunque en las muestras de entrenamiento y prueba la relación de presiones evitó el cruce exacto o produjo cancelaciones numéricas locales, la presencia de este polo interior invalida la hipótesis de continuidad analítica global dentro de la caja nominal y constituye la causa directa de la degradación del dictamen.",
+      "section_3_sensitivity_collinearity_and_alternatives": "El diagnóstico de multicolinealidad sobre las cuatro variables activas ($p_{\\mathrm{x1}}$, $p_{\\mathrm{x2}}$, $m_{\\mathrm{x3}}$ y $x_{\\mathrm{x4}}$) arroja un factor de inflación de varianza máximo de $\\mathrm{VIF}_{\\max} = 1.76$. Este valor, muy inferior a los umbrales críticos de colinealidad severa, confirma que los canales de entrada aportan información ortogonal suficiente para identificar los cinco parámetros sin inestabilidad numérica severa en la matriz de información, tal como reflejan los bajos errores estándar relativos de $\\beta_{1}$, $\\beta_{3}$, $\\beta_{4}$ y $\\beta_{5}$ (todos por debajo de $0.81\\%$). La incertidumbre relativamente más elevada en $\\beta_{2}$ ($4.598\\%$) es consistente con su rol como umbral de un denominador racional sensible a la distribución muestral de la relación de presiones.\n\nEn el frente de Pareto de regresión simbólica se evaluaron tres alternativas rivales más parsimoniosas. El rival de rango 1 (4 parámetros) obtuvo $R^2_{\\mathrm{sel}} = 0.99957$ y $\\mathrm{RMSE} = 0.037077\\ \\mathrm{kg/s}$; el rival de rango 2 (3 parámetros) registró $R^2_{\\mathrm{sel}} = 0.99946$ y $\\mathrm{RMSE} = 0.041487\\ \\mathrm{kg/s}$; y el rival de rango 3 (3 parámetros) alcanzó $R^2_{\\mathrm{sel}} = 0.99937$ y $\\mathrm{RMSE} = 0.044846\\ \\mathrm{kg/s}$. Todos los rivales presentaron un error cuadrático medio superior al de la fórmula seleccionada ($0.033955\\ \\mathrm{kg/s}$ en selección), lo que explica la elección por criterio de precisión pura. Sin embargo, dado que la fórmula de 5 parámetros introduce un polo interior en la caja nominal, en eventuales ciclos de reingeniería convendría auditar si alguno de los candidatos de 3 o 4 parámetros preserva una precisión aceptable eliminando la singularidad racional.",
+      "section_4_statistical_validation_and_figures_walkthrough": "La Figura 1a ilustra el diagrama de paridad fuera de muestra correspondiente a la partición primaria sellada de extrapolación fuera de distribución, contrastando los valores medidos de $\\dot{m}_{\\mathrm{y}}$ frente a las predicciones del modelo. Los puntos se alinean de manera prácticamente colineal sobre la diagonal de identidad a lo largo de todo el rango de descarga, respaldando el coeficiente de determinación externo $R^2_{\\mathrm{ext}} = 0.99990$ (y $R^2_{\\mathrm{id}} = 0.99982$ en interpolación), con un error cuadrático medio de $0.020023\\ \\mathrm{kg/s}$ y un error absoluto medio de $0.010081\\ \\mathrm{kg/s}$. Esta concordancia evidencia que la forma funcional captura con alta fidelidad la tendencia global de los datos fuera del dominio de entrenamiento, siempre que las trayectorias operativas no intercepten la superficie del polo.\n\nLa Figura 1b presenta el histograma de residuos definidos como $e = y_{\\mathrm{medido}} - y_{\\mathrm{predicho}}$ (donde $e > 0$ indica subestimación y $e < 0$ indica sobreestimación). La distribución se concentra estrechamente alrededor de cero con un sesgo medio de $-0.000528\\ \\mathrm{kg/s}$, señalando una sobreestimación sistemática despreciable frente a la escala del flujo másico. La simetría y compacidad de las colas confirman la ausencia de desviaciones estructurales persistentes dentro de las regiones efectivamente muestreadas del conjunto externo.\n\nLa Figura 2a y la Tabla 5 comparan el desempeño en la partición externa sellada frente a cuatro algoritmos de aprendizaje automático entrenados sobre exactamente las mismas filas. Frente al $\\mathrm{RMSE} = 0.020023\\ \\mathrm{kg/s}$ de la ecuación simbólica, el perceptrón multicapa (MLP) registró $0.253218\\ \\mathrm{kg/s}$ (un error más de doce veces mayor), la regresión Ridge alcanzó $0.995511\\ \\mathrm{kg/s}$, el modelo de refuerzo por gradiente (GBM) obtuvo $1.113733\\ \\mathrm{kg/s}$ y el bosque aleatorio (Random Forest) arrojó $1.197858\\ \\mathrm{kg/s}$. Esta brecha demuestra la superior capacidad de extrapolación estructural de la expresión algebraica frente a interpoladores basados en árboles y modelos lineales regularizados.\n\nLa Figura 2b muestra el análisis de sensibilidad univariada \\emph{ceteris paribus}, variando cada canal de entrada de forma independiente mientras los restantes permanecen fijos en sus valores de referencia. Las curvas permiten verificar la respuesta monótona esperada respecto de la densidad $m_{\\mathrm{x3}}$ y el área $x_{\\mathrm{x4}}$, así como la fuerte no linealidad inducida por las presiones $p_{\\mathrm{x1}}$ y $p_{\\mathrm{x2}}$, poniendo de manifiesto la zona de amplificación abrupta cuando la relación $p_{\\mathrm{x1}} / p_{\\mathrm{x2}}$ se aproxima al umbral crítico del denominador.",
+      "section_5_validity_domain_and_implementation": "En aplicaciones de sensor virtual resulta imprescindible distinguir con rigor entre el rango operativo validado por la instrumentación de planta y la continuidad matemática sin polos auditada en la Tabla 6. En este caso, el análisis de continuidad analítica arrojó una expansión segura de $0\\%$ y declaró una ruptura interior en la caja nominal ($+0\\%$) debida al cruce de polo en $p_{\\mathrm{x1}}^2 / p_{\\mathrm{x2}}^2 - 0.2795450301059121$, documentado en el punto testigo $p_{\\mathrm{x1}} = 5.8304 \\times 10^{5}\\ \\mathrm{Pa}$, $p_{\\mathrm{x2}} = 1.0988 \\times 10^{6}\\ \\mathrm{Pa}$, $m_{\\mathrm{x3}} = 5.7708\\ \\mathrm{kg/m^3}$ y $x_{\\mathrm{x4}} = 0.0039231\\ \\mathrm{m^2}$. En consecuencia, el despliegue en producción no puede depender únicamente de límites simples de mínimo y máximo por canal: el software de campo debe implementar una guarda explícita sobre el denominador (por ejemplo, bloqueando la actualización o conmutando a modo de retención cuando $|p_{\\mathrm{x1}}^2 / p_{\\mathrm{x2}}^2 - 0.2795450301059121| < \\epsilon_{\\mathrm{seg}}$), además de un acotamiento estricto de la salida $\\dot{m}_{\\mathrm{y}}$ dentro de límites físicos admisibles.\n\nRespecto de la propagación de deriva de medición, cualquier desplazamiento sistemático en los transmisores de presión $p_{\\mathrm{x1}}$ o $p_{\\mathrm{x2}}$ tiene un doble impacto: en régimen normal altera la estimación del caudal de manera proporcional a la sensibilidad local, pero en las cercanías de la relación crítica $p_{\\mathrm{x1}} / p_{\\mathrm{x2}} \\approx 0.5287$ una deriva pequeña puede empujar el punto de operación hacia la singularidad y disparar divergencias numéricas severas. Por ello, se recomienda acoplar el sensor virtual a rutinas de validación de sensores (verificación de deriva cero, consistencia entre presiones y diagnóstico de congelamiento de señal) y utilizar la Tabla 7 como banco de pruebas determinista de verificación numérica tras la compilación en el controlador o servidor de planta, comprobando que cada vector de entrada reproduzca los valores de salida con tolerancia de punto flotante antes de habilitar la lectura en lazos de monitoreo.",
+      "parameter_meanings_localized": [
+        {
+          "name": "beta_1",
+          "meaning": "Coeficiente adimensional calibrado de ajuste no lineal en la relación de presiones"
+        },
+        {
+          "name": "beta_2",
+          "meaning": "Umbral cuadrático adimensional en el denominador racional de relación de presiones"
+        },
+        {
+          "name": "beta_3",
+          "meaning": "Coeficiente adimensional calibrado de modulación de curvatura en la descarga compresible"
+        },
+        {
+          "name": "beta_4",
+          "meaning": "Coeficiente adimensional calibrado de compensación en la función de estrangulamiento"
+        },
+        {
+          "name": "beta_5",
+          "meaning": "Factor adimensional global de escala del caudal másico estimado"
+        }
+      ]
+    },
+    "pt-BR": {
+      "document_subtitle": "Monografia Técnica de Regressão Simbólica para Sensor Virtual de Vazão Mássica em Turbomáquinas Térmicas — Correlação Tendencial Limitada por Singularidade Interna",
+      "executive_abstract": "Esta monografia técnica, elaborada pela SASUD (Sistemas Avançados de Sudameira — serviço Formuladora), documenta a identificação, validação estatística e auditoria de domínio de uma expressão matemática obtida por regressão simbólica evolutiva para atuar como sensor virtual de vazão mássica $\\dot{m}_{\\mathrm{y}}$ ($\\mathrm{kg/s}$) em turbomáquinas térmicas operando sob descarga compressível elíptica com estrangulamento (Lei de Stodola), a partir de telemetria industrial anônima em unidades canônicas do Sistema Internacional (SI). O modelo selecionado, composto por 5 parâmetros adimensionais calibrados, apresentou desempenho estatístico excepcional na partição selada de extrapolação fora da distribuição, atingindo $R^2 = 0.9999$, $\\mathrm{RMSE} = 0.020023\\ \\mathrm{kg/s}$, $\\mathrm{MAE} = 0.010081\\ \\mathrm{kg/s}$ e viés médio de $-0.000528\\ \\mathrm{kg/s}$, superando amplamente os modelos de referência de aprendizado de máquina treinados sobre as mesmas amostras (MLP com $\\mathrm{RMSE} = 0.253218\\ \\mathrm{kg/s}$, Ridge com $0.995511\\ \\mathrm{kg/s}$, GBM com $1.113733\\ \\mathrm{kg/s}$ e Random Forest com $1.197858\\ \\mathrm{kg/s}$). Contudo, sob o critério rigoroso de integridade analítica, o veredito oficial de validação foi rebaixado para \\textbf{CORRELAÇÃO TENDENCIAL LIMITADA}, pois a auditoria de continuidade detectou uma falha de domínio no interior da caixa operacional nominal ($+0\\%$), caracterizada por um cruzamento de polo no denominador envolvendo a razão quadrática entre $p_{\\mathrm{x1}}$ e $p_{\\mathrm{x2}}$ no ponto testemunha $p_{\\mathrm{x1}} = 5.8304 \\times 10^{5}\\ \\mathrm{Pa}$, $p_{\\mathrm{x2}} = 1.0988 \\times 10^{6}\\ \\mathrm{Pa}$, $m_{\\mathrm{x3}} = 5.7708\\ \\mathrm{kg/m^3}$ e $x_{\\mathrm{x4}} = 0.0039231\\ \\mathrm{m^2}$. Consequentemente, a emissão de código é permitida exclusivamente mediante a implementação de salvaguardas estritas de domínio, detecção de proximidade de polo e retenção de saída para uso como sensor virtual.",
+      "section_1_introduction_and_phenomenology": "Em sistemas de turbomáquinas térmicas, a estimativa contínua e confiável da vazão mássica $\\dot{m}_{\\mathrm{y}}$ ($\\mathrm{kg/s}$) é fundamental para o monitoramento de desempenho, o balanço energético e a proteção operacional. Fenomenologicamente, o escoamento compressível através de estágios de turbinas a vapor é governado por relações elípticas de descarga com transição para o regime de estrangulamento sônico, classicamente associadas à Lei de Stodola. No presente estudo, os dados provêm de telemetria industrial anônima expressa em unidades canônicas do SI, relacionando a variável alvo $\\dot{m}_{\\mathrm{y}}$ a quatro canais de entrada ativos: duas variáveis de pressão, $p_{\\mathrm{x1}}$ ($\\mathrm{Pa}$) e $p_{\\mathrm{x2}}$ ($\\mathrm{Pa}$), um canal com dimensão de massa específica, $m_{\\mathrm{x3}}$ ($\\mathrm{kg/m^3}$), e um canal com dimensão de área, $x_{\\mathrm{x4}}$ ($\\mathrm{m^2}$). O objetivo de engenharia da SASUD consiste em sintetizar uma formulação fechada, transparente e computacionalmente determinística para operar em modo de sensor virtual, capaz de substituir ou redundar medições físicas de vazão em malhas industriais sem recorrer a arquiteturas caixa-preta de difícil auditoria.",
+      "section_2_mathematical_derivation_and_terms": "A estrutura matemática apresentada nas Equações (1), (2) e (3) acima não foi deduzida analiticamente a partir de primeiros princípios, mas descoberta por meio de regressão simbólica evolutiva orientada aos dados de telemetria, resultando em uma expressão compacta com 5 parâmetros adimensionais calibrados e sem âncoras de referência fixadas a priori. Do ponto de vista estrutural, a formulação acopla os canais de massa específica $m_{\\mathrm{x3}}$ e de área efetiva $x_{\\mathrm{x4}}$ a uma função racional não linear dependente das pressões $p_{\\mathrm{x1}}$ e $p_{\\mathrm{x2}}$, capturando a sensibilidade da descarga compressível à razão de pressões ao longo dos regimes subsônico e estrangulado. Os cinco coeficientes estimados apresentam elevada precisão estatística relativa: $\\beta_{1} = -0.308836$ (erro padrão relativo de $0.801\\%$), $\\beta_{2} = -0.279545$ ($4.598\\%$), $\\beta_{3} = -0.950125$ ($0.57\\%$), $\\beta_{4} = -0.656917$ ($0.319\\%$) e $\\beta_{5} = 0.681041$ ($0.083\\%$). Embora essa combinação paramétrica reproduza com altíssima fidelidade a curva empírica da vazão mássica $\\dot{m}_{\\mathrm{y}}$ nos dados observados, o termo racional no denominador que relaciona $(p_{\\mathrm{x1}}/p_{\\mathrm{x2}})^2$ ao parâmetro $\\beta_{2}$ introduz uma singularidade algébrica crítica sempre que a razão quadrática de pressões se aproxima de $0.279545$, exigindo cautela estrutural na interpretação física e na operação do modelo.",
+      "section_3_sensitivity_collinearity_and_alternatives": "A análise de colinearidade entre as variáveis explicativas ativas revela um fator de inflação de variância máximo de $1.76$, indicando excelente condicionamento numérico do espaço de entradas e ausência de multicolinearidade severa que pudesse mascarar a identificabilidade individual dos efeitos de $p_{\\mathrm{x1}}$, $p_{\\mathrm{x2}}$, $m_{\\mathrm{x3}}$ e $x_{\\mathrm{x4}}$. Sob a ótica da incerteza paramétrica, $\\beta_{5}$ é o coeficiente mais rigidamente determinado ($0.083\\%$ de erro padrão relativo), enquanto $\\beta_{2}$ exibe a maior dispersão relativa ($4.598\\%$), um aspecto crítico dado que $\\beta_{2}$ governa diretamente a localização do polo no denominador. Na comparação com as expressões rivais da fronteira de Pareto avaliadas sobre a partição de seleção, o modelo escolhido de 5 parâmetros ($R^2_{\\mathrm{sel}} = 0.99964$, $\\mathrm{RMSE}_{\\mathrm{sel}} = 0.033955\\ \\mathrm{kg/s}$) apresenta erro inferior ao de todas as alternativas mais parcimoniosas: o primeiro rival, com 4 parâmetros, obtém $R^2_{\\mathrm{sel}} = 0.99957$ e $\\mathrm{RMSE}_{\\mathrm{sel}} = 0.037077\\ \\mathrm{kg/s}$; o segundo rival, com 3 parâmetros, registra $R^2_{\\mathrm{sel}} = 0.99946$ e $\\mathrm{RMSE}_{\\mathrm{sel}} = 0.041487\\ \\mathrm{kg/s}$; e o terceiro rival, também com 3 parâmetros, alcança $R^2_{\\mathrm{sel}} = 0.99937$ e $\\mathrm{RMSE}_{\\mathrm{sel}} = 0.044846\\ \\mathrm{kg/s}$. Assim, a seleção priorizou o ganho adicional de aderência estatística, ainda que tal ganho venha acompanhado da vulnerabilidade analítica associada à singularidade interna.",
+      "section_4_statistical_validation_and_figures_walkthrough": "A validação estatística externa foi conduzida sobre a partição selada de extrapolação fora da distribuição, mantendo estrito isolamento em relação ao treinamento. Na Figura 1a, o diagrama de paridade fora da amostra demonstra alinhamento praticamente colinear entre os valores medidos e preditos de $\\dot{m}_{\\mathrm{y}}$ ao longo de toda a faixa avaliada, refletindo $R^2 = 0.9999$ na extrapolação externa (e $R^2 = 0.99982$ na interpolação dentro da distribuição), com $\\mathrm{RMSE} = 0.020023\\ \\mathrm{kg/s}$ e $\\mathrm{MAE} = 0.010081\\ \\mathrm{kg/s}$. Na Figura 1b, o histograma dos resíduos, definidos estritamente como $e = y_{\\mathrm{medido}} - y_{\\mathrm{predito}}$ (de modo que $e > 0$ indica subestimação e $e < 0$ indica superestimação), exibe distribuição estreita e altamente concentrada em torno de zero, com viés médio de $-0.000528\\ \\mathrm{kg/s}$, evidenciando apenas uma levíssima tendência média à superestimação sem distorção sistemática relevante. Na Figura 2a e na Tabela 5, o confronto direto de $\\mathrm{RMSE}$ externo contra modelos de aprendizado de máquina treinados sobre exatamente as mesmas linhas confirma a superioridade estrutural da expressão simbólica ($0.020023\\ \\mathrm{kg/s}$) frente à rede neural MLP ($0.253218\\ \\mathrm{kg/s}$), à regressão Ridge ($0.995511\\ \\mathrm{kg/s}$), ao GBM ($1.113733\\ \\mathrm{kg/s}$) e à Random Forest ($1.197858\\ \\mathrm{kg/s}$), representando uma redução de erro superior a uma ordem de grandeza em regime de extrapolação. Por fim, a Figura 2b ilustra a análise de sensibilidade univariada \\emph{ceteris paribus} em torno do ponto operacional de referência, evidenciando a resposta suave e monotônica de $\\dot{m}_{\\mathrm{y}}$ frente às variações de $m_{\\mathrm{x3}}$ e $x_{\\mathrm{x4}}$ e o comportamento fortemente não linear governado pelas pressões $p_{\\mathrm{x1}}$ e $p_{\\mathrm{x2}}$, reforçando a necessidade de monitoramento rigoroso da razão de pressões.",
+      "section_5_validity_domain_and_implementation": "Para a implantação em modo de sensor virtual, é imperativo distinguir rigorosamente a faixa operacional estatisticamente validada da região de continuidade analítica livre de polos, conforme detalhado na Tabela 6. Embora a precisão preditiva externa seja elevada, a expansão de continuidade analítica verificada é de $0\\%$, pois o modelo apresenta falha de domínio no interior da própria caixa operacional nominal ($+0\\%$). O ponto testemunha de ruptura ocorre devido ao cruzamento de polo no denominador envolvendo $(p_{\\mathrm{x1}}/p_{\\mathrm{x2}})^2 - 0.2795450301059121$ nas condições em unidades de engenharia $p_{\\mathrm{x1}} = 5.8304 \\times 10^{5}\\ \\mathrm{Pa}$, $p_{\\mathrm{x2}} = 1.0988 \\times 10^{6}\\ \\mathrm{Pa}$, $m_{\\mathrm{x3}} = 5.7708\\ \\mathrm{kg/m^3}$ e $x_{\\mathrm{x4}} = 0.0039231\\ \\mathrm{m^2}$. Essa singularidade interna justifica o rebaixamento do veredito para \\textbf{CORRELAÇÃO TENDENCIAL LIMITADA} e torna obrigatória a implementação de salvaguardas determinísticas antes de qualquer integração em sistemas SCADA ou CLPs: verificação prévia de faixa para todos os canais de entrada, zona de exclusão (\\emph{deadband}) em torno da condição crítica de razão de pressões com retenção do último valor válido ou comutação para estado seguro, e saturação física da vazão estimada $\\dot{m}_{\\mathrm{y}}$. Além disso, como sensor virtual, o algoritmo apresenta elevada sensibilidade à deriva instrumental dos transmissores de pressão $p_{\\mathrm{x1}}$ e $p_{\\mathrm{x2}}$ quando o equipamento opera próximo à vizinhança do polo, exigindo rotinas periódicas de calibração e diagnóstico de integridade de sinal. Finalmente, a Tabela 7 documenta a verificação determinística de precisão numérica em ponto flutuante de precisão simples e dupla, assegurando que o código embarcado reproduza exatamente a avaliação simbólica auditada dentro das tolerâncias especificadas pela SASUD.",
+      "parameter_meanings_localized": [
+        {
+          "name": "beta_1",
+          "meaning": "Coeficiente adimensional calibrado de ajuste não linear da vazão mássica"
+        },
+        {
+          "name": "beta_2",
+          "meaning": "Parâmetro adimensional crítico associado ao polo da razão quadrática de pressões"
+        },
+        {
+          "name": "beta_3",
+          "meaning": "Coeficiente adimensional calibrado de modulação da resposta compressível"
+        },
+        {
+          "name": "beta_4",
+          "meaning": "Coeficiente adimensional calibrado de ponderação do regime de descarga"
+        },
+        {
+          "name": "beta_5",
+          "meaning": "Coeficiente adimensional calibrado de ganho global da vazão estimada"
+        }
+      ]
+    },
+    "en": {
+      "document_subtitle": "Symbolic-Regression Soft Sensor for Elliptic Compressible Turbine Discharge (Stodola's Law) — Bounded Trend Correlation Subject to Nominal-Box Pole Guarding",
+      "executive_abstract": "This technical monograph documents a five-parameter soft-sensor correlation for compressible mass flow rate $\\dot{m}_{\\mathrm{y}}$ in thermal turbomachinery, discovered from anonymous industrial telemetry in canonical SI units via evolutionary symbolic regression within the SASUD Formuladora workflow. Across the sealed out-of-distribution extrapolation split, the selected expression achieves $R^2 = 0.9999$, an RMSE of $0.020023\\,\\mathrm{kg/s}$, an MAE of $0.010081\\,\\mathrm{kg/s}$, and a mean bias of $-0.000528\\,\\mathrm{kg/s}$, substantially outperforming Gradient Boosting ($1.113733\\,\\mathrm{kg/s}$), Random Forest ($1.197858\\,\\mathrm{kg/s}$), Ridge Regression ($0.995511\\,\\mathrm{kg/s}$), and Multilayer Perceptron ($0.253218\\,\\mathrm{kg/s}$) baselines trained on identical rows. On the internal selection split, the model attains $R^2 = 0.99964$ with an RMSE of $0.033955\\,\\mathrm{kg/s}$, while maintaining low predictor collinearity (maximum active variance inflation factor of $1.76$).\n\nDespite its high out-of-sample accuracy, the formal validation verdict is \\textbf{BOUNDED TREND CORRELATION} rather than full validation. Analytic domain verification detected an interior singularity inside the nominal operating box ($+0\\%$ expansion): a pole crossing in the denominator expression $(p_{\\mathrm{x1}} / p_{\\mathrm{x2}})^2 - 0.2795450301059121$ witnessed at $p_{\\mathrm{x1}} = 5.8304 \\times 10^{5}\\,\\mathrm{Pa}$, $p_{\\mathrm{x2}} = 1.0988 \\times 10^{6}\\,\\mathrm{Pa}$, $m_{\\mathrm{x3}} = 5.7708\\,\\mathrm{kg/m^3}$, and $x_{\\mathrm{x4}} = 0.0039231\\,\\mathrm{m^2}$. Consequently, pole-free analytic continuity does not hold across the full nominal box. While code emission is permitted for soft-sensor deployment, operational use requires strict denominator-proximity guards, input range checks, and output clamping to prevent numerical divergence near the critical pressure-ratio locus.",
+      "section_1_introduction_and_phenomenology": "In steam and gas turbomachinery, accurate real-time estimation of compressible mass flow rate $\\dot{m}_{\\mathrm{y}}$ is essential for performance monitoring, stage-efficiency diagnostics, and supervisory control. Classical Stodola's ellipse law describes the relationship between mass flow, upstream and downstream pressures, fluid density, and effective flow area across multistage turbine groups, capturing both subsonic elliptic discharge and the transition toward choked (critical) flow as the pressure ratio decreases.\n\nDirect mass-flow metering in high-temperature, high-pressure industrial steam lines is frequently impractical or subject to significant drift and pressure-drop penalties. A soft sensor offers a non-intrusive alternative by inferring $\\dot{m}_{\\mathrm{y}}$ continuously from standard plant instrumentation: two pressure channels $p_{\\mathrm{x1}}$ and $p_{\\mathrm{x2}}$ in $\\mathrm{Pa}$, a density-dimensioned channel $m_{\\mathrm{x3}}$ in $\\mathrm{kg/m^3}$, and an area-dimensioned channel $x_{\\mathrm{x4}}$ in $\\mathrm{m^2}$. Because the underlying dataset consists of anonymous industrial telemetry in canonical SI units without explicit thermodynamic-table metadata, the modeling task is to recover a compact, dimensionally coherent algebraic structure directly from observations while rigorously auditing its mathematical stability across the operating envelope.",
+      "section_2_mathematical_derivation_and_terms": "The candidate soft-sensor formulation presented in Equations (1), (2), and (3) above was not analytically derived from first principles; rather, it was discovered through evolutionary symbolic regression and subsequently refined via nonlinear least-squares parameter estimation under a mean-squared-error loss. Its five calibrated dimensionless parameters—$\\beta_{1} = -0.3088361791192245$, $\\beta_{2} = -0.2795450301059121$, $\\beta_{3} = -0.9501245593975524$, $\\beta_{4} = -0.6569166186078269$, and $\\beta_{5} = 0.6810405703093608$—exhibit tight statistical precision, with relative standard errors ranging from $0.083\\%$ for $\\beta_{5}$ to $4.598\\%$ for $\\beta_{2}$.\n\nPhysically, the structure in Equation (1) couples the effective flow area $x_{\\mathrm{x4}}$, the fluid density channel $m_{\\mathrm{x3}}$, and the pressure driving potential formed by $p_{\\mathrm{x1}}$ and $p_{\\mathrm{x2}}$ to reproduce the elliptic discharge characteristic of Stodola's law. The scaling coefficient $\\beta_{5}$ governs the overall discharge gain, while $\\beta_{1}$, $\\beta_{3}$, and $\\beta_{4}$ shape the nonlinear curvature of the pressure-ratio response across subsonic and near-choked operating regimes. The parameter $\\beta_{2}$ enters the rational denominator term involving $(p_{\\mathrm{x1}} / p_{\\mathrm{x2}})^2$, acting as an empirical critical pressure-ratio offset that sharpens the transition behavior.\n\nEquations (2) and (3) express the equivalent expanded and dimensionless-group forms used for numerical evaluation and dimensional auditing. However, because $\\beta_{2}$ appears inside a rational denominator that vanishes when $(p_{\\mathrm{x1}} / p_{\\mathrm{x2}})^2$ approaches $0.2795450301059121$ (corresponding to a pressure ratio of approximately $0.5287$), the algebraic representation introduces an artificial pole inside the physical operating region. Unlike a strictly bounded square-root Stodola ellipse that saturates smoothly at choking, this rational approximation diverges if the operating point crosses the denominator zero locus, which directly governs the domain-safety constraints detailed in Section 5.",
+      "section_3_sensitivity_collinearity_and_alternatives": "Multicollinearity among the four active telemetry channels—$p_{\\mathrm{x1}}$, $p_{\\mathrm{x2}}$, $m_{\\mathrm{x3}}$, and $x_{\\mathrm{x4}}$—is well controlled, with a maximum active variance inflation factor of $1.76$. This low collinearity indicates that the input channels carry distinct physical information across the sampled operating conditions, supporting stable parameter identification and explaining the low relative standard errors observed for $\\beta_{1}$, $\\beta_{3}$, $\\beta_{4}$, and $\\beta_{5}$. The comparatively higher relative standard error of $4.598\\%$ on $\\beta_{2}$ reflects its heightened local sensitivity near the rational denominator term.\n\nDuring evolutionary search, the selected five-parameter model ($R^2_{\\mathrm{sel}} = 0.99964$, $\\mathrm{RMSE}_{\\mathrm{sel}} = 0.033955\\,\\mathrm{kg/s}$) was benchmarked against three more parsimonious Pareto-frontier rivals. The Rank 1 rival uses four parameters and achieves $R^2_{\\mathrm{sel}} = 0.99957$ with an RMSE of $0.037077\\,\\mathrm{kg/s}$; the Rank 2 rival uses three parameters with $R^2_{\\mathrm{sel}} = 0.99946$ and an RMSE of $0.041487\\,\\mathrm{kg/s}$; and the Rank 3 rival uses three parameters with $R^2_{\\mathrm{sel}} = 0.99937$ and an RMSE of $0.044846\\,\\mathrm{kg/s}$. Although the selected five-parameter expression delivers the lowest selection RMSE among all candidates, the incremental accuracy gain over the four-parameter rival ($0.003122\\,\\mathrm{kg/s}$) comes at the cost of the interior denominator pole. In engineering deployments where guaranteed pole-free continuity outweighs a $0.003\\,\\mathrm{kg/s}$ reduction in error, auditing the simpler rivals for global denominator safety remains a prudent engineering alternative.",
+      "section_4_statistical_validation_and_figures_walkthrough": "Figure 1a illustrates the out-of-sample parity plot comparing measured mass flow rate $\\dot{m}_{\\mathrm{y}}$ against model predictions on the sealed out-of-distribution extrapolation split. The predictions align tightly along the $1:1$ identity line across the full extrapolated flow range, yielding $R^2 = 0.9999$, an RMSE of $0.020023\\,\\mathrm{kg/s}$, and an MAE of $0.010081\\,\\mathrm{kg/s}$. Performance on the in-distribution holdout split is similarly high ($R^2 = 0.99982$), confirming that the symbolic structure generalizes cleanly beyond the training envelope wherever the operating state remains clear of the denominator singularity.\n\nFigure 1b displays the distribution of out-of-sample residuals, defined strictly as $e = \\dot{m}_{\\mathrm{y},\\mathrm{measured}} - \\dot{m}_{\\mathrm{y},\\mathrm{predicted}}$, where $e > 0$ denotes underestimation and $e < 0$ denotes overestimation. The histogram is sharply centered near zero with a negligible mean bias of $-0.000528\\,\\mathrm{kg/s}$, indicating a slight average overestimation of less than $0.001\\,\\mathrm{kg/s}$. The narrow spread and absence of heavy systematic skewness confirm that the algebraic form captures the dominant compressible-flow nonlinearity without leaving structured unmodeled trends in the valid sub-domain.\n\nFigure 2a and Table 5 benchmark the selected symbolic soft sensor against four standard machine-learning baselines trained on identical rows and evaluated on the same sealed out-of-distribution extrapolation split. Tree-based ensembles degrade severely under extrapolation, with Random Forest recording an RMSE of $1.197858\\,\\mathrm{kg/s}$ and Gradient Boosting recording $1.113733\\,\\mathrm{kg/s}$. Linear Ridge Regression yields $0.995511\\,\\mathrm{kg/s}$, while the Multilayer Perceptron achieves $0.253218\\,\\mathrm{kg/s}$. By achieving $0.020023\\,\\mathrm{kg/s}$, the symbolic expression reduces extrapolation error by more than an order of magnitude relative to the neural network baseline and by over fiftyfold relative to the tree ensembles.\n\nFigure 2b presents the univariate ceteris paribus sensitivity profiles, showing how $\\dot{m}_{\\mathrm{y}}$ responds as each input channel ($p_{\\mathrm{x1}}$, $p_{\\mathrm{x2}}$, $m_{\\mathrm{x3}}$, and $x_{\\mathrm{x4}}$) is varied individually while holding the remaining variables at their nominal reference values. The profiles confirm physically consistent monotonic scaling with area $x_{\\mathrm{x4}}$ and density $m_{\\mathrm{x3}}$, alongside the characteristic nonlinear pressure-ratio response governed by $p_{\\mathrm{x1}}$ and $p_{\\mathrm{x2}}$. Crucially, these sweeps also underscore the steep local gradient that develops as the ratio $p_{\\mathrm{x1}} / p_{\\mathrm{x2}}$ approaches the pole threshold.",
+      "section_5_validity_domain_and_implementation": "A strict engineering distinction must be maintained between the statistically validated operating envelope and pole-free analytic continuity (Table 6). Although the soft sensor achieves $R^2 = 0.9999$ on the sealed extrapolation split, formal domain auditing establishes that analytic continuity fails inside the nominal operating box ($+0\\%$ expansion). Specifically, the first breakdown witness occurs at $p_{\\mathrm{x1}} = 5.8304 \\times 10^{5}\\,\\mathrm{Pa}$, $p_{\\mathrm{x2}} = 1.0988 \\times 10^{6}\\,\\mathrm{Pa}$, $m_{\\mathrm{x3}} = 5.7708\\,\\mathrm{kg/m^3}$, and $x_{\\mathrm{x4}} = 0.0039231\\,\\mathrm{m^2}$, where the denominator $(p_{\\mathrm{x1}} / p_{\\mathrm{x2}})^2 - 0.2795450301059121$ crosses zero. Because of this interior singularity, the validation gate downgrades the model to \\textbf{BOUNDED TREND CORRELATION}, and no claim of pole-free continuity inside the nominal box can be made.\n\nFor soft-sensor deployment, transmitter drift propagation requires careful attention. Because $p_{\\mathrm{x1}}$ and $p_{\\mathrm{x2}}$ enter as a squared ratio inside the rational denominator, even modest zero-shift or span drift in either pressure transmitter can push the computed ratio toward the singular locus at $p_{\\mathrm{x1}} / p_{\\mathrm{x2}} \\approx 0.5287$, causing unbounded error amplification in $\\dot{m}_{\\mathrm{y}}$. By contrast, drift in $m_{\\mathrm{x3}}$ or $x_{\\mathrm{x4}}$ propagates proportionally without triggering a singularity. Production PLC or DCS implementations must therefore enforce three mandatory runtime guards: (i) hard input-range validation against the nominal telemetry bounds, (ii) a denominator-margin check that holds the last valid output or flags a sensor-fault alarm whenever $|(p_{\\mathrm{x1}} / p_{\\mathrm{x2}})^2 - 0.2795450301059121|$ falls below a conservative safety floor, and (iii) physical output clamping on $\\dot{m}_{\\mathrm{y}}$.\n\nFinally, before commissioning the emitted code into plant automation hardware, engineers must verify numerical fidelity against the deterministic 64-bit floating-point and 32-bit single-precision test vectors tabulated in Table 7. Matching these reference vectors within machine tolerance confirms that compiler optimizations, unit conversions, and single-precision truncation in embedded controllers do not introduce silent numerical discrepancies.",
+      "parameter_meanings_localized": [
+        {
+          "name": "beta_1",
+          "meaning": "Calibrated dimensionless pressure-ratio curvature coefficient in discharge expression"
+        },
+        {
+          "name": "beta_2",
+          "meaning": "Calibrated dimensionless denominator offset governing critical pressure-ratio pole"
+        },
+        {
+          "name": "beta_3",
+          "meaning": "Calibrated dimensionless nonlinear pressure-ratio shaping coefficient"
+        },
+        {
+          "name": "beta_4",
+          "meaning": "Calibrated dimensionless subsonic-to-choked transition adjustment coefficient"
+        },
+        {
+          "name": "beta_5",
+          "meaning": "Calibrated dimensionless overall mass-flow discharge gain coefficient"
+        }
+      ]
+    }
+  },
+  "verification_vectors": {
+    "is_stateful": false,
+    "float32_safe": true,
+    "max_f32_rel_error": 3.77e-06,
+    "vectors": [
+      {
+        "label": "P10",
+        "inputs_plant": {
+          "in_x1": 600969.47,
+          "in_x2": 185045.31,
+          "in_x3": 8.0781038,
+          "in_x4": 0.00095781523
+        },
+        "expected_f64_plant": 1.3647439081681774,
+        "expected_f32_plant": 1.3647438287734985,
+        "rel_diff_f32_vs_f64": 5.8175514362912313e-08
+      },
+      {
+        "label": "P50",
+        "inputs_plant": {
+          "in_x1": 436297.43,
+          "in_x2": 351468.01,
+          "in_x3": 9.7164864,
+          "in_x4": 0.0041355656
+        },
+        "expected_f64_plant": 3.4264955811546103,
+        "expected_f32_plant": 3.426496744155884,
+        "rel_diff_f32_vs_f64": 3.394142049690476e-07
+      },
+      {
+        "label": "P90",
+        "inputs_plant": {
+          "in_x1": 1224402.0,
+          "in_x2": 370260.48,
+          "in_x3": 5.7883283,
+          "in_x4": 0.0036845131
+        },
+        "expected_f64_plant": 6.354977150911881,
+        "expected_f32_plant": 6.354977130889893,
+        "rel_diff_f32_vs_f64": 3.1505996065956153e-09
+      }
+    ],
+    "dynamic_check_sequence": []
+  },
+  "code_artifacts": {
+    "plc_emitted": true,
+    "cae_emitted": true,
+    "out_of_range_policy": "hold",
+    "plc_st_path": "FB_FM_StodolaSteamTurbine.st",
+    "c_header_path": "formuladora_stodola_steam_turbine.h",
+    "python_module_path": "formuladora_stodola_steam_turbine.py",
+    "readme_paths": [
+      "README_C99_en.md",
+      "README_C99_es.md",
+      "README_C99_pt_BR.md",
+      "README_CTYPES_en.md",
+      "README_CTYPES_es.md",
+      "README_CTYPES_pt_BR.md",
+      "README_EXCEL_VBA_en.md",
+      "README_EXCEL_VBA_es.md",
+      "README_EXCEL_VBA_pt_BR.md",
+      "README_FMU_en.md",
+      "README_FMU_es.md",
+      "README_FMU_pt_BR.md",
+      "README_MATLAB_MEX_en.md",
+      "README_MATLAB_MEX_es.md",
+      "README_MATLAB_MEX_pt_BR.md",
+      "README_PLC_CODESYS_en.md",
+      "README_PLC_CODESYS_es.md",
+      "README_PLC_CODESYS_pt_BR.md",
+      "README_PYTHON_en.md",
+      "README_PYTHON_es.md",
+      "README_PYTHON_pt_BR.md"
+    ],
+    "cae_artifacts": {
+      "lean_c_header_path": "formuladora_stodola_steam_turbine_lean.h",
+      "matlab_mex_path": "mex_formuladora_stodola_steam_turbine.c",
+      "matlab_script_path": "formuladora_stodola_steam_turbine_matlab.m",
+      "ctypes_c_path": "formuladora_stodola_steam_turbine_ctypes.c",
+      "ctypes_py_path": "formuladora_stodola_steam_turbine_ctypes.py",
+      "fmu_path": "formuladora_stodola_steam_turbine.fmu",
+      "excel_lambda_path": "formuladora_stodola_steam_turbine_excel.txt",
+      "excel_vba_path": "formuladora_stodola_steam_turbine.bas"
+    },
+    "is_stateful": false,
+    "float32_safe": true
+  },
+  "monographs": {
+    "es": {
+      "tex_path": "Formuladora_Monografia_stodola_steam_turbine_es.tex",
+      "pdf_path": "Formuladora_Monografia_stodola_steam_turbine_es.pdf"
+    },
+    "pt-BR": {
+      "tex_path": "Formuladora_Monografia_stodola_steam_turbine_pt_BR.tex",
+      "pdf_path": "Formuladora_Monografia_stodola_steam_turbine_pt_BR.pdf"
+    },
+    "en": {
+      "tex_path": "Formuladora_Monografia_stodola_steam_turbine_en.tex",
+      "pdf_path": "Formuladora_Monografia_stodola_steam_turbine_en.pdf"
+    }
+  },
+  "dossier_sha256": "8915187988423876ddda1bb28b1f501471f0004e93e73e5a36183d3ab9eead5f"
+}
