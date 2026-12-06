@@ -7,7 +7,7 @@
 **SASUD — Sistemas Avançados de Sudameira | Serviço: Formuladora**  
 - **Caso:** `zema_hydraulic_testbench` — Bancada Hidráulica Física ZeMA — Ciclo Completo e Extrapolação sob Vazamento Interno + Falha Térmica
 - **Arquivos:** `formuladora_zema_hydraulic_testbench_excel.txt` (Excel 365 sem macros) e `formuladora_zema_hydraulic_testbench.bas` (módulo VBA `ModFrm_ZemaHydraulicTestbench`, função `Formuladora_ZemaHydraulicTestbench`)
-- **Impressão Digital SHA-256 do Dossiê:** `e5d2b68d10e4d9cdb589d1b77655ba546d41ffdf51e1d21685f9979812d43ddf`
+- **Impressão Digital SHA-256 do Dossiê:** `87321ea68afee7145b5ef9b170b1b020cfefe7cf11d3b18b5d661c2158f5d956`
 
 ---
 

@@ -13,7 +13,7 @@
 - **[Monografía en Español (`Formuladora_Monografia_stodola_steam_turbine_es.pdf`)](./Formuladora_Monografia_stodola_steam_turbine_es.pdf)**
 - **[Monografia em Português do Brasil (`Formuladora_Monografia_stodola_steam_turbine_pt_BR.pdf`)](./Formuladora_Monografia_stodola_steam_turbine_pt_BR.pdf)**
 - **[Technical Monograph in English (`Formuladora_Monografia_stodola_steam_turbine_en.pdf`)](./Formuladora_Monografia_stodola_steam_turbine_en.pdf)**
-- **Expediente Auditable (`JSON` + `SHA-256`):** [`formuladora_dossier.json`](./formuladora_dossier.json) (`58fdc964f6a0dac7c5ade5a2...`)
+- **Expediente Auditable (`JSON` + `SHA-256`):** [`formuladora_dossier.json`](./formuladora_dossier.json) (`4873be0d6c73f2f1af99db3e...`)
 
 ## Síntesis Física y Contraste Simétrico (`sealed_ood_extrapolation`)
 

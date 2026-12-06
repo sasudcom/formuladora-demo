@@ -1,7 +1,7 @@
 """
 SASUD — Sistemas Avanzados de Sudameira | Servicio: Formuladora
 Módulo Python Determinista Autocontenido: formuladora_centrifugal_pump_power.py
-Caso: centrifugal_pump_power | SHA-256 Expediente: 926c4a274fd96ac94f327e10616019acc96e769d4daf6fa68d8f1570b41fc919
+Caso: centrifugal_pump_power | SHA-256 Expediente: d0408d6dd1bfb7719aae2a439dfb003c8b249f1f575acf0ff6b80dbacc842640
 
 Códigos de calidad (`quality_code`):
   0 = OK
@@ -17,7 +17,7 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 import math
 
-DOSSIER_SHA256 = '926c4a274fd96ac94f327e10616019acc96e769d4daf6fa68d8f1570b41fc919'
+DOSSIER_SHA256 = 'd0408d6dd1bfb7719aae2a439dfb003c8b249f1f575acf0ff6b80dbacc842640'
 NOMINAL_DT_S = 1.0
 SAFE_DEFAULT_OUT = 16724.667415888507
 IS_STATEFUL = False

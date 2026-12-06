@@ -7,7 +7,7 @@
 **SASUD — Sistemas Avanzados de Sudameira | Servicio: Formuladora**  
 - **Caso:** `zema_hydraulic_testbench` — Banco Hidráulico Físico ZeMA — Ciclo Completo y Extrapolación ante Fuga Interna + Fallo Térmico
 - **Módulo:** `formuladora_zema_hydraulic_testbench.py` (Python 3.10+ estándar puro, cero dependencias externas)
-- **Huella SHA-256 del Expediente:** `e5d2b68d10e4d9cdb589d1b77655ba546d41ffdf51e1d21685f9979812d43ddf`
+- **Huella SHA-256 del Expediente:** `87321ea68afee7145b5ef9b170b1b020cfefe7cf11d3b18b5d661c2158f5d956`
 
 ---
 

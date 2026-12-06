@@ -1,14 +1,14 @@
 """
 SASUD — Sistemas Avanzados de Sudameira | Servicio: Formuladora
 Envoltura Python ctypes de alto rendimiento: formuladora_heat_exchanger_deadtime_ctypes.py
-Caso: heat_exchanger_deadtime | SHA-256 Expediente: 26ce1db97af5c203168eb59dcd48a2acad762a289ee9751c2d3c39075716f1f2
+Caso: heat_exchanger_deadtime | SHA-256 Expediente: 81401064f933b426ce34ba6c20ea42b42da1d8fbc5f95e5c2c796571c3ca53b6
 """
 from __future__ import annotations
 import ctypes
 from pathlib import Path
 import sys
 
-DOSSIER_SHA256 = '26ce1db97af5c203168eb59dcd48a2acad762a289ee9751c2d3c39075716f1f2'
+DOSSIER_SHA256 = '81401064f933b426ce34ba6c20ea42b42da1d8fbc5f95e5c2c796571c3ca53b6'
 
 def load_native_lib(lib_path: str | Path | None = None) -> ctypes.CDLL:
     if lib_path is None:

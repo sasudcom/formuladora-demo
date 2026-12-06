@@ -1,6 +1,6 @@
 Attribute VB_Name = "ModFrm_ElectricMotorThermal"
 ' SASUD — Sistemas Avanzados de Sudameira | Servicio: Formuladora
-' Modulo VBA Determinista (ModFrm_ElectricMotorThermal) | UDF: Formuladora_ElectricMotorThermal | Caso: electric_motor_thermal | SHA-256: c2a4d7635b15fc8dfa5414bb
+' Modulo VBA Determinista (ModFrm_ElectricMotorThermal) | UDF: Formuladora_ElectricMotorThermal | Caso: electric_motor_thermal | SHA-256: 3c76887e8265788923591b9b
 Option Explicit
 
 Private Function FrmTanh40(ByVal z As Double) As Double

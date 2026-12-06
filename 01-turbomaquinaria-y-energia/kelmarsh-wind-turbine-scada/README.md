@@ -13,7 +13,7 @@
 - **[Monografía en Español (`Formuladora_Monografia_kelmarsh_wind_scada_es.pdf`)](./Formuladora_Monografia_kelmarsh_wind_scada_es.pdf)**
 - **[Monografia em Português do Brasil (`Formuladora_Monografia_kelmarsh_wind_scada_pt_BR.pdf`)](./Formuladora_Monografia_kelmarsh_wind_scada_pt_BR.pdf)**
 - **[Technical Monograph in English (`Formuladora_Monografia_kelmarsh_wind_scada_en.pdf`)](./Formuladora_Monografia_kelmarsh_wind_scada_en.pdf)**
-- **Expediente Auditable (`JSON` + `SHA-256`):** [`formuladora_dossier.json`](./formuladora_dossier.json) (`ead4c400cba0b16f50f80e59...`)
+- **Expediente Auditable (`JSON` + `SHA-256`):** [`formuladora_dossier.json`](./formuladora_dossier.json) (`bf9690737b95c2c60a21fc0c...`)
 
 ## Síntesis Física y Contraste Simétrico (`test_id — interpolación validada (retención activa fuera de rango)`)
 
@@ -21,7 +21,7 @@
 - **Parámetros Calibrados:** `2` | **Variables Activas:** `T_amb, v_wind`
 - **Ecuación Operativa (Unidades de Ingeniería):**
   ```text
-  P_act [kW] = 4348.67*tanh(0.137094*v_wind**3/(T_amb + 273.15))
+  P_act [kW] = 4348.67*tanh(0.137095*v_wind**3/(T_amb + 273.15))
   ```
 
 | Estimador (Mismas Filas de Entrenamiento) | $R^2$ Externo | RMSE | MAE | Sesgo Medio |

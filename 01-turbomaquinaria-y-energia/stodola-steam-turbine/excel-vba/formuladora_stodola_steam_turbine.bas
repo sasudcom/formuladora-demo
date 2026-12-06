@@ -1,6 +1,6 @@
 Attribute VB_Name = "ModFrm_StodolaSteamTurbine"
 ' SASUD — Sistemas Avanzados de Sudameira | Servicio: Formuladora
-' Modulo VBA Determinista (ModFrm_StodolaSteamTurbine) | UDF: Formuladora_StodolaSteamTurbine | Caso: stodola_steam_turbine | SHA-256: 58fdc964f6a0dac7c5ade5a2
+' Modulo VBA Determinista (ModFrm_StodolaSteamTurbine) | UDF: Formuladora_StodolaSteamTurbine | Caso: stodola_steam_turbine | SHA-256: 4873be0d6c73f2f1af99db3e
 Option Explicit
 
 Private Function FrmTanh40(ByVal z As Double) As Double

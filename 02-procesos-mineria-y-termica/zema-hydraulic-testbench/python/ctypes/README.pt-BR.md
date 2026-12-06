@@ -7,7 +7,7 @@
 **SASUD — Sistemas Avançados de Sudameira | Serviço: Formuladora**  
 - **Caso:** `zema_hydraulic_testbench` — Bancada Hidráulica Física ZeMA — Ciclo Completo e Extrapolação sob Vazamento Interno + Falha Térmica
 - **Arquivos:** `formuladora_zema_hydraulic_testbench_ctypes.py`, `formuladora_zema_hydraulic_testbench_ctypes.c` + biblioteca nativa compilada (`.dll` / `.so`)
-- **Impressão Digital SHA-256 do Dossiê:** `e5d2b68d10e4d9cdb589d1b77655ba546d41ffdf51e1d21685f9979812d43ddf`
+- **Impressão Digital SHA-256 do Dossiê:** `87321ea68afee7145b5ef9b170b1b020cfefe7cf11d3b18b5d661c2158f5d956`
 
 ---
 

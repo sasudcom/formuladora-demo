@@ -1,14 +1,14 @@
 """
 SASUD — Sistemas Avanzados de Sudameira | Servicio: Formuladora
 Envoltura Python ctypes de alto rendimiento: formuladora_transient_thermal_inertia_ctypes.py
-Caso: transient_thermal_inertia | SHA-256 Expediente: 8e92c1c4ce184573c6bb61bfcc1e13d2ece46708cc7cae913209e6b7c4e3cd5b
+Caso: transient_thermal_inertia | SHA-256 Expediente: d2a69325204168a5c656be0a4107eb5fb323b38918630eb6ebccbb46fe45796c
 """
 from __future__ import annotations
 import ctypes
 from pathlib import Path
 import sys
 
-DOSSIER_SHA256 = '8e92c1c4ce184573c6bb61bfcc1e13d2ece46708cc7cae913209e6b7c4e3cd5b'
+DOSSIER_SHA256 = 'd2a69325204168a5c656be0a4107eb5fb323b38918630eb6ebccbb46fe45796c'
 
 def load_native_lib(lib_path: str | Path | None = None) -> ctypes.CDLL:
     if lib_path is None:

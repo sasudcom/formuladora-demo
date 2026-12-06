@@ -13,7 +13,7 @@
 - **[Monografía en Español (`Formuladora_Monografia_electric_motor_thermal_es.pdf`)](./Formuladora_Monografia_electric_motor_thermal_es.pdf)**
 - **[Monografia em Português do Brasil (`Formuladora_Monografia_electric_motor_thermal_pt_BR.pdf`)](./Formuladora_Monografia_electric_motor_thermal_pt_BR.pdf)**
 - **[Technical Monograph in English (`Formuladora_Monografia_electric_motor_thermal_en.pdf`)](./Formuladora_Monografia_electric_motor_thermal_en.pdf)**
-- **Expediente Auditable (`JSON` + `SHA-256`):** [`formuladora_dossier.json`](./formuladora_dossier.json) (`c2a4d7635b15fc8dfa5414bb...`)
+- **Expediente Auditable (`JSON` + `SHA-256`):** [`formuladora_dossier.json`](./formuladora_dossier.json) (`3c76887e8265788923591b9b...`)
 
 ## Síntesis Física y Contraste Simétrico (`sealed_ood_extrapolation`)
 

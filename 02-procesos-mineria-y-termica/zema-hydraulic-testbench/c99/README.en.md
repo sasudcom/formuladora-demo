@@ -7,7 +7,7 @@
 **SASUD — Sistemas Avanzados de Sudameira | Service: Formuladora**  
 - **Case:** `zema_hydraulic_testbench` — ZeMA Physical Hydraulic Test Rig — Full-Cycle Power & Internal Leakage / Thermal Fault Extrapolation
 - **Header:** `formuladora_zema_hydraulic_testbench.h` (header-only ISO C99, `extern "C"` C++ ready, zero heap allocation)
-- **Dossier SHA-256 Fingerprint:** `e5d2b68d10e4d9cdb589d1b77655ba546d41ffdf51e1d21685f9979812d43ddf`
+- **Dossier SHA-256 Fingerprint:** `87321ea68afee7145b5ef9b170b1b020cfefe7cf11d3b18b5d661c2158f5d956`
 
 ---
 

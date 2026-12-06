@@ -13,7 +13,7 @@
 - **[Monografía en Español (`Formuladora_Monografia_fem_wind_foundation_mrc_es.pdf`)](./Formuladora_Monografia_fem_wind_foundation_mrc_es.pdf)**
 - **[Monografia em Português do Brasil (`Formuladora_Monografia_fem_wind_foundation_mrc_pt_BR.pdf`)](./Formuladora_Monografia_fem_wind_foundation_mrc_pt_BR.pdf)**
 - **[Technical Monograph in English (`Formuladora_Monografia_fem_wind_foundation_mrc_en.pdf`)](./Formuladora_Monografia_fem_wind_foundation_mrc_en.pdf)**
-- **Expediente Auditable (`JSON` + `SHA-256`):** [`formuladora_dossier.json`](./formuladora_dossier.json) (`2d7539ff3005a12fb70cf5fc...`)
+- **Expediente Auditable (`JSON` + `SHA-256`):** [`formuladora_dossier.json`](./formuladora_dossier.json) (`20f55c796bf02f37c672aedd...`)
 
 ## Síntesis Física y Contraste Simétrico (`sealed_ood_extrapolation`)
 
@@ -21,7 +21,7 @@
 - **Parámetros Calibrados:** `6` | **Variables Activas:** `Dbot, Esoil, H1, N, ecc`
 - **Ecuación Operativa (Unidades de Ingeniería):**
   ```text
-  Mr_c [MN*m/m] = 1.34749*(1 + 2.09763/(Dbot*H1))*(2.61889e-7*Dbot**4*(0.05*Dbot + 0.00767031*ecc)**4 + 0.064554*ecc*(-0.00259451*Esoil + 2.09684e-8*N**2 + 0.0005*N))
+  Mr_c [MN*m/m] = 1.34749*(1 + 2.09762/(Dbot*H1))*(2.61889e-7*Dbot**4*(0.05*Dbot + 0.00767031*ecc)**4 + 0.064554*ecc*(-0.00259451*Esoil + 2.09684e-8*N**2 + 0.0005*N))
   ```
 
 | Estimador (Mismas Filas de Entrenamiento) | $R^2$ Externo | RMSE | MAE | Sesgo Medio |

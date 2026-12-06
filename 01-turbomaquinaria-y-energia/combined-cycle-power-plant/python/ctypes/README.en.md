@@ -7,7 +7,7 @@
 **SASUD — Sistemas Avanzados de Sudameira | Service: Formuladora**  
 - **Case:** `combined_cycle_plant` — Combined-Cycle Power Plant — Net Hourly Electrical Output (UCI 294)
 - **Files:** `formuladora_combined_cycle_plant_ctypes.py`, `formuladora_combined_cycle_plant_ctypes.c` + precompiled shared library (`.dll` / `.so`)
-- **Dossier SHA-256 Fingerprint:** `7d2731df812c3ed252751db22bd9cb598d67f3658c7be8ba856501d888efa51f`
+- **Dossier SHA-256 Fingerprint:** `d49e798b5d12da4c44db8c3338164aea5ad29909656c01556eed1d522ae36932`
 
 ---
 

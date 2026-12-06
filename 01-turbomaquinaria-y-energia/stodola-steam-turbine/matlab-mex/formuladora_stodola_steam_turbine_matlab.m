@@ -1,6 +1,6 @@
 % SASUD — Sistemas Avanzados de Sudameira | Servicio: Formuladora
 % Script de Compilacion y Verificacion MATLAB/Simulink: formuladora_stodola_steam_turbine_matlab.m
-% Caso: stodola_steam_turbine | SHA-256 Expediente: 58fdc964f6a0dac7c5ade5a27f946044710d7ca57f8ff102409caf06c068325a
+% Caso: stodola_steam_turbine | SHA-256 Expediente: 4873be0d6c73f2f1af99db3e055f5686e4dbe28d29e3b6bc167b91bf3db386d2
 
 fprintf('Compilando mex_formuladora_stodola_steam_turbine.c ...\n');
 mex('mex_formuladora_stodola_steam_turbine.c');

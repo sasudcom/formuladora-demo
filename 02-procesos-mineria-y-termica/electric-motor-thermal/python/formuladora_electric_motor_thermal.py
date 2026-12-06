@@ -1,7 +1,7 @@
 """
 SASUD — Sistemas Avanzados de Sudameira | Servicio: Formuladora
 Módulo Python Determinista Autocontenido: formuladora_electric_motor_thermal.py
-Caso: electric_motor_thermal | SHA-256 Expediente: c2a4d7635b15fc8dfa5414bb10f4fc11ece4a4a0f19b9e28d38cc16f1d4d4ff2
+Caso: electric_motor_thermal | SHA-256 Expediente: 3c76887e8265788923591b9b2f5e95fc480e31e5a3063c9f831eac61e5f44f7d
 
 Códigos de calidad (`quality_code`):
   0 = OK
@@ -17,7 +17,7 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 import math
 
-DOSSIER_SHA256 = 'c2a4d7635b15fc8dfa5414bb10f4fc11ece4a4a0f19b9e28d38cc16f1d4d4ff2'
+DOSSIER_SHA256 = '3c76887e8265788923591b9b2f5e95fc480e31e5a3063c9f831eac61e5f44f7d'
 NOMINAL_DT_S = 1.0
 SAFE_DEFAULT_OUT = 328.2405129218611
 IS_STATEFUL = False

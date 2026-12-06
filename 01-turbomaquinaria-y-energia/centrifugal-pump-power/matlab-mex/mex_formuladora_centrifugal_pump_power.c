@@ -1,7 +1,7 @@
 /* ============================================================================ */
 /* SASUD — Sistemas Avanzados de Sudameira | Servicio: Formuladora              */
 /* Pasarela MATLAB / Simulink MEX (ISO C99): mex_formuladora_centrifugal_pump_power.c */
-/* Caso: centrifugal_pump_power | SHA-256 Expediente: 926c4a274fd96ac94f327e10... */
+/* Caso: centrifugal_pump_power | SHA-256 Expediente: d0408d6dd1bfb7719aae2a43... */
 /* Compilacion en MATLAB:  mex mex_formuladora_centrifugal_pump_power.c */
 /* Uso: [y, q] = mex_formuladora_centrifugal_pump_power(in_D, in_Q, in_delta_p, in_n);  % opcional: (..., dt_s, reset) */
 /* ============================================================================ */

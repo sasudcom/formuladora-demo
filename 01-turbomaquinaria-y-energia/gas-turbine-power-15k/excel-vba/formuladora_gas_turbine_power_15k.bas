@@ -1,6 +1,6 @@
 Attribute VB_Name = "ModFrm_GasTurbinePower15k"
 ' SASUD — Sistemas Avanzados de Sudameira | Servicio: Formuladora
-' Modulo VBA Determinista (ModFrm_GasTurbinePower15k) | UDF: Formuladora_GasTurbinePower15k | Caso: gas_turbine_power_15k | SHA-256: e8ffde3efb6f0a80a11f7da2
+' Modulo VBA Determinista (ModFrm_GasTurbinePower15k) | UDF: Formuladora_GasTurbinePower15k | Caso: gas_turbine_power_15k | SHA-256: 56e29a3dda225a40ae2f6793
 Option Explicit
 
 Private Function FrmTanh40(ByVal z As Double) As Double
@@ -31,7 +31,6 @@ Public Function Formuladora_GasTurbinePower15k(ByVal in_AP As Double, ByVal in_A
     Dim si_AT_raw As Double
     Dim si_CDP_raw As Double
     Dim si_TIT_raw As Double
-    Dim t_ssa_0 As Double
     Dim y_si_out As Double
     Dim out_plant As Double
 
@@ -43,8 +42,7 @@ Public Function Formuladora_GasTurbinePower15k(ByVal in_AP As Double, ByVal in_A
     si_AT_raw = (in_AT * 1.0) + 273.15
     si_CDP_raw = (in_CDP * 100000.0) + 0
     si_TIT_raw = (in_TIT * 1.0) + 273.15
-    t_ssa_0 = ((291.33599999999996) / (si_AT_raw))
-    y_si_out = ((((((140461355757.34357 * si_CDP_raw) * ((si_TIT_raw) ^ 2)) * Sqr((((t_ssa_0 * si_TIT_raw)) / (1361.85)))) * (1.0 + (2.4316576866576325 * t_ssa_0)))) / ((2230199095556.2495 * Sqr((((t_ssa_0 * si_AP_raw)) / (101280.0))))))
+    y_si_out = (((((0.5431361480251776 * si_CDP_raw) * (((si_TIT_raw) ^ 2) * Sqr(si_TIT_raw))) * (1.0 + ((708.4333831519718) / (si_AT_raw))))) / (Sqr(si_AP_raw)))
     out_plant = (y_si_out - 0) / 3600000000.0
     If (out_plant < 0) Or (out_plant > 546.8100000000001) Then GoTo DomainFault
     Formuladora_GasTurbinePower15k = out_plant

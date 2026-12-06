@@ -1,6 +1,6 @@
 % SASUD — Sistemas Avanzados de Sudameira | Servicio: Formuladora
 % Script de Compilacion y Verificacion MATLAB/Simulink: formuladora_chemical_reactor_cstr_matlab.m
-% Caso: chemical_reactor_cstr | SHA-256 Expediente: 875825512a55093ef1716d8b2c4bde8b4545e3360cb99783caeccc2e129d47ee
+% Caso: chemical_reactor_cstr | SHA-256 Expediente: fafe58e942466f9bc950326d38c62409237d1119ed9ce3f31b6ae8623181336e
 
 fprintf('Compilando mex_formuladora_chemical_reactor_cstr.c ...\n');
 mex('mex_formuladora_chemical_reactor_cstr.c');

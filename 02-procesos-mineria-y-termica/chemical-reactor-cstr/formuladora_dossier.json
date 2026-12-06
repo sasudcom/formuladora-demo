@@ -1,7 +1,7 @@
 {
   "organization": "SASUD — Sistemas Avanzados de Sudameira",
   "service": "Formuladora",
-  "generated_utc": "2026-12-04T12:58:54.814827+00:00",
+  "generated_utc": "2026-12-06T03:16:37.192042+00:00",
   "case_id": "chemical_reactor_cstr",
   "title": "Industria Química — Tasa Molar de Producción en Reactor Continuo CSTR",
   "application_mode": "soft_sensor",
@@ -358,21 +358,21 @@
   "alternatives": [
     {
       "rank": 1,
-      "expression_si": "C_A0*F_feed*(T_react/ref_T_react + beta_1 + (-T_react/ref_T_react + beta_2)*(F_feed*beta_3/(V_liq*ref_q1*(T_react/ref_T_react + beta_4)) + T_react/ref_T_react))",
+      "expression_si": "C_A0*F_feed*(T_react/ref_T_react + beta_1 + (-T_react/ref_T_react + beta_2)*(F_feed*kappa_1/(V_liq*(T_react/ref_T_react + beta_3)) + T_react/ref_T_react))",
       "n_parameters": 4,
       "sel_r2": 0.99964,
       "sel_rmse_unit": 0.00291
     },
     {
       "rank": 2,
-      "expression_si": "C_A0*F_feed*beta_1*exp((F_feed*beta_2*ref_V_liq + F_feed*ref_T_react**4*ref_V_liq*log(T_react/ref_T_react)/T_react**4 - V_liq*beta_2*ref_F_feed)/(V_liq*ref_V_liq*ref_q1))",
+      "expression_si": "C_A0*F_feed*beta_1*exp((F_feed*ref_V_liq*(beta_2 + ref_T_react**4*log(T_react/ref_T_react)/T_react**4) - V_liq*beta_2*ref_F_feed)/(V_liq*ref_V_liq*ref_q1))",
       "n_parameters": 2,
       "sel_r2": 0.99956,
       "sel_rmse_unit": 0.003209
     },
     {
       "rank": 3,
-      "expression_si": "C_A0*F_feed*(beta_1 + (-T_react/ref_T_react + beta_4)*(-T_react/ref_T_react + beta_5)*(F_feed*beta_3/(V_liq*ref_q1) + beta_2))",
+      "expression_si": "C_A0*F_feed*(beta_1 + (-T_react/ref_T_react + beta_3)*(-T_react/ref_T_react + beta_4)*(F_feed*kappa_1/V_liq + beta_2))",
       "n_parameters": 5,
       "sel_r2": 0.99949,
       "sel_rmse_unit": 0.003475
@@ -710,5 +710,5 @@
       "pdf_path": "Formuladora_Monografia_chemical_reactor_cstr_en.pdf"
     }
   },
-  "dossier_sha256": "875825512a55093ef1716d8b2c4bde8b4545e3360cb99783caeccc2e129d47ee"
+  "dossier_sha256": "fafe58e942466f9bc950326d38c62409237d1119ed9ce3f31b6ae8623181336e"
 }

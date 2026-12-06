@@ -7,7 +7,7 @@
 **SASUD — Sistemas Avanzados de Sudameira | Service: Formuladora**  
 - **Case:** `kelmarsh_wind_scada` — Senvion MM92 Wind Turbine (Kelmarsh Wind Farm) — Cross-Turbine IEC 61400-12-1 Power Curve
 - **Module:** `formuladora_kelmarsh_wind_scada.py` (pure Python 3.10+ standard library, zero third-party dependencies)
-- **Dossier SHA-256 Fingerprint:** `ead4c400cba0b16f50f80e5931d5b5d64dc0d887cd8fe38a7697edfc5ddac8d0`
+- **Dossier SHA-256 Fingerprint:** `bf9690737b95c2c60a21fc0ca7340a96ae9c662f7f949e0c9c71c789bf112b58`
 
 ---
 

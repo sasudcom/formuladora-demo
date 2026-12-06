@@ -7,7 +7,7 @@
 **SASUD — Sistemas Avanzados de Sudameira | Service: Formuladora**  
 - **Case:** `transient_thermal_inertia` — Thermal Systems — Transient Thermal Energy Accumulation with Dynamic Inertia
 - **Module:** `formuladora_transient_thermal_inertia.py` (pure Python 3.10+ standard library, zero third-party dependencies)
-- **Dossier SHA-256 Fingerprint:** `8e92c1c4ce184573c6bb61bfcc1e13d2ece46708cc7cae913209e6b7c4e3cd5b`
+- **Dossier SHA-256 Fingerprint:** `d2a69325204168a5c656be0a4107eb5fb323b38918630eb6ebccbb46fe45796c`
 
 ---
 

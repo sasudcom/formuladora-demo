@@ -13,7 +13,7 @@
 - **[Monografía en Español (`Formuladora_Monografia_gas_turbine_nox_es.pdf`)](./Formuladora_Monografia_gas_turbine_nox_es.pdf)**
 - **[Monografia em Português do Brasil (`Formuladora_Monografia_gas_turbine_nox_pt_BR.pdf`)](./Formuladora_Monografia_gas_turbine_nox_pt_BR.pdf)**
 - **[Technical Monograph in English (`Formuladora_Monografia_gas_turbine_nox_en.pdf`)](./Formuladora_Monografia_gas_turbine_nox_en.pdf)**
-- **Expediente Auditable (`JSON` + `SHA-256`):** [`formuladora_dossier.json`](./formuladora_dossier.json) (`8bb3b485092fd45fedbb356e...`)
+- **Expediente Auditable (`JSON` + `SHA-256`):** [`formuladora_dossier.json`](./formuladora_dossier.json) (`47088aad411f71666a36f622...`)
 
 ## Síntesis Física y Contraste Simétrico (`test_future`)
 

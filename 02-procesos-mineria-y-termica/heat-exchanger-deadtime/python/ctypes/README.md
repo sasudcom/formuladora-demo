@@ -7,7 +7,7 @@
 **SASUD — Sistemas Avanzados de Sudameira | Servicio: Formuladora**  
 - **Caso:** `heat_exchanger_deadtime` — Procesos Térmicos — Intercambiador de Calor con Tiempo Muerto en Cañería (τ_d = 60 s)
 - **Archivos:** `formuladora_heat_exchanger_deadtime_ctypes.py`, `formuladora_heat_exchanger_deadtime_ctypes.c` + librería compartida precompilada (`.dll` / `.so`)
-- **Huella SHA-256 del Expediente:** `26ce1db97af5c203168eb59dcd48a2acad762a289ee9751c2d3c39075716f1f2`
+- **Huella SHA-256 del Expediente:** `81401064f933b426ce34ba6c20ea42b42da1d8fbc5f95e5c2c796571c3ca53b6`
 
 ---
 

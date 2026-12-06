@@ -1,6 +1,6 @@
 Attribute VB_Name = "ModFrm_CentrifugalPumpPower"
 ' SASUD — Sistemas Avanzados de Sudameira | Servicio: Formuladora
-' Modulo VBA Determinista (ModFrm_CentrifugalPumpPower) | UDF: Formuladora_CentrifugalPumpPower | Caso: centrifugal_pump_power | SHA-256: 926c4a274fd96ac94f327e10
+' Modulo VBA Determinista (ModFrm_CentrifugalPumpPower) | UDF: Formuladora_CentrifugalPumpPower | Caso: centrifugal_pump_power | SHA-256: d0408d6dd1bfb7719aae2a43
 Option Explicit
 
 Private Function FrmTanh40(ByVal z As Double) As Double

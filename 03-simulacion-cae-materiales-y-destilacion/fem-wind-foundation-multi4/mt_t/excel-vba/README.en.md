@@ -7,7 +7,7 @@
 **SASUD — Sistemas Avanzados de Sudameira | Service: Formuladora**  
 - **Case:** `fem_wind_foundation_mt_t` — CAE / 3D Finite Element Simulation — Coupled Circular Wind Foundation Bending Moments — Mt_t
 - **Files:** `formuladora_fem_wind_foundation_mt_t_excel.txt` (macro-free Excel 365 `LAMBDA`) and `formuladora_fem_wind_foundation_mt_t.bas` (VBA module `ModFrm_FemWindFoundationMtT`, UDF `Formuladora_FemWindFoundationMtT`)
-- **Dossier SHA-256 Fingerprint:** `36c8bf8d8683531f781c0839f7086afdbd8f748ab62b18851714c5cd6a9f9ec8`
+- **Dossier SHA-256 Fingerprint:** `b8fcedcfb19b6d90e4ed08c9a9c178884c7ae3c48bbaa12016f093afe06b6b81`
 
 ---
 

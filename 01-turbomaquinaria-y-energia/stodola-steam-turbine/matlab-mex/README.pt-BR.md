@@ -7,7 +7,7 @@
 **SASUD — Sistemas Avançados de Sudameira | Serviço: Formuladora**  
 - **Caso:** `stodola_steam_turbine` — Turbomáquinas Térmicas — Descarga Compressível Elíptica com Estrangulamento (Lei de Stodola)
 - **Arquivos:** `mex_formuladora_stodola_steam_turbine.c`, `formuladora_stodola_steam_turbine_matlab.m`, `formuladora_stodola_steam_turbine.h`
-- **Impressão Digital SHA-256 do Dossiê:** `58fdc964f6a0dac7c5ade5a27f946044710d7ca57f8ff102409caf06c068325a`
+- **Impressão Digital SHA-256 do Dossiê:** `4873be0d6c73f2f1af99db3e055f5686e4dbe28d29e3b6bc167b91bf3db386d2`
 
 ---
 

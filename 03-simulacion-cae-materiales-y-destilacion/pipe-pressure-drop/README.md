@@ -13,7 +13,7 @@
 - **[Monografía en Español (`Formuladora_Monografia_pipe_pressure_drop_es.pdf`)](./Formuladora_Monografia_pipe_pressure_drop_es.pdf)**
 - **[Monografia em Português do Brasil (`Formuladora_Monografia_pipe_pressure_drop_pt_BR.pdf`)](./Formuladora_Monografia_pipe_pressure_drop_pt_BR.pdf)**
 - **[Technical Monograph in English (`Formuladora_Monografia_pipe_pressure_drop_en.pdf`)](./Formuladora_Monografia_pipe_pressure_drop_en.pdf)**
-- **Expediente Auditable (`JSON` + `SHA-256`):** [`formuladora_dossier.json`](./formuladora_dossier.json) (`db9f7970e351a0a4efe779fa...`)
+- **Expediente Auditable (`JSON` + `SHA-256`):** [`formuladora_dossier.json`](./formuladora_dossier.json) (`4280b4785815e24de6310c2f...`)
 
 ## Síntesis Física y Contraste Simétrico (`sealed_id_test — interpolación validada (retención activa fuera de rango)`)
 
@@ -21,7 +21,7 @@
 - **Parámetros Calibrados:** `2` | **Variables Activas:** `D, L, Q, epsilon, mu, rho`
 - **Ecuación Operativa (Unidades de Ingeniería):**
   ```text
-  delta_p [Pa] = 0.0980023*L*Q**2*rho/(D**4*(-0.250417*D*(-28.947*Q + 27001.0*epsilon + 581.044*mu) + 6.89641*D))
+  delta_p [Pa] = 0.0142103*L*Q**2*rho/(D**5*(1.0511*Q - 980.44*epsilon - 21.0984*mu + 1))
   ```
 
 | Estimador (Mismas Filas de Entrenamiento) | $R^2$ Externo | RMSE | MAE | Sesgo Medio |

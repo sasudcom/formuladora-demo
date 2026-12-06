@@ -1,6 +1,6 @@
 % SASUD — Sistemas Avanzados de Sudameira | Servicio: Formuladora
 % Script de Compilacion y Verificacion MATLAB/Simulink: formuladora_heat_exchanger_deadtime_matlab.m
-% Caso: heat_exchanger_deadtime | SHA-256 Expediente: 26ce1db97af5c203168eb59dcd48a2acad762a289ee9751c2d3c39075716f1f2
+% Caso: heat_exchanger_deadtime | SHA-256 Expediente: 81401064f933b426ce34ba6c20ea42b42da1d8fbc5f95e5c2c796571c3ca53b6
 
 fprintf('Compilando mex_formuladora_heat_exchanger_deadtime.c ...\n');
 mex('mex_formuladora_heat_exchanger_deadtime.c');

@@ -13,7 +13,7 @@
 - **[Monografía en Español (`Formuladora_Monografia_gas_turbine_co_kinetics_es.pdf`)](./Formuladora_Monografia_gas_turbine_co_kinetics_es.pdf)**
 - **[Monografia em Português do Brasil (`Formuladora_Monografia_gas_turbine_co_kinetics_pt_BR.pdf`)](./Formuladora_Monografia_gas_turbine_co_kinetics_pt_BR.pdf)**
 - **[Technical Monograph in English (`Formuladora_Monografia_gas_turbine_co_kinetics_en.pdf`)](./Formuladora_Monografia_gas_turbine_co_kinetics_en.pdf)**
-- **Expediente Auditable (`JSON` + `SHA-256`):** [`formuladora_dossier.json`](./formuladora_dossier.json) (`d13be89eaca8f30a87e9a0a0...`)
+- **Expediente Auditable (`JSON` + `SHA-256`):** [`formuladora_dossier.json`](./formuladora_dossier.json) (`160f60ef9d91d1a9c7eb36d3...`)
 
 ## Síntesis Física y Contraste Simétrico (`test_future`)
 
@@ -21,7 +21,7 @@
 - **Parámetros Calibrados:** `4` | **Variables Activas:** `AP, AT, TAT, TEY, TIT`
 - **Ecuación Operativa (Unidades de Ingeniería):**
   ```text
-  CO [mg/m3] = 4.79091e+25*AP**4*(0.00747496*TEY - 6.67409)/(TEY**4*(AT + 273.15)**4*(TAT + 273.15)**3*(TIT + 273.15)**3) - 3.94311e+28*AP**4*(1.88499e-7*TEY**3 - 6.22329)/(TEY**4*(AT + 273.15)**4*(TAT + 273.15)**4*(TIT + 273.15)**3)
+  CO [mg/m3] = 4.79091e+25*AP**4*(0.00747496*TEY - 6.67409 - 823.04*(1.88499e-7*TEY**3 - 6.22329)/(TAT + 273.15))/(TEY**4*(AT + 273.15)**4*(TAT + 273.15)**3*(TIT + 273.15)**3)
   ```
 
 | Estimador (Mismas Filas de Entrenamiento) | $R^2$ Externo | RMSE | MAE | Sesgo Medio |

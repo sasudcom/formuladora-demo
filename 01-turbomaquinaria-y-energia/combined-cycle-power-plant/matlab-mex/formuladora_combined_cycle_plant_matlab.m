@@ -1,6 +1,6 @@
 % SASUD — Sistemas Avanzados de Sudameira | Servicio: Formuladora
 % Script de Compilacion y Verificacion MATLAB/Simulink: formuladora_combined_cycle_plant_matlab.m
-% Caso: combined_cycle_plant | SHA-256 Expediente: 7d2731df812c3ed252751db22bd9cb598d67f3658c7be8ba856501d888efa51f
+% Caso: combined_cycle_plant | SHA-256 Expediente: d49e798b5d12da4c44db8c3338164aea5ad29909656c01556eed1d522ae36932
 
 fprintf('Compilando mex_formuladora_combined_cycle_plant.c ...\n');
 mex('mex_formuladora_combined_cycle_plant.c');

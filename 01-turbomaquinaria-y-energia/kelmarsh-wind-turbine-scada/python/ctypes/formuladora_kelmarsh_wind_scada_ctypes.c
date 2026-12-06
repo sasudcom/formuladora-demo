@@ -1,5 +1,5 @@
 /* SASUD — Sistemas Avanzados de Sudameira | Servicio: Formuladora */
-/* Puente C99 para Python ctypes / FFI: formuladora_kelmarsh_wind_scada_ctypes.c | SHA-256: ead4c400cba0b16f50f80e59 */
+/* Puente C99 para Python ctypes / FFI: formuladora_kelmarsh_wind_scada_ctypes.c | SHA-256: bf9690737b95c2c60a21fc0c */
 #if defined(__has_include) && __has_include("../../c99/formuladora_kelmarsh_wind_scada.h")
 #include "../../c99/formuladora_kelmarsh_wind_scada.h"
 #else

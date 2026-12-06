@@ -13,7 +13,7 @@
 - **[Monografía en Español (`Formuladora_Monografia_concrete_strength_uci165_es.pdf`)](./Formuladora_Monografia_concrete_strength_uci165_es.pdf)**
 - **[Monografia em Português do Brasil (`Formuladora_Monografia_concrete_strength_uci165_pt_BR.pdf`)](./Formuladora_Monografia_concrete_strength_uci165_pt_BR.pdf)**
 - **[Technical Monograph in English (`Formuladora_Monografia_concrete_strength_uci165_en.pdf`)](./Formuladora_Monografia_concrete_strength_uci165_en.pdf)**
-- **Expediente Auditable (`JSON` + `SHA-256`):** [`formuladora_dossier.json`](./formuladora_dossier.json) (`74b84eeb0b4aa9156c86badf...`)
+- **Expediente Auditable (`JSON` + `SHA-256`):** [`formuladora_dossier.json`](./formuladora_dossier.json) (`89926b743307f5a3c2d6628d...`)
 
 ## Síntesis Física y Contraste Simétrico (`sealed_ood_extrapolation`)
 
@@ -21,7 +21,7 @@
 - **Parámetros Calibrados:** `5` | **Variables Activas:** `Age, Cement, Coarse_Agg, Fine_Agg, Slag, Superplasticizer, Water`
 - **Ecuación Operativa (Unidades de Ingeniería):**
   ```text
-  Strength [MPa] = 0.0308677*Slag - 2.73085*(1.38204 - 0.181818*Superplasticizer)**2 + 30515.8*(134352.0*Cement/(Coarse_Agg*Water**2) + 0.227779)/(Fine_Agg*sqrt(0.004*Cement + 0.0287474*Coarse_Agg/Age))
+  Strength [MPa] = 0.0308676*Slag - 2.73085*(1.38204 - 0.181818*Superplasticizer)**2 + 30515.8*(134352.0*Cement/(Coarse_Agg*Water**2) + 0.227779)/(Fine_Agg*sqrt(0.004*Cement + 0.0287474*Coarse_Agg/Age))
   ```
 
 | Estimador (Mismas Filas de Entrenamiento) | $R^2$ Externo | RMSE | MAE | Sesgo Medio |

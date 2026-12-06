@@ -1,6 +1,6 @@
 % SASUD — Sistemas Avanzados de Sudameira | Servicio: Formuladora
 % Script de Compilacion y Verificacion MATLAB/Simulink: formuladora_centrifugal_pump_power_matlab.m
-% Caso: centrifugal_pump_power | SHA-256 Expediente: 926c4a274fd96ac94f327e10616019acc96e769d4daf6fa68d8f1570b41fc919
+% Caso: centrifugal_pump_power | SHA-256 Expediente: d0408d6dd1bfb7719aae2a439dfb003c8b249f1f575acf0ff6b80dbacc842640
 
 fprintf('Compilando mex_formuladora_centrifugal_pump_power.c ...\n');
 mex('mex_formuladora_centrifugal_pump_power.c');

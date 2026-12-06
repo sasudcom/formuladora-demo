@@ -7,7 +7,7 @@
 **SASUD — Sistemas Avanzados de Sudameira | Service: Formuladora**  
 - **Case:** `pipe_pressure_drop` — Industrial Piping — Frictional Pressure Drop Across Process Lines
 - **Files:** `formuladora_pipe_pressure_drop_ctypes.py`, `formuladora_pipe_pressure_drop_ctypes.c` + precompiled shared library (`.dll` / `.so`)
-- **Dossier SHA-256 Fingerprint:** `db9f7970e351a0a4efe779fa5a7e2f7d1c2ac09aecbd9dec42a1659218dcb3b6`
+- **Dossier SHA-256 Fingerprint:** `4280b4785815e24de6310c2f1a51e44305d1d8344d0767481f6e8bec84571272`
 
 ---
 
@@ -24,6 +24,6 @@ Validates equal column lengths strictly prior to crossing the C ABI boundary.
 ## 2. Deterministic Verification Vectors
 | Quantile | Inputs (`in_D` [m], `in_L` [m], `in_Q` [m**3/s], `in_epsilon` [m], `in_mu` [Pa*s], `in_rho` [kg/m**3]) | `double` Output (`Pa`) | 32-bit Output (`Pa`) |
 | :--- | :--- | ---: | ---: |
-| **P10** | `in_D=0.14500255`, `in_L=235.07238`, `in_Q=0.011550758`, `in_epsilon=3.7035593e-05`, `in_mu=0.00090282183`, `in_rho=942.44496` | `6848.4606` | `6848.463` |
+| **P10** | `in_D=0.14500255`, `in_L=235.07238`, `in_Q=0.011550758`, `in_epsilon=3.7035593e-05`, `in_mu=0.00090282183`, `in_rho=942.44496` | `6848.4606` | `6848.461` |
 | **P50** | `in_D=0.17214983`, `in_L=80.546088`, `in_Q=0.072166053`, `in_epsilon=1.8515309e-05`, `in_mu=0.00411156`, `in_rho=899.96863` | `36543.6491` | `36543.64` |
 | **P90** | `in_D=0.14500255`, `in_L=235.07238`, `in_Q=0.052352309`, `in_epsilon=3.7035593e-05`, `in_mu=0.0011733231`, `in_rho=1015.4257` | `145908.077` | `145908.1` |

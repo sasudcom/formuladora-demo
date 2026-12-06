@@ -1,7 +1,7 @@
 (* ============================================================================ *)
 (* SASUD — Sistemas Avanzados de Sudameira | Servicio: Formuladora              *)
 (* Bloque Funcional Determinista IEC 61131-3: FB_FM_ChemicalReactorCstr         *)
-(* Caso: chemical_reactor_cstr | SHA-256 Expediente: 875825512a55093ef1716d8b... *)
+(* Caso: chemical_reactor_cstr | SHA-256 Expediente: fafe58e942466f9bc950326d... *)
 (* Códigos de calidad (iQualityCode):                                           *)
 (*   0 = OK                  1 = NAN_OR_INF_HOLD     2 = OUT_OF_RANGE_HOLD      *)
 (*   3 = DOMAIN_GUARD_HOLD   4 = DT_MISMATCH_HOLD                               *)

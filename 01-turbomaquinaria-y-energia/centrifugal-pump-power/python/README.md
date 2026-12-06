@@ -7,7 +7,7 @@
 **SASUD — Sistemas Avanzados de Sudameira | Servicio: Formuladora**  
 - **Caso:** `centrifugal_pump_power` — Bombas Centrífugas Industriales — Potencia Eléctrica de Accionamiento
 - **Módulo:** `formuladora_centrifugal_pump_power.py` (Python 3.10+ estándar puro, cero dependencias externas)
-- **Huella SHA-256 del Expediente:** `926c4a274fd96ac94f327e10616019acc96e769d4daf6fa68d8f1570b41fc919`
+- **Huella SHA-256 del Expediente:** `d0408d6dd1bfb7719aae2a439dfb003c8b249f1f575acf0ff6b80dbacc842640`
 
 ---
 

@@ -1,7 +1,7 @@
 """
 SASUD — Sistemas Avanzados de Sudameira | Servicio: Formuladora
 Módulo Python Determinista Autocontenido: formuladora_fem_wind_foundation_mr_t.py
-Caso: fem_wind_foundation_mr_t | SHA-256 Expediente: b48e625b10a9ef2895f2017cdd2a85dbe29ebb4954c090a43034a7c4ae96eda3
+Caso: fem_wind_foundation_mr_t | SHA-256 Expediente: 0618fa77eebee0dfc6740d7938c5c51bdfd2a5b9532f781c15fc9548cb325c2e
 
 Códigos de calidad (`quality_code`):
   0 = OK
@@ -17,7 +17,7 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 import math
 
-DOSSIER_SHA256 = 'b48e625b10a9ef2895f2017cdd2a85dbe29ebb4954c090a43034a7c4ae96eda3'
+DOSSIER_SHA256 = '0618fa77eebee0dfc6740d7938c5c51bdfd2a5b9532f781c15fc9548cb325c2e'
 NOMINAL_DT_S = 1.0
 SAFE_DEFAULT_OUT = -1.34972951105
 IS_STATEFUL = False
@@ -92,7 +92,7 @@ def step(state: FormuladoraState, in_Dbot: float, in_Esoil: float, in_H1: float,
     g_lg_3 = (((si_Dbot_raw * si_Dbot_raw)) / 400.0)
     if (not math.isfinite(g_lg_3)) or g_lg_3 <= 1e-18:
         domain_fault = True; g_lg_3 = 1.0
-    y_si_out = (((-(((1212016.6488379186 * t_ssa_3) * (((t_ssa_2 + (0.11928047866730815 * t_ssa_1)) + (t_ssa_2 * math.log(g_lg_1))) - 0.21247180545916233)))) - (((((120795.04995469323 * t_ssa_2) * si_H1_raw) * (t_ssa_0 + t_ssa_1))) / 1.2)) - (((((1212016.6488379186 * t_ssa_2) * (t_ssa_0 - 3.8799453698929636)) * (t_ssa_2 - si_gammaG_raw)) * math.log(g_lg_2)) * math.log(g_lg_3)))
+    y_si_out = (((-(((1212016.6563190366 * t_ssa_3) * (((t_ssa_2 + (0.11928050018712832 * t_ssa_1)) + (t_ssa_2 * math.log(g_lg_1))) - 0.2124718267527804)))) - (((100662.53780706621 * t_ssa_2) * si_H1_raw) * (t_ssa_0 + t_ssa_1))) - (((((1212016.6563190366 * t_ssa_2) * (t_ssa_0 - 3.879945361696028)) * (t_ssa_2 - si_gammaG_raw)) * math.log(g_lg_2)) * math.log(g_lg_3)))
     if not math.isfinite(y_si_out):
         domain_fault = True
     if domain_fault:

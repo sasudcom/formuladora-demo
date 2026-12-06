@@ -13,7 +13,7 @@
 - **[Monografía en Español (`Formuladora_Monografia_nasa_airfoil_pascals_ood_es.pdf`)](./Formuladora_Monografia_nasa_airfoil_pascals_ood_es.pdf)**
 - **[Monografia em Português do Brasil (`Formuladora_Monografia_nasa_airfoil_pascals_ood_pt_BR.pdf`)](./Formuladora_Monografia_nasa_airfoil_pascals_ood_pt_BR.pdf)**
 - **[Technical Monograph in English (`Formuladora_Monografia_nasa_airfoil_pascals_ood_en.pdf`)](./Formuladora_Monografia_nasa_airfoil_pascals_ood_en.pdf)**
-- **Expediente Auditable (`JSON` + `SHA-256`):** [`formuladora_dossier.json`](./formuladora_dossier.json) (`ffb07fc8b7d3f202c5159dc6...`)
+- **Expediente Auditable (`JSON` + `SHA-256`):** [`formuladora_dossier.json`](./formuladora_dossier.json) (`945e54a76ffcd94c74877754...`)
 
 ## Síntesis Física y Contraste Simétrico (`sealed_ood_extrapolation`)
 

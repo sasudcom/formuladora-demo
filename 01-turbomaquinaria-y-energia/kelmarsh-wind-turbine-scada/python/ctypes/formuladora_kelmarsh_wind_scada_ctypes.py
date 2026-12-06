@@ -1,14 +1,14 @@
 """
 SASUD — Sistemas Avanzados de Sudameira | Servicio: Formuladora
 Envoltura Python ctypes de alto rendimiento: formuladora_kelmarsh_wind_scada_ctypes.py
-Caso: kelmarsh_wind_scada | SHA-256 Expediente: ead4c400cba0b16f50f80e5931d5b5d64dc0d887cd8fe38a7697edfc5ddac8d0
+Caso: kelmarsh_wind_scada | SHA-256 Expediente: bf9690737b95c2c60a21fc0ca7340a96ae9c662f7f949e0c9c71c789bf112b58
 """
 from __future__ import annotations
 import ctypes
 from pathlib import Path
 import sys
 
-DOSSIER_SHA256 = 'ead4c400cba0b16f50f80e5931d5b5d64dc0d887cd8fe38a7697edfc5ddac8d0'
+DOSSIER_SHA256 = 'bf9690737b95c2c60a21fc0ca7340a96ae9c662f7f949e0c9c71c789bf112b58'
 
 def load_native_lib(lib_path: str | Path | None = None) -> ctypes.CDLL:
     if lib_path is None:

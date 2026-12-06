@@ -1,6 +1,6 @@
 Attribute VB_Name = "ModFrm_CombinedCyclePlant"
 ' SASUD — Sistemas Avanzados de Sudameira | Servicio: Formuladora
-' Modulo VBA Determinista (ModFrm_CombinedCyclePlant) | UDF: Formuladora_CombinedCyclePlant | Caso: combined_cycle_plant | SHA-256: 7d2731df812c3ed252751db2
+' Modulo VBA Determinista (ModFrm_CombinedCyclePlant) | UDF: Formuladora_CombinedCyclePlant | Caso: combined_cycle_plant | SHA-256: d49e798b5d12da4c44db8c33
 Option Explicit
 
 Private Function FrmTanh40(ByVal z As Double) As Double

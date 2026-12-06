@@ -7,7 +7,7 @@
 **SASUD — Sistemas Avançados de Sudameira | Serviço: Formuladora**  
 - **Caso:** `fem_wind_foundation_mt_c` — Simulação CAE / Elementos Finitos — Momentos Fletores Acoplados em Sapata Eólica Circular — Mt_c
 - **Pacote:** `formuladora_fem_wind_foundation_mt_c.fmu` (Padrão FMI 2.0 Co-Simulation, código C99 embarcado + binários compilados)
-- **Impressão Digital SHA-256 do Dossiê:** `aa3dbeef963d17b25991d7a31eebc6b6d08fd3118a19ac947a59c8a65f3fa229`
+- **Impressão Digital SHA-256 do Dossiê:** `8318eeecf2f8bfa0e6fde8a16b8284f0467e6078ebbfa7b33ad19f3289a440c9`
 
 ---
 
@@ -35,6 +35,6 @@ print(res[-1])
 ## 4. Vetores de Verificação Determinística
 | Quantil | Entradas (`in_Dbot` [m], `in_H1` [m], `in_H2` [m], `in_N` [kN], `in_ecc` [m]) | Saída `fmi2Real` (64-bit) (`MN*m/m`) | Saída 32-bit (`MN*m/m`) |
 | :--- | :--- | ---: | ---: |
-| **P10** | `in_Dbot=23`, `in_H1=0.8`, `in_H2=1.5`, `in_N=2000`, `in_ecc=0` | `0.0272733346` | `0.02727334` |
+| **P10** | `in_Dbot=23`, `in_H1=0.8`, `in_H2=1.5`, `in_N=2000`, `in_ecc=0` | `0.0272733376` | `0.02727334` |
 | **P50** | `in_Dbot=17`, `in_H1=1.6`, `in_H2=1`, `in_N=2000`, `in_ecc=18` | `1.06260238` | `1.062602` |
-| **P90** | `in_Dbot=23`, `in_H1=1.2`, `in_H2=2`, `in_N=2000`, `in_ecc=26` | `1.72831301` | `1.728313` |
+| **P90** | `in_Dbot=23`, `in_H1=1.2`, `in_H2=2`, `in_N=2000`, `in_ecc=26` | `1.728313` | `1.728313` |

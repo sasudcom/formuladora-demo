@@ -1,7 +1,7 @@
 /* ============================================================================ */
 /* SASUD — Sistemas Avanzados de Sudameira | Servicio: Formuladora              */
 /* Cabecera ISO C99 Autocontenida: formuladora_gas_turbine_co_kinetics.h       */
-/* Caso: gas_turbine_co_kinetics | SHA-256 Expediente: d13be89eaca8f30a87e9a0a0... */
+/* Caso: gas_turbine_co_kinetics | SHA-256 Expediente: 160f60ef9d91d1a9c7eb36d3... */
 /* ============================================================================ */
 #ifndef SASUD_FORMULADORA_GAS_TURBINE_CO_KINETICS_H
 #define SASUD_FORMULADORA_GAS_TURBINE_CO_KINETICS_H
@@ -72,7 +72,7 @@ static inline double formuladora_gas_turbine_co_kinetics_step(formuladora_gas_tu
     const double g_sq_4 = (si_TEY_raw * si_TEY_raw);
     double g_den_5 = (((((g_sq_3 * g_sq_3) * (si_TAT_raw * si_TAT_raw * si_TAT_raw)) * (g_sq_4 * g_sq_4)) * (si_TIT_raw * si_TIT_raw * si_TIT_raw)) * 1.0521914554515456e+20);
     if (!isfinite(g_den_5) || fabs(g_den_5) <= 1e-15) { domain_fault = true; g_den_5 = 1.0; }
-    const double y_si_out = ((((((((1.5513896812107383e-05 * (g_sq_1 * g_sq_1)) * 7204048243.867874) * 557523050.4304639) * 5.379907015547487e+46) * 2525735250.1316247) * ((((si_TEY_raw) / 481608000000.0) - 6.674093075771534) - (((823.04 * ((((0.45131926392398086 * (si_TEY_raw * si_TEY_raw * si_TEY_raw))) / 1.1170717711390771e+35) - 6.223291587917766))) / g_den_2)))) / g_den_5);
+    const double y_si_out = (((-(((((((1.551389681211228e-05 * (g_sq_1 * g_sq_1)) * 7204048243.867874) * 557523050.4304639) * 5.379907015547487e+46) * 2525735250.1316247) * ((6.6740930757696155 + (((823.04 * ((((0.45131926392394656 * (si_TEY_raw * si_TEY_raw * si_TEY_raw))) / 1.1170717711390771e+35) - 6.2232915879157735))) / g_den_2)) - ((si_TEY_raw) / 481608000000.0)))))) / g_den_5);
     if (!isfinite(y_si_out)) { domain_fault = true; }
     if (domain_fault) {
         if (quality_code != NULL) { *quality_code = (int)FORMULADORA_GAS_TURBINE_CO_KINETICS_QUALITY_DOMAIN_GUARD_HOLD; }

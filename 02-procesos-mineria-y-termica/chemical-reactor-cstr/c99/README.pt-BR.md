@@ -7,7 +7,7 @@
 **SASUD — Sistemas Avançados de Sudameira | Serviço: Formuladora**  
 - **Caso:** `chemical_reactor_cstr` — Indústria Química — Taxa Molar de Produção em Reator Contínuo CSTR
 - **Cabeçalho:** `formuladora_chemical_reactor_cstr.h` (somente `<math.h>`, `<stdbool.h>`, `<stddef.h>`, compatível `extern "C"`)
-- **Impressão Digital SHA-256 do Dossiê:** `875825512a55093ef1716d8b2c4bde8b4545e3360cb99783caeccc2e129d47ee`
+- **Impressão Digital SHA-256 do Dossiê:** `fafe58e942466f9bc950326d38c62409237d1119ed9ce3f31b6ae8623181336e`
 
 ---
 

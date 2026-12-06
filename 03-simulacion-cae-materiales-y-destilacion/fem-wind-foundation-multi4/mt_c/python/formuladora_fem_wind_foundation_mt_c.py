@@ -1,7 +1,7 @@
 """
 SASUD — Sistemas Avanzados de Sudameira | Servicio: Formuladora
 Módulo Python Determinista Autocontenido: formuladora_fem_wind_foundation_mt_c.py
-Caso: fem_wind_foundation_mt_c | SHA-256 Expediente: aa3dbeef963d17b25991d7a31eebc6b6d08fd3118a19ac947a59c8a65f3fa229
+Caso: fem_wind_foundation_mt_c | SHA-256 Expediente: 8318eeecf2f8bfa0e6fde8a16b8284f0467e6078ebbfa7b33ad19f3289a440c9
 
 Códigos de calidad (`quality_code`):
   0 = OK
@@ -17,7 +17,7 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 import math
 
-DOSSIER_SHA256 = 'aa3dbeef963d17b25991d7a31eebc6b6d08fd3118a19ac947a59c8a65f3fa229'
+DOSSIER_SHA256 = '8318eeecf2f8bfa0e6fde8a16b8284f0467e6078ebbfa7b33ad19f3289a440c9'
 NOMINAL_DT_S = 1.0
 SAFE_DEFAULT_OUT = 1.1016659173
 IS_STATEFUL = False
@@ -84,7 +84,7 @@ def step(state: FormuladoraState, in_Dbot: float, in_H1: float, in_H2: float, in
         domain_fault = True; g_sq_3 = 0.0
     elif g_sq_3 < 0.0:
         g_sq_3 = 0.0
-    y_si_out = (((((683776.6348025294 * si_N_raw) * math.sqrt(g_sq_1)) * (math.sqrt(g_sq_2) + ((((0.08974422292576782 * math.sqrt(g_sq_3)) * (si_H1_raw * si_H1_raw))) / 1.44)))) / 2000000.0)
+    y_si_out = (((0.3418883140984096 * si_N_raw) * math.sqrt(g_sq_1)) * (math.sqrt(g_sq_2) + ((0.062322384482775765 * math.sqrt(g_sq_3)) * (si_H1_raw * si_H1_raw))))
     if not math.isfinite(y_si_out):
         domain_fault = True
     if domain_fault:

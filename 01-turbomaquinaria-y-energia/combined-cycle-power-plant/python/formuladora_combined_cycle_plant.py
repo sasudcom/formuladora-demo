@@ -1,7 +1,7 @@
 """
 SASUD — Sistemas Avanzados de Sudameira | Servicio: Formuladora
 Módulo Python Determinista Autocontenido: formuladora_combined_cycle_plant.py
-Caso: combined_cycle_plant | SHA-256 Expediente: 7d2731df812c3ed252751db22bd9cb598d67f3658c7be8ba856501d888efa51f
+Caso: combined_cycle_plant | SHA-256 Expediente: d49e798b5d12da4c44db8c3338164aea5ad29909656c01556eed1d522ae36932
 
 Códigos de calidad (`quality_code`):
   0 = OK
@@ -17,7 +17,7 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 import math
 
-DOSSIER_SHA256 = '7d2731df812c3ed252751db22bd9cb598d67f3658c7be8ba856501d888efa51f'
+DOSSIER_SHA256 = 'd49e798b5d12da4c44db8c3338164aea5ad29909656c01556eed1d522ae36932'
 NOMINAL_DT_S = 1.0
 SAFE_DEFAULT_OUT = 455.6
 IS_STATEFUL = False

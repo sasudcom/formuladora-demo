@@ -1,7 +1,7 @@
 /* ============================================================================ */
 /* SASUD — Sistemas Avanzados de Sudameira | Servicio: Formuladora              */
 /* Pasarela MATLAB / Simulink MEX (ISO C99): mex_formuladora_chemical_reactor_cstr.c */
-/* Caso: chemical_reactor_cstr | SHA-256 Expediente: 875825512a55093ef1716d8b... */
+/* Caso: chemical_reactor_cstr | SHA-256 Expediente: fafe58e942466f9bc950326d... */
 /* Compilacion en MATLAB:  mex mex_formuladora_chemical_reactor_cstr.c */
 /* Uso: [y, q] = mex_formuladora_chemical_reactor_cstr(in_C_A0, in_F_feed, in_T_react, in_V_liq);  % opcional: (..., dt_s, reset) */
 /* ============================================================================ */

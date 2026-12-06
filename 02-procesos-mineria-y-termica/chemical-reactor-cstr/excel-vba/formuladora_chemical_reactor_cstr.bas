@@ -1,6 +1,6 @@
 Attribute VB_Name = "ModFrm_ChemicalReactorCstr"
 ' SASUD — Sistemas Avanzados de Sudameira | Servicio: Formuladora
-' Modulo VBA Determinista (ModFrm_ChemicalReactorCstr) | UDF: Formuladora_ChemicalReactorCstr | Caso: chemical_reactor_cstr | SHA-256: 875825512a55093ef1716d8b
+' Modulo VBA Determinista (ModFrm_ChemicalReactorCstr) | UDF: Formuladora_ChemicalReactorCstr | Caso: chemical_reactor_cstr | SHA-256: fafe58e942466f9bc950326d
 Option Explicit
 
 Private Function FrmTanh40(ByVal z As Double) As Double

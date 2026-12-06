@@ -7,7 +7,7 @@
 **SASUD — Sistemas Avançados de Sudameira | Serviço: Formuladora**  
 - **Caso:** `heat_exchanger_deadtime` — Processos Térmicos — Trocador de Calor com Tempo Morto em Tubulação (τ_d = 60 s)
 - **Pacote:** `formuladora_heat_exchanger_deadtime.fmu` (Padrão FMI 2.0 Co-Simulation, código C99 embarcado + binários compilados)
-- **Impressão Digital SHA-256 do Dossiê:** `26ce1db97af5c203168eb59dcd48a2acad762a289ee9751c2d3c39075716f1f2`
+- **Impressão Digital SHA-256 do Dossiê:** `81401064f933b426ce34ba6c20ea42b42da1d8fbc5f95e5c2c796571c3ca53b6`
 
 ---
 

@@ -7,7 +7,7 @@
 **SASUD — Sistemas Avançados de Sudameira | Serviço: Formuladora**  
 - **Caso:** `combined_cycle_plant` — Usina Termelétrica de Ciclo Combinado — Potência Líquida Horária (UCI 294)
 - **Bloco Funcional:** `FB_FM_CombinedCyclePlant` (`FB_FM_CombinedCyclePlant.st`)
-- **Impressão Digital SHA-256 do Dossiê:** `7d2731df812c3ed252751db22bd9cb598d67f3658c7be8ba856501d888efa51f`
+- **Impressão Digital SHA-256 do Dossiê:** `d49e798b5d12da4c44db8c3338164aea5ad29909656c01556eed1d522ae36932`
 
 ---
 

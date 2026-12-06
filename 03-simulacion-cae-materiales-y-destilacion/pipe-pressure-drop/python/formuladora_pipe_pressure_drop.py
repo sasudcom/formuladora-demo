@@ -1,7 +1,7 @@
 """
 SASUD — Sistemas Avanzados de Sudameira | Servicio: Formuladora
 Módulo Python Determinista Autocontenido: formuladora_pipe_pressure_drop.py
-Caso: pipe_pressure_drop | SHA-256 Expediente: db9f7970e351a0a4efe779fa5a7e2f7d1c2ac09aecbd9dec42a1659218dcb3b6
+Caso: pipe_pressure_drop | SHA-256 Expediente: 4280b4785815e24de6310c2f1a51e44305d1d8344d0767481f6e8bec84571272
 
 Códigos de calidad (`quality_code`):
   0 = OK
@@ -17,7 +17,7 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 import math
 
-DOSSIER_SHA256 = 'db9f7970e351a0a4efe779fa5a7e2f7d1c2ac09aecbd9dec42a1659218dcb3b6'
+DOSSIER_SHA256 = '4280b4785815e24de6310c2f1a51e44305d1d8344d0767481f6e8bec84571272'
 NOMINAL_DT_S = 1.0
 SAFE_DEFAULT_OUT = 36191.179062585805
 IS_STATEFUL = False
@@ -78,10 +78,10 @@ def step(state: FormuladoraState, in_D: float, in_L: float, in_Q: float, in_epsi
     si_rho_raw = in_rho
     state.initialized = True
     domain_fault = False
-    g_den_1 = (((((si_D_raw * si_D_raw * si_D_raw * si_D_raw * si_D_raw) * 148.35545264180564) * 0.0011934203675649105) * 969.19477147571) * ((((((0.03631118110850306 * si_epsilon_raw)) / 3.7035592937273e-05) + (((0.03631118110850306 * si_mu_raw)) / 0.0017210391905492)) - 1.0) - (((0.03631118110850306 * si_Q_raw)) / 0.0345459168001793)))
+    g_den_1 = (((si_D_raw * si_D_raw * si_D_raw * si_D_raw * si_D_raw) * 0.0011934203675649105) * (((1.0 + (((0.03631118110850119 * si_Q_raw)) / 0.0345459168001793)) - (((0.03631118110850119 * si_epsilon_raw)) / 3.7035592937273e-05)) - (((0.03631118110850119 * si_mu_raw)) / 0.0017210391905492)))
     if (not math.isfinite(g_den_1)) or abs(g_den_1) <= 1e-15:
         domain_fault = True; g_den_1 = 1.0
-    y_si_out = (((-(((((38039.54416588743 * si_L_raw) * si_rho_raw) * (si_Q_raw * si_Q_raw)) * 6.410297288664966e-05)))) / g_den_1)
+    y_si_out = (((((1.6958947654119062e-05 * si_L_raw) * si_rho_raw) * (si_Q_raw * si_Q_raw))) / g_den_1)
     if not math.isfinite(y_si_out):
         domain_fault = True
     if domain_fault:

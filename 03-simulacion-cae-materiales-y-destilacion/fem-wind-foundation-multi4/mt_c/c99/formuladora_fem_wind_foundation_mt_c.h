@@ -1,7 +1,7 @@
 /* ============================================================================ */
 /* SASUD — Sistemas Avanzados de Sudameira | Servicio: Formuladora              */
 /* Cabecera ISO C99 Autocontenida: formuladora_fem_wind_foundation_mt_c.h      */
-/* Caso: fem_wind_foundation_mt_c | SHA-256 Expediente: aa3dbeef963d17b25991d7a3... */
+/* Caso: fem_wind_foundation_mt_c | SHA-256 Expediente: 8318eeecf2f8bfa0e6fde8a1... */
 /* ============================================================================ */
 #ifndef SASUD_FORMULADORA_FEM_WIND_FOUNDATION_MT_C_H
 #define SASUD_FORMULADORA_FEM_WIND_FOUNDATION_MT_C_H
@@ -72,7 +72,7 @@ static inline double formuladora_fem_wind_foundation_mt_c_step(formuladora_fem_w
     if (!isfinite(g_sq_2) || g_sq_2 < (-1e-12)) { domain_fault = true; g_sq_2 = 0.0; } else if (g_sq_2 < 0.0) { g_sq_2 = 0.0; }
     double g_sq_3 = t_ssa_0;
     if (!isfinite(g_sq_3) || g_sq_3 < (-1e-12)) { domain_fault = true; g_sq_3 = 0.0; } else if (g_sq_3 < 0.0) { g_sq_3 = 0.0; }
-    const double y_si_out = (((((683776.6348025294 * si_N_raw) * sqrt(g_sq_1)) * (sqrt(g_sq_2) + ((((0.08974422292576782 * sqrt(g_sq_3)) * (si_H1_raw * si_H1_raw))) / 1.44)))) / 2000000.0);
+    const double y_si_out = (((0.3418883140984096 * si_N_raw) * sqrt(g_sq_1)) * (sqrt(g_sq_2) + ((0.062322384482775765 * sqrt(g_sq_3)) * (si_H1_raw * si_H1_raw))));
     if (!isfinite(y_si_out)) { domain_fault = true; }
     if (domain_fault) {
         if (quality_code != NULL) { *quality_code = (int)FORMULADORA_FEM_WIND_FOUNDATION_MT_C_QUALITY_DOMAIN_GUARD_HOLD; }

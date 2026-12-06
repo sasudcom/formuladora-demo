@@ -1,7 +1,7 @@
 (* ============================================================================ *)
 (* SASUD — Sistemas Avanzados de Sudameira | Servicio: Formuladora              *)
 (* Bloque Funcional Determinista IEC 61131-3: FB_Formuladora_KelmarshWindScada  *)
-(* Caso: kelmarsh_wind_scada | SHA-256 Expediente: ead4c400cba0b16f50f80e59... *)
+(* Caso: kelmarsh_wind_scada | SHA-256 Expediente: bf9690737b95c2c60a21fc0c... *)
 (* Códigos de calidad (iQualityCode):                                           *)
 (*   0 = OK                  1 = NAN_OR_INF_HOLD     2 = OUT_OF_RANGE_HOLD      *)
 (*   3 = DOMAIN_GUARD_HOLD   4 = DT_MISMATCH_HOLD                               *)
@@ -65,11 +65,11 @@ ELSE
     xInitialized := TRUE;
 
     (* 5. Evaluación SSA con guardas de dominio matemático *)
-    g_den_1 := (si_T_amb_raw * 234.37155758637496);
+    g_den_1 := si_T_amb_raw;
     IF (g_den_1 <> g_den_1) OR (ABS(g_den_1) <= 1.0E-15) THEN xDomainFault := TRUE; g_den_1 := 1.0; END_IF;
-    g_th_2 := (((32.13107806880078 * (si_v_wind_raw * si_v_wind_raw * si_v_wind_raw))) / g_den_1);
+    g_th_2 := (((0.13709461355543084 * (si_v_wind_raw * si_v_wind_raw * si_v_wind_raw))) / g_den_1);
     IF (g_th_2 <> g_th_2) THEN xDomainFault := TRUE; g_th_2 := 0.0; ELSIF g_th_2 > 40.0 THEN g_th_2 := 40.0; ELSIF g_th_2 < -40.0 THEN g_th_2 := -40.0; END_IF;
-    y_si_out := (4348668.072935307 * ((EXP(2.0 * g_th_2) - 1.0) / (EXP(2.0 * g_th_2) + 1.0)));
+    y_si_out := (4348668.066896207 * ((EXP(2.0 * g_th_2) - 1.0) / (EXP(2.0 * g_th_2) + 1.0)));
     IF (NOT xDomainFault) AND (y_si_out = y_si_out) AND (ABS(y_si_out) < 1.0E300) THEN
         rOutCandidate := (y_si_out - 0.0) / 1000.0;
         IF (rOutCandidate = rOutCandidate) AND (ABS(rOutCandidate) < 1.0E300) AND (rOutCandidate >= 0.0) AND (rOutCandidate <= 11012.486869999999) THEN

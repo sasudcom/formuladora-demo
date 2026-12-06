@@ -1,7 +1,7 @@
 /* ============================================================================ */
 /* SASUD — Sistemas Avanzados de Sudameira | Servicio: Formuladora              */
 /* Pasarela MATLAB / Simulink MEX (ISO C99): mex_formuladora_heat_exchanger_deadtime.c */
-/* Caso: heat_exchanger_deadtime | SHA-256 Expediente: 26ce1db97af5c203168eb59d... */
+/* Caso: heat_exchanger_deadtime | SHA-256 Expediente: 81401064f933b426ce34ba6c... */
 /* Compilacion en MATLAB:  mex mex_formuladora_heat_exchanger_deadtime.c */
 /* Uso: [y, q] = mex_formuladora_heat_exchanger_deadtime(in_T_cold_in, in_T_hot_in, in_m_dot_cold, in_m_dot_hot);  % opcional: (..., dt_s, reset) */
 /* ============================================================================ */

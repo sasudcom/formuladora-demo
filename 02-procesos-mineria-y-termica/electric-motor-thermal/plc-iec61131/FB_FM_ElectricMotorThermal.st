@@ -1,7 +1,7 @@
 (* ============================================================================ *)
 (* SASUD — Sistemas Avanzados de Sudameira | Servicio: Formuladora              *)
 (* Bloque Funcional Determinista IEC 61131-3: FB_FM_ElectricMotorThermal        *)
-(* Caso: electric_motor_thermal | SHA-256 Expediente: c2a4d7635b15fc8dfa5414bb... *)
+(* Caso: electric_motor_thermal | SHA-256 Expediente: 3c76887e8265788923591b9b... *)
 (* Códigos de calidad (iQualityCode):                                           *)
 (*   0 = OK                  1 = NAN_OR_INF_HOLD     2 = OUT_OF_RANGE_HOLD      *)
 (*   3 = DOMAIN_GUARD_HOLD   4 = DT_MISMATCH_HOLD                               *)

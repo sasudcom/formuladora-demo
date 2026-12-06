@@ -1,17 +1,17 @@
 % SASUD — Sistemas Avanzados de Sudameira | Servicio: Formuladora
 % Script de Compilacion y Verificacion MATLAB/Simulink: formuladora_fem_wind_foundation_mrc_matlab.m
-% Caso: fem_wind_foundation_mrc | SHA-256 Expediente: 2d7539ff3005a12fb70cf5fc7f0d471524196eef61703c196fdeee2cd594d688
+% Caso: fem_wind_foundation_mrc | SHA-256 Expediente: 20f55c796bf02f37c672aeddc28b045715b0a0622359f904e32940694b2e0544
 
 fprintf('Compilando mex_formuladora_fem_wind_foundation_mrc.c ...\n');
 mex('mex_formuladora_fem_wind_foundation_mrc.c');
 
 % Verificacion determinista contra vectores P10 / P50 / P90:
 [y_P10, q_P10] = mex_formuladora_fem_wind_foundation_mrc(23, 25, 1.2, 2000, 0);
-assert(q_P10 == 0 && abs(y_P10 - (0.18584815733873039)) <= 1e-08, 'Error en vector P10');
+assert(q_P10 == 0 && abs(y_P10 - (0.18584815633958635)) <= 1e-08, 'Error en vector P10');
 [y_P50, q_P50] = mex_formuladora_fem_wind_foundation_mrc(20, 75, 1.6000000000000001, 2000, 18);
-assert(q_P50 == 0 && abs(y_P50 - (1.5845939042034924)) <= 1.5845939042e-08, 'Error en vector P50');
+assert(q_P50 == 0 && abs(y_P50 - (1.5845938839297593)) <= 1.58459388393e-08, 'Error en vector P50');
 [y_P90, q_P90] = mex_formuladora_fem_wind_foundation_mrc(23, 25, 1.2, 2000, 26);
-assert(q_P90 == 0 && abs(y_P90 - (2.8321237535934132)) <= 2.83212375359e-08, 'Error en vector P90');
+assert(q_P90 == 0 && abs(y_P90 - (2.8321237442773333)) <= 2.83212374428e-08, 'Error en vector P90');
 [y_emp, q_emp] = mex_formuladora_fem_wind_foundation_mrc([], [], [], [], []);
 assert(isempty(y_emp) && isempty(q_emp), 'Error en manejo de entrada vacia []');
 fprintf('[OK] Verificacion MATLAB MEX superada en P10 / P50 / P90 y [].\n');

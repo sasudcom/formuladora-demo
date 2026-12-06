@@ -1,5 +1,5 @@
 /* SASUD — Sistemas Avanzados de Sudameira | Servicio: Formuladora */
-/* Puente C99 para Python ctypes / FFI: formuladora_nasa_airfoil_ml_distilled_ctypes.c | SHA-256: fe2eba06be826bcdbda06760 */
+/* Puente C99 para Python ctypes / FFI: formuladora_nasa_airfoil_ml_distilled_ctypes.c | SHA-256: bf951bd273ca9ddfc8cc9e94 */
 #if defined(__has_include) && __has_include("../../c99/formuladora_nasa_airfoil_ml_distilled.h")
 #include "../../c99/formuladora_nasa_airfoil_ml_distilled.h"
 #else

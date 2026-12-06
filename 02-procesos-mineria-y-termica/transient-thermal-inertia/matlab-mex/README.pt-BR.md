@@ -7,7 +7,7 @@
 **SASUD — Sistemas Avançados de Sudameira | Serviço: Formuladora**  
 - **Caso:** `transient_thermal_inertia` — Sistemas Térmicos — Acumulação Térmica Transitória com Inércia Dinâmica
 - **Arquivos:** `mex_formuladora_transient_thermal_inertia.c`, `formuladora_transient_thermal_inertia_matlab.m`, `formuladora_transient_thermal_inertia.h`
-- **Impressão Digital SHA-256 do Dossiê:** `8e92c1c4ce184573c6bb61bfcc1e13d2ece46708cc7cae913209e6b7c4e3cd5b`
+- **Impressão Digital SHA-256 do Dossiê:** `d2a69325204168a5c656be0a4107eb5fb323b38918630eb6ebccbb46fe45796c`
 
 ---
 

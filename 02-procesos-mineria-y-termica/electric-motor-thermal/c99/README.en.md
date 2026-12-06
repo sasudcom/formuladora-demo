@@ -7,7 +7,7 @@
 **SASUD — Sistemas Avanzados de Sudameira | Service: Formuladora**  
 - **Case:** `electric_motor_thermal` — Electrical Machines — Steady-State Winding Temperature Under Forced Convection
 - **Header:** `formuladora_electric_motor_thermal.h` (header-only ISO C99, `extern "C"` C++ ready, zero heap allocation)
-- **Dossier SHA-256 Fingerprint:** `c2a4d7635b15fc8dfa5414bb10f4fc11ece4a4a0f19b9e28d38cc16f1d4d4ff2`
+- **Dossier SHA-256 Fingerprint:** `3c76887e8265788923591b9b2f5e95fc480e31e5a3063c9f831eac61e5f44f7d`
 
 ---
 

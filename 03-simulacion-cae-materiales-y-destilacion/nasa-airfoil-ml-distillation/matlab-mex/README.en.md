@@ -7,7 +7,7 @@
 **SASUD — Sistemas Avanzados de Sudameira | Service: Formuladora**  
 - **Case:** `nasa_airfoil_ml_distilled` — ML-to-Closed-Form Distillation — NASA Airfoil Self-Noise (GBDT -> C99, OOD c = 0.3048 m)
 - **Files:** `mex_formuladora_nasa_airfoil_ml_distilled.c`, `formuladora_nasa_airfoil_ml_distilled_matlab.m`, `formuladora_nasa_airfoil_ml_distilled.h`
-- **Dossier SHA-256 Fingerprint:** `fe2eba06be826bcdbda067602acc190a650fc90475390ead2584f5198ff16756`
+- **Dossier SHA-256 Fingerprint:** `bf951bd273ca9ddfc8cc9e94ccb9d42b8c5dc819b9d131fb850631914727c516`
 
 ---
 

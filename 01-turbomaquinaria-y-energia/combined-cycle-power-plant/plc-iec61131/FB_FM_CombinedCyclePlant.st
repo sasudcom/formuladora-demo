@@ -1,7 +1,7 @@
 (* ============================================================================ *)
 (* SASUD — Sistemas Avanzados de Sudameira | Servicio: Formuladora              *)
 (* Bloque Funcional Determinista IEC 61131-3: FB_FM_CombinedCyclePlant          *)
-(* Caso: combined_cycle_plant | SHA-256 Expediente: 7d2731df812c3ed252751db2... *)
+(* Caso: combined_cycle_plant | SHA-256 Expediente: d49e798b5d12da4c44db8c33... *)
 (* Códigos de calidad (iQualityCode):                                           *)
 (*   0 = OK                  1 = NAN_OR_INF_HOLD     2 = OUT_OF_RANGE_HOLD      *)
 (*   3 = DOMAIN_GUARD_HOLD   4 = DT_MISMATCH_HOLD                               *)

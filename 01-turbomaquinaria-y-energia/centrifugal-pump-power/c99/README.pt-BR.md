@@ -7,7 +7,7 @@
 **SASUD — Sistemas Avançados de Sudameira | Serviço: Formuladora**  
 - **Caso:** `centrifugal_pump_power` — Bombas Centrífugas Industriais — Potência Elétrica de Acionamento
 - **Cabeçalho:** `formuladora_centrifugal_pump_power.h` (somente `<math.h>`, `<stdbool.h>`, `<stddef.h>`, compatível `extern "C"`)
-- **Impressão Digital SHA-256 do Dossiê:** `926c4a274fd96ac94f327e10616019acc96e769d4daf6fa68d8f1570b41fc919`
+- **Impressão Digital SHA-256 do Dossiê:** `d0408d6dd1bfb7719aae2a439dfb003c8b249f1f575acf0ff6b80dbacc842640`
 
 ---
 

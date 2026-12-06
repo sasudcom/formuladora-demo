@@ -13,7 +13,7 @@
 - **[Monografía en Español (`Formuladora_Monografia_transient_thermal_inertia_es.pdf`)](./Formuladora_Monografia_transient_thermal_inertia_es.pdf)**
 - **[Monografia em Português do Brasil (`Formuladora_Monografia_transient_thermal_inertia_pt_BR.pdf`)](./Formuladora_Monografia_transient_thermal_inertia_pt_BR.pdf)**
 - **[Technical Monograph in English (`Formuladora_Monografia_transient_thermal_inertia_en.pdf`)](./Formuladora_Monografia_transient_thermal_inertia_en.pdf)**
-- **Expediente Auditable (`JSON` + `SHA-256`):** [`formuladora_dossier.json`](./formuladora_dossier.json) (`8e92c1c4ce184573c6bb61bf...`)
+- **Expediente Auditable (`JSON` + `SHA-256`):** [`formuladora_dossier.json`](./formuladora_dossier.json) (`d2a69325204168a5c656be0a...`)
 
 ## Síntesis Física y Contraste Simétrico (`sealed_ood_extrapolation`)
 

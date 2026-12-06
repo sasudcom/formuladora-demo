@@ -7,7 +7,7 @@
 **SASUD — Sistemas Avanzados de Sudameira | Servicio: Formuladora**  
 - **Caso:** `chemical_reactor_cstr` — Industria Química — Tasa Molar de Producción en Reactor Continuo CSTR
 - **Paquete:** `formuladora_chemical_reactor_cstr.fmu` (Estándar FMI 2.0 Co-Simulation con fuentes C99 + binarios compilados)
-- **Huella SHA-256 del Expediente:** `875825512a55093ef1716d8b2c4bde8b4545e3360cb99783caeccc2e129d47ee`
+- **Huella SHA-256 del Expediente:** `fafe58e942466f9bc950326d38c62409237d1119ed9ce3f31b6ae8623181336e`
 
 ---
 

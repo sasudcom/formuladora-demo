@@ -7,7 +7,7 @@
 **SASUD — Sistemas Avanzados de Sudameira | Service: Formuladora**  
 - **Case:** `centrifugal_pump_power` — Industrial Centrifugal Pumps — Drive Electrical Power
 - **Files:** `mex_formuladora_centrifugal_pump_power.c`, `formuladora_centrifugal_pump_power_matlab.m`, `formuladora_centrifugal_pump_power.h`
-- **Dossier SHA-256 Fingerprint:** `926c4a274fd96ac94f327e10616019acc96e769d4daf6fa68d8f1570b41fc919`
+- **Dossier SHA-256 Fingerprint:** `d0408d6dd1bfb7719aae2a439dfb003c8b249f1f575acf0ff6b80dbacc842640`
 
 ---
 

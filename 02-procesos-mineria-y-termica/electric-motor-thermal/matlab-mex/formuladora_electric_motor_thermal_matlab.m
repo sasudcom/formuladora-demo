@@ -1,6 +1,6 @@
 % SASUD — Sistemas Avanzados de Sudameira | Servicio: Formuladora
 % Script de Compilacion y Verificacion MATLAB/Simulink: formuladora_electric_motor_thermal_matlab.m
-% Caso: electric_motor_thermal | SHA-256 Expediente: c2a4d7635b15fc8dfa5414bb10f4fc11ece4a4a0f19b9e28d38cc16f1d4d4ff2
+% Caso: electric_motor_thermal | SHA-256 Expediente: 3c76887e8265788923591b9b2f5e95fc480e31e5a3063c9f831eac61e5f44f7d
 
 fprintf('Compilando mex_formuladora_electric_motor_thermal.c ...\n');
 mex('mex_formuladora_electric_motor_thermal.c');

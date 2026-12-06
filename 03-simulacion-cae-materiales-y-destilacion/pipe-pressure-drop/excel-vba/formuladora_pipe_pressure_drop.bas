@@ -1,6 +1,6 @@
 Attribute VB_Name = "ModFrm_PipePressureDrop"
 ' SASUD — Sistemas Avanzados de Sudameira | Servicio: Formuladora
-' Modulo VBA Determinista (ModFrm_PipePressureDrop) | UDF: Formuladora_PipePressureDrop | Caso: pipe_pressure_drop | SHA-256: db9f7970e351a0a4efe779fa
+' Modulo VBA Determinista (ModFrm_PipePressureDrop) | UDF: Formuladora_PipePressureDrop | Caso: pipe_pressure_drop | SHA-256: 4280b4785815e24de6310c2f
 Option Explicit
 
 Private Function FrmTanh40(ByVal z As Double) As Double
@@ -48,7 +48,7 @@ Public Function Formuladora_PipePressureDrop(ByVal in_D As Double, ByVal in_L As
     si_epsilon_raw = (in_epsilon * 1.0) + 0
     si_mu_raw = (in_mu * 1.0) + 0
     si_rho_raw = (in_rho * 1.0) + 0
-    y_si_out = (((-(((((38039.54416588743 * si_L_raw) * si_rho_raw) * ((si_Q_raw) ^ 2)) * 6.410297288664966e-05)))) / (((((((si_D_raw) ^ 5) * 148.35545264180564) * 0.0011934203675649105) * 969.19477147571) * ((((((0.03631118110850306 * si_epsilon_raw)) / (3.7035592937273e-05)) + (((0.03631118110850306 * si_mu_raw)) / (0.0017210391905492))) - 1.0) - (((0.03631118110850306 * si_Q_raw)) / (0.0345459168001793))))))
+    y_si_out = (((((1.6958947654119062e-05 * si_L_raw) * si_rho_raw) * ((si_Q_raw) ^ 2))) / (((((si_D_raw) ^ 5) * 0.0011934203675649105) * (((1.0 + (((0.03631118110850119 * si_Q_raw)) / (0.0345459168001793))) - (((0.03631118110850119 * si_epsilon_raw)) / (3.7035592937273e-05))) - (((0.03631118110850119 * si_mu_raw)) / (0.0017210391905492))))))
     out_plant = (y_si_out - 0) / 1.0
     If (out_plant < 0) Or (out_plant > 2022833.1232544922) Then GoTo DomainFault
     Formuladora_PipePressureDrop = out_plant

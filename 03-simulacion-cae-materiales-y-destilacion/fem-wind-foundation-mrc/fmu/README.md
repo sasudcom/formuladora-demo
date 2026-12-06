@@ -7,7 +7,7 @@
 **SASUD — Sistemas Avanzados de Sudameira | Servicio: Formuladora**  
 - **Caso:** `fem_wind_foundation_mrc` — Simulación CAE / Elementos Finitos — Momento Flector Radial en Zapata Eólica Circular
 - **Paquete:** `formuladora_fem_wind_foundation_mrc.fmu` (Estándar FMI 2.0 Co-Simulation con fuentes C99 + binarios compilados)
-- **Huella SHA-256 del Expediente:** `2d7539ff3005a12fb70cf5fc7f0d471524196eef61703c196fdeee2cd594d688`
+- **Huella SHA-256 del Expediente:** `20f55c796bf02f37c672aeddc28b045715b0a0622359f904e32940694b2e0544`
 
 ---
 
@@ -35,6 +35,6 @@ print(res[-1])
 ## 4. Vectores de Verificación Determinista
 | Cuantil | Entradas (`in_Dbot` [m], `in_Esoil` [MPa], `in_H1` [m], `in_N` [kN], `in_ecc` [m]) | Salida `fmi2Real` (64-bit) (`MN*m/m`) | Salida 32-bit (`MN*m/m`) |
 | :--- | :--- | ---: | ---: |
-| **P10** | `in_Dbot=23`, `in_Esoil=25`, `in_H1=1.2`, `in_N=2000`, `in_ecc=0` | `0.185848157` | `0.1858482` |
-| **P50** | `in_Dbot=20`, `in_Esoil=75`, `in_H1=1.6`, `in_N=2000`, `in_ecc=18` | `1.5845939` | `1.584594` |
-| **P90** | `in_Dbot=23`, `in_Esoil=25`, `in_H1=1.2`, `in_N=2000`, `in_ecc=26` | `2.83212375` | `2.832124` |
+| **P10** | `in_Dbot=23`, `in_Esoil=25`, `in_H1=1.2`, `in_N=2000`, `in_ecc=0` | `0.185848156` | `0.1858482` |
+| **P50** | `in_Dbot=20`, `in_Esoil=75`, `in_H1=1.6`, `in_N=2000`, `in_ecc=18` | `1.58459388` | `1.584594` |
+| **P90** | `in_Dbot=23`, `in_Esoil=25`, `in_H1=1.2`, `in_N=2000`, `in_ecc=26` | `2.83212374` | `2.832124` |

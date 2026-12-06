@@ -7,7 +7,7 @@
 **SASUD — Sistemas Avanzados de Sudameira | Servicio: Formuladora**  
 - **Caso:** `kelmarsh_wind_scada` — Aerogenerador Senvion MM92 (Parque Eólico Kelmarsh) — Curva Meteorológica IEC 61400-12-1 entre Turbinas
 - **Bloque Funcional:** `FB_Formuladora_KelmarshWindScada` (`FB_Formuladora_KelmarshWindScada.st`)
-- **Huella SHA-256 del Expediente:** `ead4c400cba0b16f50f80e5931d5b5d64dc0d887cd8fe38a7697edfc5ddac8d0`
+- **Huella SHA-256 del Expediente:** `bf9690737b95c2c60a21fc0ca7340a96ae9c662f7f949e0c9c71c789bf112b58`
 
 ---
 

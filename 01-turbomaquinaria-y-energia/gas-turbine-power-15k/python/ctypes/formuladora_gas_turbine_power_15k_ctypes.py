@@ -1,14 +1,14 @@
 """
 SASUD — Sistemas Avanzados de Sudameira | Servicio: Formuladora
 Envoltura Python ctypes de alto rendimiento: formuladora_gas_turbine_power_15k_ctypes.py
-Caso: gas_turbine_power_15k | SHA-256 Expediente: e8ffde3efb6f0a80a11f7da24217ca8c5399e800195c9ecb52888ff5df51896e
+Caso: gas_turbine_power_15k | SHA-256 Expediente: 56e29a3dda225a40ae2f67930111b7fe4df41e56ef3e3f46687e7a2b82200530
 """
 from __future__ import annotations
 import ctypes
 from pathlib import Path
 import sys
 
-DOSSIER_SHA256 = 'e8ffde3efb6f0a80a11f7da24217ca8c5399e800195c9ecb52888ff5df51896e'
+DOSSIER_SHA256 = '56e29a3dda225a40ae2f67930111b7fe4df41e56ef3e3f46687e7a2b82200530'
 
 def load_native_lib(lib_path: str | Path | None = None) -> ctypes.CDLL:
     if lib_path is None:

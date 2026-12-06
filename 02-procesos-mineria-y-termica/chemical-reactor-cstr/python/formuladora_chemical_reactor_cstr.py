@@ -1,7 +1,7 @@
 """
 SASUD — Sistemas Avanzados de Sudameira | Servicio: Formuladora
 Módulo Python Determinista Autocontenido: formuladora_chemical_reactor_cstr.py
-Caso: chemical_reactor_cstr | SHA-256 Expediente: 875825512a55093ef1716d8b2c4bde8b4545e3360cb99783caeccc2e129d47ee
+Caso: chemical_reactor_cstr | SHA-256 Expediente: fafe58e942466f9bc950326d38c62409237d1119ed9ce3f31b6ae8623181336e
 
 Códigos de calidad (`quality_code`):
   0 = OK
@@ -17,7 +17,7 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 import math
 
-DOSSIER_SHA256 = '875825512a55093ef1716d8b2c4bde8b4545e3360cb99783caeccc2e129d47ee'
+DOSSIER_SHA256 = 'fafe58e942466f9bc950326d38c62409237d1119ed9ce3f31b6ae8623181336e'
 NOMINAL_DT_S = 1.0
 SAFE_DEFAULT_OUT = 0.24330000000000002
 IS_STATEFUL = False

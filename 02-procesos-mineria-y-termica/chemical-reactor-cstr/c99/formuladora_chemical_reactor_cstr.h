@@ -1,7 +1,7 @@
 /* ============================================================================ */
 /* SASUD — Sistemas Avanzados de Sudameira | Servicio: Formuladora              */
 /* Cabecera ISO C99 Autocontenida: formuladora_chemical_reactor_cstr.h         */
-/* Caso: chemical_reactor_cstr | SHA-256 Expediente: 875825512a55093ef1716d8b... */
+/* Caso: chemical_reactor_cstr | SHA-256 Expediente: fafe58e942466f9bc950326d... */
 /* ============================================================================ */
 #ifndef SASUD_FORMULADORA_CHEMICAL_REACTOR_CSTR_H
 #define SASUD_FORMULADORA_CHEMICAL_REACTOR_CSTR_H

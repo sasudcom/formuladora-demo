@@ -7,7 +7,7 @@
 **SASUD — Sistemas Avanzados de Sudameira | Service: Formuladora**  
 - **Case:** `chemical_reactor_cstr` — Chemical Processing — Continuous CSTR Molar Production Rate
 - **Files:** `formuladora_chemical_reactor_cstr_ctypes.py`, `formuladora_chemical_reactor_cstr_ctypes.c` + precompiled shared library (`.dll` / `.so`)
-- **Dossier SHA-256 Fingerprint:** `875825512a55093ef1716d8b2c4bde8b4545e3360cb99783caeccc2e129d47ee`
+- **Dossier SHA-256 Fingerprint:** `fafe58e942466f9bc950326d38c62409237d1119ed9ce3f31b6ae8623181336e`
 
 ---
 

@@ -7,7 +7,7 @@
 **SASUD — Sistemas Avanzados de Sudameira | Servicio: Formuladora**  
 - **Caso:** `nasa_airfoil_ml_distilled` — Destilación de ML a Ecuación Cerrada — NASA Airfoil Self-Noise (GBDT -> C99, OOD c = 0.3048 m)
 - **Paquete:** `formuladora_nasa_airfoil_ml_distilled.fmu` (Estándar FMI 2.0 Co-Simulation con fuentes C99 + binarios compilados)
-- **Huella SHA-256 del Expediente:** `fe2eba06be826bcdbda067602acc190a650fc90475390ead2584f5198ff16756`
+- **Huella SHA-256 del Expediente:** `bf951bd273ca9ddfc8cc9e94ccb9d42b8c5dc819b9d131fb850631914727c516`
 
 ---
 

@@ -1,6 +1,6 @@
 Attribute VB_Name = "ModFrm_FemWindFoundationMtC"
 ' SASUD — Sistemas Avanzados de Sudameira | Servicio: Formuladora
-' Modulo VBA Determinista (ModFrm_FemWindFoundationMtC) | UDF: Formuladora_FemWindFoundationMtC | Caso: fem_wind_foundation_mt_c | SHA-256: aa3dbeef963d17b25991d7a3
+' Modulo VBA Determinista (ModFrm_FemWindFoundationMtC) | UDF: Formuladora_FemWindFoundationMtC | Caso: fem_wind_foundation_mt_c | SHA-256: 8318eeecf2f8bfa0e6fde8a1
 Option Explicit
 
 Private Function FrmTanh40(ByVal z As Double) As Double
@@ -44,7 +44,7 @@ Public Function Formuladora_FemWindFoundationMtC(ByVal in_Dbot As Double, ByVal 
     si_ecc_raw = (in_ecc * 1.0) + 0
     t_ssa_0 = ((si_H2_raw) / (1.5))
     t_ssa_1 = ((si_ecc_raw) / (15.49095))
-    y_si_out = (((((683776.6348025294 * si_N_raw) * Sqr((t_ssa_0 + (((t_ssa_1 * si_Dbot_raw)) / (20.0))))) * (Sqr(t_ssa_1) + ((((0.08974422292576782 * Sqr(t_ssa_0)) * ((si_H1_raw) ^ 2))) / (1.44))))) / (2000000.0))
+    y_si_out = (((0.3418883140984096 * si_N_raw) * Sqr((t_ssa_0 + (((t_ssa_1 * si_Dbot_raw)) / (20.0))))) * (Sqr(t_ssa_1) + ((0.062322384482775765 * Sqr(t_ssa_0)) * ((si_H1_raw) ^ 2))))
     out_plant = (y_si_out - 0) / 1000000.0
     If (out_plant < -1020301.5429) Or (out_plant > 4312757.6055) Then GoTo DomainFault
     Formuladora_FemWindFoundationMtC = out_plant

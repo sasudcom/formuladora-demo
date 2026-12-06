@@ -1,6 +1,6 @@
 Attribute VB_Name = "ModFrm_FemWindFoundationMrT"
 ' SASUD — Sistemas Avanzados de Sudameira | Servicio: Formuladora
-' Modulo VBA Determinista (ModFrm_FemWindFoundationMrT) | UDF: Formuladora_FemWindFoundationMrT | Caso: fem_wind_foundation_mr_t | SHA-256: b48e625b10a9ef2895f2017c
+' Modulo VBA Determinista (ModFrm_FemWindFoundationMrT) | UDF: Formuladora_FemWindFoundationMrT | Caso: fem_wind_foundation_mr_t | SHA-256: 0618fa77eebee0dfc6740d79
 Option Explicit
 
 Private Function FrmTanh40(ByVal z As Double) As Double
@@ -52,7 +52,7 @@ Public Function Formuladora_FemWindFoundationMrT(ByVal in_Dbot As Double, ByVal 
     t_ssa_1 = ((si_H2_raw) / (1.5))
     t_ssa_2 = ((si_ecc_raw) / (15.49095))
     t_ssa_3 = ((si_Dbot_raw) / (20.0))
-    y_si_out = (((-(((1212016.6488379186 * t_ssa_3) * (((t_ssa_2 + (0.11928047866730815 * t_ssa_1)) + (t_ssa_2 * Log(((si_N_raw) / (2000000.0))))) - 0.21247180545916233)))) - (((((120795.04995469323 * t_ssa_2) * si_H1_raw) * (t_ssa_0 + t_ssa_1))) / (1.2))) - (((((1212016.6488379186 * t_ssa_2) * (t_ssa_0 - 3.8799453698929636)) * (t_ssa_2 - si_gammaG_raw)) * Log(t_ssa_3)) * Log(((((si_Dbot_raw) ^ 2)) / (400.0)))))
+    y_si_out = (((-(((1212016.6563190366 * t_ssa_3) * (((t_ssa_2 + (0.11928050018712832 * t_ssa_1)) + (t_ssa_2 * Log(((si_N_raw) / (2000000.0))))) - 0.2124718267527804)))) - (((100662.53780706621 * t_ssa_2) * si_H1_raw) * (t_ssa_0 + t_ssa_1))) - (((((1212016.6563190366 * t_ssa_2) * (t_ssa_0 - 3.879945361696028)) * (t_ssa_2 - si_gammaG_raw)) * Log(t_ssa_3)) * Log(((((si_Dbot_raw) ^ 2)) / (400.0)))))
     out_plant = (y_si_out - 0) / 1000000.0
     If (out_plant < -5366151.2957999995) Or (out_plant > 1251650.7555) Then GoTo DomainFault
     Formuladora_FemWindFoundationMrT = out_plant

@@ -1,5 +1,5 @@
 /* SASUD — Sistemas Avanzados de Sudameira | Servicio: Formuladora */
-/* Puente C99 para Python ctypes / FFI: formuladora_gas_turbine_power_15k_ctypes.c | SHA-256: e8ffde3efb6f0a80a11f7da2 */
+/* Puente C99 para Python ctypes / FFI: formuladora_gas_turbine_power_15k_ctypes.c | SHA-256: 56e29a3dda225a40ae2f6793 */
 #if defined(__has_include) && __has_include("../../c99/formuladora_gas_turbine_power_15k.h")
 #include "../../c99/formuladora_gas_turbine_power_15k.h"
 #else

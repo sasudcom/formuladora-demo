@@ -7,7 +7,7 @@
 **SASUD — Sistemas Avançados de Sudameira | Serviço: Formuladora**  
 - **Caso:** `pipe_pressure_drop` — Tubulações Industriais — Perda de Carga em Linhas de Processo
 - **Módulo:** `formuladora_pipe_pressure_drop.py` (biblioteca padrão Python 3.10+, zero dependências externas)
-- **Impressão Digital SHA-256 do Dossiê:** `db9f7970e351a0a4efe779fa5a7e2f7d1c2ac09aecbd9dec42a1659218dcb3b6`
+- **Impressão Digital SHA-256 do Dossiê:** `4280b4785815e24de6310c2f1a51e44305d1d8344d0767481f6e8bec84571272`
 
 ---
 
@@ -36,6 +36,6 @@ print(f"Resultado = {y_val:.9g} [Pa] | quality_code = {q_code}")
 ## 4. Vetores de Verificação Determinística
 | Quantil | Entradas (`in_D` [m], `in_L` [m], `in_Q` [m**3/s], `in_epsilon` [m], `in_mu` [Pa*s], `in_rho` [kg/m**3]) | Saída `float` 64-bit (`Pa`) | Referência 32-bit (`Pa`) |
 | :--- | :--- | ---: | ---: |
-| **P10** | `in_D=0.14500255`, `in_L=235.07238`, `in_Q=0.011550758`, `in_epsilon=3.7035593e-05`, `in_mu=0.00090282183`, `in_rho=942.44496` | `6848.4606` | `6848.463` |
+| **P10** | `in_D=0.14500255`, `in_L=235.07238`, `in_Q=0.011550758`, `in_epsilon=3.7035593e-05`, `in_mu=0.00090282183`, `in_rho=942.44496` | `6848.4606` | `6848.461` |
 | **P50** | `in_D=0.17214983`, `in_L=80.546088`, `in_Q=0.072166053`, `in_epsilon=1.8515309e-05`, `in_mu=0.00411156`, `in_rho=899.96863` | `36543.6491` | `36543.64` |
 | **P90** | `in_D=0.14500255`, `in_L=235.07238`, `in_Q=0.052352309`, `in_epsilon=3.7035593e-05`, `in_mu=0.0011733231`, `in_rho=1015.4257` | `145908.077` | `145908.1` |

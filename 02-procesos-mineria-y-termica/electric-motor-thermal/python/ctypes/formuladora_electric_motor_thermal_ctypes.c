@@ -1,5 +1,5 @@
 /* SASUD — Sistemas Avanzados de Sudameira | Servicio: Formuladora */
-/* Puente C99 para Python ctypes / FFI: formuladora_electric_motor_thermal_ctypes.c | SHA-256: c2a4d7635b15fc8dfa5414bb */
+/* Puente C99 para Python ctypes / FFI: formuladora_electric_motor_thermal_ctypes.c | SHA-256: 3c76887e8265788923591b9b */
 #if defined(__has_include) && __has_include("../../c99/formuladora_electric_motor_thermal.h")
 #include "../../c99/formuladora_electric_motor_thermal.h"
 #else

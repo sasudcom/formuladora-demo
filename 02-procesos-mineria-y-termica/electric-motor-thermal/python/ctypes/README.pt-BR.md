@@ -7,7 +7,7 @@
 **SASUD — Sistemas Avançados de Sudameira | Serviço: Formuladora**  
 - **Caso:** `electric_motor_thermal` — Máquinas Elétricas — Temperatura Estacionária de Enrolamentos sob Convecção Forçada
 - **Arquivos:** `formuladora_electric_motor_thermal_ctypes.py`, `formuladora_electric_motor_thermal_ctypes.c` + biblioteca nativa compilada (`.dll` / `.so`)
-- **Impressão Digital SHA-256 do Dossiê:** `c2a4d7635b15fc8dfa5414bb10f4fc11ece4a4a0f19b9e28d38cc16f1d4d4ff2`
+- **Impressão Digital SHA-256 do Dossiê:** `3c76887e8265788923591b9b2f5e95fc480e31e5a3063c9f831eac61e5f44f7d`
 
 ---
 

@@ -7,7 +7,7 @@
 **SASUD — Sistemas Avanzados de Sudameira | Servicio: Formuladora**  
 - **Caso:** `combined_cycle_plant` — Central Termoeléctrica de Ciclo Combinado — Potencia Neta Horaria (UCI 294)
 - **Cabecera:** `formuladora_combined_cycle_plant.h` (autocontenida ISO C99, compatible `extern "C"` para C++, cero memoria dinámica)
-- **Huella SHA-256 del Expediente:** `7d2731df812c3ed252751db22bd9cb598d67f3658c7be8ba856501d888efa51f`
+- **Huella SHA-256 del Expediente:** `d49e798b5d12da4c44db8c3338164aea5ad29909656c01556eed1d522ae36932`
 
 ---
 

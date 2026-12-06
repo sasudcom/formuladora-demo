@@ -1,7 +1,7 @@
 /* ============================================================================ */
 /* SASUD — Sistemas Avanzados de Sudameira | Servicio: Formuladora              */
 /* Cabecera ISO C99 Autocontenida: formuladora_transient_thermal_inertia.h     */
-/* Caso: transient_thermal_inertia | SHA-256 Expediente: 8e92c1c4ce184573c6bb61bf... */
+/* Caso: transient_thermal_inertia | SHA-256 Expediente: d2a69325204168a5c656be0a... */
 /* ============================================================================ */
 #ifndef SASUD_FORMULADORA_TRANSIENT_THERMAL_INERTIA_H
 #define SASUD_FORMULADORA_TRANSIENT_THERMAL_INERTIA_H

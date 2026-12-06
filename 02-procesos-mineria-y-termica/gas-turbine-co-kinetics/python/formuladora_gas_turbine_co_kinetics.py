@@ -1,7 +1,7 @@
 """
 SASUD — Sistemas Avanzados de Sudameira | Servicio: Formuladora
 Módulo Python Determinista Autocontenido: formuladora_gas_turbine_co_kinetics.py
-Caso: gas_turbine_co_kinetics | SHA-256 Expediente: d13be89eaca8f30a87e9a0a01f1c3bd0b29ea76e536d75958c6c153f7161b37e
+Caso: gas_turbine_co_kinetics | SHA-256 Expediente: 160f60ef9d91d1a9c7eb36d3ddaf50bfa1c3e0d06cdbb5db3c0bfab3821bbf38
 
 Códigos de calidad (`quality_code`):
   0 = OK
@@ -17,7 +17,7 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 import math
 
-DOSSIER_SHA256 = 'd13be89eaca8f30a87e9a0a01f1c3bd0b29ea76e536d75958c6c153f7161b37e'
+DOSSIER_SHA256 = '160f60ef9d91d1a9c7eb36d3ddaf50bfa1c3e0d06cdbb5db3c0bfab3821bbf38'
 NOMINAL_DT_S = 3600.0
 SAFE_DEFAULT_OUT = 1.5242
 IS_STATEFUL = False
@@ -81,7 +81,7 @@ def step(state: FormuladoraState, in_AP: float, in_AT: float, in_TAT: float, in_
     g_den_5 = (((((g_sq_3 * g_sq_3) * (si_TAT_raw * si_TAT_raw * si_TAT_raw)) * (g_sq_4 * g_sq_4)) * (si_TIT_raw * si_TIT_raw * si_TIT_raw)) * 1.0521914554515456e+20)
     if (not math.isfinite(g_den_5)) or abs(g_den_5) <= 1e-15:
         domain_fault = True; g_den_5 = 1.0
-    y_si_out = ((((((((1.5513896812107383e-05 * (g_sq_1 * g_sq_1)) * 7204048243.867874) * 557523050.4304639) * 5.379907015547487e+46) * 2525735250.1316247) * ((((si_TEY_raw) / 481608000000.0) - 6.674093075771534) - (((823.04 * ((((0.45131926392398086 * (si_TEY_raw * si_TEY_raw * si_TEY_raw))) / 1.1170717711390771e+35) - 6.223291587917766))) / g_den_2)))) / g_den_5)
+    y_si_out = (((-(((((((1.551389681211228e-05 * (g_sq_1 * g_sq_1)) * 7204048243.867874) * 557523050.4304639) * 5.379907015547487e+46) * 2525735250.1316247) * ((6.6740930757696155 + (((823.04 * ((((0.45131926392394656 * (si_TEY_raw * si_TEY_raw * si_TEY_raw))) / 1.1170717711390771e+35) - 6.2232915879157735))) / g_den_2)) - ((si_TEY_raw) / 481608000000.0)))))) / g_den_5)
     if not math.isfinite(y_si_out):
         domain_fault = True
     if domain_fault:

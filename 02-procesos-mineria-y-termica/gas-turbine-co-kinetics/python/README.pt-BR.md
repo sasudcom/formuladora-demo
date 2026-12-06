@@ -7,7 +7,7 @@
 **SASUD — Sistemas Avançados de Sudameira | Serviço: Formuladora**  
 - **Caso:** `gas_turbine_co_kinetics` — Turbina a Gás Industrial — Monitoramento Preditivo de Emissões de CO na Exaustão
 - **Módulo:** `formuladora_gas_turbine_co_kinetics.py` (biblioteca padrão Python 3.10+, zero dependências externas)
-- **Impressão Digital SHA-256 do Dossiê:** `d13be89eaca8f30a87e9a0a01f1c3bd0b29ea76e536d75958c6c153f7161b37e`
+- **Impressão Digital SHA-256 do Dossiê:** `160f60ef9d91d1a9c7eb36d3ddaf50bfa1c3e0d06cdbb5db3c0bfab3821bbf38`
 
 ---
 

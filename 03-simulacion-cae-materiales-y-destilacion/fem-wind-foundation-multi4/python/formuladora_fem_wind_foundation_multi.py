@@ -1,14 +1,14 @@
 """
 SASUD — Sistemas Avanzados de Sudameira | Servicio: Formuladora
 Módulo Python Multi-Salida Unificado: formuladora_fem_wind_foundation_multi.py
-SHA-256 Combinado: 7f431b699c969d565fb15dd616546d4595b6017ae5e7a51cee5d80236c2070f8
+SHA-256 Combinado: eb49ab6228439157e48643ce3d9034edf2895baf37af8f48f4463af916e40afa
 """
 from __future__ import annotations
 import importlib.util
 from pathlib import Path
 import sys
 
-COMBINED_SHA256 = '7f431b699c969d565fb15dd616546d4595b6017ae5e7a51cee5d80236c2070f8'
+COMBINED_SHA256 = 'eb49ab6228439157e48643ce3d9034edf2895baf37af8f48f4463af916e40afa'
 TARGETS = ['Mr_c', 'Mr_t', 'Mt_c', 'Mt_t']
 
 def _load_sub(rel_path: str, name: str):

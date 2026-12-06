@@ -13,7 +13,7 @@
 - **[Monografía en Español (`Formuladora_Monografia_mining_slurry_tms_es.pdf`)](./Formuladora_Monografia_mining_slurry_tms_es.pdf)**
 - **[Monografia em Português do Brasil (`Formuladora_Monografia_mining_slurry_tms_pt_BR.pdf`)](./Formuladora_Monografia_mining_slurry_tms_pt_BR.pdf)**
 - **[Technical Monograph in English (`Formuladora_Monografia_mining_slurry_tms_en.pdf`)](./Formuladora_Monografia_mining_slurry_tms_en.pdf)**
-- **Expediente Auditable (`JSON` + `SHA-256`):** [`formuladora_dossier.json`](./formuladora_dossier.json) (`ed5a3071f0a74f52f43ca274...`)
+- **Expediente Auditable (`JSON` + `SHA-256`):** [`formuladora_dossier.json`](./formuladora_dossier.json) (`f345828231bca4052594ed63...`)
 
 ## Síntesis Física y Contraste Simétrico (`sealed_ood_extrapolation`)
 
@@ -21,7 +21,7 @@
 - **Parámetros Calibrados:** `2` | **Variables Activas:** `Q_pulp, dP_exc, dP_fric`
 - **Ecuación Operativa (Unidades de Ingeniería):**
   ```text
-  TMS [t/h] = 0.0603803*Q_pulp*(1.07504*dP_exc - 0.363721*dP_fric)
+  TMS [t/h] = 2.19615e-5*Q_pulp*(2955.66*dP_exc - 1000.0*dP_fric)
   ```
 
 | Estimador (Mismas Filas de Entrenamiento) | $R^2$ Externo | RMSE | MAE | Sesgo Medio |

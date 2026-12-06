@@ -7,7 +7,7 @@
 **SASUD — Sistemas Avançados de Sudameira | Serviço: Formuladora**  
 - **Caso:** `mining_slurry_tms` — Mineração / Concentradora — Tonelagem Seca de Sólidos em Polpa sem Fonte Nuclear (TMS)
 - **Cabeçalho:** `formuladora_mining_slurry_tms.h` (somente `<math.h>`, `<stdbool.h>`, `<stddef.h>`, compatível `extern "C"`)
-- **Impressão Digital SHA-256 do Dossiê:** `ed5a3071f0a74f52f43ca274dd6453d02f74ed0fabb08f1909b330d66ff85e73`
+- **Impressão Digital SHA-256 do Dossiê:** `f345828231bca4052594ed63c864a56c9d98b26c18232faed864a631bb9db343`
 
 ---
 
@@ -48,8 +48,8 @@ gcc -std=c99 -O2 -Wall -Wextra -Werror main.c -lm -o app
 | Quantil | Entradas (`in_Q_pulp` [m3/h], `in_dP_exc` [kPa], `in_dP_fric` [kPa]) | Saída `double` (64-bit) (`t/h`) | Saída `float` (32-bit) (`t/h`) |
 | :--- | :--- | ---: | ---: |
 | **P10** | `in_Q_pulp=656.13`, `in_dP_exc=5.89912`, `in_dP_fric=2.00335` | `222.375978` | `222.376` |
-| **P50** | `in_Q_pulp=1077.472`, `in_dP_exc=7.41057`, `in_dP_fric=5.19248` | `395.423573` | `395.4236` |
-| **P90** | `in_Q_pulp=806.568`, `in_dP_exc=15.24597`, `in_dP_fric=3.84103` | `730.165763` | `730.1658` |
+| **P50** | `in_Q_pulp=1077.472`, `in_dP_exc=7.41057`, `in_dP_fric=5.19248` | `395.423628` | `395.4237` |
+| **P90** | `in_Q_pulp=806.568`, `in_dP_exc=15.24597`, `in_dP_fric=3.84103` | `730.165743` | `730.1657` |
 
 
 ### Variante Ultra-Compacta Sem Estado (`formuladora_mining_slurry_tms_lean.h`)
