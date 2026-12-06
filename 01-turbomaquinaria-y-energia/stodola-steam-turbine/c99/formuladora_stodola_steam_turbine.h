@@ -1,7 +1,7 @@
 /* ============================================================================ */
 /* SASUD — Sistemas Avanzados de Sudameira | Servicio: Formuladora              */
 /* Cabecera ISO C99 Autocontenida: formuladora_stodola_steam_turbine.h         */
-/* Caso: stodola_steam_turbine | SHA-256 Expediente: 4873be0d6c73f2f1af99db3e... */
+/* Caso: stodola_steam_turbine | SHA-256 Expediente: c709965a4edf19608252e96f... */
 /* ============================================================================ */
 #ifndef SASUD_FORMULADORA_STODOLA_STEAM_TURBINE_H
 #define SASUD_FORMULADORA_STODOLA_STEAM_TURBINE_H

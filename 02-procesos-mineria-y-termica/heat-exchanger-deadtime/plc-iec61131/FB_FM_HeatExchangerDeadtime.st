@@ -1,7 +1,7 @@
 (* ============================================================================ *)
 (* SASUD — Sistemas Avanzados de Sudameira | Servicio: Formuladora              *)
 (* Bloque Funcional Determinista IEC 61131-3: FB_FM_HeatExchangerDeadtime       *)
-(* Caso: heat_exchanger_deadtime | SHA-256 Expediente: 81401064f933b426ce34ba6c... *)
+(* Caso: heat_exchanger_deadtime | SHA-256 Expediente: ec67aa6ccae437cc0ca85a7f... *)
 (* Códigos de calidad (iQualityCode):                                           *)
 (*   0 = OK                  1 = NAN_OR_INF_HOLD     2 = OUT_OF_RANGE_HOLD      *)
 (*   3 = DOMAIN_GUARD_HOLD   4 = DT_MISMATCH_HOLD                               *)
@@ -47,14 +47,6 @@ VAR
     aPrevBuf_fifo_m_dot_hot : ARRAY[0..6] OF LREAL;
     iPrevHead_fifo_m_dot_hot : INT := 0;
     g_den_1 : LREAL := 0.0;
-    g_den_2 : LREAL := 0.0;
-    g_pw_3 : LREAL := 0.0;
-    g_rpb_4 : LREAL := 0.0;
-    g_lg_5 : LREAL := 0.0;
-    g_pw_6 : LREAL := 0.0;
-    g_den_7 : LREAL := 0.0;
-    t_ssa_0 : LREAL := 0.0;
-    t_ssa_1 : LREAL := 0.0;
     y_si_out : LREAL := 0.0;
     rOutCandidate : LREAL := 0.0;
 END_VAR
@@ -134,22 +126,9 @@ ELSE
     END_IF;
 
     (* 5. Evaluación SSA con guardas de dominio matemático *)
-    g_den_1 := si_T_cold_in_raw;
+    g_den_1 := ((2.0 * si_m_dot_hot) + (6.829107437004404 * si_m_dot_cold_raw));
     IF (g_den_1 <> g_den_1) OR (ABS(g_den_1) <= 1.0E-15) THEN xDomainFault := TRUE; g_den_1 := 1.0; END_IF;
-    t_ssa_0 := ((si_T_hot_in) / g_den_1);
-    g_den_2 := si_m_dot_cold_raw;
-    IF (g_den_2 <> g_den_2) OR (ABS(g_den_2) <= 1.0E-15) THEN xDomainFault := TRUE; g_den_2 := 1.0; END_IF;
-    g_pw_3 := ((((0.11147205913580488 * si_m_dot_hot)) / g_den_2) - t_ssa_0);
-    t_ssa_1 := (g_pw_3 * g_pw_3 * g_pw_3);
-    g_rpb_4 := (-(t_ssa_1));
-    IF (g_rpb_4 <> g_rpb_4) OR (g_rpb_4 <= 1.0E-18) THEN xDomainFault := TRUE; g_rpb_4 := 1.0; END_IF;
-    IF (ABS((3.499232943007683) * LN(g_rpb_4)) > 80.0) THEN xDomainFault := TRUE; g_rpb_4 := 1.0; END_IF;
-    g_lg_5 := (0.6996030236036497 * t_ssa_0);
-    IF (g_lg_5 <> g_lg_5) OR (g_lg_5 <= 1.0E-18) THEN xDomainFault := TRUE; g_lg_5 := 1.0; END_IF;
-    g_pw_6 := LN(g_lg_5);
-    g_den_7 := (si_T_cold_in_raw * si_T_cold_in_raw);
-    IF (g_den_7 <> g_den_7) OR (ABS(g_den_7) <= 1.0E-15) THEN xDomainFault := TRUE; g_den_7 := 1.0; END_IF;
-    y_si_out := (-(((169914.84463113788 * si_m_dot_hot) * (t_ssa_1 + (((((0.5813757458196381 * (si_T_hot_in * si_T_hot_in)) * EXP((3.499232943007683) * LN(g_rpb_4))) * (g_pw_6 * g_pw_6))) / g_den_7)))));
+    y_si_out := (((-((((27005.63399165219 * si_m_dot_cold_raw) * si_m_dot_hot) * (si_T_cold_in_raw - si_T_hot_in))))) / g_den_1);
     IF (NOT xDomainFault) AND (y_si_out = y_si_out) AND (ABS(y_si_out) < 1.0E300) THEN
         rOutCandidate := (y_si_out - 0.0) / 1000.0;
         IF (rOutCandidate = rOutCandidate) AND (ABS(rOutCandidate) < 1.0E300) AND (rOutCandidate >= 0.0) AND (rOutCandidate <= 12120.2175) THEN

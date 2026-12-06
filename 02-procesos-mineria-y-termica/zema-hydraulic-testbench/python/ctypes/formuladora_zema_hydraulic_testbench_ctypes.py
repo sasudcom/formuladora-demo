@@ -1,14 +1,14 @@
 """
 SASUD — Sistemas Avanzados de Sudameira | Servicio: Formuladora
 Envoltura Python ctypes de alto rendimiento: formuladora_zema_hydraulic_testbench_ctypes.py
-Caso: zema_hydraulic_testbench | SHA-256 Expediente: 87321ea68afee7145b5ef9b170b1b020cfefe7cf11d3b18b5d661c2158f5d956
+Caso: zema_hydraulic_testbench | SHA-256 Expediente: 7aae53bd0a8130122868e2d9aa2e3fcbdf74c7cdfae07fa2bf6156e526d686f4
 """
 from __future__ import annotations
 import ctypes
 from pathlib import Path
 import sys
 
-DOSSIER_SHA256 = '87321ea68afee7145b5ef9b170b1b020cfefe7cf11d3b18b5d661c2158f5d956'
+DOSSIER_SHA256 = '7aae53bd0a8130122868e2d9aa2e3fcbdf74c7cdfae07fa2bf6156e526d686f4'
 
 def load_native_lib(lib_path: str | Path | None = None) -> ctypes.CDLL:
     if lib_path is None:

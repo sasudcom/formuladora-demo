@@ -7,7 +7,7 @@
 **SASUD — Sistemas Avanzados de Sudameira | Servicio: Formuladora**  
 - **Caso:** `transient_thermal_inertia` — Sistemas Térmicos — Acumulación Térmica Transitoria con Inercia Dinámica
 - **Bloque Funcional:** `FB_FM_TransientThermalInertia` (`FB_FM_TransientThermalInertia.st`)
-- **Huella SHA-256 del Expediente:** `d2a69325204168a5c656be0a4107eb5fb323b38918630eb6ebccbb46fe45796c`
+- **Huella SHA-256 del Expediente:** `dae8c65804392de60cbf54cdf0a8234b43030d5bb69b3fe56bdaeb421726ddf2`
 
 ---
 

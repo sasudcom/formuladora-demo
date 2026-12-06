@@ -1,6 +1,6 @@
 Attribute VB_Name = "ModFrm_GasTurbinePower15k"
 ' SASUD — Sistemas Avanzados de Sudameira | Servicio: Formuladora
-' Modulo VBA Determinista (ModFrm_GasTurbinePower15k) | UDF: Formuladora_GasTurbinePower15k | Caso: gas_turbine_power_15k | SHA-256: 56e29a3dda225a40ae2f6793
+' Modulo VBA Determinista (ModFrm_GasTurbinePower15k) | UDF: Formuladora_GasTurbinePower15k | Caso: gas_turbine_power_15k | SHA-256: b3a95deab4ea7b79b1d75d4c
 Option Explicit
 
 Private Function FrmTanh40(ByVal z As Double) As Double

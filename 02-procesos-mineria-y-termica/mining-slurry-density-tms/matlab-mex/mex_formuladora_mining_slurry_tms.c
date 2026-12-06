@@ -1,7 +1,7 @@
 /* ============================================================================ */
 /* SASUD — Sistemas Avanzados de Sudameira | Servicio: Formuladora              */
 /* Pasarela MATLAB / Simulink MEX (ISO C99): mex_formuladora_mining_slurry_tms.c */
-/* Caso: mining_slurry_tms | SHA-256 Expediente: f345828231bca4052594ed63... */
+/* Caso: mining_slurry_tms | SHA-256 Expediente: 3734a8a38924f0383e94d952... */
 /* Compilacion en MATLAB:  mex mex_formuladora_mining_slurry_tms.c */
 /* Uso: [y, q] = mex_formuladora_mining_slurry_tms(in_Q_pulp, in_dP_exc, in_dP_fric);  % opcional: (..., dt_s, reset) */
 /* ============================================================================ */

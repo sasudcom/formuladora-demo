@@ -7,14 +7,14 @@
 **SASUD — Sistemas Avanzados de Sudameira | Servicio: Formuladora**  
 - **Caso:** `pipe_pressure_drop` — Tuberías Industriales — Pérdida de Carga en Líneas de Proceso
 - **Cabecera:** `formuladora_pipe_pressure_drop.h` (autocontenida ISO C99, compatible `extern "C"` para C++, cero memoria dinámica)
-- **Huella SHA-256 del Expediente:** `4280b4785815e24de6310c2f1a51e44305d1d8344d0767481f6e8bec84571272`
+- **Huella SHA-256 del Expediente:** `e0e076a1b397c950cc660d6b7b4135e547cd24c5599c75910138b8c76ed678b5`
 
 ---
 
 ## 1. Garantías de Memoria y Seguridad
 - Sin reserva dinámica en *heap* (`malloc`); apta para microcontroladores, *gateways* Linux industriales, bloques MATLAB/Simulink (MEX / C Caller) y envolturas Python `ctypes`.
-- Protección completa frente a punteros nulos en todas las ramas (`state == NULL` devuelve el valor seguro con código `5`; `quality_code == NULL` es siempre seguro) y envolvente de sanidad en salida (`[0, 2.02283e+06] Pa`, código `3`).
-- Política fuera de rango: **retención segura** (`quality_code = 2` congela `last_valid_out`).
+- Protección completa frente a punteros nulos en todas las ramas (`state == NULL` devuelve el valor seguro con código `5`; `quality_code == NULL` es siempre seguro) y envolvente de sanidad en salida (`[0, 3.38374e+11] Pa`, código `3`).
+- Política fuera de rango: **extrapolación evaluada con advertencia** (`quality_code = 2` marca extrapolación manteniendo activas todas las guardas FPU/dominio y sanidad en código `3`).
 - Además de la función con retención `formuladora_pipe_pressure_drop_step`, este modelo estático incluye la función sin estado `formuladora_pipe_pressure_drop_eval(...)`.
 
 ## 2. Parámetros y Rango Validado
@@ -50,9 +50,9 @@ gcc -std=c99 -O2 -Wall -Wextra -Werror main.c -lm -o app
 ## 4. Vectores de Verificación Determinista
 | Cuantil | Entradas (`in_D` [m], `in_L` [m], `in_Q` [m**3/s], `in_epsilon` [m], `in_mu` [Pa*s], `in_rho` [kg/m**3]) | Salida `double` (64-bit) (`Pa`) | Salida `float` (32-bit) (`Pa`) |
 | :--- | :--- | ---: | ---: |
-| **P10** | `in_D=0.14500255`, `in_L=235.07238`, `in_Q=0.011550758`, `in_epsilon=3.7035593e-05`, `in_mu=0.00090282183`, `in_rho=942.44496` | `6848.4606` | `6848.461` |
-| **P50** | `in_D=0.17214983`, `in_L=80.546088`, `in_Q=0.072166053`, `in_epsilon=1.8515309e-05`, `in_mu=0.00411156`, `in_rho=899.96863` | `36543.6491` | `36543.64` |
-| **P90** | `in_D=0.14500255`, `in_L=235.07238`, `in_Q=0.052352309`, `in_epsilon=3.7035593e-05`, `in_mu=0.0011733231`, `in_rho=1015.4257` | `145908.077` | `145908.1` |
+| **P10** | `in_D=0.14500255`, `in_L=235.07238`, `in_Q=0.011550758`, `in_epsilon=3.7035593e-05`, `in_mu=0.00090282183`, `in_rho=942.44496` | `7165.06104` | `7165.062` |
+| **P50** | `in_D=0.17214983`, `in_L=80.546088`, `in_Q=0.072166053`, `in_epsilon=1.8515309e-05`, `in_mu=0.00411156`, `in_rho=899.96863` | `36746.4208` | `36746.41` |
+| **P90** | `in_D=0.14500255`, `in_L=235.07238`, `in_Q=0.052352309`, `in_epsilon=3.7035593e-05`, `in_mu=0.0011733231`, `in_rho=1015.4257` | `135238.554` | `135238.6` |
 
 
 ### Variante Ultra-Compacta Sin Estado (`formuladora_pipe_pressure_drop_lean.h`)

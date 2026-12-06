@@ -1,7 +1,7 @@
 /* ============================================================================ */
 /* SASUD — Sistemas Avanzados de Sudameira | Servicio: Formuladora              */
 /* Cabecera ISO C99 Autocontenida: formuladora_heat_exchanger_deadtime.h       */
-/* Caso: heat_exchanger_deadtime | SHA-256 Expediente: 81401064f933b426ce34ba6c... */
+/* Caso: heat_exchanger_deadtime | SHA-256 Expediente: ec67aa6ccae437cc0ca85a7f... */
 /* ============================================================================ */
 #ifndef SASUD_FORMULADORA_HEAT_EXCHANGER_DEADTIME_H
 #define SASUD_FORMULADORA_HEAT_EXCHANGER_DEADTIME_H
@@ -94,24 +94,9 @@ static inline double formuladora_heat_exchanger_deadtime_step(formuladora_heat_e
     }
 
     bool domain_fault = false;
-    double g_den_1 = si_T_cold_in_raw;
+    double g_den_1 = ((2.0 * si_m_dot_hot) + (6.829107437004404 * si_m_dot_cold_raw));
     if (!isfinite(g_den_1) || fabs(g_den_1) <= 1e-15) { domain_fault = true; g_den_1 = 1.0; }
-    const double t_ssa_0 = ((si_T_hot_in) / g_den_1);
-    if (!isfinite(t_ssa_0)) { domain_fault = true; }
-    double g_den_2 = si_m_dot_cold_raw;
-    if (!isfinite(g_den_2) || fabs(g_den_2) <= 1e-15) { domain_fault = true; g_den_2 = 1.0; }
-    const double g_pw_3 = ((((0.11147205913580488 * si_m_dot_hot)) / g_den_2) - t_ssa_0);
-    const double t_ssa_1 = (g_pw_3 * g_pw_3 * g_pw_3);
-    if (!isfinite(t_ssa_1)) { domain_fault = true; }
-    double g_rpb_4 = (-(t_ssa_1));
-    if (!isfinite(g_rpb_4) || g_rpb_4 <= 1.0e-18) { domain_fault = true; g_rpb_4 = 1.0; }
-    if (fabs((3.499232943007683) * log(g_rpb_4)) > 80.0) { domain_fault = true; g_rpb_4 = 1.0; }
-    double g_lg_5 = (0.6996030236036497 * t_ssa_0);
-    if (!isfinite(g_lg_5) || g_lg_5 <= 1e-18) { domain_fault = true; g_lg_5 = 1.0; }
-    const double g_pw_6 = log(g_lg_5);
-    double g_den_7 = (si_T_cold_in_raw * si_T_cold_in_raw);
-    if (!isfinite(g_den_7) || fabs(g_den_7) <= 1e-15) { domain_fault = true; g_den_7 = 1.0; }
-    const double y_si_out = (-(((169914.84463113788 * si_m_dot_hot) * (t_ssa_1 + (((((0.5813757458196381 * (si_T_hot_in * si_T_hot_in)) * pow(g_rpb_4, 3.499232943007683)) * (g_pw_6 * g_pw_6))) / g_den_7)))));
+    const double y_si_out = (((-((((27005.63399165219 * si_m_dot_cold_raw) * si_m_dot_hot) * (si_T_cold_in_raw - si_T_hot_in))))) / g_den_1);
     if (!isfinite(y_si_out)) { domain_fault = true; }
     if (domain_fault) {
         *state = prev_state;

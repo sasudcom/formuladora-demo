@@ -7,7 +7,7 @@
 **SASUD — Sistemas Avanzados de Sudameira | Service: Formuladora**  
 - **Case:** `mining_slurry_tms` — Mineral Processing — Nuclear-Free Hydrocyclone Dry Solids Mass Tonnage (TMS)
 - **Header:** `formuladora_mining_slurry_tms.h` (header-only ISO C99, `extern "C"` C++ ready, zero heap allocation)
-- **Dossier SHA-256 Fingerprint:** `f345828231bca4052594ed63c864a56c9d98b26c18232faed864a631bb9db343`
+- **Dossier SHA-256 Fingerprint:** `3734a8a38924f0383e94d95208882167b9ce6e1116245999f87e60cb0499155f`
 
 ---
 

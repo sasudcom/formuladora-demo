@@ -1,7 +1,7 @@
 """
 SASUD — Sistemas Avanzados de Sudameira | Servicio: Formuladora
 Módulo Python Determinista Autocontenido: formuladora_gas_turbine_power_15k.py
-Caso: gas_turbine_power_15k | SHA-256 Expediente: 56e29a3dda225a40ae2f67930111b7fe4df41e56ef3e3f46687e7a2b82200530
+Caso: gas_turbine_power_15k | SHA-256 Expediente: b3a95deab4ea7b79b1d75d4c0e97dd90add06df0bbc85fee5734f13ae57a5de1
 
 Códigos de calidad (`quality_code`):
   0 = OK
@@ -17,7 +17,7 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 import math
 
-DOSSIER_SHA256 = '56e29a3dda225a40ae2f67930111b7fe4df41e56ef3e3f46687e7a2b82200530'
+DOSSIER_SHA256 = 'b3a95deab4ea7b79b1d75d4c0e97dd90add06df0bbc85fee5734f13ae57a5de1'
 NOMINAL_DT_S = 3600.0
 SAFE_DEFAULT_OUT = 133.77
 IS_STATEFUL = False

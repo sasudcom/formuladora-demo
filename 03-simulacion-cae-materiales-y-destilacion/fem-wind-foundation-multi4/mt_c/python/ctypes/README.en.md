@@ -7,7 +7,7 @@
 **SASUD — Sistemas Avanzados de Sudameira | Service: Formuladora**  
 - **Case:** `fem_wind_foundation_mt_c` — CAE / 3D Finite Element Simulation — Coupled Circular Wind Foundation Bending Moments — Mt_c
 - **Files:** `formuladora_fem_wind_foundation_mt_c_ctypes.py`, `formuladora_fem_wind_foundation_mt_c_ctypes.c` + precompiled shared library (`.dll` / `.so`)
-- **Dossier SHA-256 Fingerprint:** `8318eeecf2f8bfa0e6fde8a16b8284f0467e6078ebbfa7b33ad19f3289a440c9`
+- **Dossier SHA-256 Fingerprint:** `3f3f873f269b2179dabd1ce3cbf9dcfce4b5fa7c178b7438772e33991edac79e`
 
 ---
 

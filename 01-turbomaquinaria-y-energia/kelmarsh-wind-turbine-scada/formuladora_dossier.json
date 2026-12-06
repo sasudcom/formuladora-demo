@@ -1,7 +1,7 @@
 {
   "organization": "SASUD — Sistemas Avanzados de Sudameira",
   "service": "Formuladora",
-  "generated_utc": "2026-12-06T03:06:17.983512+00:00",
+  "generated_utc": "2026-12-06T14:00:49.060266+00:00",
   "case_id": "kelmarsh_wind_scada",
   "title": "Aerogenerador Senvion MM92 (Parque Eólico Kelmarsh) — Curva Meteorológica IEC 61400-12-1 entre Turbinas",
   "application_mode": "soft_sensor",
@@ -32,16 +32,16 @@
     "verdict_code": "VALIDADO_SOLO_INTERPOLACION",
     "loss_mode": "mse",
     "primary_external_split": "test_ood",
-    "sel_r2": 0.97548,
-    "sel_r2_linear": 0.97548,
-    "id_r2": 0.97318,
-    "ood_r2": -1.26436,
+    "sel_r2": 0.97636,
+    "sel_r2_linear": 0.97636,
+    "id_r2": 0.97407,
+    "ood_r2": 0.25002,
     "future_r2": null,
-    "primary_external_r2": -1.26436,
-    "id_r2_linear": 0.97318,
-    "ood_r2_linear": -1.26436,
+    "primary_external_r2": 0.25002,
+    "id_r2_linear": 0.97407,
+    "ood_r2_linear": 0.25002,
     "future_r2_linear": null,
-    "primary_external_r2_linear": -1.26436,
+    "primary_external_r2_linear": 0.25002,
     "linear_scale_gate_blocked": false,
     "beats_trivial_baselines": true,
     "domain_gate_downgraded": false,
@@ -52,111 +52,176 @@
     "decision_rule_en": "\\textbf{VALIDATED} if $R^2_{\\mathrm{sel}} \\ge 0.70$, $R^2_{\\mathrm{ext}} \\ge 0.80$ and analytic continuity holds on the nominal box ($+0\\%$); \\textbf{VALIDATED FOR INTERPOLATION ONLY} if $R^2_{\\mathrm{interp}} \\ge 0.85$ (linear $R^2_{\\mathrm{interp}} \\ge 0.80$, continuous nominal box, out-of-range hold enforced) with $R^2_{\\mathrm{extrap}} < 0.80$; \\textbf{BOUNDED TREND CORRELATION} if $R^2_{\\mathrm{sel}} \\ge 0.45$ and $0.35 \\le R^2_{\\mathrm{ext}} < 0.80$ (with linear $R^2_{\\mathrm{ext}} \\ge 0$ across all external splits) beating trivial references (or if a nominal-box singularity is detected); \\textbf{NOT VALIDATED} otherwise (including any model with $R^2 < 0$ lacking validated interpolation $\\ge 0.85$)."
   },
   "selected_formula": {
-    "expression_si": "kappa_1*tanh(kappa_2*v_wind**3/T_amb)",
-    "formula_si": "P_act = kappa_1*tanh(kappa_2*v_wind**3/T_amb)",
-    "formula_plant_units": "P_act [kW] = 4348.67*tanh(0.137095*v_wind**3/(T_amb + 273.15))",
+    "expression_si": "kappa_1/(T_amb*(1 + exp(-beta_1*(-beta_2 + v_wind/ref_v_wind))))",
+    "formula_si": "P_act = kappa_1/(T_amb*(1 + exp(-beta_1*(-beta_2 + v_wind/ref_v_wind))))",
+    "formula_plant_units": "P_act [kW] = 659884.0/((1 + 244.861*exp(-0.670444*v_wind))*(T_amb + 273.15))",
     "equations_latex": {
-      "eq1_symbolic_si_latex": "P_{\\mathrm{act}} = \\kappa_{1} \\cdot \\tanh{\\left(\\frac{\\kappa_{2} \\cdot v_{\\mathrm{wind}}^{3}}{T_{\\mathrm{amb}}} \\right)}",
-      "eq2_numeric_si_latex": "P_{\\mathrm{act}} = 4.34867 \\cdot 10^{6} \\cdot \\tanh{\\left(\\frac{0.137095 \\cdot v_{\\mathrm{wind}}^{3}}{T_{\\mathrm{amb}}} \\right)}",
-      "eq3_plant_units_latex": "P_{\\mathrm{act}} = 4348.67 \\cdot \\tanh{\\left(\\frac{0.137095 \\cdot v_{\\mathrm{wind}}^{3}}{T_{\\mathrm{amb}} + 273.15} \\right)}",
-      "plain_plant_units_str": "P_act [kW] = 4348.67*tanh(0.137095*v_wind**3/(T_amb + 273.15))"
+      "eq1_symbolic_si_latex": "P_{\\mathrm{act}} = \\frac{\\kappa_{1}}{T_{\\mathrm{amb}} \\cdot \\left(1 + e^{- \\beta_{1} \\cdot \\left(- \\beta_{2} + \\frac{v_{\\mathrm{wind}}}{v_{\\mathrm{wind}}^{\\mathrm{ref}}}\\right)}\\right)}",
+      "eq2_numeric_si_latex": "P_{\\mathrm{act}} = \\frac{6.59884 \\cdot 10^{8}}{T_{\\mathrm{amb}} \\cdot \\left(1 + 244.861 \\cdot e^{- 0.670444 \\cdot v_{\\mathrm{wind}}}\\right)}",
+      "eq3_plant_units_latex": "P_{\\mathrm{act}} = \\frac{659884.0}{\\left(1 + 244.861 \\cdot e^{- 0.670444 \\cdot v_{\\mathrm{wind}}}\\right) \\cdot \\left(T_{\\mathrm{amb}} + 273.15\\right)}",
+      "plain_plant_units_str": "P_act [kW] = 659884.0/((1 + 244.861*exp(-0.670444*v_wind))*(T_amb + 273.15))"
     },
     "used_features": [
       "T_amb",
       "v_wind"
     ],
-    "n_parameters": 2,
-    "n_reference_anchors": 0,
+    "n_parameters": 3,
+    "n_reference_anchors": 1,
     "parameters_si": {
-      "kappa_1": 4348668.066896207,
-      "kappa_2": 0.13709461355543084
+      "kappa_1": 659883673.2081804,
+      "beta_1": 4.1336163202509475,
+      "beta_2": 1.3307247378500044
     },
     "parameter_uncertainties": {
-      "n_fitted_parameters": 2,
-      "n_reference_anchors": 0,
-      "jacobian_condition_number": 63.4797,
-      "effective_sample_size": 5961.5,
-      "residual_lag1_autocorr": 0.3033,
-      "max_relative_std_error_pct": 4.895,
+      "n_fitted_parameters": 3,
+      "n_reference_anchors": 1,
+      "jacobian_condition_number": 19.7975,
+      "effective_sample_size": 6439.8,
+      "residual_lag1_autocorr": 0.2679,
+      "max_relative_std_error_pct": 1.09,
       "well_conditioned": true,
       "parameters": [
         {
           "name": "kappa_1",
-          "estimate_si": 4348668.066896207,
-          "std_error_si": 203996.5014715278,
-          "rel_std_error_pct": 4.691,
-          "ci95_low_si": 3948761.0576751493,
-          "ci95_high_si": 4748575.076117264,
+          "estimate_si": 659883673.2081804,
+          "std_error_si": 7194334.68532748,
+          "rel_std_error_pct": 1.09,
+          "ci95_low_si": 645780384.4651592,
+          "ci95_high_si": 673986961.9512017,
           "dimension": [
             2.0,
             1.0,
             -3.0,
-            0.0,
-            0.0,
-            0.0,
-            0.0
-          ],
-          "meaning": "Escala de potencia activa nominal de saturacion"
-        },
-        {
-          "name": "kappa_2",
-          "estimate_si": 0.13709461355543084,
-          "std_error_si": 0.006710814236214286,
-          "rel_std_error_pct": 4.895,
-          "ci95_low_si": 0.12393898769281221,
-          "ci95_high_si": 0.15025023941804946,
-          "dimension": [
-            -3.0,
-            0.0,
-            3.0,
             1.0,
             0.0,
             0.0,
             0.0
           ],
-          "meaning": "Factor de carga aerodinamica adimensional en condiciones de referencia (en condición nominal de referencia)"
+          "meaning": "Asymptotic rated active electrical power at reference temperature"
+        },
+        {
+          "name": "beta_1",
+          "estimate_si": 4.1336163202509475,
+          "std_error_si": 0.026019639859297346,
+          "rel_std_error_pct": 0.629,
+          "ci95_low_si": 4.082609172269148,
+          "ci95_high_si": 4.184623468232747,
+          "dimension": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "meaning": "Dimensionless steepness of the MPPT-to-rated transition"
+        },
+        {
+          "name": "beta_2",
+          "estimate_si": 1.3307247378500044,
+          "std_error_si": 0.005470761827754222,
+          "rel_std_error_pct": 0.411,
+          "ci95_low_si": 1.3200002251499667,
+          "ci95_high_si": 1.3414492505500422,
+          "dimension": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "meaning": "Normalized inflection wind speed (v_inflection / ref_v_wind)"
         }
       ],
-      "reference_anchors": []
+      "reference_anchors": [
+        {
+          "name": "ref_v_wind",
+          "value_si": 6.1655,
+          "dimension": [
+            1.0,
+            0.0,
+            -1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "source_col": "v_wind",
+          "role": "sample_centering_anchor",
+          "meaning": "Mediana muestral de referencia en entrenamiento para v_wind [L * T^-1]"
+        }
+      ]
     },
-    "sel_r2": 0.97548,
-    "sel_rmse_unit": 65.752503,
-    "sel_mae_unit": 50.33112,
-    "sel_bias_unit": -10.784814
+    "sel_r2": 0.97636,
+    "sel_rmse_unit": 64.564606,
+    "sel_mae_unit": 48.459097,
+    "sel_bias_unit": -6.119825
   },
   "domain_and_sensitivity": {
     "domain_audit": {
+      "envelope_mode": "contextual_physical",
+      "evaluated_physical_envelope": {
+        "T_amb": {
+          "unit": "degC",
+          "obs_min_unit": 1.3025,
+          "obs_max_unit": 35.48,
+          "eval_min_unit": -15.0,
+          "eval_max_unit": 45.0,
+          "obs_min_si": 274.4525,
+          "obs_max_si": 308.63,
+          "eval_min_si": 258.15,
+          "eval_max_si": 318.15,
+          "source": "contextual_physical",
+          "rationale": "Excursión térmica ambiental estacional plausible al aire libre en emplazamiento eólico británico."
+        },
+        "v_wind": {
+          "unit": "m/s",
+          "obs_min_unit": 3.50015,
+          "obs_max_unit": 9.49981,
+          "eval_min_unit": 2.0,
+          "eval_max_unit": 25.0,
+          "obs_min_si": 3.50015,
+          "obs_max_si": 9.49981,
+          "eval_min_si": 2.0,
+          "eval_max_si": 25.0,
+          "source": "contextual_physical",
+          "rationale": "Rango operativo desde velocidad de arranque hasta corte por viento fuerte en aerogenerador comercial."
+        }
+      },
       "domain_healthy": true,
       "interior_domain_failure": false,
       "nominal_box_continuous": true,
-      "raw_max_safe_expansion_factor": 2.0,
-      "max_provably_safe_expansion_factor": 2.0,
-      "analytic_continuity_expansion_pct": 200,
+      "raw_max_safe_expansion_factor": 1.0,
+      "max_provably_safe_expansion_factor": 1.0,
+      "analytic_continuity_expansion_pct": 100,
       "has_origin_pole": false,
       "origin_pole_vars": [],
       "boundary_derivative_singularities": [],
       "output_sign_violation_nominal": false,
       "runaway_explosion_at_50pct": false,
       "per_ring_status": {
-        "+0%": "CONTINUA_Y_ACOTADA",
-        "+25%": "CONTINUA_Y_ACOTADA",
-        "+50%": "CONTINUA_Y_ACOTADA",
-        "+100%": "CONTINUA_Y_ACOTADA",
-        "+200%": "CONTINUA_Y_ACOTADA"
+        "0% env.": "CONTINUA_Y_ACOTADA",
+        "25% env.": "CONTINUA_Y_ACOTADA",
+        "50% env.": "CONTINUA_Y_ACOTADA",
+        "75% env.": "CONTINUA_Y_ACOTADA",
+        "100% env.": "CONTINUA_Y_ACOTADA"
       },
       "first_breakdown_witness": null,
       "continuity_bounds_si": {
         "v_wind": {
-          "low_si": 1.1667166666666666,
-          "high_si": 14.249715
+          "low_si": 2.0,
+          "high_si": 25.0
         },
         "theta_pitch": {
-          "low_si": -0.016942783713734953,
-          "high_si": 0.05082835114120486
+          "low_si": -0.03490658503988659,
+          "high_si": 0.30497010684722914
         },
         "T_amb": {
-          "low_si": 257.36375,
-          "high_si": 325.71875
+          "low_si": 258.15,
+          "high_si": 318.15
         }
       },
       "applied_domain_constraints": []
@@ -167,11 +232,11 @@
           "sign_code": "strictly_decreasing",
           "positive_fraction": 0.0,
           "negative_fraction": 1.0,
-          "median_partial_si": -1704.4858333545228,
-          "p05_partial_si": -4780.733505415533,
-          "p95_partial_si": -411.61876150985825,
+          "median_partial_si": -1652.3860266366642,
+          "p05_partial_si": -5173.286920690775,
+          "p95_partial_si": -409.91743835507685,
           "characteristic_span_si": 21.137944799999957,
-          "characteristic_effect_si": -36029.32745782983,
+          "characteristic_effect_si": -34928.044619337066,
           "vif": 1.04,
           "expected_open_loop_sign": "negative",
           "sign_inverted_vs_preflight": false,
@@ -183,11 +248,11 @@
           "sign_code": "strictly_increasing",
           "positive_fraction": 1.0,
           "negative_fraction": 0.0,
-          "median_partial_si": 235874.79166660455,
-          "p05_partial_si": 91984.31899995636,
-          "p95_partial_si": 451970.22294894967,
+          "median_partial_si": 251670.27129873517,
+          "p05_partial_si": 74678.8192549537,
+          "p95_partial_si": 390400.93845119525,
           "characteristic_span_si": 5.6261811999999995,
-          "characteristic_effect_si": 1327074.3184285671,
+          "characteristic_effect_si": 1415942.5489798433,
           "vif": 1.04,
           "expected_open_loop_sign": "positive",
           "sign_inverted_vs_preflight": false,
@@ -212,8 +277,8 @@
         "span_plant": 21.382803199999955,
         "perturbation_plant": 0.21382803199999956,
         "perturbation_span_pct": 1.0,
-        "median_output_shift_unit": 0.37289884337753754,
-        "p95_output_shift_unit": 1.0100740639527561
+        "median_output_shift_unit": 0.3635503450508113,
+        "p95_output_shift_unit": 1.0903410392025485
       },
       {
         "feature": "v_wind",
@@ -224,8 +289,8 @@
         "span_plant": 5.621116799999998,
         "perturbation_plant": 0.05621116799999998,
         "perturbation_span_pct": 1.0,
-        "median_output_shift_unit": 13.495420662267628,
-        "p95_output_shift_unit": 25.27261141004795
+        "median_output_shift_unit": 14.450616503970348,
+        "p95_output_shift_unit": 21.794047552350374
       }
     ]
   },
@@ -256,10 +321,10 @@
     "selection": {
       "n_rows": 4756,
       "selected_equation": {
-        "r2": 0.97548,
-        "rmse": 65.752503,
-        "mae": 50.33112,
-        "bias": -10.784814
+        "r2": 0.97636,
+        "rmse": 64.564606,
+        "mae": 48.459097,
+        "bias": -6.119825
       },
       "gbm_all_features": {
         "r2": 0.97772,
@@ -310,10 +375,10 @@
         "bias": 15.627872
       },
       "selected_equation_recalibrated_168": {
-        "r2": 0.95586,
-        "rmse": 88.216605,
-        "mae": 65.552542,
-        "bias": 6.407905,
+        "r2": 0.95669,
+        "rmse": 87.385632,
+        "mae": 65.997327,
+        "bias": 5.946175,
         "period_steps": 168,
         "assay_protocol": "single_point_grab_sample_causal"
       },
@@ -331,10 +396,10 @@
       "test_id": {
         "n_rows": 2680,
         "selected_equation": {
-          "r2": 0.97318,
-          "rmse": 73.226299,
-          "mae": 55.579969,
-          "bias": -4.592444
+          "r2": 0.97407,
+          "rmse": 72.000798,
+          "mae": 53.551849,
+          "bias": -1.146988
         },
         "gbm_all_features": {
           "r2": 0.97539,
@@ -385,10 +450,10 @@
           "bias": -28.754876
         },
         "selected_equation_recalibrated_168": {
-          "r2": 0.95879,
-          "rmse": 90.773092,
-          "mae": 69.457671,
-          "bias": -12.128117,
+          "r2": 0.95757,
+          "rmse": 92.107962,
+          "mae": 69.550489,
+          "bias": -6.788917,
           "period_steps": 168,
           "assay_protocol": "single_point_grab_sample_causal"
         },
@@ -405,10 +470,10 @@
       "test_ood": {
         "n_rows": 1130,
         "selected_equation": {
-          "r2": -1.26436,
-          "rmse": 150.792918,
-          "mae": 120.317346,
-          "bias": -103.629894
+          "r2": 0.25002,
+          "rmse": 86.782685,
+          "mae": 69.542383,
+          "bias": 33.876282
         },
         "gbm_all_features": {
           "r2": -0.91875,
@@ -459,10 +524,10 @@
           "bias": 112.480319
         },
         "selected_equation_recalibrated_168": {
-          "r2": -1.25628,
-          "rmse": 150.523632,
-          "mae": 118.753975,
-          "bias": 21.952806,
+          "r2": -0.07994,
+          "rmse": 104.137995,
+          "mae": 84.27331,
+          "bias": 39.975931,
           "period_steps": 168,
           "assay_protocol": "single_point_grab_sample_causal"
         },
@@ -480,59 +545,71 @@
   },
   "monograph_prose_by_lang": {
     "es": {
-      "document_subtitle": "Sensor virtual de potencia activa validado únicamente en interpolación para régimen aerodinámico parcial",
-      "executive_abstract": "Este documento presenta la calibración y validación rigurosa de un sensor virtual analítico para estimar la potencia activa neta $P_{\\mathrm{act}}$ en aerogeneradores comerciales Senvion MM92 de $2,05\\,\\mathrm{MW}$ del Parque Eólico Kelmarsh, empleando exclusivamente sensores físicos meteorológicos de góndola en el marco de la norma IEC 61400-12-1. La estructura matemática adoptada proviene de una hipótesis previa de literatura calibrada sobre datos SCADA de la Turbina 1 en régimen aerodinámico de seguimiento del punto de máxima potencia por debajo de $8,5\\,\\mathrm{m/s}$, y expresa $P_{\\mathrm{act}}$ mediante una función tangente hiperbólica de dos parámetros ($\\kappa_{1}$ y $\\kappa_{2}$) en función de la velocidad del viento $v_{\\mathrm{wind}}$ y la temperatura ambiente $T_{\\mathrm{amb}}$.\n\nDesde el punto de vista físico y de sensibilidad parcial, el modelo reproduce un crecimiento estrictamente monótono de $P_{\\mathrm{act}}$ con respecto a $v_{\\mathrm{wind}}$ y una disminución estrictamente monótona con respecto a $T_{\\mathrm{amb}}$, en concordancia directa con la reducción de la densidad del aire a mayor temperatura. En el dominio de interpolación de la Turbina 1, la ecuación alcanza un desempeño sobresaliente ($R^2_{\\mathrm{sel}} = 0,97548$, $\\mathrm{RMSE} = 65,75\\,\\mathrm{kW}$ y $R^2_{\\mathrm{id}} = 0,97318$), con continuidad analítica verificada sin singularidades hasta una expansión del $200\\%$ de la caja nominal y colinealidad prácticamente nula ($\\mathrm{VIF}_{\\max} = 1,04$).\n\nSin embargo, en la validación externa fuera de distribución sobre la Turbina 2 en régimen de vientos altos ($8,5$ a $13,0\\,\\mathrm{m/s}$, hasta $2047\\,\\mathrm{kW}$), el modelo sufre una degradación severa ($R^2_{\\mathrm{ood}} = -1,26436$, $\\mathrm{RMSE} = 150,79\\,\\mathrm{kW}$ y sesgo sistemático de $-103,63\\,\\mathrm{kW}$). Este sesgo negativo indica una sobreestimación sistemática de la potencia en vientos elevados, atribuible a que la saturación calibrada en régimen parcial no captura la limitación activa por paso de pala $\\theta_{\\mathrm{p}}$ al acercarse a la potencia nominal. En consecuencia, el veredicto de validación de SASUD (Sistemas Avanzados de Sudameira) es \\textbf{VALIDADO SOLO EN INTERPOLACIÓN}: su despliegue operativo queda estrictamente restringido al rango de velocidades calibrado con retención obligatoria fuera de rango.",
-      "section_1_introduction_and_phenomenology": "La estimación confiable de la potencia activa neta $P_{\\mathrm{act}}$ a partir de mediciones puramente físicas de góndola constituye un requisito central para el monitoreo de desempeño, la detección temprana de degradación aerodinámica y la auditoría energética bajo el estándar IEC 61400-12-1. En el Parque Eólico Kelmarsh (Northamptonshire, Reino Unido), las unidades comerciales Senvion MM92 cuentan con un rotor de $92,5\\,\\mathrm{m}$ de diámetro, un área barrida de $6720\\,\\mathrm{m}^2$ y una potencia nominal de $2,05\\,\\mathrm{MW}$. Para garantizar que el sensor virtual sea genuinamente independiente de la instrumentación eléctrica, se excluyeron de forma estricta todos los sustitutos eléctricos o virtuales de potencia, conservando únicamente variables físicas medidas en promedios SCADA de $10\\,\\mathrm{min}$: velocidad horizontal del viento $v_{\\mathrm{wind}}$, velocidad rotacional del rotor, ángulo de paso de pala $\\theta_{\\mathrm{p}}$ y temperatura ambiente exterior $T_{\\mathrm{amb}}$.\n\nEl diseño experimental separa deliberadamente el régimen de calibración del régimen de extrapolación entre máquinas. La identificación y selección del modelo se efectuaron sobre la Turbina 1 operando en seguimiento del punto de máxima potencia por debajo de $8,5\\,\\mathrm{m/s}$ (enero a octubre de 2020), donde la extracción de energía sigue predominantemente la ley cúbica del flujo de energía cinética del viento modulada por la densidad del aire. La validación externa fuera de distribución se ejecutó sobre una segunda unidad física, la Turbina 2, en condiciones de viento elevado entre $8,5$ y $13,0\\,\\mathrm{m/s}$ con generación de hasta $2047\\,\\mathrm{kW}$. En esa región de transición hacia la potencia nominal, el sistema de control actúa sobre $\\theta_{\\mathrm{p}}$ para limitar el par aerodinámico, introduciendo un cambio de régimen físico que pone a prueba la capacidad de generalización de cualquier formulación calibrada exclusivamente en carga parcial.",
-      "section_2_mathematical_derivation_and_terms": "La formulación seleccionada corresponde a una estructura analítica calibrada a partir de una hipótesis previa de literatura, y no a una derivación puramente de primeros principios ni a una regresión simbólica libre. Su arquitectura compacta emplea únicamente dos parámetros ajustables ($\\kappa_{1}$ y $\\kappa_{2}$) y cero anclas de referencia, articulando la física aerodinámica fundamental en dos bloques claramente diferenciados en las ecuaciones mostradas arriba.\n\nEl argumento interno de la función tangente hiperbólica concentra el forzamiento aerodinámico adimensionalizado mediante el cociente entre el cubo de la velocidad del viento $v_{\\mathrm{wind}}$ y la temperatura ambiente absoluta $T_{\\mathrm{amb}}$, escalado por el factor de carga aerodinámica $\\kappa_{2}$. Físicamente, la dependencia cúbica en $v_{\\mathrm{wind}}$ refleja el flujo de potencia cinética incidente sobre el área barrida del rotor, mientras que la presencia de $T_{\\mathrm{amb}}$ en el denominador incorpora el efecto termodinámico de la densidad del aire según la ley de los gases ideales: a mayor temperatura ambiente, menor densidad del aire y menor potencia disponible. En concordancia exacta con el análisis de derivadas parciales, $P_{\\mathrm{act}}$ es estrictamente creciente con $v_{\\mathrm{wind}}$ y estrictamente decreciente con $T_{\\mathrm{amb}}$ en todo el dominio operativo.\n\nLa envolvente exterior, gobernada por el factor de escala $\\kappa_{1}$ multiplicado por la tangente hiperbólica, introduce una transición suave desde el comportamiento cúbico en vientos bajos hacia una asíntota superior de saturación. Sin embargo, dado que el ajuste se realizó únicamente con datos de la Turbina 1 por debajo de $8,5\\,\\mathrm{m/s}$, la escala de saturación estimada ($\\kappa_{1} \\approx 4,35 \\times 10^{6}\\,\\mathrm{W}$, con error estándar relativo de $4,691\\%$) supera ampliamente la potencia nominal real de $2,05\\,\\mathrm{MW}$. Asimismo, el ángulo de paso de pala $\\theta_{\\mathrm{p}}$ permanece inactivo en la expresión seleccionada; por lo tanto, aunque el parámetro $\\kappa_{2}$ ($0,1371$, error estándar relativo de $4,895\\%$) queda bien condicionado en régimen parcial, la ecuación carece de un mecanismo explícito para representar el recorte activo de potencia en vientos altos.",
-      "section_3_sensitivity_collinearity_and_alternatives": "El análisis de colinealidad entre las variables activas confirma una independencia estadística excelente dentro del conjunto de calibración: el factor de inflación de la varianza máximo alcanza apenas $\\mathrm{VIF}_{\\max} = 1,04$, lo que descarta distorsiones por multicolinealidad entre $v_{\\mathrm{wind}}$ y $T_{\\mathrm{amb}}$. Esta ortogonalidad práctica se refleja directamente en la precisión de los parámetros estimados, cuyos errores estándar relativos se mantienen por debajo del $5\\%$ ($4,691\\%$ para $\\kappa_{1}$ y $4,895\\%$ para $\\kappa_{2}$). Además, no se registraron discrepancias de signo previas al ajuste respecto de la física esperada.\n\nAl contrastar la ecuación seleccionada ($R^2_{\\mathrm{sel}} = 0,97548$, $\\mathrm{RMSE} = 65,75\\,\\mathrm{kW}$, $2$ parámetros) frente a los candidatos rivales evaluados en la etapa de selección, se observa que las tres alternativas mejor posicionadas obtuvieron un error cuadrático medio ligeramente inferior en calibración: el rival de rango 1 con $4$ parámetros alcanzó $R^2_{\\mathrm{sel}} = 0,97857$ ($\\mathrm{RMSE} = 61,47\\,\\mathrm{kW}$), el de rango 2 con $3$ parámetros registró $R^2_{\\mathrm{sel}} = 0,97840$ ($\\mathrm{RMSE} = 61,72\\,\\mathrm{kW}$) y el de rango 3 con $2$ parámetros obtuvo $R^2_{\\mathrm{sel}} = 0,97801$ ($\\mathrm{RMSE} = 62,26\\,\\mathrm{kW}$). La elección de la estructura de literatura no se fundamentó en minimizar marginalmente el error dentro de muestra —donde la diferencia es inferior a $4,3\\,\\mathrm{kW}$—, sino en privilegiar la parsimonia extrema, la interpretabilidad física directa del acoplamiento entre $v_{\\mathrm{wind}}$ y $T_{\\mathrm{amb}}$, el buen condicionamiento paramétrico y la continuidad analítica garantizada sin singularidades.",
-      "section_4_statistical_validation_and_figures_walkthrough": "La Figura 1a presenta el diagrama de paridad fuera de muestra correspondiente al corte externo de extrapolación sobre la Turbina 2 en régimen de vientos altos ($8,5$ a $13,0\\,\\mathrm{m/s}$). Mientras que en interpolación sobre la Turbina 1 el modelo mantiene una adherencia muy alta ($R^2_{\\mathrm{id}} = 0,97318$), en el dominio externo de la Figura 1a los puntos se desvían sistemáticamente por debajo de la diagonal de paridad a medida que la potencia medida se acerca al techo nominal de $2047\\,\\mathrm{kW}$, reflejando la caída del coeficiente de determinación a $R^2_{\\mathrm{ood}} = -1,26436$.\n\nLa Figura 1b muestra el histograma de residuos definidos como $e = P_{\\mathrm{act,medida}} - P_{\\mathrm{act,predicha}}$ en el conjunto externo. La distribución exhibe un desplazamiento marcado hacia valores negativos, con un sesgo medio de $-103,63\\,\\mathrm{kW}$ y un error absoluto medio de $120,32\\,\\mathrm{kW}$. Al ser $e < 0$, se confirma que la ecuación sobreestima sistemáticamente la generación activa de la Turbina 2 en vientos altos, consecuencia directa de proyectar la curva de carga parcial sin incorporar la acción limitadora de $\\theta_{\\mathrm{p}}$.\n\nLa Figura 2a y la Tabla 5 comparan el error cuadrático medio externo frente a cuatro modelos de aprendizaje automático entrenados sobre exactamente las mismas filas de datos. La ecuación analítica seleccionada registra un $\\mathrm{RMSE}$ externo de $150,79\\,\\mathrm{kW}$, superando con claridad a la regresión Ridge ($193,32\\,\\mathrm{kW}$), pero ubicándose ligeramente por detrás de Random Forest ($148,46\\,\\mathrm{kW}$) y Gradient Boosting ($138,81\\,\\mathrm{kW}$), y a mayor distancia del perceptrón multicapa MLP ($91,70\\,\\mathrm{kW}$). Este contraste ilustra el costo de la parsimonia extrema cuando ocurre un cambio de régimen operativo no representado en la calibración.\n\nLa Figura 2b ilustra las curvas de sensibilidad univariada \\emph{ceteris paribus} para las dos variables activas. En total coherencia con el análisis simbólico de derivadas parciales, ambas respuestas son estrictamente monótonas en todo el rango evaluado: $P_{\\mathrm{act}}$ crece de manera estrictamente monótona con $v_{\\mathrm{wind}}$ siguiendo una curvatura convexa propia del término cúbico antes de la inflexión hiperbólica, y desciende de manera estrictamente monótona con $T_{\\mathrm{amb}}$ debido a la disminución progresiva de la densidad del aire.",
-      "section_5_validity_domain_and_implementation": "Para la implementación como sensor virtual, resulta indispensable distinguir con rigor entre la continuidad matemática de la expresión y su dominio operativo validado. Como documenta la Tabla 6, la función seleccionada es analíticamente continua, libre de polos y saludable en todo el interior de la caja nominal y hasta una expansión del $200\\%$, sin variables con singularidad en el origen. No obstante, esa robustez algebraica no implica validez física fuera del régimen de entrenamiento: dado el veredicto de \\textbf{VALIDADO SOLO EN INTERPOLACIÓN}, el despliegue en planta exige guardas estrictas de instrumentación que restrinjan la emisión autónoma al intervalo calibrado de velocidad de viento ($v_{\\mathrm{wind}} < 8,5\\,\\mathrm{m/s}$) y activen una lógica de retención o señalización de fuera de rango cuando se supere dicho umbral o ingrese el control activo de paso de pala.\n\nEn términos de propagación de errores de medición, la elevada sensibilidad cúbica respecto de $v_{\\mathrm{wind}}$ implica que cualquier deriva de calibración, ensuciamiento o perturbación de estela en el anemómetro de góndola se amplifica aproximadamente por un factor tres en el argumento aerodinámico, constituyendo la principal fuente de incertidumbre del sensor virtual. Por el contrario, las derivas típicas en el sensor de temperatura ambiente $T_{\\mathrm{amb}}$ ejercen un impacto relativo mucho menor debido a su escala absoluta en kelvin. Finalmente, antes de habilitar el código en el sistema SCADA o controlador de planta, debe ejecutarse la verificación numérica determinista contra los vectores de prueba exactos de la Tabla 7, asegurando concordancia bit a bit en la conversión de unidades de $T_{\\mathrm{amb}}$ y en la evaluación de la tangente hiperbólica.",
+      "document_subtitle": "Sensor virtual de potencia activa basado en estructura calibrada de literatura IEC 61400-12-1 — Dictamen: Validado solo en interpolación",
+      "executive_abstract": "Esta monografía técnica de SASUD (Sistemas Avanzados de Sudameira — servicio Formuladora) documenta la calibración y verificación de una ecuación de sensor virtual para estimar la potencia eléctrica activa neta $P_{\\mathrm{act}}$ (en $\\mathrm{kW}$) de aerogeneradores comerciales Senvion MM92 de $2.05\\ \\mathrm{MW}$ en el Parque Eólico Kelmarsh (Reino Unido), empleando exclusivamente sensores físicos meteorológicos de góndola: la velocidad del viento $v_{\\mathrm{wind}}$ y la temperatura ambiente $T_{\\mathrm{amb}}$. La formulación corresponde a una estructura de hipótesis previa de literatura calibrada sobre datos SCADA de 10 minutos de la Turbina 1 por debajo de $8.5\\ \\mathrm{m/s}$, combinando una saturación logística de potencia nominal con un factor inversamente proporcional a la temperatura absoluta para capturar la variación de la densidad del aire.\n\nEn términos de desempeño estadístico, el modelo alcanza un coeficiente de determinación $R^2_{\\mathrm{sel}} = 0.97636$ (RMSE de $64.56\\ \\mathrm{kW}$) en selección y $R^2_{\\mathrm{id}} = 0.97407$ en interpolación dentro de dominio. Al evaluar la generalización externa fuera de distribución hacia la Turbina 2 en régimen de viento fuerte ($8.5$ a $13.0\\ \\mathrm{m/s}$, hasta $2\\,047\\ \\mathrm{kW}$), el coeficiente cae a $R^2_{\\mathrm{ood}} = 0.25002$ con un RMSE de $86.78\\ \\mathrm{kW}$, un MAE de $69.54\\ \\mathrm{kW}$ y un sesgo de $+33.88\\ \\mathrm{kW}$ (subestimación moderada). Pese a la reducción de $R^2_{\\mathrm{ood}}$ propia de la baja varianza en la meseta nominal, la ecuación supera en precisión externa a todos los modelos de aprendizaje automático evaluados sobre las mismas filas (MLP: $91.70\\ \\mathrm{kW}$, GBM: $138.81\\ \\mathrm{kW}$, Random Forest: $148.46\\ \\mathrm{kW}$ y Ridge: $193.32\\ \\mathrm{kW}$).\n\nLa estructura verifica monotonía física estricta en todo su dominio: $P_{\\mathrm{act}}$ es estrictamente creciente con $v_{\\mathrm{wind}}$ y estrictamente decreciente con $T_{\\mathrm{amb}}$, con colinealidad despreciable ($\\mathrm{VIF}_{\\max} = 1.04$) y continuidad analítica libre de polos en el $100\\%$ de la envolvente física contextual evaluada en la Tabla 6. Conforme a la regla de decisión de SASUD, el modelo recibe el dictamen de \\textbf{VALIDADO SOLO EN INTERPOLACIÓN}, lo que habilita su despliegue como sensor virtual con guardas estrictas de retención fuera del rango histórico validado.",
+      "section_1_introduction_and_phenomenology": "La estimación precisa de la potencia eléctrica activa $P_{\\mathrm{act}}$ a partir de mediciones meteorológicas de góndola resulta fundamental para el monitoreo de desempeño, la detección temprana de degradación aerodinámica y la implementación de sensores virtuales independientes de la instrumentación eléctrica en parques eólicos comerciales. El presente caso de estudio analiza aerogeneradores Senvion MM92 de $2.05\\ \\mathrm{MW}$ (diámetro de rotor $D = 92.5\\ \\mathrm{m}$, área barrida de $6\\,720\\ \\mathrm{m}^2$) instalados en el Parque Eólico Kelmarsh, Northamptonshire, Reino Unido, utilizando registros SCADA abiertos de 10 minutos (Greenbyte / Cubico Sustainable Investments).\n\nPara garantizar la independencia del sensor virtual frente a señales eléctricas redundantes, se excluyeron estrictamente todos los indicadores eléctricos o virtuales de potencia. El conjunto de entrada quedó restringido a variables físicas medidas en góndola: la velocidad horizontal del viento $v_{\\mathrm{wind}}$ ($\\mathrm{m/s}$), la temperatura ambiente exterior $T_{\\mathrm{amb}}$ ($^\\circ\\mathrm{C}$) y el ángulo de paso de pala $\\theta_{\\mathrm{p}}$ ($^\\circ$), operando en régimen de generación aerodinámica activa con seguimiento del punto de máxima potencia (MPPT). En la estructura finalmente seleccionada, $\\theta_{\\mathrm{p}}$ permanece inactivo, concentrando la representación fenomenológica en la curva meteorológica IEC 61400-12-1 gobernada por $v_{\\mathrm{wind}}$ y $T_{\\mathrm{amb}}$.\n\nDesde el punto de vista aerodinámico, la potencia extraída del flujo de aire crece de forma pronunciada con $v_{\\mathrm{wind}}$ durante la operación MPPT hasta aproximarse a la potencia nominal de $2.05\\ \\mathrm{MW}$, donde el sistema de control limita la generación generando una meseta asintótica. Simultáneamente, a presión atmosférica aproximadamente constante, la densidad del aire es inversamente proporcional a la temperatura absoluta; en consecuencia, un incremento en $T_{\\mathrm{amb}}$ reduce la masa de aire que atraviesa el rotor y disminuye $P_{\\mathrm{act}}$. El protocolo de validación impone una prueba rigurosa de transferencia entre unidades y regímenes: el ajuste y la selección se ejecutan sobre la Turbina 1 con vientos inferiores a $8.5\\ \\mathrm{m/s}$ (enero a octubre de 2020), mientras que la validación externa fuera de distribución evalúa la capacidad predictiva en una segunda unidad física (Turbina 2) bajo vientos fuertes de $8.5$ a $13.0\\ \\mathrm{m/s}$.",
+      "section_2_mathematical_derivation_and_terms": "Las ecuaciones (1), (2) y (3) presentadas en el bloque superior corresponden a una estructura calibrada de hipótesis previa de literatura que combina la corrección termodinámica de densidad del aire con una función logística sigmoidal para describir la transición desde el régimen MPPT hasta la saturación nominal. No se trata de una deducción analítica cerrada desde primeros principios fluidodinámicos ni de una expresión arbitraria de regresión simbólica, sino de una parametrización física compacta de tres parámetros ajustables ($\\kappa_{1}$, $\\beta_{1}$ y $\\beta_{2}$) y un ancla dimensional de velocidad de viento de referencia.\n\nEl numerador gobernado por $\\kappa_{1}$ escala la potencia eléctrica activa nominal asintótica en el límite de vientos altos, acoplada directamente con el factor inverso de $T_{\\mathrm{amb}}$ expresado en escala absoluta (kelvin) en la formulación SI. Este cociente incorpora el efecto barométrico-térmico de la ecuación de gases ideales: a mayor temperatura ambiente, menor densidad del aire y, por ende, menor energía cinética disponible por unidad de volumen, lo cual garantiza que $P_{\\mathrm{act}}$ sea estrictamente decreciente con respecto a $T_{\\mathrm{amb}}$.\n\nEl segundo factor del denominador introduce la saturación logística dependiente de la velocidad del viento normalizada. El parámetro $\\beta_{2}$ fija el punto de inflexión normalizado de la curva de potencia, determinando la velocidad de viento a la cual la turbina alcanza la mitad de su capacidad asintótica ajustada por temperatura. Por su parte, el parámetro adimensional $\\beta_{1}$ controla la pendiente de la transición entre la zona de seguimiento MPPT y la meseta de potencia nominal. Gracias al signo negativo en el argumento exponencial, un aumento de $v_{\\mathrm{wind}}$ reduce el término exponencial hacia cero y hace que $P_{\\mathrm{act}}$ crezca de manera estrictamente monótona hasta converger de forma suave y acotada hacia la potencia nominal. Los tres parámetros exhiben una precisión estadística elevada, con errores estándar relativos comprendidos entre $0.411\\%$ ($\\beta_{2}$), $0.629\\%$ ($\\beta_{1}$) y $1.09\\%$ ($\\kappa_{1}$).",
+      "section_3_sensitivity_collinearity_and_alternatives": "El análisis de condicionamiento numérico confirma que las variables activas $v_{\\mathrm{wind}}$ y $T_{\\mathrm{amb}}$ operan de manera prácticamente ortogonal en el conjunto de entrenamiento, con un factor de inflación de varianza máximo de $\\mathrm{VIF}_{\\max} = 1.04$. Esta ausencia de colinealidad explica la estabilidad de las estimaciones paramétricas y asegura que la sensibilidad parcial de cada variable pueda atribuirse sin ambigüedad a su mecanismo físico correspondiente.\n\nLas derivadas parciales verifican el comportamiento direccional esperado en la totalidad del dominio evaluado, sin discordancias de signo previas al ajuste: la sensibilidad respecto de $v_{\\mathrm{wind}}$ es estrictamente positiva (con máximo en torno al punto de inflexión $\\beta_{2}$ y atenuación progresiva hacia la meseta nominal), mientras que la sensibilidad respecto de $T_{\\mathrm{amb}}$ es estrictamente negativa, reflejando la pérdida de potencia por disminución de la densidad del aire en jornadas cálidas.\n\nAl contrastar la ecuación seleccionada con las alternativas competidoras del proceso de búsqueda, resulta necesario señalar con rigor que los tres rivales mejor posicionados en el conjunto de selección obtuvieron un RMSE levemente inferior al de la fórmula elegida ($64.56\\ \\mathrm{kW}$, $R^2_{\\mathrm{sel}} = 0.97636$): el rival de rango 1 (4 parámetros) registró $61.47\\ \\mathrm{kW}$ ($R^2_{\\mathrm{sel}} = 0.97857$), el de rango 2 (3 parámetros) alcanzó $61.72\\ \\mathrm{kW}$ ($R^2_{\\mathrm{sel}} = 0.97840$) y el de rango 3 (2 parámetros) obtuvo $62.26\\ \\mathrm{kW}$ ($R^2_{\\mathrm{sel}} = 0.97801$). No obstante, la estructura de literatura de 3 parámetros fue retenida por su interpretabilidad física directa bajo el marco IEC 61400-12-1, su saturación asintótica acotada que evita divergencias en vientos altos y su mejor equilibrio entre parsimonia, condicionamiento paramétrico y estabilidad fuera de muestra.",
+      "section_4_statistical_validation_and_figures_walkthrough": "La Figura 1a presenta el diagrama de paridad fuera de muestra correspondiente al corte externo de extrapolación en la Turbina 2 bajo vientos de $8.5$ a $13.0\\ \\mathrm{m/s}$, donde la potencia medida alcanza hasta $2\\,047\\ \\mathrm{kW}$. En este régimen de transición hacia la meseta nominal, la varianza natural de $P_{\\mathrm{act}}$ se reduce drásticamente respecto del rango completo de operación, lo que explica que el coeficiente de determinación externo sea $R^2_{\\mathrm{ood}} = 0.25002$ pese a mantener un error cuadrático medio acotado de $86.78\\ \\mathrm{kW}$ y un error absoluto medio de $69.54\\ \\mathrm{kW}$. La nube de puntos acompaña la asíntota superior sin explosiones numéricas, aunque evidencia una ligera desviación sistemática en el techo de generación.\n\nEn la Figura 1b se detalla el histograma de residuales definidos como $e = P_{\\mathrm{act,med}} - P_{\\mathrm{act,pred}}$. La distribución exhibe un sesgo medio positivo de $+33.88\\ \\mathrm{kW}$, lo cual indica una subestimación moderada de la potencia real generada por la Turbina 2 en condiciones de viento fuerte. Esta deriva acotada es consistente con diferencias menores de calibración entre anemómetros de góndola de turbinas distintas, efectos locales de estela y variaciones de presión barométrica no medidas.\n\nLa Figura 2a y la Tabla 5 comparan el RMSE externo de la ecuación seleccionada frente a cuatro referencias de aprendizaje automático entrenadas exactamente sobre las mismas filas de la Turbina 1. Mientras que los métodos basados en árboles y regresión lineal regularizada degradan severamente su precisión al extrapolar hacia vientos altos (Ridge: $193.32\\ \\mathrm{kW}$, Random Forest: $148.46\\ \\mathrm{kW}$, GBM: $138.81\\ \\mathrm{kW}$) y la red neuronal multicapa alcanza $91.70\\ \\mathrm{kW}$, la ecuación logística-térmica propuesta logra el menor error global con $86.78\\ \\mathrm{kW}$. Este resultado demuestra que la restricción física de saturación asintótica proporciona una capacidad de extrapolación sustancialmente más robusta que los regresores puramente empíricos.\n\nFinalmente, la Figura 2b ilustra las curvas de sensibilidad univariada \\emph{ceteris paribus} de las dos variables activas. Ambas respuestas son estrictamente monótonas en todo el rango evaluado: $P_{\\mathrm{act}}$ describe un crecimiento sigmoidal estrictamente creciente frente a $v_{\\mathrm{wind}}$ que se aplana progresivamente hacia la potencia nominal, y una caída hiperbólica suave y estrictamente decreciente al incrementarse $T_{\\mathrm{amb}}$, confirmando la coherencia física de la superficie de respuesta.",
+      "section_5_validity_domain_and_implementation": "Para la implementación operativa como sensor virtual bajo el dictamen de \\textbf{VALIDADO SOLO EN INTERPOLACIÓN}, es indispensable distinguir con rigor entre el dominio histórico validado y la envolvente física de continuidad analítica. Las garantías de precisión empírica ($R^2_{\\mathrm{id}} = 0.97407$, $R^2_{\\mathrm{sel}} = 0.97636$, RMSE de $64.56\\ \\mathrm{kW}$) rigen estrictamente dentro de la caja operativa histórica observada en entrenamiento: $v_{\\mathrm{wind}} \\in [3.50,\\ 9.50]\\ \\mathrm{m/s}$ y $T_{\\mathrm{amb}} \\in [1.30,\\ 35.48]\\ ^\\circ\\mathrm{C}$. Fuera de estos límites, el algoritmo de despliegue debe activar guardas de retención o señalización de extrapolación, dado que en vientos fuertes el error asciende a $86.78\\ \\mathrm{kW}$ con sesgo de $+33.88\\ \\mathrm{kW}$.\n\nPor otra parte, la verificación de continuidad matemática sobre la envolvente física contextual detallada en la Tabla 6 —que abarca $v_{\\mathrm{wind}} \\in [2.0,\\ 25.0]\\ \\mathrm{m/s}$ (desde velocidad de arranque hasta corte por viento fuerte) y $T_{\\mathrm{amb}} \\in [-15.0,\\ 45.0]\\ ^\\circ\\mathrm{C}$ (excursión térmica estacional plausible al aire libre)— confirma que el $100\\%$ de dicha envolvente se encuentra libre de polos, singularidades o divergencias numéricas. Esta propiedad garantiza que el sensor virtual no producirá valores infinitos ni indefinidos ante transitorios meteorológicos extremos, si bien la exactitud cuantitativa fuera del rango histórico permanece sujeta a monitoreo.\n\nEn materia de propagación de deriva instrumental, la sensibilidad más crítica corresponde al anemómetro de góndola: un sesgo de calibración o ensuciamiento en $v_{\\mathrm{wind}}$ se amplifica en la región de máxima pendiente alrededor del punto de inflexión $\\beta_{2}$, mientras que una deriva en el termómetro ambiente $T_{\\mathrm{amb}}$ induce un error relativo mucho más moderado debido a su entrada en escala kelvin. Antes de poner el código en producción en el sistema SCADA o controlador de planta, los ingenieros de integración deben ejecutar la verificación numérica determinista contra los vectores de prueba de la Tabla 7, asegurando coincidencia exacta en unidades de ingeniería y la correcta conversión interna de $T_{\\mathrm{amb}}$ a kelvin.",
       "parameter_meanings_localized": [
         {
           "name": "kappa_1",
-          "meaning": "Escala de potencia activa nominal de saturación en régimen aerodinámico"
+          "meaning": "Potencia eléctrica activa nominal asintótica a temperatura de referencia"
         },
         {
-          "name": "kappa_2",
-          "meaning": "Factor de carga aerodinámica adimensional en condiciones de referencia"
+          "name": "beta_1",
+          "meaning": "Pendiente adimensional de transición entre MPPT y potencia nominal"
+        },
+        {
+          "name": "beta_2",
+          "meaning": "Velocidad de viento normalizada en el punto de inflexión"
         }
       ]
     },
     "pt-BR": {
-      "document_subtitle": "Modelagem de Sensor Virtual para Potência Elétrica Ativa em Aerogeradores Senvion MM92 (Parque Eólico Kelmarsh) — Validado Apenas em Interpolação",
-      "executive_abstract": "Esta monografia técnica, elaborada pela SASUD (Sistemas Avançados de Sudameira — serviço Formuladora), apresenta a calibração, a análise estrutural e a validação estatística de um sensor virtual para a potência elétrica ativa líquida ($P_{\\mathrm{act}}$, em $\\mathrm{kW}$) de aerogeradores comerciais Senvion MM92 de $2{,}05\\ \\mathrm{MW}$ no Parque Eólico Kelmarsh (Reino Unido), utilizando exclusivamente medições físicas da nacele em intervalos de 10 minutos. A estrutura selecionada origina-se de uma hipótese prévia calibrada da literatura com apenas dois parâmetros ajustáveis ($\\kappa_{1}$ e $\\kappa_{2}$) e duas variáveis ativas: a velocidade horizontal do vento ($v_{\\mathrm{wind}}$), com resposta estritamente crescente, e a temperatura ambiente externa ($T_{\\mathrm{amb}}$), com resposta estritamente decrescente. Na partição de seleção (Turbina 1, ventos abaixo de $8{,}5\\ \\mathrm{m/s}$), o modelo alcançou $R^2_{\\mathrm{sel}} = 0{,}97548$ e $\\mathrm{RMSE} = 65{,}75\\ \\mathrm{kW}$, mantendo desempenho equivalente na validação em interpolação ($R^2_{\\mathrm{id}} = 0{,}97318$) com continuidade analítica livre de polos verificada até $+200\\%$ de expansão da caixa nominal. Contudo, na validação externa fora da distribuição (Turbina 2, regime de ventos elevados entre $8{,}5$ e $13{,}0\\ \\mathrm{m/s}$, até $2\\,047\\ \\mathrm{kW}$), o desempenho degradou-se significativamente ($R^2_{\\mathrm{ext}} = -1{,}26436$, $\\mathrm{RMSE} = 150{,}79\\ \\mathrm{kW}$, $\\mathrm{MAE} = 120{,}32\\ \\mathrm{kW}$ e viés de $-103{,}63\\ \\mathrm{kW}$, evidenciando superestimação sistemática). Consequentemente, o veredito técnico é \\textbf{VALIDADO APENAS EM INTERPOLAÇÃO}, recomendando-se a implantação como sensor virtual estritamente condicionada à retenção operacional dentro da faixa calibrada abaixo de $8{,}5\\ \\mathrm{m/s}$.",
-      "section_1_introduction_and_phenomenology": "A estimação confiável da potência elétrica ativa líquida ($P_{\\mathrm{act}}$) a partir de variáveis meteorológicas e operacionais da nacele constitui um requisito fundamental para o monitoramento de desempenho, a detecção de desvios aerodinâmicos e a operação de sensores virtuais em parques eólicos comerciais conforme a norma IEC 61400-12-1. O estudo de caso concentra-se nos aerogeradores Senvion MM92 do Parque Eólico Kelmarsh, em Northamptonshire, Reino Unido, equipados com rotores de $92{,}5\\ \\mathrm{m}$ de diâmetro (área varrida de $6\\,720\\ \\mathrm{m}^2$) e potência nominal de $2{,}05\\ \\mathrm{MW}$, utilizando o conjunto público Greenbyte SCADA com médias de 10 minutos (Plumley / Cubico Sustainable Investments, Zenodo 8252025). Para assegurar integridade física ao sensor virtual, excluíram-se rigorosamente quaisquer variáveis elétricas ou proxies virtuais de potência, empregando-se apenas sensores físicos medidos na nacele durante a geração aerodinâmica ativa em rastreamento de ponto de máxima potência (MPPT): velocidade horizontal do vento ($v_{\\mathrm{wind}}$), rotação do rotor, ângulo de passo das pás ($\\theta_{\\mathrm{p}}$) e temperatura do ar ambiente externo ($T_{\\mathrm{amb}}$). Fenomenologicamente, a potência disponível no escoamento de ar escala com o cubo da velocidade do vento ($v_{\\mathrm{wind}}^3$) e proporcionalmente à massa específica do ar, a qual decresce com o aumento da temperatura absoluta do ambiente ($T_{\\mathrm{amb}}$). A descoberta e a seleção paramétrica foram conduzidas exclusivamente com dados da Turbina 1 abaixo de $8{,}5\\ \\mathrm{m/s}$ (janeiro a outubro de 2020), enquanto a validação externa fora da distribuição avaliou a generalização cruzada para uma segunda unidade física (Turbina 2) em regime de ventos elevados ($8{,}5$ a $13{,}0\\ \\mathrm{m/s}$), onde a saturação da curva de potência e a atuação do controle de passo das pás introduzem não linearidades ausentes no domínio de calibração.",
-      "section_2_mathematical_derivation_and_terms": "A formulação selecionada provém de uma estrutura paramétrica calibrada a partir da literatura física de conversão eólica (não derivada por regressão simbólica irrestrita), expressa pelas Equações (1), (2) e (3) apresentadas anteriormente. A arquitetura do modelo emprega uma função tangente hiperbólica escalada pelo parâmetro $\\kappa_{1}$, que representa a escala de potência elétrica ativa nominal de saturação aerodinâmica (estimado em $4{,}3487 \\times 10^6$ no sistema SI, com erro padrão relativo de $4{,}691\\%$). No argumento adimensional da tangente hiperbólica, o parâmetro $\\kappa_{2}$ (estimado em $0{,}1371$, com erro padrão relativo de $4{,}895\\%$) atua como fator adimensional de carga aerodinâmica em condições nominais de referência, ponderando a razão entre o cubo da velocidade do vento ($v_{\\mathrm{wind}}^3$) e a temperatura ambiente ($T_{\\mathrm{amb}}$). Do ponto de vista físico, a presença de $v_{\\mathrm{wind}}^3$ no numerador captura diretamente a energia cinética incidente por unidade de tempo no disco do rotor, conferindo à potência estimada $P_{\\mathrm{act}}$ uma dependência estritamente crescente em relação a $v_{\\mathrm{wind}}$. Por sua vez, a alocação de $T_{\\mathrm{amb}}$ no denominador reflete o efeito termodinâmico da densidade do ar segundo a lei dos gases ideais: temperaturas ambientais mais elevadas reduzem a massa específica do ar e, consequentemente, diminuem a potência extraível, produzindo uma derivada parcial estritamente decrescente em relação a $T_{\\mathrm{amb}}$. A concavidade natural da função tangente hiperbólica promove transição suave entre o regime cúbico em ventos moderados e o patamar assintótico em ventos intensos, sem exigir termos polinomiais de alta ordem nem incluir o ângulo de passo das pás ($\\theta_{\\mathrm{p}}$), que permaneceu inativo na estrutura final. Não se registraram discrepâncias de sinal físico na verificação prévia, confirmando plena aderência direcional à fenomenologia aerodinâmica.",
-      "section_3_sensitivity_collinearity_and_alternatives": "A análise de condicionamento estatístico confirma excelente estabilidade estrutural entre os preditores ativos $v_{\\mathrm{wind}}$ e $T_{\\mathrm{amb}}$, com fator de inflação de variância máximo ($\\mathrm{VIF}$) de apenas $1{,}04$, descartando qualquer risco de multicolinearidade na estimação dos parâmetros $\\kappa_{1}$ e $\\kappa_{2}$, cujos erros padrão relativos mantiveram-se abaixo de $5\\%$. Em relação às direções de sensibilidade, $P_{\\mathrm{act}}$ apresenta comportamento estritamente crescente com $v_{\\mathrm{wind}}$ e estritamente decrescente com $T_{\\mathrm{amb}}$ em todo o domínio analisado. Na comparação frente às estruturas alternativas avaliadas na partição de seleção, os três modelos rivais mais bem classificados obtiveram erros quadráticos médios ligeiramente inferiores ao da equação selecionada ($\\mathrm{RMSE}_{\\mathrm{sel}} = 65{,}75\\ \\mathrm{kW}$ e $R^2_{\\mathrm{sel}} = 0{,}97548$): o rival de classificação 1 (4 parâmetros) registrou $R^2_{\\mathrm{sel}} = 0{,}97857$ e $\\mathrm{RMSE} = 61{,}47\\ \\mathrm{kW}$; o rival de classificação 2 (3 parâmetros) atingiu $R^2_{\\mathrm{sel}} = 0{,}97840$ e $\\mathrm{RMSE} = 61{,}72\\ \\mathrm{kW}$; e o rival de classificação 3 (2 parâmetros) alcançou $R^2_{\\mathrm{sel}} = 0{,}97801$ e $\\mathrm{RMSE} = 62{,}26\\ \\mathrm{kW}$. Apesar dessa margem estreita de $3{,}49$ a $4{,}28\\ \\mathrm{kW}$ na partição de seleção, a opção pela estrutura selecionada justifica-se pela elevada parcimônia (apenas dois parâmetros e nenhuma âncora de referência), pela transparência física da saturação via tangente hiperbólica e pela continuidade analítica garantida sem singularidades em uma expansão de até $+200\\%$ da caixa nominal.",
-      "section_4_statistical_validation_and_figures_walkthrough": "Na Figura 1a (diagrama de paridade fora da amostra), observa-se o contraste marcante entre a precisão na faixa de interpolação da Turbina 1 ($R^2_{\\mathrm{id}} = 0{,}97318$) e o desvio sistemático na extrapolação para a Turbina 2 em ventos elevados ($8{,}5$ a $13{,}0\\ \\mathrm{m/s}$, onde $R^2_{\\mathrm{ext}} = -1{,}26436$ e $\\mathrm{RMSE} = 150{,}79\\ \\mathrm{kW}$). Enquanto os pontos abaixo de $8{,}5\\ \\mathrm{m/s}$ concentram-se estreitamente ao longo da diagonal unitária, os registros acima desse limiar situam-se predominantemente abaixo da linha de identidade, revelando que a saturação calibrada apenas em ventos moderados superestima a potência real quando o controle ativo de passo limita a geração próxima ao patamar de $2{,}05\\ \\mathrm{MW}$. Na Figura 1b (histograma dos resíduos, definidos como $e = y_{\\mathrm{medido}} - y_{\\mathrm{predito}}$), essa assimetria traduz-se em uma distribuição deslocada para valores negativos no corte externo, com viés médio de $-103{,}63\\ \\mathrm{kW}$ e erro absoluto médio ($\\mathrm{MAE}$) de $120{,}32\\ \\mathrm{kW}$, confirmando superestimação sistemática ($e < 0$) no regime de alta velocidade do vento. Na Figura 2a e na Tabela 5, a comparação direta em linhas idênticas de validação externa frente a modelos de aprendizado de máquina demonstra que o modelo analítico selecionado ($\\mathrm{RMSE} = 150{,}79\\ \\mathrm{kW}$) superou a regressão Ridge ($193{,}32\\ \\mathrm{kW}$), situou-se em patamar próximo ao Random Forest ($148{,}46\\ \\mathrm{kW}$) e ao Gradient Boosting ($138{,}81\\ \\mathrm{kW}$), mas apresentou erro superior ao da rede neural MLP ($91{,}70\\ \\mathrm{kW}$), evidenciando que a mudança de regime físico entre as turbinas impõe desafios severos à extrapolação sem dados de saturação nominal. Por fim, na Figura 2b (análise de sensibilidade univariada \\emph{ceteris paribus}), confirmam-se respostas estritamente monótonas para ambas as variáveis ativas: $P_{\\mathrm{act}}$ cresce monotonicamente com $v_{\\mathrm{wind}}$ seguindo a curvatura sigmoidal da tangente hiperbólica e decresce monotonicamente com o aumento de $T_{\\mathrm{amb}}$, em total consonância com o comportamento termodinâmico da densidade do ar.",
-      "section_5_validity_domain_and_implementation": "Para a operação segura como sensor virtual, é imperativo distinguir rigorosamente o domínio de continuidade matemática da faixa operacional estatisticamente validada (Tabela 6). Sob o aspecto analítico, a equação selecionada exibe domínio saudável, sem falhas interiores e sem polos na origem, preservando continuidade analítica livre de singularidades mesmo sob expansão de $+200\\%$ da caixa nominal. Todavia, sob o aspecto estatístico e físico, o veredito \\textbf{VALIDADO APENAS EM INTERPOLAÇÃO} determina que a implantação em ambiente produtivo deve restringir-se estritamente à faixa calibrada ($v_{\\mathrm{wind}} < 8{,}5\\ \\mathrm{m/s}$, regime MPPT subnominal), implementando-se travas de retenção fora de faixa (\\emph{out-of-range hold}) sempre que a velocidade do vento exceder esse limite ou que o controle de passo ($\\theta_{\\mathrm{p}}$) atuar na limitação de potência. Dada a dependência cúbica em relação a $v_{\\mathrm{wind}}$, o sensor virtual apresenta elevada sensibilidade à deriva instrumental do anemômetro da nacele (por exemplo, desalinhamento, acúmulo de gelo ou descalibração), exigindo rotinas periódicas de verificação cruzada de sensores; em contrapartida, desvios moderados na leitura de $T_{\\mathrm{amb}}$ exercem impacto secundário e linearmente amortecido. A implementação embarcada em controladores industriais ou historiadores SCADA é imediata e de baixíssimo custo computacional, exigindo apenas a avaliação determinística de uma função hiperbólica, cuja equivalência numérica entre aritmética de precisão simples e dupla encontra-se verificada na Tabela 7 para assegurar reprodutibilidade determinística em tempo real.",
+      "document_subtitle": "Monografia Técnica de Sensor Virtual (Soft Sensor) — Modelo Calibrado da Literatura para Potência Ativa de Aerogerador Senvion MM92 (Validado Apenas em Interpolação)",
+      "executive_abstract": "Esta monografia técnica, elaborada pela SASUD (Sistemas Avançados de Sudameira), documenta a formulação, calibração e validação estatística de um sensor virtual (\\emph{soft sensor}) para predição da potência elétrica ativa líquida $P_{\\mathrm{act}}$ ($\\mathrm{kW}$) em aerogeradores comerciais Senvion MM92 de $2{,}05\\,\\mathrm{MW}$ do Parque Eólico Kelmarsh (Reino Unido). Empregando exclusivamente sensores físicos medidos na nacele — velocidade horizontal do vento $v_{\\mathrm{wind}}$ ($\\mathrm{m/s}$) e temperatura ambiente externa $T_{\\mathrm{amb}}$ ($^\\circ\\mathrm{C}$, convertida à escala absoluta em SI) — e excluindo estritamente variáveis elétricas ou proxies virtuais de potência, calibrou-se uma estrutura paramétrica proveniente da literatura com três parâmetros ajustáveis ($\\kappa_{1}$, $\\beta_{1}$ e $\\beta_{2}$) e uma âncora de referência de velocidade do vento.\n\nNo regime de interpolação (Turbina 1, ventos abaixo de $8{,}5\\,\\mathrm{m/s}$), o modelo apresenta elevada fidelidade estatística, alcançando $R^2_{\\mathrm{sel}} = 0{,}97636$ (RMSE de $64{,}56\\,\\mathrm{kW}$) na seleção e $R^2_{\\mathrm{interp}} = 0{,}97407$ em validação interna. Na avaliação externa fora da distribuição (\\emph{out-of-distribution}, Turbina 2 em regime de ventos altos entre $8{,}5$ e $13{,}0\\,\\mathrm{m/s}$, até $2\\,047\\,\\mathrm{kW}$), o erro quadrático médio permanece controlado em $86{,}78\\,\\mathrm{kW}$ (MAE de $69{,}54\\,\\mathrm{kW}$ e viés médio positivo de $33{,}88\\,\\mathrm{kW}$, indicando leve subestimação média), superando todas as referências de aprendizado de máquina treinadas nos mesmos dados (MLP com $91{,}70\\,\\mathrm{kW}$, GBM com $138{,}81\\,\\mathrm{kW}$, Random Forest com $148{,}46\\,\\mathrm{kW}$ e Ridge com $193{,}32\\,\\mathrm{kW}$). Contudo, devido à baixa variância relativa da potência no patamar nominal durante a extrapolação, o coeficiente de determinação externo resulta em $R^2_{\\mathrm{ext}} = 0{,}25002$, o que enquadra formalmente o modelo no veredicto \\textbf{VALIDADO APENAS EM INTERPOLAÇÃO}.\n\nA análise de monotonicidade confirma que $P_{\\mathrm{act}}$ é estritamente crescente com $v_{\\mathrm{wind}}$ e estritamente decrescente com $T_{\\mathrm{amb}}$, em plena coerência com a física aerodinâmica de conversão de energia eólica e com a redução da massa específica do ar em temperaturas elevadas. A continuidade analítica livre de polos e divergências foi verificada em $100\\%$ da envoltória física contextual avaliada (Tabela 6), porém as garantias de precisão empírica e a operação autônoma do sensor virtual devem permanecer estritamente restritas à caixa operacional histórica validada, com retenção obrigatória fora de faixa.",
+      "section_1_introduction_and_phenomenology": "O monitoramento confiável da curva de potência em parques eólicos comerciais, conforme as diretrizes da norma IEC 61400-12-1, exige modelos capazes de relacionar as condições meteorológicas incidentes à potência elétrica ativa gerada $P_{\\mathrm{act}}$ sem recorrer a sinais redundantes do gerador. No Parque Eólico Kelmarsh (Northamptonshire, Reino Unido), equipado com aerogeradores Senvion MM92 de $2{,}05\\,\\mathrm{MW}$ (diâmetro de rotor $D = 92{,}5\\,\\mathrm{m}$ e área varrida de $6\\,720\\,\\mathrm{m}^2$), os registros SCADA em médias de 10 minutos permitem investigar a transferência de um sensor virtual físico entre turbinas distintas sob regimes aerodinâmicos contrastantes.\n\nFisicamente, a potência extraída do escoamento atmosférico no regime de rastreamento do ponto de máxima potência (MPPT) cresce fortemente com a velocidade do vento $v_{\\mathrm{wind}}$ até aproximar-se da transição para a potência nominal, onde o controle de passo das pás $\\theta_{\\mathrm{p}}$ limita a potência mecânica para proteger a estrutura e o trem de força. Paralelamente, a temperatura do ar ambiente $T_{\\mathrm{amb}}$ governa a densidade do ar seco segundo a lei dos gases ideais: elevações em $T_{\\mathrm{amb}}$ reduzem a massa específica do fluido e, consequentemente, diminuem a energia cinética disponível por unidade de volume para uma mesma velocidade de vento.\n\nPara garantir um teste rigoroso de generalização, a descoberta e a seleção do modelo utilizaram exclusivamente dados da Turbina 1 em operação abaixo de $8{,}5\\,\\mathrm{m/s}$ (janeiro a outubro de 2020), enquanto a validação externa fora da distribuição foi conduzida em uma segunda máquina física (Turbina 2) operando sob ventos elevados entre $8{,}5$ e $13{,}0\\,\\mathrm{m/s}$, atingindo até $2\\,047\\,\\mathrm{kW}$. Embora o ângulo de passo $\\theta_{\\mathrm{p}}$ integrasse o conjunto de sensores físicos disponíveis, a estrutura selecionada da literatura capturou o comportamento dominante apenas por meio de $v_{\\mathrm{wind}}$ e $T_{\\mathrm{amb}}$, preservando máxima parcimônia e imunidade a ruídos de atuação do sistema de controle.",
+      "section_2_mathematical_derivation_and_terms": "A formulação selecionada, apresentada nas Equações (1) a (3) acima, origina-se de uma hipótese estrutural calibrada da literatura para curvas de potência meteorológicas, combinando uma função logística sigmoidal na velocidade do vento com uma correção inversa na temperatura absoluta. Trata-se, portanto, de uma estrutura paramétrica fisicamente motivada e calibrada estatisticamente sobre os dados históricos da Turbina 1, e não de uma dedução analítica pura a partir de primeiros princípios da mecânica dos fluidos.\n\nO primeiro fator estrutural é a escala assintótica térmica governada por $\\kappa_{1}$ dividida pela temperatura absoluta $T_{\\mathrm{amb}}$ (em Kelvin no Sistema Internacional). Como $T_{\\mathrm{amb}}$ figura diretamente no denominador, o termo reproduz a proporcionalidade inversa entre a massa específica do ar e a temperatura absoluta a pressão atmosférica aproximadamente constante. Consequentemente, mantida constante a velocidade do vento, a derivada parcial em relação a $T_{\\mathrm{amb}}$ é estritamente negativa em todo o domínio operacional, refletindo a queda de $P_{\\mathrm{act}}$ em dias mais quentes.\n\nO segundo fator estrutural é o modulador logístico em função da razão adimensional entre $v_{\\mathrm{wind}}$ e a velocidade de referência da âncora. O parâmetro adimensional $\\beta_{1}$ controla a inclinação da rampa na região de transição entre o regime MPPT e o patamar nominal, enquanto $\\beta_{2}$ define a velocidade normalizada de inflexão da curva sigmoidal. Como $\\beta_{1}$ é estritamente positivo, o termo exponencial no denominador decresce monotonamente com o aumento de $v_{\\mathrm{wind}}$, garantindo que $P_{\\mathrm{act}}$ seja estritamente crescente com a velocidade do vento e apresente saturação suave em direção à potência nominal em ventos altos, sem divergências algébricas.",
+      "section_3_sensitivity_collinearity_and_alternatives": "A estabilidade numérica e a identificabilidade paramétrica do modelo selecionado são particularmente favoráveis. O fator de inflação da variância máximo entre as variáveis ativas ($v_{\\mathrm{wind}}$ e $T_{\\mathrm{amb}}$) é de apenas $1{,}04$, evidenciando quase total ortogonalidade estatística entre o regime eólico e a temperatura ambiente no conjunto de calibração. Essa baixa colinearidade traduz-se em erros-padrão relativos reduzidos para todos os três parâmetros estimados: $1{,}09\\%$ para $\\kappa_{1}$, $0{,}629\\%$ para $\\beta_{1}$ e $0{,}411\\%$ para $\\beta_{2}$, assegurando estimativas bem condicionadas.\n\nEm termos de sensibilidade direcional, a análise de derivadas parciais confirma ausência completa de discrepâncias de sinal em relação à fenomenologia esperada: $P_{\\mathrm{act}}$ responde de forma estritamente crescente a $v_{\\mathrm{wind}}$ e estritamente decrescente a $T_{\\mathrm{amb}}$ em toda a envoltória avaliada. O ângulo de passo $\\theta_{\\mathrm{p}}$ permaneceu inativo na estrutura final, evitando acoplamentos espúrios entre o controlador de passo e a velocidade do vento na transição para a potência nominal.\n\nNa comparação com as formulações candidatas alternativas avaliadas durante a seleção, observa-se que os três modelos rivais de melhor classificação obtiveram erros quadráticos médios ligeiramente inferiores no conjunto de seleção da Turbina 1: o primeiro rival (4 parâmetros) alcançou $R^2_{\\mathrm{sel}} = 0{,}97857$ e RMSE de $61{,}47\\,\\mathrm{kW}$; o segundo rival (3 parâmetros) obteve $R^2_{\\mathrm{sel}} = 0{,}97840$ e RMSE de $61{,}72\\,\\mathrm{kW}$; e o terceiro rival (2 parâmetros) registrou $R^2_{\\mathrm{sel}} = 0{,}97801$ e RMSE de $62{,}26\\,\\mathrm{kW}$, frente aos $64{,}56\\,\\mathrm{kW}$ ($R^2_{\\mathrm{sel}} = 0{,}97636$) da equação selecionada. A opção pela estrutura logística com correção térmica, apesar dessa diferença marginal de aproximadamente $2{,}3$ a $3{,}1\\,\\mathrm{kW}$ no ajuste interno, justifica-se pela superioridade em interpretabilidade física, saturação assintótica coerente com o limite nominal do aerogerador e robustez estrutural fora da faixa de calibração.",
+      "section_4_statistical_validation_and_figures_walkthrough": "A Figura 1a apresenta o diagrama de paridade fora da amostra no corte externo (Turbina 2, regime de ventos altos entre $8{,}5$ e $13{,}0\\,\\mathrm{m/s}$). Observa-se que os pontos previstos acompanham a aproximação ao patamar nominal próximo de $2\\,047\\,\\mathrm{kW}$ com dispersão absoluta contida (RMSE de $86{,}78\\,\\mathrm{kW}$ e MAE de $69{,}54\\,\\mathrm{kW}$). Entretanto, como a variância intrínseca de $P_{\\mathrm{act}}$ é reduzida na região de saturação da curva de potência, o coeficiente de determinação externo resulta em $R^2_{\\mathrm{ext}} = 0{,}25002$, confirmando que o modelo não atinge o limiar de validação plena em extrapolação e justificando o veredicto de validação apenas em interpolação.\n\nA Figura 1b exibe o histograma dos resíduos definidos como $e = P_{\\mathrm{act,medido}} - P_{\\mathrm{act,previsto}}$ no conjunto externo. A distribuição evidencia um deslocamento positivo moderado, quantificado pelo viés médio de $+33{,}88\\,\\mathrm{kW}$. Pelo critério de sinal adotado ($e > 0$), esse comportamento indica uma leve subestimação sistemática da potência gerada pela Turbina 2 em ventos elevados, compatível com pequenas diferenças de calibração anemométrica entre turbinas ou efeitos de controle de passo não modelados explicitamente na região nominal.\n\nA Figura 2a e a Tabela 5 confrontam o desempenho do sensor virtual com quatro algoritmos de aprendizado de máquina treinados rigorosamente sobre as mesmas observações da Turbina 1 e avaliados na Turbina 2. O modelo paramétrico selecionado alcança o menor erro externo de todo o estudo ($86{,}78\\,\\mathrm{kW}$), superando a rede neural MLP ($91{,}70\\,\\mathrm{kW}$) e apresentando larga vantagem sobre os modelos baseados em árvores e regressão linear regularizada — GBM ($138{,}81\\,\\mathrm{kW}$), Random Forest ($148{,}46\\,\\mathrm{kW}$) e Ridge ($193{,}32\\,\\mathrm{kW}$). Esse resultado demonstra que a saturação sigmoidal fisicamente estruturada mitiga o erro de extrapolação típico de métodos puramente baseados em dados.\n\nA Figura 2b ilustra a análise de sensibilidade univariada \\emph{ceteris paribus} de $P_{\\mathrm{act}}$ frente às duas variáveis ativas. Confirmando a análise analítica de derivadas, ambas as respostas são estritamente monótonas em todo o intervalo investigado: a curva em função de $v_{\\mathrm{wind}}$ exibe crescimento sigmoidal estritamente crescente com inflexão bem definida e suavização assintótica em ventos fortes, enquanto a curva em função de $T_{\\mathrm{amb}}$ apresenta declínio suave e estritamente decrescente devido à redução da densidade do ar com o aquecimento ambiental.",
+      "section_5_validity_domain_and_implementation": "Para a implantação segura deste sensor virtual em ambiente SCADA ou sistemas de monitoramento de condição, é imperativo distinguir rigorosamente dois domínios: a faixa operacional histórica validada (onde vigora a precisão estatística comprovada) e a envoltória física contextual de continuidade analítica. O domínio histórico observado durante a calibração abrange $v_{\\mathrm{wind}} \\in [3{,}50;\\, 9{,}50]\\,\\mathrm{m/s}$ e $T_{\\mathrm{amb}} \\in [1{,}30;\\, 35{,}48]\\,^\\circ\\mathrm{C}$ ($274{,}45$ a $308{,}63\\,\\mathrm{K}$), sendo nesta caixa nominal de interpolação que se verifica $R^2_{\\mathrm{interp}} = 0{,}97407$ e RMSE da ordem de $64{,}56\\,\\mathrm{kW}$.\n\nPor sua vez, a envoltória física contextual avaliada na Tabela 6 estende-se de $v_{\\mathrm{wind}} \\in [2{,}0;\\, 25{,}0]\\,\\mathrm{m/s}$ (da velocidade de partida ao corte por vento forte) e $T_{\\mathrm{amb}} \\in [-15{,}0;\\, 45{,}0]\\,^\\circ\\mathrm{C}$ ($258{,}15$ a $318{,}15\\,\\mathrm{K}$). Verificou-se que $100\\%$ dessa envoltória física contextual está livre de polos, singularidades ou divergências numéricas, garantindo comportamento matemático contínuo e limitado mesmo sob excursões climáticas extremas. Contudo, a continuidade analítica nessa envoltória não estende a garantia de precisão empírica além da caixa histórica validada; em conformidade com o veredicto \\textbf{VALIDADO APENAS EM INTERPOLAÇÃO}, o código embarcado deve aplicar guardas de entrada estritos e sinalização de retenção fora de faixa sempre que $v_{\\mathrm{wind}}$ ou $T_{\\mathrm{amb}}$ ultrapassarem os limites históricos.\n\nDo ponto de vista de instrumentação e implementação determinística, a elevada inclinação da curva logística na região de transição torna o sensor virtual particularmente sensível à deriva ou ao desvio de calibração do anemômetro da nacele ($v_{\\mathrm{wind}}$), exigindo rotinas periódicas de verificação contra torres anemométricas ou comparação entre turbinas vizinhas, enquanto desvios moderados em $T_{\\mathrm{amb}}$ exercem impacto secundário por atuarem sobre a escala absoluta em Kelvin. Por fim, a estrutura algébrica compacta — composta por uma exponencial, operações aritméticas básicas e três parâmetros — permite execução determinística com custo computacional desprezível e plena equivalência numérica entre aritmética de precisão simples e dupla, conforme atestado na Tabela 7.",
       "parameter_meanings_localized": [
         {
           "name": "kappa_1",
-          "meaning": "Escala de potência elétrica ativa nominal de saturação aerodinâmica"
+          "meaning": "Potência elétrica ativa nominal assintótica na temperatura de referência"
         },
         {
-          "name": "kappa_2",
-          "meaning": "Fator adimensional de carga aerodinâmica em condições nominais de referência"
+          "name": "beta_1",
+          "meaning": "Inclinação adimensional da transição entre o regime MPPT e o nominal"
+        },
+        {
+          "name": "beta_2",
+          "meaning": "Velocidade de vento normalizada no ponto de inflexão da curva"
         }
       ]
     },
     "en": {
-      "document_subtitle": "Calibrated Two-Parameter Meteorological Power Curve Soft Sensor for Senvion MM92 Wind Turbines (Validated for Interpolation Only)",
-      "executive_abstract": "This technical monograph documents the calibration, statistical verification, and operational boundaries of a two-parameter aerodynamic soft sensor for predicting net active electrical power $P_{\\mathrm{act}}$ (kW) on commercial 2.05 MW Senvion MM92 wind turbines at the Kelmarsh Wind Farm, Northamptonshire, UK. Developed within the calibrated literature prior hypothesis lane of SASUD (Sistemas Avanzados de Sudameira), the model relies exclusively on measured physical nacelle sensors—horizontal wind speed $v_{\\mathrm{wind}}$ ($\\mathrm{m/s}$) and external ambient air temperature $T_{\\mathrm{amb}}$ ($^\\circ\\mathrm{C}$)—while strictly excluding electrical or virtual power proxies. Consistent with aerodynamic and ideal-gas air density physics, $P_{\\mathrm{act}}$ is strictly increasing with $v_{\\mathrm{wind}}$ and strictly decreasing with $T_{\\mathrm{amb}}$. Calibrated on Kelmarsh Turbine 1 below 8.5 $\\mathrm{m/s}$, the model achieves strong in-domain fidelity ($R^2_{\\mathrm{sel}} = 0.97548$, $\\mathrm{RMSE} = 65.75\\,\\mathrm{kW}$; interpolation $R^2_{\\mathrm{interp}} = 0.97318$) with low predictor collinearity (maximum active VIF of 1.04) and pole-free analytic continuity verified up to $+200\\%$ beyond the nominal box. However, external out-of-distribution validation on Kelmarsh Turbine 2 during high-wind operation (8.5 to 13.0 $\\mathrm{m/s}$, up to 2,047 kW) yields $R^2_{\\mathrm{ext}} = -1.26436$ and $\\mathrm{RMSE} = 150.79\\,\\mathrm{kW}$, with a systematic overestimation bias of $-103.63\\,\\mathrm{kW}$. Consequently, the formal validation verdict is \\textbf{VALIDATED FOR INTERPOLATION ONLY}, requiring strict out-of-range hold guards whenever wind speeds exceed the calibrated sub-rated envelope.",
-      "section_1_introduction_and_phenomenology": "Wind turbine power performance monitoring under IEC 61400-12-1 requires relating measured meteorological conditions to net active electrical power $P_{\\mathrm{act}}$ without circular reliance on electrical current or generator torque proxies. This study examines 10-minute Greenbyte SCADA data from commercial 2.05 MW Senvion MM92 turbines (rotor diameter 92.5 m, swept area 6,720 $\\mathrm{m}^2$) operating at Kelmarsh Wind Farm in active maximum power point tracking (MPPT) aerodynamic generation. The available physical sensor suite comprises nacelle anemometer horizontal wind speed $v_{\\mathrm{wind}}$ ($\\mathrm{m/s}$), blade pitch angle $\\theta_{\\mathrm{p}}$ ($^\\circ$), rotor rotational speed, and external ambient air temperature $T_{\\mathrm{amb}}$ ($^\\circ\\mathrm{C}$). In the sub-rated aerodynamic regime below 8.5 $\\mathrm{m/s}$ (Turbine 1, January to October 2020), available wind power scales with the cube of wind speed and linearly with air density, which is inversely proportional to absolute ambient temperature. Above 8.5 $\\mathrm{m/s}$ (Turbine 2 external validation, 8.5 to 13.0 $\\mathrm{m/s}$), the turbine transitions toward rated power regulation (up to 2,047 kW), where active blade pitch control $\\theta_{\\mathrm{p}}$ sheds excess aerodynamic torque and fundamentally alters the open-loop meteorological power curve.",
-      "section_2_mathematical_derivation_and_terms": "The selected soft-sensor formulation originates from a calibrated literature prior structure rather than unconstrained symbolic regression, embedding two physically interpretable parameters ($\\kappa_{1}$ and $\\kappa_{2}$) inside a hyperbolic tangent saturation law. The leading scale parameter $\\kappa_{1}$ ($4.3487 \\times 10^{6}$ in SI units, relative standard error 4.691\\%) establishes the asymptotic active power saturation ceiling of the hyperbolic tangent envelope. Inside the argument of the hyperbolic tangent, the dimensionless aerodynamic loading factor $\\kappa_{2}$ ($0.13709$ in SI units, relative standard error 4.895\\%) scales the ratio of the cubic wind-speed kinetic energy flux $v_{\\mathrm{wind}}^3$ to the absolute ambient temperature $T_{\\mathrm{amb}}$. Physically, this ratio captures the combined influence of wind kinetic power and ideal-gas air density: holding $T_{\\mathrm{amb}}$ constant, higher $v_{\\mathrm{wind}}$ drives a strictly increasing power response that rises cubically at low speeds before curving smoothly toward saturation; holding $v_{\\mathrm{wind}}$ constant, higher $T_{\\mathrm{amb}}$ reduces air density and produces a strictly decreasing power response. The blade pitch angle $\\theta_{\\mathrm{p}}$ is not active in the selected two-parameter structure, which preserves parsimony in the sub-rated MPPT regime where pitch remains near its fine-pitch optimum, but leaves rated-power pitch regulation unmodeled during high-wind extrapolation.",
-      "section_3_sensitivity_collinearity_and_alternatives": "Statistical conditioning of the active predictors is highly favorable, with a maximum active Variance Inflation Factor (VIF) of 1.04 between $v_{\\mathrm{wind}}$ and $T_{\\mathrm{amb}}$, confirming negligible multicollinearity and allowing independent identification of $\\kappa_{1}$ and $\\kappa_{2}$ with relative standard errors below 5\\%. Directional partial-derivative checks confirm zero preflight sign mismatches: $P_{\\mathrm{act}}$ is strictly increasing with $v_{\\mathrm{wind}}$ and strictly decreasing with $T_{\\mathrm{amb}}$ across the entire operating domain. During candidate selection, three rival formulations achieved slightly lower selection RMSE on Turbine 1 than the selected model (65.75 kW, $R^2_{\\mathrm{sel}} = 0.97548$): the rank-1 rival (4 parameters) reached 61.47 kW ($R^2_{\\mathrm{sel}} = 0.97857$), the rank-2 rival (3 parameters) reached 61.72 kW ($R^2_{\\mathrm{sel}} = 0.97840$), and the rank-3 rival (2 parameters) reached 62.26 kW ($R^2_{\\mathrm{sel}} = 0.97801$). Despite these marginal in-sample RMSE reductions of 3.49 to 4.28 kW, the selected calibrated literature structure was retained for its two-parameter parsimony, bounded hyperbolic-tangent saturation behavior, and well-conditioned physical interpretability.",
-      "section_4_statistical_validation_and_figures_walkthrough": "Figure 1a presents the out-of-sample parity plot comparing measured $P_{\\mathrm{act}}$ against model predictions on the external high-wind validation split (Kelmarsh Turbine 2, 8.5 to 13.0 $\\mathrm{m/s}$). While the model tracks the sub-rated interpolation split with high accuracy ($R^2_{\\mathrm{interp}} = 0.97318$), points in the high-wind OOD regime fall systematically below the 1:1 identity line, yielding $R^2_{\\mathrm{ext}} = -1.26436$ and $\\mathrm{RMSE} = 150.79\\,\\mathrm{kW}$ as the unmodeled pitch controller caps actual turbine output near 2,047 kW while the sub-rated curve continues to rise. Figure 1b displays the corresponding residual distribution ($e = y_{\\mathrm{measured}} - y_{\\mathrm{predicted}}$), which is shifted markedly into negative territory with a mean bias of $-103.63\\,\\mathrm{kW}$ and a mean absolute error of $120.32\\,\\mathrm{kW}$, confirming systematic overestimation in the extrapolated high-wind regime. Figure 2a and Table 5 benchmark the selected formula against four black-box machine learning baselines trained on identical Turbine 1 rows and evaluated on the Turbine 2 OOD split: the selected formula ($150.79\\,\\mathrm{kW}$) outperforms Ridge regression ($193.32\\,\\mathrm{kW}$), is comparable to Random Forest ($148.46\\,\\mathrm{kW}$) and Gradient Boosting ($138.81\\,\\mathrm{kW}$), and trails the Multilayer Perceptron ($91.70\\,\\mathrm{kW}$), illustrating that all models trained solely below 8.5 $\\mathrm{m/s}$ face substantial cross-turbine regime-shift penalties. Figure 2b illustrates the univariate ceteris paribus sensitivity profiles across the calibrated domain, confirming globally monotonic responses: $P_{\\mathrm{act}}$ rises smoothly and strictly monotonically with $v_{\\mathrm{wind}}$ and declines strictly monotonically with $T_{\\mathrm{amb}}$.",
-      "section_5_validity_domain_and_implementation": "For deployment as an industrial soft sensor, a strict distinction must be enforced between pole-free analytic continuity and the validated operating envelope (Table 6). Mathematically, the hyperbolic tangent expression is completely healthy and free of interior singularities or origin poles, maintaining smooth analytic continuity up to $+200\\%$ beyond the nominal calibration box. Operationally, however, the \\textbf{VALIDATED FOR INTERPOLATION ONLY} verdict restricts autonomous soft-sensor output to the calibrated sub-rated MPPT envelope ($v_{\\mathrm{wind}} < 8.5\\,\\mathrm{m/s}$); any excursion into higher wind speeds or active pitch-regulated operation must trigger an out-of-range hold or fallback alarm to prevent the $-103.63\\,\\mathrm{kW}$ overestimation bias observed on Turbine 2. Regarding instrumentation integrity, because $v_{\\mathrm{wind}}$ enters cubically inside the saturation argument, nacelle anemometer calibration drift or icing exerts a magnified effect on predicted $P_{\\mathrm{act}}$ in the steep sub-rated region, whereas $T_{\\mathrm{amb}}$ transmitter drift introduces a comparatively modest linear-inverse density perturbation. Prior to commissioning in PLC or SCADA edge runtimes, the compiled soft-sensor function must be verified against the deterministic 64-bit and 32-bit floating-point reference vectors in Table 7 to confirm exact numerical bit-parity and guard-rail activation.",
+      "document_subtitle": "Calibrated IEC 61400-12-1 Meteorological Power-Curve Soft Sensor for Senvion MM92 Wind Turbines (Validated for Interpolation Only)",
+      "executive_abstract": "This technical monograph prepared by SASUD (Sistemas Avanzados de Sudameira) documents the calibration, physical verification, and cross-turbine validation of a compact meteorological soft sensor predicting net active electrical power $P_{\\mathrm{act}}$ ($\\mathrm{kW}$) for commercial $2.05\\;\\mathrm{MW}$ Senvion MM92 wind turbines at the Kelmarsh Wind Farm, Northamptonshire, United Kingdom. Using exclusively measured physical SCADA sensors from Turbine 1 below $8.5\\;\\mathrm{m/s}$ for discovery and selection, a calibrated literature prior hypothesis with three free parameters ($\\kappa_{1}$, $\\beta_{1}$, $\\beta_{2}$) and one reference wind-speed anchor was selected. The model captures the strictly increasing logistic transition of $P_{\\mathrm{act}}$ with nacelle wind speed $v_{\\mathrm{wind}}$ and its strictly decreasing inverse-temperature scaling with ambient air temperature $T_{\\mathrm{amb}}$ (reflecting ideal-gas air density effects). Under the SASUD validation protocol, the model achieves the verdict \\textbf{VALIDATED FOR INTERPOLATION ONLY}: it attains high in-distribution fidelity ($R^2_{\\mathrm{sel}} = 0.97636$, $\\mathrm{RMSE}_{\\mathrm{sel}} = 64.56\\;\\mathrm{kW}$; interpolation $R^2_{\\mathrm{id}} = 0.97407$) and $100\\%$ pole-free analytic continuity across the evaluated contextual physical envelope in Table 6, whereas external out-of-distribution extrapolation to Turbine 2 under high-wind operation ($8.5$ to $13.0\\;\\mathrm{m/s}$) yields $R^2_{\\mathrm{ood}} = 0.25002$ and $\\mathrm{RMSE}_{\\mathrm{ood}} = 86.78\\;\\mathrm{kW}$ (with a mean underestimation bias of $33.88\\;\\mathrm{kW}$). Despite the reduced variance-explained ratio in the flat high-wind saturation regime, the three-parameter physical formulation outperforms all four machine-learning and linear baselines on the external Turbine 2 split (MLP $91.70\\;\\mathrm{kW}$, GBM $138.81\\;\\mathrm{kW}$, Random Forest $148.46\\;\\mathrm{kW}$, Ridge $193.32\\;\\mathrm{kW}$). Deployment is authorized strictly within the validated historical operating box with out-of-range input holding enforced.",
+      "section_1_introduction_and_phenomenology": "Accurate real-time estimation of net active electrical power $P_{\\mathrm{act}}$ from purely meteorological and mechanical nacelle measurements is essential for wind-turbine condition monitoring, power-curve auditing under IEC 61400-12-1 principles, and independent soft-sensing when electrical metering is unavailable or under verification. The studied assets are commercial $2.05\\;\\mathrm{MW}$ Senvion MM92 three-bladed horizontal-axis wind turbines with a rotor diameter of $92.5\\;\\mathrm{m}$ and a swept area of $6{,}720\\;\\mathrm{m}^2$, operating at the Kelmarsh Wind Farm in Northamptonshire, United Kingdom. The dataset comprises 10-minute averaged Greenbyte SCADA records (Zenodo 8252025) restricted strictly to physical sensors—nacelle anemometer wind speed $v_{\\mathrm{wind}}$, blade pitch angle $\\theta_{\\mathrm{p}}$, external ambient air temperature $T_{\\mathrm{amb}}$, and rotor rotational speed—while excluding all electrical or virtual power proxies. Aerodynamically, extracted shaft power in the maximum power point tracking (MPPT) region scales with air density and the cube of wind speed before saturating smoothly toward rated generator capacity as the pitch controller regulates torque at high wind speeds. Because air density is inversely proportional to absolute ambient temperature at constant barometric pressure, warmer ambient air reduces aerodynamic power capture at a given wind speed. To test genuine cross-asset and high-wind generalization, model discovery and selection were confined to Kelmarsh Turbine 1 below $8.5\\;\\mathrm{m/s}$ (January to October 2020), while external out-of-distribution validation was conducted on a separate physical unit, Kelmarsh Turbine 2, operating between $8.5\\;\\mathrm{m/s}$ and $13.0\\;\\mathrm{m/s}$ up to $2{,}047\\;\\mathrm{kW}$.",
+      "section_2_mathematical_derivation_and_terms": "The selected soft-sensor equation presented in Equations (1), (2), and (3) originates from a calibrated literature prior hypothesis rather than unconstrained symbolic regression, embedding the classical sigmoidal wind-turbine power-curve structure modulated by ideal-gas thermal air-density scaling. In the numerator, the scale parameter $\\kappa_{1}$ governs the asymptotic rated active power level at reference thermal conditions and is estimated with a relative standard error of $1.09\\%$. In the denominator, the absolute ambient temperature $T_{\\mathrm{amb}}$ (expressed in kelvin in the SI formulation) enters multiplicatively, ensuring that $P_{\\mathrm{act}}$ is strictly decreasing with $T_{\\mathrm{amb}}$ across the entire physical operating domain, consistent with lower air density at elevated temperatures. The logistic factor in the denominator captures the nonlinear aerodynamic transition from cut-in and MPPT generation toward rated saturation as a function of dimensionless normalized wind speed. Specifically, $\\beta_{1}$ (relative standard error $0.629\\%$) sets the dimensionless steepness of the MPPT-to-rated transition, while $\\beta_{2}$ (relative standard error $0.411\\%$) defines the normalized inflection wind speed relative to the fixed reference wind-speed anchor. Because the exponential term decays monotonically as $v_{\\mathrm{wind}}$ rises, $P_{\\mathrm{act}}$ is strictly increasing with $v_{\\mathrm{wind}}$ everywhere in the domain, matching physical expectations with zero preflight sign mismatches. Blade pitch angle $\\theta_{\\mathrm{p}}$ is not active in the selected meteorological formulation because the logistic saturation structure absorbs rated-power regulation implicitly as a function of $v_{\\mathrm{wind}}$.",
+      "section_3_sensitivity_collinearity_and_alternatives": "Conditioning and collinearity diagnostics confirm that the two active predictors, $v_{\\mathrm{wind}}$ and $T_{\\mathrm{amb}}$, are virtually orthogonal in the discovery dataset, with a maximum active variance inflation factor of $1.04$. Consequently, all three calibrated parameters exhibit tight statistical identifiability, with relative standard errors ranging from $0.411\\%$ for $\\beta_{2}$ to $1.09\\%$ for $\\kappa_{1}$. Partial-derivative verification confirms globally monotonic ceteris paribus behavior: $P_{\\mathrm{act}}$ is strictly increasing with $v_{\\mathrm{wind}}$ and strictly decreasing with $T_{\\mathrm{amb}}$, with no interior extrema or sign reversals. During candidate screening, three competing rival formulations achieved marginally lower selection errors than the chosen equation ($\\mathrm{RMSE}_{\\mathrm{sel}} = 64.56\\;\\mathrm{kW}$, $R^2_{\\mathrm{sel}} = 0.97636$): Rank 1 (4 parameters, $R^2_{\\mathrm{sel}} = 0.97857$, $\\mathrm{RMSE}_{\\mathrm{sel}} = 61.47\\;\\mathrm{kW}$), Rank 2 (3 parameters, $R^2_{\\mathrm{sel}} = 0.97840$, $\\mathrm{RMSE}_{\\mathrm{sel}} = 61.72\\;\\mathrm{kW}$), and Rank 3 (2 parameters, $R^2_{\\mathrm{sel}} = 0.97801$, $\\mathrm{RMSE}_{\\mathrm{sel}} = 62.26\\;\\mathrm{kW}$). Although these rivals reduced selection RMSE by $2.30$ to $3.09\\;\\mathrm{kW}$ on Turbine 1 below $8.5\\;\\mathrm{m/s}$, the selected literature prior structure was retained for its physically grounded asymptotic saturation, inverse-temperature density scaling, low parameter count, and superior out-of-distribution stability when extrapolating to high-wind rated operation on Turbine 2.",
+      "section_4_statistical_validation_and_figures_walkthrough": "Figure 1a illustrates the out-of-sample parity between measured and predicted $P_{\\mathrm{act}}$ on the primary external split (Kelmarsh Turbine 2, $8.5$ to $13.0\\;\\mathrm{m/s}$). While the model maintains strong in-distribution interpolation accuracy on Turbine 1 ($R^2_{\\mathrm{id}} = 0.97407$), the external out-of-distribution split yields $R^2_{\\mathrm{ood}} = 0.25002$, $\\mathrm{RMSE}_{\\mathrm{ood}} = 86.78\\;\\mathrm{kW}$, and $\\mathrm{MAE}_{\\mathrm{ood}} = 69.54\\;\\mathrm{kW}$. The lower $R^2_{\\mathrm{ood}}$ reflects both the compressed variance of power near the rated plateau and cross-turbine aerodynamic differences between Turbine 1 and Turbine 2, triggering the SASUD verdict \\textbf{VALIDATED FOR INTERPOLATION ONLY}. Figure 1b presents the residual distribution defined as $e = y_{\\mathrm{measured}} - y_{\\mathrm{predicted}}$, showing a positive mean bias of $33.88\\;\\mathrm{kW}$ on the external split; this positive residual indicates systematic underestimation of Turbine 2 high-wind output relative to the Turbine 1 low-wind calibration. Figure 2a and Table 5 benchmark external generalization against four data-driven baselines trained on identical rows: the selected three-parameter equation ($\\mathrm{RMSE}_{\\mathrm{ood}} = 86.78\\;\\mathrm{kW}$) outperforms the Multilayer Perceptron ($91.70\\;\\mathrm{kW}$), Gradient Boosting Machine ($138.81\\;\\mathrm{kW}$), Random Forest ($148.46\\;\\mathrm{kW}$), and Ridge Regression ($193.32\\;\\mathrm{kW}$), demonstrating that physical saturation structure prevents the severe extrapolation degradation observed in tree-based and linear models. Figure 2b displays the univariate ceteris paribus sensitivity profiles across the operating envelope, confirming strictly monotonic behavior for both active inputs: a smooth S-shaped strictly increasing response of $P_{\\mathrm{act}}$ with $v_{\\mathrm{wind}}$ and a gentle strictly decreasing response with $T_{\\mathrm{amb}}$.",
+      "section_5_validity_domain_and_implementation": "For industrial soft-sensor deployment, a strict distinction must be maintained between the validated historical operating guard and the broader contextual physical continuity envelope. Empirical accuracy ($R^2_{\\mathrm{id}} = 0.97407$, $\\mathrm{RMSE}_{\\mathrm{sel}} = 64.56\\;\\mathrm{kW}$) is established strictly within the observed discovery domain of Turbine 1 ($v_{\\mathrm{wind}} \\in [3.50, 9.50]\\;\\mathrm{m/s}$ and $T_{\\mathrm{amb}} \\in [1.30, 35.48]\\;^\\circ\\mathrm{C}$), where runtime input clamping and out-of-range holding must be enforced in accordance with the \\textbf{VALIDATED FOR INTERPOLATION ONLY} status. Separately, analytic continuity verification confirms that $100\\%$ of the contextual physical envelope specified in Table 6 ($v_{\\mathrm{wind}} \\in [2.0, 25.0]\\;\\mathrm{m/s}$ from cut-in to cut-out, and $T_{\\mathrm{amb}} \\in [-15.0, 45.0]\\;^\\circ\\mathrm{C}$ covering seasonal British outdoor extremes) is completely free of poles, singularities, or numerical blow-ups, ensuring bounded deterministic output even during transient sensor excursions. Regarding instrumentation sensitivity, nacelle anemometer drift in $v_{\\mathrm{wind}}$ is the dominant error source near the steep MPPT inflection region around $\\beta_{2}$, whereas ambient temperature transmitter drift in $T_{\\mathrm{amb}}$ propagates linearly and inversely in absolute kelvin (roughly $0.35\\%$ power shift per $1\\;^\\circ\\mathrm{C}$ offset). Control engineers implementing the soft sensor on PLC, SCADA, or edge hardware should convert $T_{\\mathrm{amb}}$ to kelvin prior to evaluation and verify numerical fidelity against the deterministic 64-bit and 32-bit floating-point test vectors provided in Table 7.",
       "parameter_meanings_localized": [
         {
           "name": "kappa_1",
-          "meaning": "Nominal active electrical power saturation scale factor"
+          "meaning": "Asymptotic rated active electrical power scale at reference ambient temperature"
         },
         {
-          "name": "kappa_2",
-          "meaning": "Dimensionless aerodynamic loading factor at reference conditions"
+          "name": "beta_1",
+          "meaning": "Dimensionless steepness of the MPPT-to-rated aerodynamic power transition"
+        },
+        {
+          "name": "beta_2",
+          "meaning": "Normalized inflection wind speed relative to the reference wind-speed anchor"
         }
       ]
     }
@@ -540,7 +617,7 @@
   "verification_vectors": {
     "is_stateful": false,
     "float32_safe": true,
-    "max_f32_rel_error": 3.1e-07,
+    "max_f32_rel_error": 3.8e-07,
     "vectors": [
       {
         "label": "P10",
@@ -548,9 +625,9 @@
           "in_T_amb": 24.26111,
           "in_v_wind": 4.10895
         },
-        "expected_f64_plant": 139.01575722105073,
-        "expected_f32_plant": 139.01576232910156,
-        "rel_diff_f32_vs_f64": 3.674440171855564e-08
+        "expected_f64_plant": 133.83392010168157,
+        "expected_f32_plant": 133.8339080810547,
+        "rel_diff_f32_vs_f64": 8.981749076826486e-08
       },
       {
         "label": "P50",
@@ -558,9 +635,9 @@
           "in_T_amb": 15.04,
           "in_v_wind": 6.06016
         },
-        "expected_f64_plant": 458.70291557968346,
-        "expected_f32_plant": 458.70294189453125,
-        "rel_diff_f32_vs_f64": 5.7367954057539113e-08
+        "expected_f64_plant": 439.40264671740357,
+        "expected_f32_plant": 439.40252685546875,
+        "rel_diff_f32_vs_f64": 2.7278382530374775e-07
       },
       {
         "label": "P90",
@@ -568,9 +645,9 @@
           "in_T_amb": 13.5675,
           "in_v_wind": 8.63083
         },
-        "expected_f64_plant": 1296.2633453561625,
-        "expected_f32_plant": 1296.263427734375,
-        "rel_diff_f32_vs_f64": 6.355052218185405e-08
+        "expected_f64_plant": 1314.0739627657886,
+        "expected_f32_plant": 1314.0738525390625,
+        "rel_diff_f32_vs_f64": 8.388167575656621e-08
       }
     ],
     "dynamic_check_sequence": []
@@ -632,5 +709,5 @@
       "pdf_path": "Formuladora_Monografia_kelmarsh_wind_scada_en.pdf"
     }
   },
-  "dossier_sha256": "bf9690737b95c2c60a21fc0ca7340a96ae9c662f7f949e0c9c71c789bf112b58"
+  "dossier_sha256": "31d7b694c6f85a494d6f43dc5facd6dcf11e5ad6c270f1fcbadf708dfa29a05a"
 }

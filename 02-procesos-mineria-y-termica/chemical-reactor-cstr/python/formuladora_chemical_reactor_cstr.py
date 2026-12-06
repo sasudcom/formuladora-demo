@@ -1,7 +1,7 @@
 """
 SASUD — Sistemas Avanzados de Sudameira | Servicio: Formuladora
 Módulo Python Determinista Autocontenido: formuladora_chemical_reactor_cstr.py
-Caso: chemical_reactor_cstr | SHA-256 Expediente: fafe58e942466f9bc950326d38c62409237d1119ed9ce3f31b6ae8623181336e
+Caso: chemical_reactor_cstr | SHA-256 Expediente: fd001d852146d408f2fa77eac223d7e2afa6e080b656d47239f830357354e9ff
 
 Códigos de calidad (`quality_code`):
   0 = OK
@@ -17,7 +17,7 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 import math
 
-DOSSIER_SHA256 = 'fafe58e942466f9bc950326d38c62409237d1119ed9ce3f31b6ae8623181336e'
+DOSSIER_SHA256 = 'fd001d852146d408f2fa77eac223d7e2afa6e080b656d47239f830357354e9ff'
 NOMINAL_DT_S = 1.0
 SAFE_DEFAULT_OUT = 0.24330000000000002
 IS_STATEFUL = False
@@ -66,21 +66,19 @@ def step(state: FormuladoraState, in_C_A0: float, in_F_feed: float, in_T_react: 
     si_V_liq_raw = in_V_liq
     state.initialized = True
     domain_fault = False
-    t_ssa_0 = ((si_T_react_raw) / 354.91999999999996)
-    if not math.isfinite(t_ssa_0):
-        domain_fault = True
-    g_den_1 = (si_V_liq_raw * 0.0012085432807803437)
+    g_den_1 = si_T_react_raw
     if (not math.isfinite(g_den_1)) or abs(g_den_1) <= 1e-15:
         domain_fault = True; g_den_1 = 1.0
-    g_sq_2 = ((si_F_feed_raw) / g_den_1)
-    if (not math.isfinite(g_sq_2)) or g_sq_2 < (-1e-12):
-        domain_fault = True; g_sq_2 = 0.0
-    elif g_sq_2 < 0.0:
-        g_sq_2 = 0.0
-    g_den_3 = (t_ssa_0 - 0.2472668327139449)
+    g_ex_2 = (((37015.95344143902 * (0.0028175363462188663 - ((1.0) / g_den_1)))) / 8.314462618)
+    if (not math.isfinite(g_ex_2)) or abs(g_ex_2) > 80.0:
+        domain_fault = True; g_ex_2 = 0.0
+    t_ssa_0 = (si_V_liq_raw * math.exp(g_ex_2))
+    if not math.isfinite(t_ssa_0):
+        domain_fault = True
+    g_den_3 = (si_F_feed_raw + (0.01506076183627673 * t_ssa_0))
     if (not math.isfinite(g_den_3)) or abs(g_den_3) <= 1e-15:
         domain_fault = True; g_den_3 = 1.0
-    y_si_out = (-(((si_C_A0_raw * si_F_feed_raw) * ((0.2087594920056615 + ((t_ssa_0 - 1.114621539597509) * ((t_ssa_0 + (((si_T_react_raw * si_T_react_raw)) / 125968.20639999997)) - ((math.sqrt(g_sq_2)) / g_den_3)))) - t_ssa_0))))
+    y_si_out = (((((0.014156353006648983 * t_ssa_0) * si_C_A0_raw) * si_F_feed_raw)) / g_den_3)
     if not math.isfinite(y_si_out):
         domain_fault = True
     if domain_fault:

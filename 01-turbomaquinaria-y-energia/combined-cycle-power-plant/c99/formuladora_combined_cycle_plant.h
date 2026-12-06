@@ -1,7 +1,7 @@
 /* ============================================================================ */
 /* SASUD — Sistemas Avanzados de Sudameira | Servicio: Formuladora              */
 /* Cabecera ISO C99 Autocontenida: formuladora_combined_cycle_plant.h          */
-/* Caso: combined_cycle_plant | SHA-256 Expediente: d49e798b5d12da4c44db8c33... */
+/* Caso: combined_cycle_plant | SHA-256 Expediente: 3fb81f776221713fa23ba218... */
 /* ============================================================================ */
 #ifndef SASUD_FORMULADORA_COMBINED_CYCLE_PLANT_H
 #define SASUD_FORMULADORA_COMBINED_CYCLE_PLANT_H
@@ -64,15 +64,11 @@ static inline double formuladora_combined_cycle_plant_step(formuladora_combined_
     state->initialized = true;
 
     bool domain_fault = false;
-    const double t_ssa_0 = (((si_AP_raw * si_AP_raw)) / 10270606336.0);
-    if (!isfinite(t_ssa_0)) { domain_fault = true; }
-    const double g_pw_1 = ((((t_ssa_0 * (si_AT_raw * si_AT_raw))) / 85240.64159999999) - 1.0270771073826057);
-    double g_den_2 = si_AT_raw;
+    double g_den_1 = si_AT_raw;
+    if (!isfinite(g_den_1) || fabs(g_den_1) <= 1e-15) { domain_fault = true; g_den_1 = 1.0; }
+    double g_den_2 = si_AP_raw;
     if (!isfinite(g_den_2) || fabs(g_den_2) <= 1e-15) { domain_fault = true; g_den_2 = 1.0; }
-    const double g_pw_3 = (t_ssa_0 - 1.0681650842939143);
-    double g_den_4 = si_AP_raw;
-    if (!isfinite(g_den_4) || fabs(g_den_4) <= 1e-15) { domain_fault = true; g_den_4 = 1.0; }
-    const double y_si_out = ((((494331859.50599504 * (g_pw_1 * g_pw_1)) + ((144325129701.3703) / g_den_2)) - (494331859.50599504 * (g_pw_3 * g_pw_3))) - (((1350749672023.742 * ((si_RH_raw + ((si_AT_raw) / 291.96)) + ((si_V_raw) / 65221.311923418005)))) / g_den_4));
+    const double y_si_out = ((((((368174037156.4601) / g_den_1) + (4050.702392765829 * (si_AT_raw * si_AT_raw))) - 1126369573.7102566) - (13418464.859216968 * si_RH_raw)) - (((21600529.779082198 * si_V_raw)) / g_den_2));
     if (!isfinite(y_si_out)) { domain_fault = true; }
     if (domain_fault) {
         if (quality_code != NULL) { *quality_code = (int)FORMULADORA_COMBINED_CYCLE_PLANT_QUALITY_DOMAIN_GUARD_HOLD; }

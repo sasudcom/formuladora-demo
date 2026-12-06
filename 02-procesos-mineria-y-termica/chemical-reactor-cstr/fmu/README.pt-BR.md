@@ -7,7 +7,7 @@
 **SASUD — Sistemas Avançados de Sudameira | Serviço: Formuladora**  
 - **Caso:** `chemical_reactor_cstr` — Indústria Química — Taxa Molar de Produção em Reator Contínuo CSTR
 - **Pacote:** `formuladora_chemical_reactor_cstr.fmu` (Padrão FMI 2.0 Co-Simulation, código C99 embarcado + binários compilados)
-- **Impressão Digital SHA-256 do Dossiê:** `fafe58e942466f9bc950326d38c62409237d1119ed9ce3f31b6ae8623181336e`
+- **Impressão Digital SHA-256 do Dossiê:** `fd001d852146d408f2fa77eac223d7e2afa6e080b656d47239f830357354e9ff`
 
 ---
 
@@ -34,6 +34,6 @@ print(res[-1])
 ## 4. Vetores de Verificação Determinística
 | Quantil | Entradas (`in_C_A0` [mol/m**3], `in_F_feed` [L/min], `in_T_react` [degC], `in_V_liq` [m**3]) | Saída `fmi2Real` (64-bit) (`mol/s`) | Saída 32-bit (`mol/s`) |
 | :--- | :--- | ---: | ---: |
-| **P10** | `in_C_A0=173.658`, `in_F_feed=46.0739`, `in_T_react=67.388`, `in_V_liq=0.5128` | `0.106671059` | `0.1066711` |
-| **P50** | `in_C_A0=249.312`, `in_F_feed=64.1818`, `in_T_react=109.429`, `in_V_liq=1.0688` | `0.242995019` | `0.242995` |
-| **P90** | `in_C_A0=424.304`, `in_F_feed=81.2043`, `in_T_react=93.638`, `in_V_liq=1.1309` | `0.512534837` | `0.5125348` |
+| **P10** | `in_C_A0=173.658`, `in_F_feed=46.0739`, `in_T_react=67.388`, `in_V_liq=0.5128` | `0.107234068` | `0.1072341` |
+| **P50** | `in_C_A0=249.312`, `in_F_feed=64.1818`, `in_T_react=109.429`, `in_V_liq=1.0688` | `0.244122798` | `0.2441228` |
+| **P90** | `in_C_A0=424.304`, `in_F_feed=81.2043`, `in_T_react=93.638`, `in_V_liq=1.1309` | `0.512625737` | `0.5126257` |

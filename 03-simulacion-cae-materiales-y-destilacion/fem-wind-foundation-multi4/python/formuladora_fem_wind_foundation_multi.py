@@ -1,18 +1,24 @@
 """
 SASUD — Sistemas Avanzados de Sudameira | Servicio: Formuladora
 Módulo Python Multi-Salida Unificado: formuladora_fem_wind_foundation_multi.py
-SHA-256 Combinado: eb49ab6228439157e48643ce3d9034edf2895baf37af8f48f4463af916e40afa
+SHA-256 Combinado: 69a05e7c30725f4d06655d75c379921d56d61faef3777f3a2032d8fd549fbe85
 """
 from __future__ import annotations
 import importlib.util
 from pathlib import Path
 import sys
 
-COMBINED_SHA256 = 'eb49ab6228439157e48643ce3d9034edf2895baf37af8f48f4463af916e40afa'
+COMBINED_SHA256 = '69a05e7c30725f4d06655d75c379921d56d61faef3777f3a2032d8fd549fbe85'
 TARGETS = ['Mr_c', 'Mr_t', 'Mt_c', 'Mt_t']
 
-def _load_sub(rel_path: str, name: str):
-    p = Path(__file__).resolve().parent / rel_path
+def _load_sub(sub_slug: str, fname: str, name: str):
+    here = Path(__file__).resolve().parent
+    for cand in (here.parent / sub_slug / 'python' / fname, here / sub_slug / 'python' / fname, here / sub_slug / fname):
+        if cand.is_file():
+            p = cand
+            break
+    else:
+        p = here.parent / sub_slug / 'python' / fname
     spec = importlib.util.spec_from_file_location(name, str(p))
     assert spec is not None and spec.loader is not None
     mod = importlib.util.module_from_spec(spec)
@@ -21,10 +27,10 @@ def _load_sub(rel_path: str, name: str):
     return mod
 
 _SUBMODULES = {
-    'Mr_c': _load_sub('mr_c/formuladora_fem_wind_foundation_mr_c.py', '_fm_sub_mr_c'),
-    'Mr_t': _load_sub('mr_t/formuladora_fem_wind_foundation_mr_t.py', '_fm_sub_mr_t'),
-    'Mt_c': _load_sub('mt_c/formuladora_fem_wind_foundation_mt_c.py', '_fm_sub_mt_c'),
-    'Mt_t': _load_sub('mt_t/formuladora_fem_wind_foundation_mt_t.py', '_fm_sub_mt_t'),
+    'Mr_c': _load_sub('mr_c', 'formuladora_fem_wind_foundation_mr_c.py', '_fm_sub_mr_c'),
+    'Mr_t': _load_sub('mr_t', 'formuladora_fem_wind_foundation_mr_t.py', '_fm_sub_mr_t'),
+    'Mt_c': _load_sub('mt_c', 'formuladora_fem_wind_foundation_mt_c.py', '_fm_sub_mt_c'),
+    'Mt_t': _load_sub('mt_t', 'formuladora_fem_wind_foundation_mt_t.py', '_fm_sub_mt_t'),
 }
 
 _STATES = {

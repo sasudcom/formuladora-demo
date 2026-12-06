@@ -1,6 +1,6 @@
 % SASUD — Sistemas Avanzados de Sudameira | Servicio: Formuladora
 % Script de Compilacion y Verificacion MATLAB/Simulink: formuladora_mining_slurry_tms_matlab.m
-% Caso: mining_slurry_tms | SHA-256 Expediente: f345828231bca4052594ed63c864a56c9d98b26c18232faed864a631bb9db343
+% Caso: mining_slurry_tms | SHA-256 Expediente: 3734a8a38924f0383e94d95208882167b9ce6e1116245999f87e60cb0499155f
 
 fprintf('Compilando mex_formuladora_mining_slurry_tms.c ...\n');
 mex('mex_formuladora_mining_slurry_tms.c');

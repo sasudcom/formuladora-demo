@@ -7,14 +7,14 @@
 **SASUD — Sistemas Avanzados de Sudameira | Service: Formuladora**  
 - **Case:** `pipe_pressure_drop` — Industrial Piping — Frictional Pressure Drop Across Process Lines
 - **Header:** `formuladora_pipe_pressure_drop.h` (header-only ISO C99, `extern "C"` C++ ready, zero heap allocation)
-- **Dossier SHA-256 Fingerprint:** `4280b4785815e24de6310c2f1a51e44305d1d8344d0767481f6e8bec84571272`
+- **Dossier SHA-256 Fingerprint:** `e0e076a1b397c950cc660d6b7b4135e547cd24c5599c75910138b8c76ed678b5`
 
 ---
 
 ## 1. Safety & Memory Guarantees
 - Zero dynamic memory allocation; suitable for hard real-time embedded controllers, edge gateways, MATLAB/Simulink MEX / C Caller blocks, and Python `ctypes` bindings.
-- Null-pointer safe across every execution branch (`state == NULL` returns safe default with code `5`; `quality_code == NULL` is safely ignored), with an enforced output sanity envelope (`[0, 2.02283e+06] Pa`, code `3`).
-- Out-of-range policy: **strict hold** (`quality_code = 2` holds `last_valid_out`).
+- Null-pointer safe across every execution branch (`state == NULL` returns safe default with code `5`; `quality_code == NULL` is safely ignored), with an enforced output sanity envelope (`[0, 3.38374e+11] Pa`, code `3`).
+- Out-of-range policy: **extrapolate with warning** (`quality_code = 2` flags extrapolation while enforcing all FPU/domain and sanity guards under code `3`).
 - Alongside the fault-holding `formuladora_pipe_pressure_drop_step` API, this static model also provides a pure stateless `formuladora_pipe_pressure_drop_eval(...)` helper.
 
 ## 2. Parameters & Validated Operating Range
@@ -50,9 +50,9 @@ gcc -std=c99 -O2 -Wall -Wextra -Werror main.c -lm -o app
 ## 4. Deterministic Verification Vectors
 | Quantile | Inputs (`in_D` [m], `in_L` [m], `in_Q` [m**3/s], `in_epsilon` [m], `in_mu` [Pa*s], `in_rho` [kg/m**3]) | `double` Output (64-bit) (`Pa`) | `float` Output (32-bit) (`Pa`) |
 | :--- | :--- | ---: | ---: |
-| **P10** | `in_D=0.14500255`, `in_L=235.07238`, `in_Q=0.011550758`, `in_epsilon=3.7035593e-05`, `in_mu=0.00090282183`, `in_rho=942.44496` | `6848.4606` | `6848.461` |
-| **P50** | `in_D=0.17214983`, `in_L=80.546088`, `in_Q=0.072166053`, `in_epsilon=1.8515309e-05`, `in_mu=0.00411156`, `in_rho=899.96863` | `36543.6491` | `36543.64` |
-| **P90** | `in_D=0.14500255`, `in_L=235.07238`, `in_Q=0.052352309`, `in_epsilon=3.7035593e-05`, `in_mu=0.0011733231`, `in_rho=1015.4257` | `145908.077` | `145908.1` |
+| **P10** | `in_D=0.14500255`, `in_L=235.07238`, `in_Q=0.011550758`, `in_epsilon=3.7035593e-05`, `in_mu=0.00090282183`, `in_rho=942.44496` | `7165.06104` | `7165.062` |
+| **P50** | `in_D=0.17214983`, `in_L=80.546088`, `in_Q=0.072166053`, `in_epsilon=1.8515309e-05`, `in_mu=0.00411156`, `in_rho=899.96863` | `36746.4208` | `36746.41` |
+| **P90** | `in_D=0.14500255`, `in_L=235.07238`, `in_Q=0.052352309`, `in_epsilon=3.7035593e-05`, `in_mu=0.0011733231`, `in_rho=1015.4257` | `135238.554` | `135238.6` |
 
 
 ### Stateless Ultra-Lean Variant (`formuladora_pipe_pressure_drop_lean.h`)

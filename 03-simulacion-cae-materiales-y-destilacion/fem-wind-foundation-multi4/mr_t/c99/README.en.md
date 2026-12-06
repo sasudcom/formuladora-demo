@@ -7,7 +7,7 @@
 **SASUD — Sistemas Avanzados de Sudameira | Service: Formuladora**  
 - **Case:** `fem_wind_foundation_mr_t` — CAE / 3D Finite Element Simulation — Coupled Circular Wind Foundation Bending Moments — Mr_t
 - **Header:** `formuladora_fem_wind_foundation_mr_t.h` (header-only ISO C99, `extern "C"` C++ ready, zero heap allocation)
-- **Dossier SHA-256 Fingerprint:** `0618fa77eebee0dfc6740d7938c5c51bdfd2a5b9532f781c15fc9548cb325c2e`
+- **Dossier SHA-256 Fingerprint:** `f23bbbba7dcc7f2f35152367b0e7283037df784e5819d987bb66caf702919b67`
 
 ---
 

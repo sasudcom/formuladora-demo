@@ -7,7 +7,7 @@
 **SASUD — Sistemas Avanzados de Sudameira | Service: Formuladora**  
 - **Case:** `transient_thermal_inertia` — Thermal Systems — Transient Thermal Energy Accumulation with Dynamic Inertia
 - **Files:** `formuladora_transient_thermal_inertia_ctypes.py`, `formuladora_transient_thermal_inertia_ctypes.c` + precompiled shared library (`.dll` / `.so`)
-- **Dossier SHA-256 Fingerprint:** `d2a69325204168a5c656be0a4107eb5fb323b38918630eb6ebccbb46fe45796c`
+- **Dossier SHA-256 Fingerprint:** `dae8c65804392de60cbf54cdf0a8234b43030d5bb69b3fe56bdaeb421726ddf2`
 
 ---
 

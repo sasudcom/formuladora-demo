@@ -1,7 +1,7 @@
 # SASUD — Sistemas Avanzados de Sudameira | Formuladora — Expediente Multi-Salida (`fem_wind_foundation`)
 
 - **Organización:** `SASUD — Sistemas Avanzados de Sudameira` (`Servicio: Formuladora`)
-- **SHA-256 Combinado:** `eb49ab6228439157e48643ce3d9034edf2895baf37af8f48f4463af916e40afa`
+- **SHA-256 Combinado:** `69a05e7c30725f4d06655d75c379921d56d61faef3777f3a2032d8fd549fbe85`
 - **Salidas validadas:** `4/4`
 
 | Salida | Dictamen | Parámetros | Ecuación (unidades de ingeniería) |

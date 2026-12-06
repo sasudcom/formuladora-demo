@@ -1,7 +1,7 @@
 """
 SASUD — Sistemas Avanzados de Sudameira | Servicio: Formuladora
 Módulo Python Determinista Autocontenido: formuladora_fem_wind_foundation_mt_t.py
-Caso: fem_wind_foundation_mt_t | SHA-256 Expediente: b8fcedcfb19b6d90e4ed08c9a9c178884c7ae3c48bbaa12016f093afe06b6b81
+Caso: fem_wind_foundation_mt_t | SHA-256 Expediente: d45267a06874c948422d4d94997a83dd48b00b7f250157419b69d25313dac010
 
 Códigos de calidad (`quality_code`):
   0 = OK
@@ -17,7 +17,7 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 import math
 
-DOSSIER_SHA256 = 'b8fcedcfb19b6d90e4ed08c9a9c178884c7ae3c48bbaa12016f093afe06b6b81'
+DOSSIER_SHA256 = 'd45267a06874c948422d4d94997a83dd48b00b7f250157419b69d25313dac010'
 NOMINAL_DT_S = 1.0
 SAFE_DEFAULT_OUT = -0.55316793955
 IS_STATEFUL = False

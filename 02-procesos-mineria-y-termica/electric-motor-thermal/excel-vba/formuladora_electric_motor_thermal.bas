@@ -1,6 +1,6 @@
 Attribute VB_Name = "ModFrm_ElectricMotorThermal"
 ' SASUD — Sistemas Avanzados de Sudameira | Servicio: Formuladora
-' Modulo VBA Determinista (ModFrm_ElectricMotorThermal) | UDF: Formuladora_ElectricMotorThermal | Caso: electric_motor_thermal | SHA-256: 3c76887e8265788923591b9b
+' Modulo VBA Determinista (ModFrm_ElectricMotorThermal) | UDF: Formuladora_ElectricMotorThermal | Caso: electric_motor_thermal | SHA-256: 640dfd35b024595149033adc
 Option Explicit
 
 Private Function FrmTanh40(ByVal z As Double) As Double
@@ -37,6 +37,7 @@ Public Function Formuladora_ElectricMotorThermal(ByVal in_G_base As Double, ByVa
     Dim si_v_air_raw As Double
     Dim si_v_rated_raw As Double
     Dim t_ssa_0 As Double
+    Dim t_ssa_1 As Double
     Dim y_si_out As Double
     Dim out_plant As Double
 
@@ -59,7 +60,8 @@ Public Function Formuladora_ElectricMotorThermal(ByVal in_G_base As Double, ByVa
     si_v_air_raw = (in_v_air * 1.0) + 0
     si_v_rated_raw = (in_v_rated * 1.0) + 0
     t_ssa_0 = (si_R_amb_raw * ((si_I_raw) ^ 2))
-    y_si_out = (si_T_amb_raw + (((t_ssa_0 + (0.8787966037473566 * si_P_other_raw))) / (((si_G_base_raw + ((0.9692752669602356 * si_G_forced_raw) * ((((si_v_air_raw) / (si_v_rated_raw))) ^ (0.6248606207123297)))) - (t_ssa_0 * si_alpha_R_raw)))))
+    t_ssa_1 = ((1.0) / (((1.1032986092367452 * si_G_base_raw) + ((1.11206932807287 * si_G_forced_raw) * ((((si_v_air_raw) / (si_v_rated_raw))) ^ (0.7143305079728175))))))
+    y_si_out = (si_T_amb_raw + ((t_ssa_1 * (1.0 + (((2.238842774533931 * t_ssa_0) * t_ssa_1) * si_alpha_R_raw))) * (t_ssa_0 + (0.9890919449577233 * si_P_other_raw))))
     out_plant = (y_si_out - 0) / 1.0
     If (out_plant < 0) Or (out_plant > 1161.50160759541) Then GoTo DomainFault
     Formuladora_ElectricMotorThermal = out_plant

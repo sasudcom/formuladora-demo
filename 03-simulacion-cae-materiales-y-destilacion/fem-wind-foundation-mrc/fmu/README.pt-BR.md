@@ -7,7 +7,7 @@
 **SASUD — Sistemas Avançados de Sudameira | Serviço: Formuladora**  
 - **Caso:** `fem_wind_foundation_mrc` — Simulação CAE / Elementos Finitos — Momento Fletor Radial em Sapata Eólica Circular
 - **Pacote:** `formuladora_fem_wind_foundation_mrc.fmu` (Padrão FMI 2.0 Co-Simulation, código C99 embarcado + binários compilados)
-- **Impressão Digital SHA-256 do Dossiê:** `20f55c796bf02f37c672aeddc28b045715b0a0622359f904e32940694b2e0544`
+- **Impressão Digital SHA-256 do Dossiê:** `36c15e39fe6201a0d24c7fd7d4c5f139e87492ebc2f888f5c8f1deaada71e110`
 
 ---
 

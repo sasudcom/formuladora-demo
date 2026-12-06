@@ -7,7 +7,7 @@
 **SASUD — Sistemas Avançados de Sudameira | Serviço: Formuladora**  
 - **Caso:** `mining_slurry_tms` — Mineração / Concentradora — Tonelagem Seca de Sólidos em Polpa sem Fonte Nuclear (TMS)
 - **Bloco Funcional:** `FB_Formuladora_MiningSlurryTms` (`FB_Formuladora_MiningSlurryTms.st`)
-- **Impressão Digital SHA-256 do Dossiê:** `f345828231bca4052594ed63c864a56c9d98b26c18232faed864a631bb9db343`
+- **Impressão Digital SHA-256 do Dossiê:** `3734a8a38924f0383e94d95208882167b9ce6e1116245999f87e60cb0499155f`
 
 ---
 

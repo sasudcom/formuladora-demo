@@ -13,20 +13,20 @@
 - **[Monografía en Español (`Formuladora_Monografia_heat_exchanger_deadtime_es.pdf`)](./Formuladora_Monografia_heat_exchanger_deadtime_es.pdf)**
 - **[Monografia em Português do Brasil (`Formuladora_Monografia_heat_exchanger_deadtime_pt_BR.pdf`)](./Formuladora_Monografia_heat_exchanger_deadtime_pt_BR.pdf)**
 - **[Technical Monograph in English (`Formuladora_Monografia_heat_exchanger_deadtime_en.pdf`)](./Formuladora_Monografia_heat_exchanger_deadtime_en.pdf)**
-- **Expediente Auditable (`JSON` + `SHA-256`):** [`formuladora_dossier.json`](./formuladora_dossier.json) (`81401064f933b426ce34ba6c...`)
+- **Expediente Auditable (`JSON` + `SHA-256`):** [`formuladora_dossier.json`](./formuladora_dossier.json) (`ec67aa6ccae437cc0ca85a7f...`)
 
 ## Síntesis Física y Contraste Simétrico (`sealed_ood_extrapolation`)
 
 - **Dictamen:** `VALIDADO`
-- **Parámetros Calibrados:** `5` | **Variables Activas:** `T_cold_in, T_hot_in, m_dot_cold, m_dot_hot`
+- **Parámetros Calibrados:** `2` | **Variables Activas:** `T_cold_in, T_hot_in, m_dot_cold, m_dot_hot`
 - **Ecuación Operativa (Unidades de Ingeniería):**
   ```text
-  Q_duty [kW] = 169.915*m_dot_hot*(((T_hot_in + 273.15)/(T_cold_in + 273.15) - 0.111472*m_dot_hot/m_dot_cold)**3 - 0.581376*(T_hot_in + 273.15)**2*(((T_hot_in + 273.15)/(T_cold_in + 273.15) - 0.111472*m_dot_hot/m_dot_cold)**3)**3.49923*log(0.699603*(T_hot_in + 273.15)/(T_cold_in + 273.15))**2/(T_cold_in + 273.15)**2)
+  Q_duty [kW] = 27.0056*m_dot_cold*m_dot_hot*(-T_cold_in + T_hot_in)/(6.8291*m_dot_cold + 2*m_dot_hot)
   ```
 
 | Estimador (Mismas Filas de Entrenamiento) | $R^2$ Externo | RMSE | MAE | Sesgo Medio |
 | :--- | :---: | :---: | :---: | :---: |
-| **Ecuación Seleccionada (5 parám.)** | **`0.9783`** | **`99.8674`** | **`66.6316`** | `55.2354` |
+| **Ecuación Seleccionada (2 parám.)** | **`0.9916`** | **`62.0239`** | **`34.8515`** | `9.3178` |
 | Gradient Boosting (`GBM`) | `0.4390` | `507.48` | `376.94` | `363.72` |
 | Random Forest (`RF`) | `0.3965` | `526.35` | `394.30` | `382.68` |
 | Red Neuronal (`MLP`) | `0.9034` | `210.54` | `157.86` | `144.82` |

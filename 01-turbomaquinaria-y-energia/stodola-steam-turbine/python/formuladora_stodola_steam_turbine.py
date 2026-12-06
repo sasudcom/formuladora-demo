@@ -1,7 +1,7 @@
 """
 SASUD — Sistemas Avanzados de Sudameira | Servicio: Formuladora
 Módulo Python Determinista Autocontenido: formuladora_stodola_steam_turbine.py
-Caso: stodola_steam_turbine | SHA-256 Expediente: 4873be0d6c73f2f1af99db3e055f5686e4dbe28d29e3b6bc167b91bf3db386d2
+Caso: stodola_steam_turbine | SHA-256 Expediente: c709965a4edf19608252e96f1de297091c58d3e5b1d75cd7ce6257ea57203aef
 
 Códigos de calidad (`quality_code`):
   0 = OK
@@ -17,7 +17,7 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 import math
 
-DOSSIER_SHA256 = '4873be0d6c73f2f1af99db3e055f5686e4dbe28d29e3b6bc167b91bf3db386d2'
+DOSSIER_SHA256 = 'c709965a4edf19608252e96f1de297091c58d3e5b1d75cd7ce6257ea57203aef'
 NOMINAL_DT_S = 1.0
 SAFE_DEFAULT_OUT = 3.4436868063676824
 IS_STATEFUL = False

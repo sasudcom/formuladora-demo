@@ -7,7 +7,7 @@
 **SASUD — Sistemas Avanzados de Sudameira | Servicio: Formuladora**  
 - **Caso:** `fem_wind_foundation_mr_c` — Simulación CAE / Elementos Finitos — Momentos Flectores Acoplados en Zapata Eólica Circular — Mr_c
 - **Paquete:** `formuladora_fem_wind_foundation_mr_c.fmu` (Estándar FMI 2.0 Co-Simulation con fuentes C99 + binarios compilados)
-- **Huella SHA-256 del Expediente:** `8854155f00f7971cc010a5a660ef8cc506f6fe9201331465b233c186f5cae522`
+- **Huella SHA-256 del Expediente:** `bdf6f77e79789a5ca07e8545d9a3e4a1d4b64a2401a3185f1e2d8c514a2806d8`
 
 ---
 

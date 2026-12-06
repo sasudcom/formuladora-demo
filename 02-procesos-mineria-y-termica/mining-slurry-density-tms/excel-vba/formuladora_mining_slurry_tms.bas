@@ -1,6 +1,6 @@
 Attribute VB_Name = "ModFrm_MiningSlurryTms"
 ' SASUD — Sistemas Avanzados de Sudameira | Servicio: Formuladora
-' Modulo VBA Determinista (ModFrm_MiningSlurryTms) | UDF: Formuladora_MiningSlurryTms | Caso: mining_slurry_tms | SHA-256: f345828231bca4052594ed63
+' Modulo VBA Determinista (ModFrm_MiningSlurryTms) | UDF: Formuladora_MiningSlurryTms | Caso: mining_slurry_tms | SHA-256: 3734a8a38924f0383e94d952
 Option Explicit
 
 Private Function FrmTanh40(ByVal z As Double) As Double

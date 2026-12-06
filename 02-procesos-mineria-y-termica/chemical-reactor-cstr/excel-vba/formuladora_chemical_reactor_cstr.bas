@@ -1,6 +1,6 @@
 Attribute VB_Name = "ModFrm_ChemicalReactorCstr"
 ' SASUD — Sistemas Avanzados de Sudameira | Servicio: Formuladora
-' Modulo VBA Determinista (ModFrm_ChemicalReactorCstr) | UDF: Formuladora_ChemicalReactorCstr | Caso: chemical_reactor_cstr | SHA-256: fafe58e942466f9bc950326d
+' Modulo VBA Determinista (ModFrm_ChemicalReactorCstr) | UDF: Formuladora_ChemicalReactorCstr | Caso: chemical_reactor_cstr | SHA-256: fd001d852146d408f2fa77ea
 Option Explicit
 
 Private Function FrmTanh40(ByVal z As Double) As Double
@@ -43,8 +43,8 @@ Public Function Formuladora_ChemicalReactorCstr(ByVal in_C_A0 As Double, ByVal i
     si_F_feed_raw = (in_F_feed * 1.6666666666666667e-05) + 0
     si_T_react_raw = (in_T_react * 1.0) + 273.15
     si_V_liq_raw = (in_V_liq * 1.0) + 0
-    t_ssa_0 = ((si_T_react_raw) / (354.91999999999996))
-    y_si_out = (-(((si_C_A0_raw * si_F_feed_raw) * ((0.2087594920056615 + ((t_ssa_0 - 1.114621539597509) * ((t_ssa_0 + ((((si_T_react_raw) ^ 2)) / (125968.20639999997))) - ((Sqr(((si_F_feed_raw) / ((si_V_liq_raw * 0.0012085432807803437))))) / ((t_ssa_0 - 0.2472668327139449)))))) - t_ssa_0))))
+    t_ssa_0 = (si_V_liq_raw * FrmExpClip((((37015.95344143902 * (0.0028175363462188663 - ((1.0) / (si_T_react_raw))))) / (8.314462618))))
+    y_si_out = (((((0.014156353006648983 * t_ssa_0) * si_C_A0_raw) * si_F_feed_raw)) / ((si_F_feed_raw + (0.01506076183627673 * t_ssa_0))))
     out_plant = (y_si_out - 0) / 1.0
     If (out_plant < 0) Or (out_plant > 5.898149999999999) Then GoTo DomainFault
     Formuladora_ChemicalReactorCstr = out_plant

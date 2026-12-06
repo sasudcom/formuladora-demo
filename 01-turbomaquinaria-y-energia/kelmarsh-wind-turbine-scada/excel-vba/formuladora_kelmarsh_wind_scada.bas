@@ -1,6 +1,6 @@
 Attribute VB_Name = "ModFrm_KelmarshWindScada"
 ' SASUD — Sistemas Avanzados de Sudameira | Servicio: Formuladora
-' Modulo VBA Determinista (ModFrm_KelmarshWindScada) | UDF: Formuladora_KelmarshWindScada | Caso: kelmarsh_wind_scada | SHA-256: bf9690737b95c2c60a21fc0c
+' Modulo VBA Determinista (ModFrm_KelmarshWindScada) | UDF: Formuladora_KelmarshWindScada | Caso: kelmarsh_wind_scada | SHA-256: 31d7b694c6f85a494d6f43dc
 Option Explicit
 
 Private Function FrmTanh40(ByVal z As Double) As Double
@@ -36,7 +36,7 @@ Public Function Formuladora_KelmarshWindScada(ByVal in_T_amb As Double, ByVal in
     If (in_v_wind < 3.4401534000000003) Or (in_v_wind > 9.5598066) Then GoTo DomainFault
     si_T_amb_raw = (in_T_amb * 1.0) + 273.15
     si_v_wind_raw = (in_v_wind * 1.0) + 0
-    y_si_out = (4348668.066896207 * FrmTanh40((((0.13709461355543084 * ((si_v_wind_raw) ^ 3))) / (si_T_amb_raw))))
+    y_si_out = ((659883673.2081804) / ((si_T_amb_raw * (1.0 + (244.864621896756 * FrmExpClip((((-((4.1336163202509475 * si_v_wind_raw)))) / (6.1655))))))))
     out_plant = (y_si_out - 0) / 1000.0
     If (out_plant < 0) Or (out_plant > 11012.486869999999) Then GoTo DomainFault
     Formuladora_KelmarshWindScada = out_plant

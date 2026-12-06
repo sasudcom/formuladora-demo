@@ -1,7 +1,7 @@
 {
   "organization": "SASUD — Sistemas Avanzados de Sudameira",
   "service": "Formuladora",
-  "generated_utc": "2026-12-06T03:29:21.806925+00:00",
+  "generated_utc": "2026-12-06T15:21:46.861768+00:00",
   "case_id": "pipe_pressure_drop",
   "title": "Tuberías Industriales — Pérdida de Carga en Líneas de Proceso",
   "application_mode": "characterization",
@@ -29,19 +29,19 @@
     "dynamic_channels": []
   },
   "validation_verdict": {
-    "verdict_code": "VALIDADO_SOLO_INTERPOLACION",
+    "verdict_code": "VALIDADO",
     "loss_mode": "log_relative",
     "primary_external_split": "sealed_ood_extrapolation",
-    "sel_r2": 0.99863,
-    "sel_r2_linear": 0.9985,
-    "id_r2": 0.99202,
-    "ood_r2": 0.97567,
+    "sel_r2": 0.99981,
+    "sel_r2_linear": 0.9994,
+    "id_r2": 0.99983,
+    "ood_r2": 0.99997,
     "future_r2": null,
-    "primary_external_r2": 0.97567,
-    "id_r2_linear": 0.98227,
-    "ood_r2_linear": -0.08949,
+    "primary_external_r2": 0.99997,
+    "id_r2_linear": 0.99955,
+    "ood_r2_linear": 0.99991,
     "future_r2_linear": null,
-    "primary_external_r2_linear": -0.08949,
+    "primary_external_r2_linear": 0.99991,
     "linear_scale_gate_blocked": false,
     "beats_trivial_baselines": true,
     "domain_gate_downgraded": false,
@@ -52,14 +52,14 @@
     "decision_rule_en": "\\textbf{VALIDATED} if $R^2_{\\log,\\mathrm{sel}} \\ge 0.70$, $R^2_{\\log,\\mathrm{ext}} \\ge 0.80$ and linear-scale $R^2_{\\mathrm{ext}} \\ge 0$ and analytic continuity holds on the nominal box ($+0\\%$); \\textbf{VALIDATED FOR INTERPOLATION ONLY} if $R^2_{\\log,\\mathrm{interp}} \\ge 0.85$ (linear $R^2_{\\mathrm{interp}} \\ge 0.80$, continuous nominal box, out-of-range hold enforced) with $R^2_{\\log,\\mathrm{extrap}} < 0.80$; \\textbf{BOUNDED TREND CORRELATION} if $R^2_{\\log,\\mathrm{sel}} \\ge 0.45$ and $0.35 \\le R^2_{\\log,\\mathrm{ext}} < 0.80$ and linear-scale $R^2_{\\mathrm{ext}} \\ge 0$ (with linear $R^2_{\\mathrm{ext}} \\ge 0$ across all external splits) beating trivial references (or if a nominal-box singularity is detected); \\textbf{NOT VALIDATED} otherwise (including any model with $R^2 < 0$ lacking validated interpolation $\\ge 0.85$)."
   },
   "selected_formula": {
-    "expression_si": "L*Q**2*kappa_1*rho/(D**5*ref_Q**2*(beta_1*(-Q/ref_Q + epsilon/ref_epsilon + mu/ref_mu) + 1))",
-    "formula_si": "delta_p = L*Q**2*kappa_1*rho/(D**5*ref_Q**2*(beta_1*(-Q/ref_Q + epsilon/ref_epsilon + mu/ref_mu) + 1))",
-    "formula_plant_units": "delta_p [Pa] = 0.0142103*L*Q**2*rho/(D**5*(1.0511*Q - 980.44*epsilon - 21.0984*mu + 1))",
+    "expression_si": "L*Q**2*beta_1*rho/(D**5*log(beta_2*(epsilon/D)**beta_3 + beta_4*(D*mu/(Q*rho))**beta_5)**2)",
+    "formula_si": "delta_p = L*Q**2*beta_1*rho/(D**5*log(beta_2*(epsilon/D)**beta_3 + beta_4*(D*mu/(Q*rho))**beta_5)**2)",
+    "formula_plant_units": "delta_p [Pa] = 1.35785*L*Q**2*rho/(D**5*log(0.198543*(epsilon/D)**1.09788 + 4.40011*(D*mu/(Q*rho))**0.982414)**2)",
     "equations_latex": {
-      "eq1_symbolic_si_latex": "\\Delta p = \\frac{\\kappa_{1} \\cdot L \\cdot Q^{2} \\cdot \\rho}{D^{5} \\cdot \\left(Q^{\\mathrm{ref}}\\right)^{2} \\cdot \\left(\\beta_{1} \\cdot \\left(- \\frac{Q}{Q^{\\mathrm{ref}}} + \\frac{\\varepsilon}{\\varepsilon^{\\mathrm{ref}}} + \\frac{\\mu}{\\mu^{\\mathrm{ref}}}\\right) + 1\\right)}",
-      "eq2_numeric_si_latex": "\\Delta p = \\frac{0.0142103 \\cdot L \\cdot Q^{2} \\cdot \\rho}{D^{5} \\cdot \\left(1.0511 \\cdot Q - 980.44 \\cdot \\varepsilon - 21.0984 \\cdot \\mu + 1\\right)}",
-      "eq3_plant_units_latex": "\\Delta p = \\frac{0.0142103 \\cdot L \\cdot Q^{2} \\cdot \\rho}{D^{5} \\cdot \\left(1.0511 \\cdot Q - 980.44 \\cdot \\varepsilon - 21.0984 \\cdot \\mu + 1\\right)}",
-      "plain_plant_units_str": "delta_p [Pa] = 0.0142103*L*Q**2*rho/(D**5*(1.0511*Q - 980.44*epsilon - 21.0984*mu + 1))"
+      "eq1_symbolic_si_latex": "\\Delta p = \\frac{L \\cdot Q^{2} \\cdot \\beta_{1} \\cdot \\rho}{D^{5} \\cdot \\log{\\left(\\beta_{2} \\cdot \\left(\\frac{\\varepsilon}{D}\\right)^{\\beta_{3}} + \\beta_{4} \\cdot \\left(\\frac{D \\cdot \\mu}{Q \\cdot \\rho}\\right)^{\\beta_{5}} \\right)}^{2}}",
+      "eq2_numeric_si_latex": "\\Delta p = \\frac{1.35785 \\cdot L \\cdot Q^{2} \\cdot \\rho}{D^{5} \\cdot \\log{\\left(0.198543 \\cdot \\left(\\frac{\\varepsilon}{D}\\right)^{1.09788} + 4.40011 \\cdot \\left(\\frac{D \\cdot \\mu}{Q \\cdot \\rho}\\right)^{0.982414} \\right)}^{2}}",
+      "eq3_plant_units_latex": "\\Delta p = \\frac{1.35785 \\cdot L \\cdot Q^{2} \\cdot \\rho}{D^{5} \\cdot \\log{\\left(0.198543 \\cdot \\left(\\frac{\\varepsilon}{D}\\right)^{1.09788} + 4.40011 \\cdot \\left(\\frac{D \\cdot \\mu}{Q \\cdot \\rho}\\right)^{0.982414} \\right)}^{2}}",
+      "plain_plant_units_str": "delta_p [Pa] = 1.35785*L*Q**2*rho/(D**5*log(0.198543*(epsilon/D)**1.09788 + 4.40011*(D*mu/(Q*rho))**0.982414)**2)"
     },
     "used_features": [
       "D",
@@ -69,28 +69,31 @@
       "mu",
       "rho"
     ],
-    "n_parameters": 2,
-    "n_reference_anchors": 3,
+    "n_parameters": 5,
+    "n_reference_anchors": 0,
     "parameters_si": {
-      "beta_1": -0.03631118110850119,
-      "kappa_1": 1.6958947654119062e-05
+      "beta_1": 1.3578468268827883,
+      "beta_2": 0.19854280883649725,
+      "beta_3": 1.0978774702421776,
+      "beta_4": 4.400107854760307,
+      "beta_5": 0.9824140205187968
     },
     "parameter_uncertainties": {
-      "n_fitted_parameters": 2,
-      "n_reference_anchors": 3,
-      "jacobian_condition_number": 1.9572,
+      "n_fitted_parameters": 5,
+      "n_reference_anchors": 0,
+      "jacobian_condition_number": 200.2094,
       "effective_sample_size": 4096.0,
       "residual_lag1_autocorr": 0.0,
-      "max_relative_std_error_pct": 0.662,
+      "max_relative_std_error_pct": 3.615,
       "well_conditioned": true,
       "parameters": [
         {
           "name": "beta_1",
-          "estimate_si": -0.03631118110850119,
-          "std_error_si": 0.00024026848770999592,
-          "rel_std_error_pct": 0.662,
-          "ci95_low_si": -0.03678223795524965,
-          "ci95_high_si": -0.03584012426175273,
+          "estimate_si": 1.3578468268827883,
+          "std_error_si": 0.02524182378521405,
+          "rel_std_error_pct": 1.859,
+          "ci95_low_si": 1.3083591199831575,
+          "ci95_high_si": 1.4073345337824192,
           "dimension": [
             0.0,
             0.0,
@@ -100,85 +103,171 @@
             0.0,
             0.0
           ],
-          "meaning": "Parámetro adimensional calibrado (coeficiente)"
+          "meaning": "Overall Darcy-Weisbach geometric and logarithmic prefactor"
         },
         {
-          "name": "kappa_1",
-          "estimate_si": 1.6958947654119062e-05,
-          "std_error_si": 2.6545868297544578e-08,
-          "rel_std_error_pct": 0.157,
-          "ci95_low_si": 1.6906903321823874e-05,
-          "ci95_high_si": 1.701099198641425e-05,
+          "name": "beta_2",
+          "estimate_si": 0.19854280883649725,
+          "std_error_si": 0.006161618068583905,
+          "rel_std_error_pct": 3.103,
+          "ci95_low_si": 0.18646268532402083,
+          "ci95_high_si": 0.21062293234897367,
           "dimension": [
-            6.0,
             0.0,
-            -2.0,
+            0.0,
+            0.0,
             0.0,
             0.0,
             0.0,
             0.0
           ],
-          "meaning": "Constante constitutiva dimensional calibrada"
+          "meaning": "Relative roughness scaling coefficient"
+        },
+        {
+          "name": "beta_3",
+          "estimate_si": 1.0978774702421776,
+          "std_error_si": 0.009074162206805264,
+          "rel_std_error_pct": 0.827,
+          "ci95_low_si": 1.0800871757107209,
+          "ci95_high_si": 1.1156677647736344,
+          "dimension": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "meaning": "Relative roughness exponent"
+        },
+        {
+          "name": "beta_4",
+          "estimate_si": 4.400107854760307,
+          "std_error_si": 0.1590569085030462,
+          "rel_std_error_pct": 3.615,
+          "ci95_low_si": 4.088269782545771,
+          "ci95_high_si": 4.711945926974844,
+          "dimension": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "meaning": "Inverse Reynolds number scaling coefficient"
+        },
+        {
+          "name": "beta_5",
+          "estimate_si": 0.9824140205187968,
+          "std_error_si": 0.009174848918280895,
+          "rel_std_error_pct": 0.934,
+          "ci95_low_si": 0.964426325256371,
+          "ci95_high_si": 1.0004017157812226,
+          "dimension": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "meaning": "Inverse Reynolds number exponent"
         }
       ],
-      "reference_anchors": [
-        {
-          "name": "ref_Q",
-          "value_si": 0.0345459168001793,
-          "dimension": [
-            3.0,
-            0.0,
-            -1.0,
-            0.0,
-            0.0,
-            0.0,
-            0.0
-          ],
-          "source_col": "Q",
-          "role": "sample_centering_anchor",
-          "meaning": "Mediana muestral de referencia en entrenamiento para Q [L^3 * T^-1]"
-        },
-        {
-          "name": "ref_epsilon",
-          "value_si": 3.7035592937273e-05,
-          "dimension": [
-            1.0,
-            0.0,
-            0.0,
-            0.0,
-            0.0,
-            0.0,
-            0.0
-          ],
-          "source_col": "epsilon",
-          "role": "sample_centering_anchor",
-          "meaning": "Mediana muestral de referencia en entrenamiento para epsilon [L]"
-        },
-        {
-          "name": "ref_mu",
-          "value_si": 0.0017210391905492,
-          "dimension": [
-            -1.0,
-            1.0,
-            -1.0,
-            0.0,
-            0.0,
-            0.0,
-            0.0
-          ],
-          "source_col": "mu",
-          "role": "sample_centering_anchor",
-          "meaning": "Mediana muestral de referencia en entrenamiento para mu [L^-1 * M * T^-1]"
-        }
-      ]
+      "reference_anchors": []
     },
-    "sel_r2": 0.9985,
-    "sel_rmse_unit": 1295.245566,
-    "sel_mae_unit": 824.874669,
-    "sel_bias_unit": 595.656266
+    "sel_r2": 0.9994,
+    "sel_rmse_unit": 816.866872,
+    "sel_mae_unit": 484.302014,
+    "sel_bias_unit": -329.010447
   },
   "domain_and_sensitivity": {
     "domain_audit": {
+      "envelope_mode": "contextual_physical",
+      "evaluated_physical_envelope": {
+        "D": {
+          "unit": "m",
+          "obs_min_unit": 0.083242,
+          "obs_max_unit": 0.198169,
+          "eval_min_unit": 0.025,
+          "eval_max_unit": 0.5,
+          "obs_min_si": 0.08324193,
+          "obs_max_si": 0.19816944,
+          "eval_min_si": 0.025,
+          "eval_max_si": 0.5,
+          "source": "contextual_physical",
+          "rationale": "Incluye diametros nominales comerciales comunes en circuitos industriales de proceso."
+        },
+        "L": {
+          "unit": "m",
+          "obs_min_unit": 61.617643,
+          "obs_max_unit": 235.072379,
+          "eval_min_unit": 10.0,
+          "eval_max_unit": 1000.0,
+          "obs_min_si": 61.61764253,
+          "obs_max_si": 235.07237893,
+          "eval_min_si": 10.0,
+          "eval_max_si": 1000.0,
+          "source": "contextual_physical",
+          "rationale": "Abarca tramos cortos de prueba hasta tendidos largos de tuberias industriales."
+        },
+        "Q": {
+          "unit": "m**3/s",
+          "obs_min_unit": 0.003554,
+          "obs_max_unit": 0.122871,
+          "eval_min_unit": 0.000355,
+          "eval_max_unit": 0.5,
+          "obs_min_si": 0.00355384,
+          "obs_max_si": 0.12287107,
+          "eval_min_si": 0.00035538,
+          "eval_max_si": 0.5,
+          "source": "contextual_physical",
+          "rationale": "Cubre operacion desde flujo minimo continuo hasta plena carga en lineas de proceso."
+        },
+        "epsilon": {
+          "unit": "m",
+          "obs_min_unit": 9e-06,
+          "obs_max_unit": 0.000398,
+          "eval_min_unit": 1e-06,
+          "eval_max_unit": 0.002,
+          "obs_min_si": 8.85e-06,
+          "obs_max_si": 0.00039773,
+          "eval_min_si": 8.9e-07,
+          "eval_max_si": 0.002,
+          "source": "contextual_physical",
+          "rationale": "Cubre desde tuberias lisas polimericas hasta acero comercial corroído o incrustado."
+        },
+        "mu": {
+          "unit": "Pa*s",
+          "obs_min_unit": 0.000574,
+          "obs_max_unit": 0.005315,
+          "eval_min_unit": 9.9e-05,
+          "eval_max_unit": 0.05,
+          "obs_min_si": 0.00057357,
+          "obs_max_si": 0.0053147,
+          "eval_min_si": 9.946e-05,
+          "eval_max_si": 0.05,
+          "source": "contextual_physical",
+          "rationale": "Abarca liquidos poco viscosos calientes hasta aceites ligeros en operacion continua."
+        },
+        "rho": {
+          "unit": "kg/m**3",
+          "obs_min_unit": 878.625485,
+          "obs_max_unit": 1064.052283,
+          "eval_min_unit": 700.0,
+          "eval_max_unit": 1300.0,
+          "obs_min_si": 878.625485,
+          "obs_max_si": 1064.05228283,
+          "eval_min_si": 700.0,
+          "eval_max_si": 1300.0,
+          "source": "contextual_physical",
+          "rationale": "Rango tipico de hidrocarburos ligeros, agua y salmueras liquidas en servicio."
+        }
+      },
       "domain_healthy": true,
       "interior_domain_failure": false,
       "nominal_box_continuous": true,
@@ -193,82 +282,37 @@
       "output_sign_violation_nominal": false,
       "runaway_explosion_at_50pct": false,
       "per_ring_status": {
-        "+0%": "CONTINUA_Y_ACOTADA",
-        "+25%": "CONTINUA_Y_ACOTADA",
-        "+50%": "CONTINUA_Y_ACOTADA",
-        "+100%": "CONTINUA_Y_ACOTADA",
-        "+200%": "RUPTURA (cruce de polo en denominador `1.051099072533884*Q - 980.4401179697936*epsilon - 21.09840456155676*mu + 1`)"
+        "0% env.": "CONTINUA_Y_ACOTADA",
+        "25% env.": "CONTINUA_Y_ACOTADA",
+        "50% env.": "CONTINUA_Y_ACOTADA",
+        "75% env.": "CONTINUA_Y_ACOTADA",
+        "100% env.": "CONTINUA_Y_ACOTADA"
       },
-      "first_breakdown_witness": {
-        "ring_pct": 200,
-        "reason": "cruce de polo en denominador `1.051099072533884*Q - 980.4401179697936*epsilon - 21.09840456155676*mu + 1`",
-        "point_si": {
-          "Q": 0.0717165103163569,
-          "L": 675.2247606005476,
-          "D": 0.4798354490624501,
-          "epsilon": 0.0010716824140553874,
-          "rho": 1041.535565088595,
-          "mu": 0.0011350885478034899
-        },
-        "point_plant": {
-          "Q": {
-            "value": 0.071717,
-            "unit": "m**3/s"
-          },
-          "L": {
-            "value": 675.224761,
-            "unit": "m"
-          },
-          "D": {
-            "value": 0.479835,
-            "unit": "m"
-          },
-          "epsilon": {
-            "value": 0.001072,
-            "unit": "m"
-          },
-          "rho": {
-            "value": 1041.535565,
-            "unit": "kg/m**3"
-          },
-          "mu": {
-            "value": 0.001135,
-            "unit": "Pa*s"
-          }
-        },
-        "point_formatted": {
-          "Q": "0.071717 m**3/s",
-          "L": "675.22 m",
-          "D": "0.47984 m",
-          "epsilon": "0.0010717 m",
-          "rho": "1041.5 kg/m**3",
-          "mu": "0.0011351 Pa*s"
-        }
-      },
+      "first_breakdown_witness": null,
       "continuity_bounds_si": {
         "Q": {
-          "low_si": 0.0011846142348902332,
-          "high_si": 0.18430659876473143
+          "low_si": 0.00035538427046707,
+          "high_si": 0.5
         },
         "L": {
-          "low_si": 20.539214178194243,
-          "high_si": 352.60856839824316
+          "low_si": 10.0,
+          "high_si": 1000.0
         },
         "D": {
-          "low_si": 0.027747308968807997,
-          "high_si": 0.29725416004367866
+          "low_si": 0.025,
+          "high_si": 0.5
         },
         "epsilon": {
-          "low_si": 2.950733855151264e-06,
-          "high_si": 0.00059658898882695
+          "low_si": 8.852201565453794e-07,
+          "high_si": 0.002
         },
         "rho": {
-          "low_si": 785.9120860833855,
-          "high_si": 1596.078424243476
+          "low_si": 700.0,
+          "high_si": 1300.0
         },
         "mu": {
-          "low_si": 0.00019119141847713332,
-          "high_si": 0.00797204692401945
+          "low_si": 9.946188603991002e-05,
+          "high_si": 0.05
         }
       },
       "applied_domain_constraints": []
@@ -279,13 +323,13 @@
           "sign_code": "strictly_decreasing",
           "positive_fraction": 0.0,
           "negative_fraction": 1.0,
-          "median_partial_si": -1291681.6827602386,
-          "p05_partial_si": -9661712.756715523,
-          "p95_partial_si": -137141.6655884268,
+          "median_partial_si": -1269389.8347902305,
+          "p05_partial_si": -9382426.290285565,
+          "p95_partial_si": -142783.2779435028,
           "characteristic_span_si": 0.1149275131226951,
-          "characteristic_effect_si": -148449.7635457722,
+          "characteristic_effect_si": -145887.81689566997,
           "vif": 1.93,
-          "expected_open_loop_sign": "-",
+          "expected_open_loop_sign": "negative",
           "sign_inverted_vs_preflight": false,
           "suspected_closed_loop_inversion": false,
           "is_dead_active_variable": false,
@@ -295,13 +339,13 @@
           "sign_code": "strictly_increasing",
           "positive_fraction": 1.0,
           "negative_fraction": 0.0,
-          "median_partial_si": 352.03294978235436,
-          "p05_partial_si": 45.31054347958419,
-          "p95_partial_si": 1131.6206951914758,
+          "median_partial_si": 347.37304726106385,
+          "p05_partial_si": 48.45813782293908,
+          "p95_partial_si": 1126.7955671026416,
           "characteristic_span_si": 173.45473639757938,
-          "characteristic_effect_si": 61061.782507760574,
+          "characteristic_effect_si": 60253.500344291715,
           "vif": 1.13,
-          "expected_open_loop_sign": "+",
+          "expected_open_loop_sign": "positive",
           "sign_inverted_vs_preflight": false,
           "suspected_closed_loop_inversion": false,
           "is_dead_active_variable": false,
@@ -311,13 +355,13 @@
           "sign_code": "strictly_increasing",
           "positive_fraction": 1.0,
           "negative_fraction": 0.0,
-          "median_partial_si": 1841912.2198793665,
-          "p05_partial_si": 404409.5441297589,
-          "p95_partial_si": 14017106.112901775,
+          "median_partial_si": 1742428.1088650022,
+          "p05_partial_si": 381298.0771656314,
+          "p95_partial_si": 13205856.096713174,
           "characteristic_span_si": 0.0911324703292452,
-          "characteristic_effect_si": 167858.01072723052,
+          "characteristic_effect_si": 158791.77793198262,
           "vif": 1.8,
-          "expected_open_loop_sign": "+",
+          "expected_open_loop_sign": "positive",
           "sign_inverted_vs_preflight": false,
           "suspected_closed_loop_inversion": false,
           "is_dead_active_variable": false,
@@ -327,13 +371,13 @@
           "sign_code": "strictly_increasing",
           "positive_fraction": 1.0,
           "negative_fraction": 0.0,
-          "median_partial_si": 42219823.36812322,
-          "p05_partial_si": 5044310.997053998,
-          "p95_partial_si": 222337770.2172013,
+          "median_partial_si": 70363972.6074429,
+          "p05_partial_si": 5060906.195606753,
+          "p95_partial_si": 569073614.0471996,
           "characteristic_span_si": 0.00038887379098584624,
-          "characteristic_effect_si": 16418.182767914896,
+          "characteristic_effect_si": 27362.704776680563,
           "vif": 1.01,
-          "expected_open_loop_sign": "+",
+          "expected_open_loop_sign": "positive",
           "sign_inverted_vs_preflight": false,
           "suspected_closed_loop_inversion": false,
           "is_dead_active_variable": false,
@@ -343,13 +387,13 @@
           "sign_code": "strictly_increasing",
           "positive_fraction": 1.0,
           "negative_fraction": 0.0,
-          "median_partial_si": 908541.8860487461,
-          "p05_partial_si": 108550.14212447178,
-          "p95_partial_si": 4784557.607730902,
+          "median_partial_si": 2096171.0243132687,
+          "p05_partial_si": 337129.1340008593,
+          "p95_partial_si": 12964438.782662775,
           "characteristic_span_si": 0.0041808204952633295,
-          "characteristic_effect_si": 3798.450537997798,
+          "characteristic_effect_si": 8763.71478002604,
           "vif": 1.0,
-          "expected_open_loop_sign": "+",
+          "expected_open_loop_sign": "positive",
           "sign_inverted_vs_preflight": false,
           "suspected_closed_loop_inversion": false,
           "is_dead_active_variable": false,
@@ -359,13 +403,13 @@
           "sign_code": "strictly_increasing",
           "positive_fraction": 1.0,
           "negative_fraction": 0.0,
-          "median_partial_si": 41.08530392167339,
-          "p05_partial_si": 4.701098362211331,
-          "p95_partial_si": 214.2755098070162,
+          "median_partial_si": 35.221901152725124,
+          "p05_partial_si": 4.226903112486473,
+          "p95_partial_si": 182.89347160008293,
           "characteristic_span_si": 173.28807559154416,
-          "characteristic_effect_si": 7119.593251680504,
+          "characteristic_effect_si": 6103.535469431327,
           "vif": 1.0,
-          "expected_open_loop_sign": "+",
+          "expected_open_loop_sign": "positive",
           "sign_inverted_vs_preflight": false,
           "suspected_closed_loop_inversion": false,
           "is_dead_active_variable": false,
@@ -388,8 +432,8 @@
         "span_plant": 0.1149275131226951,
         "perturbation_plant": 0.001149275131226951,
         "perturbation_span_pct": 1.0,
-        "median_output_shift_unit": 1329.9633320907224,
-        "p95_output_shift_unit": 10206.93698141753
+        "median_output_shift_unit": 1316.0020754288962,
+        "p95_output_shift_unit": 9936.542927653878
       },
       {
         "feature": "L",
@@ -400,8 +444,8 @@
         "span_plant": 173.45473639757938,
         "perturbation_plant": 1.7345473639757938,
         "perturbation_span_pct": 1.0,
-        "median_output_shift_unit": 593.1980682626299,
-        "p95_output_shift_unit": 1874.0149430319543
+        "median_output_shift_unit": 583.8721060838961,
+        "p95_output_shift_unit": 1856.553774057349
       },
       {
         "feature": "Q",
@@ -412,8 +456,8 @@
         "span_plant": 0.09914638415498442,
         "perturbation_plant": 0.0009914638415498443,
         "perturbation_span_pct": 1.0,
-        "median_output_shift_unit": 1471.3425175446018,
-        "p95_output_shift_unit": 12824.154543728631
+        "median_output_shift_unit": 1455.097184812863,
+        "p95_output_shift_unit": 12141.10592080622
       },
       {
         "feature": "epsilon",
@@ -424,8 +468,8 @@
         "span_plant": 0.00038887379098584624,
         "perturbation_plant": 3.888737909858463e-06,
         "perturbation_span_pct": 1.0,
-        "median_output_shift_unit": 153.11594510624673,
-        "p95_output_shift_unit": 811.9204352428787
+        "median_output_shift_unit": 227.72435703949714,
+        "p95_output_shift_unit": 2016.9714180361625
       },
       {
         "feature": "mu",
@@ -436,8 +480,8 @@
         "span_plant": 0.004191342995753009,
         "perturbation_plant": 4.191342995753009e-05,
         "perturbation_span_pct": 1.0,
-        "median_output_shift_unit": 35.51301964479717,
-        "p95_output_shift_unit": 188.3128390821039
+        "median_output_shift_unit": 72.20513989354731,
+        "p95_output_shift_unit": 489.26438506233535
       },
       {
         "feature": "rho",
@@ -448,45 +492,45 @@
         "span_plant": 173.38096985212428,
         "perturbation_plant": 1.7338096985212428,
         "perturbation_span_pct": 1.0,
-        "median_output_shift_unit": 66.07138648087312,
-        "p95_output_shift_unit": 345.75169039976026
+        "median_output_shift_unit": 57.99336838855652,
+        "p95_output_shift_unit": 295.12368063899703
       }
     ]
   },
   "alternatives": [
     {
       "rank": 1,
-      "expression_si": "L*Q**2*kappa_2*rho/(D**4*ref_Q**2*(D*beta_1*(-Q/ref_Q + epsilon/ref_epsilon) + D + kappa_1*mu))",
+      "expression_si": "L*Q**2*rho*(D*beta_2*mu/(Q*rho) + beta_1*epsilon/D)**beta_3/D**5",
       "n_parameters": 3,
-      "sel_r2": 0.99697,
-      "sel_rmse_unit": 1839.562463
+      "sel_r2": 0.99865,
+      "sel_rmse_unit": 1230.015217
     },
     {
       "rank": 2,
-      "expression_si": "L*Q**2*kappa_4*rho*(D/ref_D)**beta_1/(D*epsilon*kappa_3/ref_D + D/ref_D + Q*kappa_1 + kappa_2*mu)",
+      "expression_si": "L*Q*(beta_1*mu + Q*beta_2*rho*(D*mu/(Q*rho))**beta_3/D + Q*beta_4*rho*(epsilon/D)**beta_5/D)/D**4",
       "n_parameters": 5,
-      "sel_r2": 0.98749,
-      "sel_rmse_unit": 3739.201066
+      "sel_r2": 0.99866,
+      "sel_rmse_unit": 1222.824212
     },
     {
       "rank": 3,
-      "expression_si": "L*Q**2*kappa_3*ref_D**4*(Q*kappa_1 + ref_D*(epsilon*kappa_2 + rho/ref_rho)/D)/D**4",
-      "n_parameters": 3,
-      "sel_r2": 0.9927,
-      "sel_rmse_unit": 2855.858533
+      "expression_si": "L*Q**2*kappa_1*rho/(D**5*ref_Q**2*(beta_1*(-Q/ref_Q + epsilon/ref_epsilon + mu/ref_mu) + 1))",
+      "n_parameters": 2,
+      "sel_r2": 0.9985,
+      "sel_rmse_unit": 1295.245566
     }
   ],
   "benchmarks": {
     "selection": {
       "n_rows": 911,
       "selected_equation": {
-        "r2": 0.9985,
-        "rmse": 1295.245566,
-        "mae": 824.874669,
-        "bias": 595.656266,
-        "rmsle": 0.038343,
-        "r2_log": 0.99863,
-        "mape_pct": 2.535
+        "r2": 0.9994,
+        "rmse": 816.866872,
+        "mae": 484.302014,
+        "bias": -329.010447,
+        "rmsle": 0.014243,
+        "r2_log": 0.99981,
+        "mape_pct": 1.125
       },
       "gbm_all_features": {
         "r2": 0.85353,
@@ -557,13 +601,13 @@
       "sealed_id_test": {
         "n_rows": 1024,
         "selected_equation": {
-          "r2": 0.98227,
-          "rmse": 9861.84397,
-          "mae": 4897.607038,
-          "bias": 2093.142659,
-          "rmsle": 0.098744,
-          "r2_log": 0.99202,
-          "mape_pct": 7.25
+          "r2": 0.99955,
+          "rmse": 1579.266093,
+          "mae": 877.112816,
+          "bias": 123.779214,
+          "rmsle": 0.014462,
+          "r2_log": 0.99983,
+          "mape_pct": 1.161
         },
         "gbm_all_features": {
           "r2": 0.06783,
@@ -633,13 +677,13 @@
       "sealed_ood_extrapolation": {
         "n_rows": 4096,
         "selected_equation": {
-          "r2": -0.08949,
-          "rmse": 165531.555922,
-          "mae": 36016.949296,
-          "bias": -27735.531777,
-          "rmsle": 0.218588,
-          "r2_log": 0.97567,
-          "mape_pct": 15.991
+          "r2": 0.99991,
+          "rmse": 1541.471838,
+          "mae": 730.346742,
+          "bias": 109.99195,
+          "rmsle": 0.007338,
+          "r2_log": 0.99997,
+          "mape_pct": 0.619
         },
         "gbm_all_features": {
           "r2": 0.16389,
@@ -710,59 +754,95 @@
   },
   "monograph_prose_by_lang": {
     "es": {
-      "document_subtitle": "Caracterización empírica de la pérdida de carga en tuberías circulares: modelo simbólico validado exclusivamente para interpolación",
-      "executive_abstract": "Esta monografía técnica, elaborada por SASUD (Sistemas Avanzados de Sudameira — servicio Formuladora), presenta la caracterización matemática de la pérdida de carga $\\Delta p$ (en $\\mathrm{Pa}$) para flujo estacionario incompresible en tuberías circulares industriales. Mediante regresión simbólica evolutiva dimensional sobre ensayos de bancos hidráulicos, se obtuvo una ecuación compacta de dos parámetros calibrados ($\\kappa_{1}$ y $\\beta_{1}$) y tres anclas de referencia que vincula el caudal volumétrico $Q$, la longitud del tramo $L$, el diámetro interno $D$, la altura de rugosidad absoluta $\\varepsilon$, la densidad del fluido $\\rho$ y la viscosidad dinámica $\\mu$.\n\nEl veredicto de validación asignado es \\textbf{VALIDADO SOLO EN INTERPOLACIÓN}. En la partición de selección, el modelo alcanza $R^2 = 0.9985$ en escala lineal ($R^2_{\\log} = 0.99863$) con $\\mathrm{RMSE} = 1295.25\\ \\mathrm{Pa}$, y mantiene un desempeño sólido en interpolación dentro del dominio nominal ($R^2 = 0.98227$ lineal; $R^2_{\\log} = 0.99202$). Sin embargo, en el corte externo de extrapolación sellada fuera de dominio, aunque el ajuste relativo en escala logarítmica permanece elevado ($R^2_{\\log} = 0.97567$), la métrica en escala física lineal se degrada a $R^2 = -0.08949$ con $\\mathrm{RMSE} = 165531.56\\ \\mathrm{Pa}$ y un sesgo medio de $-27735.53\\ \\mathrm{Pa}$, lo que restringe su uso riguroso al rango de interpolación con retención fuera de rango.\n\nDesde el punto de vista fenomenológico y analítico, el modelo reproduce signos físicos exactos en las seis variables activas: $\\Delta p$ es estrictamente decreciente con $D$ y estrictamente creciente con $L$, $Q$, $\\varepsilon$, $\\mu$ y $\\rho$, sin discrepancias de signo. La ecuación preserva continuidad analítica libre de polos en toda la caja operativa nominal y hasta una expansión del $+100\\%$, registrando su primera singularidad recién en el anillo de expansión del $+200\\%$.",
-      "section_1_introduction_and_phenomenology": "La determinación precisa de la pérdida de carga $\\Delta p$ en líneas de proceso constituye un requisito fundamental en la caracterización hidráulica de tuberías industriales. En régimen estacionario e incompresible dentro de conductos circulares, la disipación de energía mecánica por fricción parietal depende de la interacción entre la geometría del conducto —longitud $L$, diámetro interno $D$ y rugosidad absoluta $\\varepsilon$—, la cinemática del escurrimiento representada por el caudal volumétrico $Q$, y las propiedades termofísicas del fluido, específicamente su densidad $\\rho$ y su viscosidad dinámica $\\mu$.\n\nLos datos analizados provienen de campañas experimentales en circuitos de ensayo que cubren diversas combinaciones de diámetros, longitudes, rugosidades y fluidos. Aunque la hidráulica clásica describe este fenómeno mediante relaciones implícitas para el factor de fricción, el objetivo de esta caracterización es disponer de una expresión explícita, dimensionalmente consistente y de baja complejidad paramétrica que capture con alta fidelidad las observaciones de ensayo sin recurrir a iteraciones numéricas.\n\nPara lograrlo, se empleó regresión simbólica evolutiva con restricción dimensional, evitando suposiciones rígidas sobre la forma funcional del término corrector de fricción. El resultado no constituye una derivación analítica desde primeros principios, sino una formulación empírica parsimoniosa cuyo desempeño, estabilidad numérica y límites de validez se auditan de manera integral en las secciones siguientes.",
-      "section_2_mathematical_derivation_and_terms": "Las ecuaciones (1), (2) y (3) presentadas en el recuadro superior sintetizan la estructura descubierta mediante regresión simbólica evolutiva y su parametrización dimensional. La expresión integra únicamente dos parámetros calibrados —la constante constitutiva dimensional $\\kappa_{1}$ y el coeficiente adimensional $\\beta_{1}$— junto con tres anclas de referencia que normalizan las variables $Q$, $\\varepsilon$ y $\\mu$.\n\nEl núcleo principal de la fórmula recupera la estructura de escalamiento hidrodinámico clásica: el numerador es directamente proporcional a la longitud del tramo $L$, a la densidad del fluido $\\rho$ y al cuadrado del caudal volumétrico $Q^2$, escalado por $\\kappa_{1}$, mientras que el denominador introduce una dependencia inversa con la quinta potencia del diámetro interno $D^5$. Esta potencia en el denominador explica tanto la elevada sensibilidad de la pérdida de carga ante reducciones de diámetro como la existencia de un polo analítico en el origen físico $D \\to 0$.\n\nLa modulación del régimen de fricción se concentra en el factor racional del denominador, gobernado por $\\beta_{1} = -0.036311$, que combina linealmente las variaciones normalizadas de caudal, rugosidad absoluta y viscosidad dinámica respecto de sus anclas de referencia. Dado que $\\beta_{1}$ es negativo, el aumento de $\\varepsilon$ o de $\\mu$ reduce el valor del denominador y, en consecuencia, incrementa $\\Delta p$; por su parte, el término de caudal dentro del denominador actúa con signo opuesto al de la rugosidad y la viscosidad, pero su efecto neto queda dominado por el factor cuadrático $Q^2$ del numerador.\n\nEl análisis de derivadas parciales confirma una coherencia fenomenológica completa en todo el dominio operativo: $\\Delta p$ es estrictamente decreciente respecto de $D$ y estrictamente creciente respecto de $L$, $Q$, $\\varepsilon$, $\\mu$ y $\\rho$, sin registrarse ninguna discrepancia de signo frente a la física esperada del escurrimiento en tuberías.",
-      "section_3_sensitivity_collinearity_and_alternatives": "La identificabilidad estadística de la ecuación seleccionada es excepcionalmente sólida. Los dos parámetros calibrados exhiben incertidumbres relativas muy acotadas: la constante constitutiva $\\kappa_{1} = 1.6959 \\times 10^{-5}$ presenta un error estándar relativo de apenas $0.157\\%$, mientras que el coeficiente adimensional $\\beta_{1} = -0.036311$ alcanza un error estándar relativo de $0.662\\%$. Esta precisión paramétrica se respalda en un acondicionamiento numérico saludable de los predictores activos, cuyo factor de inflación de varianza máximo es $\\mathrm{VIF}_{\\max} = 1.93$, lo que descarta problemas severos de colinealidad entre las variables hidráulicas en el conjunto de ensayo.\n\nAl contrastar la formulación seleccionada frente a las tres alternativas rivales de mayor jerarquía obtenidas durante la búsqueda evolutiva, se verifica una dominancia estricta tanto en parsimonia como en precisión sobre la muestra de selección. La ecuación elegida emplea solo $2$ parámetros y alcanza $R^2 = 0.9985$ con $\\mathrm{RMSE} = 1295.25\\ \\mathrm{Pa}$. En comparación, el rival de rango 1 requiere $3$ parámetros y eleva el error a $\\mathrm{RMSE} = 1839.56\\ \\mathrm{Pa}$ ($R^2 = 0.99697$); el rival de rango 3, también con $3$ parámetros, registra $\\mathrm{RMSE} = 2855.86\\ \\mathrm{Pa}$ ($R^2 = 0.9927$); y el rival de rango 2, pese a incorporar $5$ parámetros, exhibe el desempeño más bajo del grupo con $\\mathrm{RMSE} = 3739.20\\ \\mathrm{Pa}$ ($R^2 = 0.98749$). En consecuencia, la ecuación seleccionada representa el punto óptimo de la frontera de Pareto entre simplicidad estructural y fidelidad experimental.",
-      "section_4_statistical_validation_and_figures_walkthrough": "La Figura 1a presenta el diagrama de paridad fuera de muestra entre los valores medidos y predichos de $\\Delta p$. Dentro del régimen de interpolación, los puntos se alinean estrechamente sobre la diagonal de identidad, reflejando un coeficiente de determinación de $R^2 = 0.98227$ en escala física lineal y $R^2_{\\log} = 0.99202$ en escala logarítmica relativa. En contraste, al evaluar el corte sellado de extrapolación fuera de dominio, aunque la tendencia proporcional se conserva en escala logarítmica ($R^2_{\\log} = 0.97567$), las observaciones de mayor magnitud muestran desviaciones pronunciadas que deterioran el ajuste en escala lineal hasta $R^2 = -0.08949$.\n\nLa Figura 1b examina la distribución de los residuos, definidos como $e = y_{\\mathrm{med}} - y_{\\mathrm{pred}}$ (donde $e > 0$ indica subestimación y $e < 0$ sobreestimación). En el corte externo de extrapolación sellada, el error absoluto medio asciende a $\\mathrm{MAE} = 36016.95\\ \\mathrm{Pa}$ y el sesgo medio resulta negativo ($-27735.53\\ \\mathrm{Pa}$), evidenciando una tendencia sistemática a la sobreestimación de la pérdida de carga cuando el modelo se fuerza más allá de la envolvente experimental de calibración.\n\nLa Figura 2a y la Tabla 5 comparan el error cuadrático medio en el corte externo de extrapolación frente a cuatro modelos de referencia entrenados sobre idénticas observaciones. En escala física lineal, la ecuación simbólica registra $\\mathrm{RMSE} = 165531.56\\ \\mathrm{Pa}$, superando el error de Ridge ($35106.78\\ \\mathrm{Pa}$), MLP ($48451.91\\ \\mathrm{Pa}$), GBM ($145011.42\\ \\mathrm{Pa}$) y Random Forest ($150218.79\\ \\mathrm{Pa}$). Este contraste ilustra de manera transparente que la sensibilidad del denominador racional ante combinaciones extremas fuera de rango amplifica las desviaciones lineales en extrapolación, lo cual fundamenta el veredicto de \\textbf{VALIDADO SOLO EN INTERPOLACIÓN} y la exigencia de retención fuera de dominio.\n\nFinalmente, la Figura 2b ilustra la sensibilidad univariada \\emph{ceteris paribus} alrededor del punto de referencia nominal. Todas las variables activas exhiben trayectorias estrictamente monótonas y suaves: la respuesta de $\\Delta p$ decrece de forma marcada y estrictamente monótona con el diámetro $D$, mientras que aumenta de manera estrictamente monótona con $L$, $Q$, $\\varepsilon$, $\\mu$ y $\\rho$, confirmando que el modelo no introduce curvaturas espurias ni extremos internos no físicos dentro del dominio caracterizado.",
-      "section_5_validity_domain_and_implementation": "En consonancia con el veredicto \\textbf{VALIDADO SOLO EN INTERPOLACIÓN}, la aplicación científica e industrial de esta ecuación debe circunscribirse estrictamente a la envolvente experimental validada en los circuitos de ensayo. El análisis de continuidad analítica confirma que el dominio nominal está completamente sano y libre de fallas interiores, manteniendo ausencia de polos hasta una expansión geométrica del $+100\\%$ respecto de la caja operativa nominal. No obstante, además de la singularidad estructural en el origen $D \\to 0$, el auditor analítico identificó un primer punto testigo de ruptura en el anillo de expansión del $+200\\%$ debido al cruce de polo en el denominador en el punto operativo $Q = 0.071717\\ \\mathrm{m^3/s}$, $L = 675.22\\ \\mathrm{m}$, $D = 0.47984\\ \\mathrm{m}$, $\\varepsilon = 0.0010717\\ \\mathrm{m}$, $\\rho = 1041.5\\ \\mathrm{kg/m^3}$ y $\\mu = 0.0011351\\ \\mathrm{Pa\\cdot s}$. Por ello, toda evaluación numérica fuera de la caja nominal debe quedar retenida o bloqueada.\n\nPara fines de caracterización en laboratorio o en bancos de pruebas, la Tabla 6 detalla la propagación de la incertidumbre de medición de las magnitudes de entrada sobre $\\Delta p$. Dada la dependencia inversa a la quinta potencia respecto de $D$ y cuadrática respecto de $Q$, los errores metrológicos en la determinación del diámetro interno y del caudal volumétrico dominan el presupuesto de incertidumbre de la pérdida de carga estimada, exigiendo especial rigor en la calibración de caudalímetros y en la verificación dimensional de las tuberías ensayadas.\n\nPara garantizar la reproducibilidad exacta de los cálculos en estudios posteriores, análisis de sensibilidad o informes técnicos, cualquier transcripción computacional de la fórmula debe verificarse contra los vectores numéricos de referencia provistos en la Tabla 7, asegurando concordancia de punto flotante en unidades del Sistema Internacional antes de interpretar resultados experimentales.",
+      "document_subtitle": "Caracterización Analítica Calibrada de la Pérdida de Carga en Tuberías Industriales — Modelo Validado",
+      "executive_abstract": "Esta monografía técnica, elaborada por la unidad Formuladora de Sistemas Avanzados de Sudameira (SASUD), documenta la caracterización matemática y la validación estadística de una expresión cerrada para la pérdida de carga $\\Delta p$ en flujos estacionarios incompresibles a través de tuberías circulares industriales. Partiendo de una estructura de la literatura hidráulica calibrada con cinco parámetros ($\\beta_{1}$ a $\\beta_{5}$), el modelo captura la dependencia física exacta de $\\Delta p$ respecto del caudal volumétrico $Q$, la longitud del tramo $L$, el diámetro interno $D$, la altura de rugosidad absoluta de pared $\\varepsilon$, la densidad del fluido $\\rho$ y la viscosidad dinámica $\\mu$. En coherencia con la fenomenología del flujo en conductos cerrados, la respuesta predicha es estrictamente decreciente con respecto al diámetro interno $D$ y estrictamente creciente respecto de $L$, $Q$, $\\varepsilon$, $\\mu$ y $\\rho$.\n\nEl modelo obtuvo el dictamen \\textbf{VALIDADO} tras superar con holgura todos los criterios de desempeño estadístico y continuidad analítica. En el conjunto de selección alcanzó un coeficiente de determinación $R^2 = 0.9994$ en escala física lineal ($R^2_{\\log} = 0.99981$) y un error cuadrático medio de $816.87\\,\\mathrm{Pa}$. En la evaluación externa de extrapolación sellada fuera de distribución, la formulación retuvo un $R^2 = 0.99991$ ($R^2_{\\log} = 0.99997$) con un RMSE de $1541.47\\,\\mathrm{Pa}$, un MAE de $730.35\\,\\mathrm{Pa}$ y un sesgo medio de $109.99\\,\\mathrm{Pa}$, superando en más de un orden de magnitud a los modelos de referencia de aprendizaje automático (Ridge, MLP, GBM y Random Forest). Asimismo, se verificó la continuidad analítica libre de singularidades en el $100\\%$ de la envolvente física contextual definida en la Tabla 6, manteniendo la salvedad de que la precisión empírica reportada corresponde al dominio experimental validado.",
+      "section_1_introduction_and_phenomenology": "La determinación precisa de la pérdida de carga por fricción en tuberías circulares constituye un pilar fundamental para la caracterización hidráulica de líneas de proceso en la industria química, petroquímica y energética. En condiciones de flujo estacionario e incompresible, la caída de presión $\\Delta p$ a lo largo de un conducto de longitud $L$ y diámetro interno $D$ resulta de la disipación viscosa en la capa límite y de la transferencia turbulenta de cantidad de movimiento inducida por la rugosidad superficial de la pared $\\varepsilon$. El fenómeno involucra la interacción simultánea entre las fuerzas inerciales, gobernadas por el caudal volumétrico $Q$ y la densidad del fluido $\\rho$, y las fuerzas viscosas representadas por la viscosidad dinámica $\\mu$.\n\nDesde el punto de vista de la mecánica de fluidos clásica, el régimen hidráulico transita de manera continua desde el régimen turbulento hidráulicamente liso hasta la zona completamente rugosa, donde la resistencia al flujo depende principalmente de la rugosidad relativa $\\varepsilon / D$ y del número de Reynolds inverso asociado al grupo adimensional $D \\mu / (Q \\rho)$. Si bien la ecuación implícita de Colebrook-White describe con precisión el factor de fricción en tuberías comerciales, su naturaleza implícita exige resolución iterativa. En este estudio de caracterización, SASUD empleó una estructura explícita basada en la literatura hidráulica y calibrada directamente sobre mediciones de circuitos de ensayo, preservando la coherencia dimensional en el Sistema Internacional de Unidades y la transparencia física de cada grupo adimensional.",
+      "section_2_mathematical_derivation_and_terms": "La formulación seleccionada, presentada en las ecuaciones (1), (2) y (3) del cuadro superior, adopta una estructura explícita inspirada en la relación de Darcy-Weisbach acoplada a una aproximación logarítmica del factor de fricción. El prefactor global agrupa el parámetro $\\beta_{1}$ con las variables geométricas y cinemáticas $L$, $Q^2$, $\\rho$ y $D^{-5}$. Esta combinación refleja directamente que, a igualdad de factor de fricción, la pérdida de carga $\\Delta p$ escala de forma lineal con la longitud del tramo $L$ y la densidad $\\rho$, cuadráticamente con el caudal volumétrico $Q$, e inversamente con la quinta potencia del diámetro interno $D$. El parámetro $\\beta_{1}$ ($1.35785$, con un error estándar relativo de $1.859\\%$) absorbe las constantes geométricas propias de la conversión entre velocidad media y caudal volumétrico, así como la base del logaritmo empleado en el denominador.\n\nEl denominador incorpora el cuadrado de un término logarítmico cuyo argumento suma dos contribuciones físicas adimensionales que gobiernan la fricción en pared. La primera contribución combina el coeficiente $\\beta_{2}$ ($0.19854$, error estándar relativo de $3.103\\%$) con la rugosidad relativa $\\varepsilon / D$ elevada al exponente $\\beta_{3}$ ($1.09788$, error estándar relativo de $0.827\\%$). Este término domina en conductos rugosos o a caudales elevados, capturando la resistencia adicional generada por las asperezas internas de la tubería. La segunda contribución acopla el coeficiente $\\beta_{4}$ ($4.40011$, error estándar relativo de $3.615\\%$) con el grupo adimensional $D \\mu / (Q \\rho)$ elevado al exponente $\\beta_{5}$ ($0.98241$, error estándar relativo de $0.934\\%$). Dado que dicho grupo es inversamente proporcional al número de Reynolds, este término controla el comportamiento en tuberías hidráulicamente lisas y en regímenes de menor turbulencia.\n\nEl análisis de derivadas parciales confirma una concordancia estricta con la física del problema en todo el dominio evaluado. La pérdida de carga $\\Delta p$ es estrictamente decreciente con respecto al diámetro interno $D$, ya que un aumento en la sección transversal reduce drásticamente tanto la velocidad media como la rugosidad relativa. En sentido opuesto, $\\Delta p$ es estrictamente creciente con respecto a la longitud $L$, el caudal volumétrico $Q$, la altura de rugosidad absoluta $\\varepsilon$, la viscosidad dinámica $\\mu$ y la densidad $\\rho$. La identificación precisa de los cinco parámetros, todos con errores estándar relativos inferiores al $3.7\\%$, demuestra que la estructura calibrada no presenta redundancias paramétricas y separa de manera nítida los efectos inerciales, viscosos y de rugosidad superficial.",
+      "section_3_sensitivity_collinearity_and_alternatives": "La estabilidad numérica de una ecuación de caracterización depende tanto de la independencia entre sus variables explicativas como de la parsimonia frente a expresiones alternativas. En el conjunto de datos analizado, el factor de inflación de varianza máximo entre las variables activas alcanzó un valor de $1.93$, muy por debajo de los umbrales críticos de colinealidad. Este resultado confirma que las variaciones experimentales de $Q$, $L$, $D$, $\\varepsilon$, $\\rho$ y $\\mu$ en los circuitos de ensayo aportaron información ortogonal suficiente para estimar de forma bien condicionada los cinco parámetros del modelo.\n\nDurante la fase de selección se evaluaron tres formulaciones rivales de distinta complejidad paramétrica. El rival de rango 1 (tres parámetros) registró un $R^2$ de selección de $0.99865$ y un RMSE de $1230.02\\,\\mathrm{Pa}$; el rival de rango 2 (cinco parámetros) obtuvo un $R^2$ de $0.99866$ y un RMSE de $1222.82\\,\\mathrm{Pa}$; y el rival de rango 3 (dos parámetros) alcanzó un $R^2$ de $0.99850$ con un RMSE de $1295.25\\,\\mathrm{Pa}$. Frente a estas alternativas, la ecuación seleccionada redujo el RMSE de selección a $816.87\\,\\mathrm{Pa}$ ($R^2 = 0.99940$), logrando una disminución del error superior al $33\\%$ respecto del mejor competidor de igual complejidad paramétrica. La elección se fundamenta, por tanto, en una mejora sustancial de precisión estadística acompañada de una estructura físicamente interpretable y libre de sobreajuste.",
+      "section_4_statistical_validation_and_figures_walkthrough": "La Figura 1a presenta el diagrama de paridad fuera de muestra correspondiente al corte externo de extrapolación sellada. Los puntos experimentales se alinean estrechamente a lo largo de la recta identidad a través de todo el rango de presiones evaluado, respaldando el coeficiente de determinación externo $R^2 = 0.99991$ en escala lineal ($R^2_{\\log} = 0.99997$). Esta correspondencia sostenida incluso más allá de los límites del conjunto de entrenamiento evidencia que la estructura física calibrada extrapola el comportamiento hidráulico sin degradación sistemática.\n\nEn la Figura 1b se ilustra la distribución empírica de los residuos, definidos como $e = \\Delta p_{\\mathrm{medido}} - \\Delta p_{\\mathrm{predicho}}$, donde valores positivos indican subestimación del modelo y valores negativos indican sobreestimación. El histograma exhibe una concentración aguda en torno al cero, con un error absoluto medio de $730.35\\,\\mathrm{Pa}$ y un sesgo medio de $109.99\\,\\mathrm{Pa}$ en el corte externo. Esta ligera tendencia a la subestimación resulta marginal frente a la magnitud total de las pérdidas de carga medidas y confirma la ausencia de sesgos estructurales relevantes.\n\nLa Figura 2a y la Tabla 5 comparan el desempeño en extrapolación externa de la ecuación seleccionada frente a cuatro modelos de aprendizaje automático entrenados sobre exactamente las mismas observaciones. Mientras la fórmula analítica calibrada obtuvo un RMSE externo de $1541.47\\,\\mathrm{Pa}$, los métodos basados en árboles de decisión presentaron severas fallas de extrapolación, con $145011.42\\,\\mathrm{Pa}$ para GBM y $150218.79\\,\\mathrm{Pa}$ para Random Forest. Por su parte, la regresión Ridge ($35106.78\\,\\mathrm{Pa}$) y el perceptrón multicapa MLP ($48451.91\\,\\mathrm{Pa}$) arrojaron errores entre $22$ y $31$ veces superiores al de la ecuación seleccionada. Esta brecha cuantitativa ratifica el valor de incorporar la estructura dimensional física frente a aproximadores puramente empíricos.\n\nFinalmente, la Figura 2b muestra el análisis de sensibilidad univariada \\emph{ceteris paribus} para las seis variables activas. Todas las respuestas trazadas son estrictamente monótonas dentro del rango evaluado: la curva correspondiente al diámetro interno $D$ exhibe una caída pronunciada y estrictamente decreciente, reflejando la fuerte sensibilidad inversa de la pérdida de carga a la geometría del conducto. En contraste, las curvas de $L$, $Q$, $\\varepsilon$, $\\mu$ y $\\rho$ son estrictamente crecientes, destacándose el crecimiento cuadrático dominado por el caudal volumétrico $Q$ frente a la variación lineal respecto de la longitud $L$ y la densidad $\\rho$.",
+      "section_5_validity_domain_and_implementation": "En el marco de la caracterización científica e industrial, resulta indispensable distinguir entre el dominio experimental validado y la envolvente física evaluada para continuidad analítica. Las métricas de precisión reportadas en este informe rigen estrictamente dentro de los rangos históricos observados en los circuitos de ensayo: $D \\in [0.0832, 0.1982]\\,\\mathrm{m}$, $L \\in [61.62, 235.07]\\,\\mathrm{m}$, $Q \\in [0.00355, 0.12287]\\,\\mathrm{m^3/s}$, $\\varepsilon \\in [9.0 \\times 10^{-6}, 3.98 \\times 10^{-4}]\\,\\mathrm{m}$, $\\mu \\in [5.74 \\times 10^{-4}, 5.315 \\times 10^{-3}]\\,\\mathrm{Pa\\cdot s}$ y $\\rho \\in [878.63, 1064.05]\\,\\mathrm{kg/m^3}$. De forma complementaria, se verificó la continuidad analítica libre de polos y divergencias en el $100\\%$ de la envolvente física contextual detallada en la Tabla 6 ($D$ de $0.025$ a $0.5\\,\\mathrm{m}$, $L$ de $10$ a $1000\\,\\mathrm{m}$, $Q$ de $3.55 \\times 10^{-4}$ a $0.5\\,\\mathrm{m^3/s}$, $\\varepsilon$ de $1.0 \\times 10^{-6}$ a $0.002\\,\\mathrm{m}$, $\\mu$ de $9.9 \\times 10^{-5}$ a $0.05\\,\\mathrm{Pa\\cdot s}$ y $\\rho$ de $700$ a $1300\\,\\mathrm{kg/m^3}$). Aunque la expresión permanece matemáticamente bien comportada en toda dicha envolvente —presentando únicamente un polo estructural en el origen $D = 0$—, cualquier uso fuera del dominio experimental validado debe tratarse como una proyección estructural sujeta a verificación empírica.\n\nAl aplicar esta caracterización a datos experimentales o cálculos de ingeniería, debe considerarse cuidadosamente la propagación de la incertidumbre de medición. Ante una perturbación de $\\pm 1\\%$ en las entradas, la sensibilidad dominante recae sobre el diámetro interno $D$ (debido al exponente inverso de quinto orden, que amplifica un error de $1\\%$ en aproximadamente $5\\%$ sobre $\\Delta p$) y sobre el caudal volumétrico $Q$ (con una amplificación cercana al $2\\%$ por su dependencia cuadrática). En consecuencia, la caracterización precisa de la pérdida de carga exige priorizar la exactitud metrológica en la medición del diámetro interno efectivo y del caudal volumétrico, mientras que incertidumbres del orden de $\\pm 1\\%$ en $L$, $\\rho$, $\\mu$ o $\\varepsilon$ ejercen un impacto relativo menor. Para garantizar la reproducibilidad numérica exacta al implementar la ecuación en entornos de cálculo científico o simulación hidráulica, se proveen los vectores de verificación de la Tabla 7, los cuales permiten comprobar la coincidencia aritmética en doble precisión con los resultados de referencia generados por SASUD.",
       "parameter_meanings_localized": [
         {
           "name": "beta_1",
-          "meaning": "Coeficiente adimensional que modula la fricción según caudal, rugosidad y viscosidad"
+          "meaning": "Prefactor geométrico y logarítmico global de la relación Darcy-Weisbach"
         },
         {
-          "name": "kappa_1",
-          "meaning": "Constante constitutiva dimensional de escala para la pérdida de carga hidráulica"
+          "name": "beta_2",
+          "meaning": "Coeficiente de escala para el término de rugosidad relativa"
+        },
+        {
+          "name": "beta_3",
+          "meaning": "Exponente asociado a la rugosidad relativa de la pared"
+        },
+        {
+          "name": "beta_4",
+          "meaning": "Coeficiente de escala para el inverso del número de Reynolds"
+        },
+        {
+          "name": "beta_5",
+          "meaning": "Exponente asociado al inverso del número de Reynolds"
         }
       ]
     },
     "pt-BR": {
-      "document_subtitle": "Caracterização Físico-Empírica da Perda de Carga em Tubulações Industriais por Regressão Simbólica Dimensional — Veredito: Validado Apenas em Interpolação",
-      "executive_abstract": "Esta monografia técnica, elaborada pela SASUD (Sistemas Avançados de Sudameira — serviço Formuladora), apresenta a caracterização físico-empírica da perda de carga ($\\Delta p$, em $\\mathrm{Pa}$) em escoamento incompressível permanente no interior de tubulações circulares de circuitos de ensaio. A partir de observações experimentais envolvendo vazão volumétrica ($Q$), comprimento do trecho ($L$), diâmetro interno ($D$), altura de rugosidade absoluta da parede ($\\varepsilon$), massa específica do fluido ($\\rho$) e viscosidade dinâmica ($\\mu$), obteve-se, mediante regressão simbólica evolutiva dimensional, uma equação constitutiva compacta com apenas dois parâmetros ajustáveis ($\\kappa_1$ e $\\beta_1$) e três âncoras de referência. No conjunto de seleção, o modelo alcançou $R^2 = 0,9985$ em escala linear ($R^2_{\\log} = 0,99863$) e $\\mathrm{RMSE} = 1.295,25\\,\\mathrm{Pa}$; na partição interna de interpolação, manteve desempenho elevado ($R^2_{\\log} = 0,99202$ e $R^2 = 0,98227$ em escala linear). Contudo, na partição externa selada de extrapolação fora da distribuição, embora o ajuste em escala logarítmica tenha atingido $R^2_{\\log} = 0,97567$, a métrica em escala física linear degradou-se para $R^2 = -0,08949$, com $\\mathrm{RMSE} = 165.531,56\\,\\mathrm{Pa}$, $\\mathrm{MAE} = 36.016,95\\,\\mathrm{Pa}$ e viés médio de $-27.735,53\\,\\mathrm{Pa}$, indicando superestimação sistemática em regimes extremos. A análise de continuidade analítica confirma ausência de singularidades tanto na caixa operacional nominal quanto em expansões de até $+100\\%$, com primeiro cruzamento de polo identificado apenas no anel de $+200\\%$. Em conformidade com a regra de decisão do dossiê, a formulação recebe o veredito \\textbf{VALIDADO APENAS EM INTERPOLAÇÃO}, recomendando-se sua aplicação estritamente dentro dos limites ensaiados.",
-      "section_1_introduction_and_phenomenology": "A determinação precisa da perda de carga ($\\Delta p$) em linhas de processo constitui um problema clássico da mecânica dos fluidos aplicada, com impacto direto no dimensionamento hidráulico e na caracterização experimental de circuitos de escoamento. Em regime permanente e incompressível no interior de dutos circulares, a dissipação viscosa e turbulenta de energia mecânica é governada simultaneamente pelas propriedades geométricas da tubulação — comprimento ($L$), diâmetro interno ($D$) e rugosidade absoluta da parede ($\\varepsilon$) —, pelas propriedades termofísicas do fluido — massa específica ($\\rho$) e viscosidade dinâmica ($\\mu$) — e pela condição cinemática expressa pela vazão volumétrica ($Q$). Na formulação fenomenológica clássica de Darcy-Weisbach, a perda de carga escala linearmente com $L$ e $\\rho$, quadraticamente com $Q$ e inversamente com $D^5$, sendo modulada por um fator de atrito implícito que depende do número de Reynolds e da rugosidade relativa ($\\varepsilon/D$). Neste estudo de caracterização, empregou-se regressão simbólica evolutiva com coerência dimensional para descobrir diretamente dos dados de bancada uma expressão algébrica explícita capaz de reproduzir esse comportamento acoplado sem recorrer a soluções iterativas. Ressalta-se que a equação resultante não foi deduzida analiticamente a partir de primeiros princípios, mas identificada empiricamente a partir de observações experimentais sob restrições dimensionais e avaliada segundo critérios rigorosos de parcimônia, monotonicidade física e generalização estatística.",
-      "section_2_mathematical_derivation_and_terms": "A expressão selecionada, apresentada na caixa de equações imediatamente acima, estrutura-se em um fator principal de escala hidráulica multiplicado por um fator racional de correção do atrito, utilizando dois parâmetros calibrados ($\\kappa_1$ e $\\beta_1$) e três grandezas de referência fixas para normalização adimensional de $Q$, $\\varepsilon$ e $\\mu$. O numerador incorpora diretamente o produto de $L$, $Q^2$, $\\rho$ e a constante constitutiva dimensional $\\kappa_1 = 1,6959 \\times 10^{-5}$ (com erro-padrão relativo de $0,157\\%$), enquanto o denominador contém a potência $D^5$, o quadrado da vazão de referência e o termo linear de modulação governado pelo coeficiente adimensional $\\beta_1 = -0,036311$ (erro-padrão relativo de $0,662\\%$). Essa estrutura recupera a dependência geométrica e inercial fundamental do escoamento em dutos: $\\Delta p$ cresce de forma estritamente crescente com $L$ e $\\rho$ e decresce de forma estritamente decrescente com $D$, apresentando polo físico natural na origem para $D \\to 0$. O termo racional no denominador atua como um aproximante explícito para a variação do fator de atrito: como $\\beta_1$ é negativo, aumentos em $\\varepsilon$ ou em $\\mu$ reduzem o valor do denominador e, consequentemente, elevam $\\Delta p$, conferindo resposta estritamente crescente para ambas as variáveis. No caso de $Q$, o efeito quadrático do numerador predomina integralmente sobre a variação linear no denominador dentro do domínio avaliado, assegurando comportamento estritamente crescente de $\\Delta p$ em relação à vazão. Não foram observadas divergências de sinal físico na verificação preliminar, de modo que todas as seis variáveis ativas obedecem à direção fenomenológica esperada.",
-      "section_3_sensitivity_collinearity_and_alternatives": "A análise de colinearidade entre os regressores ativos revelou fator de inflação de variância máximo igual a $\\mathrm{VIF}_{\\max} = 1,93$, valor muito inferior aos limiares usuais de alerta estatístico, o que evidencia excelente condicionamento experimental e baixa redundância entre $Q$, $L$, $D$, $\\varepsilon$, $\\rho$ e $\\mu$. Esse baixo nível de colinearidade reflete-se diretamente na elevada precisão das estimativas paramétricas, com erros-padrão relativos abaixo de $0,7\\%$ tanto para $\\kappa_1$ quanto para $\\beta_1$. No que concerne às derivadas parciais ceteris paribus no domínio de interesse, confirma-se que $\\Delta p$ é estritamente decrescente em relação a $D$ e estritamente crescente em relação a $L$, $Q$, $\\varepsilon$, $\\mu$ e $\\rho$, sem regiões de inversão de tendência. Na comparação com as estruturas candidatas concorrentes geradas pela busca evolutiva no conjunto de seleção, a equação escolhida (com $2$ parâmetros, $R^2 = 0,9985$ e $\\mathrm{RMSE} = 1.295,25\\,\\mathrm{Pa}$) superou consistentemente todas as alternativas: o primeiro rival, com $3$ parâmetros, obteve $R^2 = 0,99697$ e $\\mathrm{RMSE} = 1.839,56\\,\\mathrm{Pa}$; o segundo rival, com $5$ parâmetros, atingiu $R^2 = 0,98749$ e $\\mathrm{RMSE} = 3.739,20\\,\\mathrm{Pa}$; e o terceiro rival, também com $3$ parâmetros, registrou $R^2 = 0,9927$ e $\\mathrm{RMSE} = 2.855,86\\,\\mathrm{Pa}$. Assim, a formulação selecionada ocupa a fronteira de Pareto dominante em precisão e parcimônia na etapa de caracterização interna.",
-      "section_4_statistical_validation_and_figures_walkthrough": "Na Figura 1a, o gráfico de paridade fora da amostra ilustra a relação entre os valores medidos e preditos de $\\Delta p$ na partição externa selada de extrapolação. Embora a correlação em escala logarítmica permaneça elevada ($R^2_{\\log} = 0,97567$), a inspeção em escala física linear revela desvios acentuados nas maiores magnitudes de perda de carga, resultando em $R^2 = -0,08949$ e $\\mathrm{RMSE} = 165.531,56\\,\\mathrm{Pa}$, o que contrasta com o excelente alinhamento obtido na interpolação interna ($R^2 = 0,98227$ linear e $R^2_{\\log} = 0,99202$). Na Figura 1b, o histograma dos resíduos — definidos como $e = \\Delta p_{\\mathrm{medido}} - \\Delta p_{\\mathrm{predito}}$ — evidencia assimetria à esquerda na partição de extrapolação, com $\\mathrm{MAE} = 36.016,95\\,\\mathrm{Pa}$ e viés médio de $-27.735,53\\,\\mathrm{Pa}$; esse sinal negativo confirma que a equação tende a superestimar $\\Delta p$ quando avaliada além das fronteiras experimentais, efeito associado à amplificação do termo racional no denominador em combinações extremas de rugosidade e viscosidade. Na Figura 2a e na Tabela 5, o confronto de desempenho na mesma partição externa de extrapolação contra modelos de caixa-preta treinados em linhas idênticas mostra que a equação simbólica ($\\mathrm{RMSE} = 165.531,56\\,\\mathrm{Pa}$) apresentou erro linear superior ao de Ridge ($35.106,78\\,\\mathrm{Pa}$), MLP ($48.451,91\\,\\mathrm{Pa}$), GBM ($145.011,42\\,\\mathrm{Pa}$) e Random Forest ($150.218,79\\,\\mathrm{Pa}$), reforçando de maneira transparente que a formulação explícita não deve ser empregada em extrapolação severa e fundamentando o veredito \\textbf{VALIDADO APENAS EM INTERPOLAÇÃO}. Por fim, a Figura 2b apresenta as curvas de sensibilidade univariada ceteris paribus, confirmando visualmente o comportamento estritamente decrescente de $\\Delta p$ com $D$ — marcado por forte curvatura inversa devido ao termo $D^{-5}$ — e respostas estritamente crescentes para $L$, $Q$, $\\varepsilon$, $\\mu$ e $\\rho$ ao longo de toda a faixa nominal ensaiada.",
-      "section_5_validity_domain_and_implementation": "No escopo desta caracterização físico-empírica e experimental, a aplicação rigorosa da equação exige estrita observância ao domínio de validade ensaiado e às salvaguardas de retenção fora de faixa exigidas pelo veredito \\textbf{VALIDADO APENAS EM INTERPOLAÇÃO}. A auditoria de continuidade analítica demonstrou que o modelo é plenamente saudável no interior da caixa operacional nominal ($+0\\%$) e permanece livre de singularidades em expansões de até $+100\\%$ além das fronteiras observadas, mantendo-se, portanto, bem comportado em toda a região interpolativa. O primeiro ponto de ruptura analítica ocorre apenas no anel de expansão de $+200\\%$, devido ao cruzamento de polo no denominador racional no ponto de engenharia $Q = 0,071717\\,\\mathrm{m^3/s}$, $L = 675,22\\,\\mathrm{m}$, $D = 0,47984\\,\\mathrm{m}$, $\\varepsilon = 0,0010717\\,\\mathrm{m}$, $\\rho = 1041,5\\,\\mathrm{kg/m^3}$ e $\\mu = 0,0011351\\,\\mathrm{Pa\\cdot s}$; ademais, por construção física, deve-se assegurar estritamente $D > 0$ para evitar a singularidade na origem. Para estudos laboratoriais e balanços de incerteza, a Tabela 6 sintetiza a propagação das incertezas de medição das seis variáveis de entrada sobre $\\Delta p$, destacando a elevada sensibilidade a pequenas variações em $D$ e $Q$. Por fim, a Tabela 7 fornece os vetores de verificação numérica exata em unidades do Sistema Internacional, permitindo validar de forma reprodutível qualquer implementação científica ou planilha de cálculo antes de sua utilização em análises de interpolação.",
+      "document_subtitle": "Caracterização Físico-Empírica Validada da Perda de Carga em Tubulações Industriais de Seção Circular sob Escoamento Incompressível em Regime Permanente",
+      "executive_abstract": "Esta monografia técnica da SASUD (Sistemas Avançados de Sudameira — serviço Formuladora) documenta a caracterização físico-empírica da perda de carga ($\\Delta p$, em $\\mathrm{Pa}$) em linhas industriais de processo de seção circular sob escoamento incompressível em regime permanente. A equação selecionada provém de uma estrutura de literatura calibrada com cinco parâmetros ($\\beta_{1}$ a $\\beta_{5}$), incorporando simultaneamente a geometria do duto ($L$, $D$), a rugosidade absoluta da parede ($\\varepsilon$), a vazão volumétrica ($Q$) e as propriedades termofísicas do fluido ($\\rho$, $\\mu$). O modelo recebeu o veredito \\textbf{VALIDADO} sob perda logarítmica relativa, atingindo $R^2 = 0,9994$ ($R^2_{\\log} = 0,99981$) e RMSE de $816,87\\,\\mathrm{Pa}$ na amostra de seleção, bem como $R^2 = 0,99991$ ($R^2_{\\log} = 0,99997$), RMSE de $1.541,47\\,\\mathrm{Pa}$, MAE de $730,35\\,\\mathrm{Pa}$ e viés de $109,99\\,\\mathrm{Pa}$ na extrapolação externa selada fora da distribuição. Em comparação com modelos de aprendizado de máquina treinados nos mesmos dados, o erro quadrático médio externo foi reduzido em mais de uma ordem de grandeza frente a Ridge ($35.106,78\\,\\mathrm{Pa}$), MLP ($48.451,91\\,\\mathrm{Pa}$), GBM ($145.011,42\\,\\mathrm{Pa}$) e Random Forest ($150.218,79\\,\\mathrm{Pa}$). A análise de derivadas parciais confirma coerência física integral: $\\Delta p$ é estritamente crescente com $L$, $Q$, $\\varepsilon$, $\\rho$ e $\\mu$, e estritamente decrescente com $D$. A continuidade analítica sem polos foi verificada em $100\\%$ da envoltória física contextual avaliada na Tabela 6, com integridade de domínio preservada e singularidade natural restrita à origem física $D \\to 0^{+}$.",
+      "section_1_introduction_and_phenomenology": "A quantificação precisa da perda de carga ($\\Delta p$) em tubulações circulares constitui um requisito fundamental para a caracterização hidráulica de circuitos industriais de processo. Em escoamentos incompressíveis e em regime permanente, a dissipação de energia mecânica ao longo de um trecho reto de comprimento $L$ e diâmetro interno $D$ resulta do equilíbrio entre as tensões cisalhantes viscosas junto à parede e a transferência turbulenta de quantidade de movimento induzida pela rugosidade superficial $\\varepsilon$. O conjunto experimental utilizado neste estudo reúne observações de circuitos de teste abrangendo amplas faixas de vazão volumétrica ($Q$), comprimento ($L$), diâmetro interno ($D$), altura de rugosidade absoluta ($\\varepsilon$), massa específica ($\\rho$) e viscosidade dinâmica ($\\mu$). Fenomenologicamente, o problema abrange desde regimes próximos à transição laminar-turbulenta até escoamentos plenamente turbulentos em dutos hidraulicamente rugosos, nos quais o fator de atrito deixa de depender exclusivamente do número de Reynolds e passa a ser governado pela razão de rugosidade relativa $\\varepsilon/D$. A abordagem de caracterização adotada pela Formuladora priorizou uma estrutura funcional derivada da literatura clássica de hidráulica de condutos forçados, calibrada sobre os dados experimentais para conciliar rigor dimensional, estabilidade em extrapolação e interpretação direta de cada termo físico.",
+      "section_2_mathematical_derivation_and_terms": "A formulação selecionada, apresentada nas Equações (1), (2) e (3) acima, origina-se de uma estrutura explícita da literatura inspirada na equação de Darcy-Weisbach acoplada a uma lei logarítmica generalizada para o fator de atrito, calibrada com cinco parâmetros livres ($\\beta_{1}$ a $\\beta_{5}$). No numerador e no fator geométrico externo, o termo proporcional a $L \\cdot Q^{2} \\cdot \\rho / D^{5}$ reproduz exatamente a escala cinemática e geométrica da perda de carga em condutos circulares sob vazão volumétrica prescrita, na qual a velocidade média varia com $Q / D^{2}$ e a pressão dinâmica escala com $\\rho Q^{2} / D^{4}$, multiplicada pela razão de esbeltez $L / D$. O pré-fator global $\\beta_{1} = 1,3578$ (erro padrão relativo de $1,859\\%$) absorve as constantes geométricas e o fator de conversão logarítmica associados à base do logaritmo natural. No denominador, o quadrado do logaritmo atua como o inverso do fator de atrito de Darcy, combinando dois mecanismos dissipativos aditivos no interior de seu argumento. O primeiro termo interno, governado pelo coeficiente de escala $\\beta_{2} = 0,1985$ (erro padrão relativo de $3,103\\%$) e pelo expoente $\\beta_{3} = 1,0979$ (erro padrão relativo de $0,827\\%$), representa a contribuição da rugosidade relativa $\\varepsilon / D$, dominante em altas velocidades e superfícies rugosas. O segundo termo interno, parametrizado por $\\beta_{4} = 4,4001$ (erro padrão relativo de $3,615\\%$) e pelo expoente $\\beta_{5} = 0,9824$ (erro padrão relativo de $0,934\\%$), introduz o efeito viscoso por meio do grupo adimensional $D \\mu / (Q \\rho)$, proporcional ao inverso do número de Reynolds. A verificação analítica das derivadas parciais confirma que $\\Delta p$ é estritamente crescente em relação a $L$, $Q$, $\\varepsilon$, $\\rho$ e $\\mu$, e estritamente decrescente em relação a $D$, sem qualquer divergência de sinal pré-operacional em todo o domínio avaliado.",
+      "section_3_sensitivity_collinearity_and_alternatives": "A estabilidade estatística da calibração é corroborada pela baixa colinearidade entre as variáveis explicativas ativas, refletida em um fator de inflação de variância máximo ($\\mathrm{VIF}$) de apenas $1,93$. Esse valor indica que os efeitos individuais de $Q$, $L$, $D$, $\\varepsilon$, $\\rho$ e $\\mu$ encontram-se adequadamente desacoplados no planejamento experimental, permitindo a estimação bem condicionada de todos os cinco parâmetros, cujos erros padrão relativos permanecem entre $0,827\\%$ ($\\beta_{3}$) e $3,615\\%$ ($\\beta_{4}$). Do ponto de vista de sensibilidade física, o diâmetro interno $D$ exerce o papel dominante em razão de sua potência inversa de quinta ordem no pré-fator geométrico, seguido pela dependência quadrática na vazão volumétrica $Q$ e pelas variações lineares ou quase lineares em $L$ e $\\rho$, enquanto $\\varepsilon$ e $\\mu$ modulam a resistência hidráulica por intermédio do denominador logarítmico. Na comparação com as estruturas rivais avaliadas durante a seleção, a equação escolhida ($5$ parâmetros, $R^2 = 0,9994$, $\\mathrm{RMSE} = 816,87\\,\\mathrm{Pa}$) superou todas as alternativas concorrentes em precisão. A primeira candidata rival, mais parcimoniosa com $3$ parâmetros, registrou $R^2 = 0,99865$ e $\\mathrm{RMSE} = 1.230,02\\,\\mathrm{Pa}$; a segunda rival, também com $5$ parâmetros, obteve $R^2 = 0,99866$ e $\\mathrm{RMSE} = 1.222,82\\,\\mathrm{Pa}$; e a terceira rival, com $2$ parâmetros, apresentou $R^2 = 0,9985$ e $\\mathrm{RMSE} = 1.295,25\\,\\mathrm{Pa}$. Assim, a adição dos expoentes independentes $\\beta_{3}$ e $\\beta_{5}$ na estrutura selecionada reduziu o erro quadrático médio em aproximadamente um terço frente às alternativas mais próximas, preservando a consistência dimensional e o condicionamento numérico.",
+      "section_4_statistical_validation_and_figures_walkthrough": "A Figura 1a apresenta o gráfico de paridade fora da amostra na partição externa selada de extrapolação, demonstrando alinhamento rigoroso dos pontos ao longo da bissetriz de identidade em toda a extensão de valores de $\\Delta p$. O coeficiente de determinação externo em escala física linear alcançou $R^2 = 0,99991$ (e $R^2_{\\log} = 0,99997$ em escala logarítmica), acompanhado de um desempenho igualmente elevado na interpolação interna ($R^2 = 0,99955$ linear e $R^2_{\\log} = 0,99983$), o que confirma que a estrutura logarítmica calibrada preserva sua fidelidade preditiva mesmo além dos limites da amostra de ajuste. A Figura 1b exibe o histograma dos resíduos externos, definidos como $e = \\Delta p_{\\mathrm{medido}} - \\Delta p_{\\mathrm{predito}}$, onde valores positivos indicam subestimação e valores negativos indicam superestimação. A distribuição mostra-se estreita, aproximadamente simétrica e centrada próximo de zero, com erro absoluto médio (MAE) de $730,35\\,\\mathrm{Pa}$, erro quadrático médio (RMSE) de $1.541,47\\,\\mathrm{Pa}$ e um viés residual reduzido de $109,99\\,\\mathrm{Pa}$, evidenciando ausência de tendência sistemática relevante. A Figura 2a e a Tabela 5 contrastam o erro quadrático médio externo da equação físico-empírica ($1.541,47\\,\\mathrm{Pa}$) com quatro algoritmos de aprendizado de máquina treinados sobre exatamente as mesmas observações: regressão Ridge ($35.106,78\\,\\mathrm{Pa}$), rede neural MLP ($48.451,91\\,\\mathrm{Pa}$), Gradient Boosting Machine — GBM ($145.011,42\\,\\mathrm{Pa}$) e Random Forest ($150.218,79\\,\\mathrm{Pa}$). A superioridade expressiva da equação validada decorre de sua aderência à invariância dimensional do escoamento em dutos, ao passo que os modelos puramente estatísticos degradam severamente ao extrapolar fora do envelope de treinamento. Por fim, a Figura 2b ilustra as curvas de sensibilidade univariada \\emph{ceteris paribus}, nas quais cada variável ativa varia isoladamente enquanto as demais permanecem fixas em seu ponto nominal. Em total conformidade com a análise de monotonicidade das derivadas parciais, todas as respostas univariadas exibem comportamento estritamente monótono: $\\Delta p$ cresce de forma estritamente monótona com $L$, $Q$, $\\varepsilon$, $\\rho$ e $\\mu$, e decresce de forma estritamente monótona e acentuada com o aumento de $D$, sem inflexões espúrias ou extremos internos artificiais.",
+      "section_5_validity_domain_and_implementation": "No contexto deste estudo de caracterização físico-empírica, é indispensável distinguir o domínio experimental validado da envoltória física contextual de continuidade analítica. A precisão empírica reportada vigora rigorosamente dentro das faixas observadas nos circuitos de teste: $D \\in [0,0832;\\, 0,1982]\\,\\mathrm{m}$, $L \\in [61,62;\\, 235,07]\\,\\mathrm{m}$, $Q \\in [0,00355;\\, 0,12287]\\,\\mathrm{m^3/s}$, $\\varepsilon \\in [9 \\times 10^{-6};\\, 3,98 \\times 10^{-4}]\\,\\mathrm{m}$, $\\mu \\in [5,74 \\times 10^{-4};\\, 5,31 \\times 10^{-3}]\\,\\mathrm{Pa\\cdot s}$ e $\\rho \\in [878,63;\\, 1.064,05]\\,\\mathrm{kg/m^3}$. Adicionalmente, a continuidade analítica sem polos e sem divergências numéricas foi verificada em $100\\%$ da envoltória física contextual avaliada na Tabela 6 ($D \\in [0,025;\\, 0,5]\\,\\mathrm{m}$, $L \\in [10;\\, 1.000]\\,\\mathrm{m}$, $Q \\in [3,55 \\times 10^{-4};\\, 0,5]\\,\\mathrm{m^3/s}$, $\\varepsilon \\in [10^{-6};\\, 2 \\times 10^{-3}]\\,\\mathrm{m}$, $\\mu \\in [9,9 \\times 10^{-5};\\, 0,05]\\,\\mathrm{Pa\\cdot s}$ e $\\rho \\in [700;\\, 1.300]\\,\\mathrm{kg/m^3}$), não tendo sido detectada qualquer falha interior de domínio. A única singularidade estrutural reside no polo físico na origem $D \\to 0^{+}$, inerente à geometria de condutos circulares, exigindo apenas que entradas físicas estritamente positivas sejam garantidas na avaliação numérica. Quanto à propagação de incerteza experimental, uma incerteza típica de medição de $\\pm 1\\%$ nas variáveis de entrada produz impactos amplificados de forma distinta conforme os expoentes da lei física: cerca de $\\pm 5\\%$ devido à incerteza em $D$, aproximadamente $\\pm 2\\%$ devido a $Q$ e cerca de $\\pm 1\\%$ devido a $L$ ou $\\rho$, ao passo que variações de $\\pm 1\\%$ em $\\varepsilon$ ou $\\mu$ sofrem atenuação logarítmica. Para assegurar a reprodutibilidade numérica exata da expressão em estudos laboratoriais, simulações de processo e rotinas de engenharia, a implementação deve ser conferida contra os vetores de verificação fornecidos na Tabela 7, utilizando estritamente unidades do Sistema Internacional (SI) e logaritmo natural.",
       "parameter_meanings_localized": [
         {
           "name": "beta_1",
-          "meaning": "Coeficiente adimensional calibrado de correção do fator de atrito no denominador"
+          "meaning": "Pré-fator geométrico e logarítmico global de Darcy-Weisbach"
         },
         {
-          "name": "kappa_1",
-          "meaning": "Constante constitutiva dimensional calibrada de escala da perda de carga"
+          "name": "beta_2",
+          "meaning": "Coeficiente de escala da rugosidade relativa da parede"
+        },
+        {
+          "name": "beta_3",
+          "meaning": "Expoente da razão de rugosidade relativa da parede"
+        },
+        {
+          "name": "beta_4",
+          "meaning": "Coeficiente de escala do inverso do número de Reynolds"
+        },
+        {
+          "name": "beta_5",
+          "meaning": "Expoente do termo proporcional ao inverso do número de Reynolds"
         }
       ]
     },
     "en": {
-      "document_subtitle": "Symbolic Regression Characterization of Steady Incompressible Pipe Pressure Drop — Validated for Interpolation Only",
-      "executive_abstract": "This technical monograph presents an empirical constitutive characterization of steady incompressible pressure drop ($\\Delta p$, in $\\mathrm{Pa}$) in circular industrial process piping, developed by SASUD (Sistemas Avanzados de Sudameira) using dimensional evolutionary symbolic regression over test-loop observations. The selected two-parameter closed-form expression relates $\\Delta p$ to volumetric flow rate ($Q$), pipe length ($L$), internal diameter ($D$), wall roughness height ($\\varepsilon$), fluid density ($\\rho$), and dynamic viscosity ($\\mu$), anchored by three reference scaling constants. On the selection dataset, the model achieves a linear-scale coefficient of determination of $R^2 = 0.9985$ ($R^2_{\\log} = 0.99863$) and a root-mean-square error (RMSE) of $1295.25\\,\\mathrm{Pa}$, while exhibiting strictly physical monotonicity across all six active variables: $\\Delta p$ is strictly increasing with $Q$, $L$, $\\varepsilon$, $\\rho$, and $\\mu$, and strictly decreasing with $D$.\n\nUnder the formal validation protocol, the equation receives the verdict \\textbf{VALIDATED FOR INTERPOLATION ONLY}. On the held-out in-distribution interpolation split, the model maintains high fidelity ($R^2_{\\log} = 0.99202$, linear $R^2 = 0.98227$) and preserves pole-free analytic continuity throughout the nominal operating envelope and up to $+100\\%$ domain expansion. However, on the sealed out-of-distribution (OOD) extrapolation split, linear-scale performance degrades markedly ($R^2 = -0.08949$, $\\mathrm{RMSE} = 165\\,531.56\\,\\mathrm{Pa}$, mean bias $-27\\,735.53\\,\\mathrm{Pa}$ indicating systematic overestimation, despite $R^2_{\\log} = 0.97567$), and a denominator pole crossing is detected at $+200\\%$ domain expansion. Consequently, engineering use must be strictly restricted to the validated experimental interpolation envelope with explicit out-of-range domain enforcement.",
-      "section_1_introduction_and_phenomenology": "Accurate characterization of frictional pressure drop ($\\Delta p$) in circular conduits is foundational to hydraulic network sizing, pump head specification, and energy loss auditing across industrial process lines. In steady, incompressible internal flow, hydraulic resistance is governed by the interplay between inertial forces, viscous shear, and wall-roughness-induced turbulence. Classical hydraulic phenomenology establishes that $\\Delta p$ scales directly with pipe length ($L$) and fluid density ($\\rho$), grows strongly with volumetric flow rate ($Q$), increases with wall roughness height ($\\varepsilon$) and dynamic viscosity ($\\mu$), and declines sharply as internal diameter ($D$) increases due to the steep inverse dependence of mean velocity and hydraulic radius on conduit bore.\n\nIn experimental test loops spanning multiple fluid properties and pipe geometries, capturing the transition between smooth-wall viscous resistance and rough-wall turbulent drag typically requires implicit friction-factor correlations or piecewise regime equations. To obtain a compact, explicit, and dimensionally coherent characterization directly from experimental data, this study applies evolutionary symbolic regression to steady incompressible flow measurements recording $Q$, $L$, $D$, $\\varepsilon$, $\\rho$, $\\mu$, and $\\Delta p$. Rather than claiming a first-principles analytical derivation, the resulting formula provides an empirically calibrated surrogate structure whose physical sign consistency, parameter identifiability, and domain boundaries are rigorously audited prior to engineering characterization use.",
-      "section_2_mathematical_derivation_and_terms": "The selected constitutive formula, displayed in Equations (1) through (3) above, was discovered via dimensional evolutionary symbolic regression and contains two calibrated parameters—the dimensional constitutive constant $\\kappa_{1}$ and the dimensionless correction coefficient $\\beta_{1}$—together with three fixed reference anchors for volumetric flow rate, wall roughness height, and dynamic viscosity. Structurally, the numerator recovers the classical Darcy-Weisbach inertial scaling: $\\Delta p$ is directly proportional to pipe length $L$, fluid density $\\rho$, and the square of volumetric flow rate $Q$, while the denominator carries the fifth-power inverse dependence on internal diameter $D$. Because $D$ enters as $D^{5}$ in the denominator, the model exhibits an expected physical origin singularity as $D \\to 0^{+}$, reflecting unbounded hydraulic resistance in a vanishingly narrow conduit.\n\nThe friction-factor modulation is captured by the rational correction factor in the denominator, parameterized by $\\beta_{1} = -0.036311$ (relative standard error $0.662\\%$). Because $\\beta_{1}$ is negative, the normalized roughness ratio and normalized viscosity ratio enter the denominator with net negative coefficients, whereas the normalized flow-rate ratio enters with a net positive coefficient. Within the validated operating domain where the denominator remains strictly positive, increasing $\\varepsilon$ or $\\mu$ reduces the denominator and therefore strictly increases $\\Delta p$, consistent with elevated rough-wall drag and viscous shear. Increasing $Q$ simultaneously amplifies the $Q^{2}$ inertial numerator while slightly increasing the denominator; the quadratic numerator dominates throughout the operating envelope, yielding a net strictly increasing response of $\\Delta p$ with respect to $Q$.\n\nThe leading constitutive constant $\\kappa_{1} = 1.69589 \\times 10^{-5}$ is tightly identified with a relative standard error of $0.157\\%$, absorbing the geometric conversion between volumetric flow rate and mean velocity alongside the baseline friction factor at the reference state. Partial-derivative verification confirms zero sign mismatches against physical phenomenology across all six active inputs: $\\Delta p$ is strictly increasing with $Q$, $L$, $\\varepsilon$, $\\rho$, and $\\mu$, and strictly decreasing with $D$.",
-      "section_3_sensitivity_collinearity_and_alternatives": "Predictor conditioning across the experimental dataset is highly favorable. The maximum active variance inflation factor (VIF) among the six inputs is $1.93$, well below standard collinearity thresholds, confirming that geometric dimensions ($L$, $D$, $\\varepsilon$), flow rate ($Q$), and fluid properties ($\\rho$, $\\mu$) were varied with sufficient statistical independence to isolate each partial effect cleanly. This low collinearity directly supports the tight parameter precision observed for both $\\kappa_{1}$ ($0.157\\%$ relative standard error) and $\\beta_{1}$ ($0.662\\%$ relative standard error).\n\nComparison against the top three evolutionary symbolic regression rivals further justifies the selected two-parameter structure on both accuracy and parsimony grounds. The selected equation achieves a selection $R^2$ of $0.9985$ and RMSE of $1295.25\\,\\mathrm{Pa}$ with only $2$ free parameters. By contrast, Rival 1 requires $3$ parameters yet yields a higher selection RMSE of $1839.56\\,\\mathrm{Pa}$ ($R^2 = 0.99697$); Rival 2 requires $5$ parameters with an RMSE of $3739.20\\,\\mathrm{Pa}$ ($R^2 = 0.98749$); and Rival 3 requires $3$ parameters with an RMSE of $2855.86\\,\\mathrm{Pa}$ ($R^2 = 0.99270$). Thus, the selected model strictly dominates all competing symbolic candidates in both in-sample precision and structural simplicity.\n\nFrom a local sensitivity perspective, the fifth-power denominator in $D$ makes internal diameter the dominant geometric driver of $\\Delta p$ uncertainty, followed by the quadratic sensitivity to volumetric flow rate $Q$. Linear proportionalities in $L$ and $\\rho$ produce unit-elasticity responses, while $\\varepsilon$ and $\\mu$ exert secondary, yet strictly increasing, modulation through the denominator correction term. Importantly, because the denominator is a linear combination of normalized $Q$, $\\varepsilon$, and $\\mu$, extreme simultaneous increases in $\\varepsilon$ or $\\mu$ combined with low $Q$ outside the experimental envelope can drive the denominator toward zero, explaining the model's sensitivity to out-of-distribution extrapolation.",
-      "section_4_statistical_validation_and_figures_walkthrough": "Figure 1a illustrates the out-of-sample parity between measured and predicted $\\Delta p$ across the validation partitions. While in-distribution interpolation points cluster tightly along the identity line ($R^2_{\\log} = 0.99202$, linear $R^2 = 0.98227$), the sealed out-of-distribution (OOD) extrapolation points exhibit severe linear-scale dispersion at elevated pressure drops, pulling the external linear $R^2$ down to $-0.08949$ despite a logarithmic-scale $R^2_{\\log}$ of $0.97567$. This divergence between logarithmic and linear $R^2$ reflects amplification of relative errors in the high-$\\Delta p$ tail where the rational denominator approaches smaller positive values.\n\nFigure 1b presents the distribution of prediction residuals, defined as $e = y_{\\mathrm{measured}} - y_{\\mathrm{predicted}}$. On the sealed OOD extrapolation split, the model yields a mean absolute error (MAE) of $36\\,016.95\\,\\mathrm{Pa}$, an RMSE of $165\\,531.56\\,\\mathrm{Pa}$, and a mean bias of $-27\\,735.53\\,\\mathrm{Pa}$. Because negative residuals correspond to overestimation, the negative bias confirms that the rational denominator systematically overpredicts $\\Delta p$ when extrapolated beyond the calibrated experimental box, reinforcing the necessity of the interpolation-only verdict.\n\nFigure 2a and Table 5 benchmark the selected symbolic equation against four black-box machine learning models trained on identical data rows and evaluated on the sealed OOD extrapolation split. On this linear-scale extrapolation metric, the selected symbolic model ($\\mathrm{RMSE} = 165\\,531.56\\,\\mathrm{Pa}$) is outperformed by Ridge regression ($35\\,106.78\\,\\mathrm{Pa}$), the Multi-Layer Perceptron ($48\\,451.91\\,\\mathrm{Pa}$), Gradient Boosting Machines ($145\\,011.42\\,\\mathrm{Pa}$), and Random Forest ($150\\,218.79\\,\\mathrm{Pa}$). While the symbolic model offers superior interpretability and high interpolation accuracy ($1295.25\\,\\mathrm{Pa}$ selection RMSE), this benchmark transparently demonstrates that its rational denominator should not be extrapolated into unseen OOD regimes.\n\nFigure 2b displays the univariate ceteris paribus sensitivity profiles across each active input variable held within the nominal operating box. Every active variable exhibits a strictly monotonic response consistent with hydraulic physics: $\\Delta p$ rises smoothly and monotonically with $Q$, $L$, $\\varepsilon$, $\\rho$, and $\\mu$, and falls sharply and monotonically with increasing $D$. No interior extrema, sign inversions, or unphysical oscillations appear anywhere inside the nominal characterization domain.",
-      "section_5_validity_domain_and_implementation": "In accordance with the \\textbf{VALIDATED FOR INTERPOLATION ONLY} verdict, engineering application of this constitutive equation must be strictly confined to the verified experimental interpolation envelope. Analytic continuity auditing confirms that the nominal operating box ($+0\\%$) is completely healthy and free of interior singularities, and that pole-free continuity is preserved up to $+100\\%$ domain expansion. However, at the $+200\\%$ expansion ring, the audit identifies a denominator pole crossing at the witness state $Q = 0.071717\\,\\mathrm{m^3/s}$, $L = 675.22\\,\\mathrm{m}$, $D = 0.47984\\,\\mathrm{m}$, $\\varepsilon = 0.0010717\\,\\mathrm{m}$, $\\rho = 1041.5\\,\\mathrm{kg/m^3}$, and $\\mu = 0.0011351\\,\\mathrm{Pa\\cdot s}$. Additionally, $D$ constitutes an origin pole variable ($D \\to 0^{+}$), so strictly positive bounds on $D$ and explicit out-of-range rejection guards on all six inputs are mandatory.\n\nFor experimental characterization and laboratory uncertainty analysis, measurement errors in $D$ and $Q$ dominate propagated $\\Delta p$ uncertainty due to their respective fifth-power and quadratic exponents; practitioners should consult the uncertainty propagation budget in Table 6 when estimating confidence bands for test-loop comparisons. Prior to adopting the equation in any engineering calculation sheet or scientific computing workflow, numerical implementation must be verified against the exact SI reference check vectors provided in Table 7 to ensure machine-precision reproducibility of $\\kappa_{1}$, $\\beta_{1}$, and the three reference scaling anchors.",
+      "document_subtitle": "Validated Hydraulic Characterization of Steady Incompressible Pressure Drop in Circular Process Piping",
+      "executive_abstract": "This technical monograph presents the validated empirical characterization of steady incompressible pressure drop ($\\Delta p$) in circular industrial process piping, developed under the Formuladora methodology of SASUD (Sistemas Avanzados de Sudameira). Grounded in a calibrated literature-prior hydraulic structure rather than black-box regression, the five-parameter formulation links $\\Delta p$ to volumetric flow rate ($Q$), pipe length ($L$), internal diameter ($D$), wall roughness height ($\\varepsilon$), fluid density ($\\rho$), and dynamic viscosity ($\\mu$). Across the selection split, the model achieves a linear-scale coefficient of determination of $R^2 = 0.9994$ ($R^2_{\\log} = 0.99981$) with an RMSE of $816.87\\,\\mathrm{Pa}$.\n\nOn the sealed out-of-distribution extrapolation split, the equation achieves a \\textbf{VALIDATED} status with $R^2 = 0.99991$ ($R^2_{\\log} = 0.99997$), an RMSE of $1541.47\\,\\mathrm{Pa}$, an MAE of $730.35\\,\\mathrm{Pa}$, and a slight positive bias of $109.99\\,\\mathrm{Pa}$ (indicating minor average underestimation under the convention $e = y_{\\mathrm{measured}} - y_{\\mathrm{predicted}}$). This external accuracy outperforms Gradient Boosting ($145011.42\\,\\mathrm{Pa}$), Random Forest ($150218.79\\,\\mathrm{Pa}$), Ridge ($35106.78\\,\\mathrm{Pa}$), and MLP ($48451.91\\,\\mathrm{Pa}$) baselines by more than an order of magnitude. Analytic continuity is verified across $100\\%$ of the contextual physical envelope defined in Table 6, with no interior singularities and strictly physically consistent partial derivatives: $\\Delta p$ is strictly decreasing with $D$ and strictly increasing with $L$, $Q$, $\\varepsilon$, $\\mu$, and $\\rho$.",
+      "section_1_introduction_and_phenomenology": "Accurate characterization of frictional pressure drop in circular conduits is foundational to the hydraulic design, debottlenecking, and energy auditing of industrial process lines. In steady, incompressible internal flow, mechanical energy dissipation along a straight pipe of length $L$ and internal diameter $D$ is governed by the interplay between fluid inertia, viscous shear at the wall, and geometric roughness perturbations. When a fluid of density $\\rho$ and dynamic viscosity $\\mu$ is conveyed at volumetric flow rate $Q$, the resulting pressure drop $\\Delta p$ spans several orders of magnitude depending on the prevailing flow regime and the relative roughness ratio $\\varepsilon / D$.\n\nThe experimental dataset analyzed in this monograph comprises steady incompressible flow observations collected across circular pipe test loops. The observed experimental domain spans internal diameters from $0.0832\\,\\mathrm{m}$ to $0.1982\\,\\mathrm{m}$, pipe lengths from $61.62\\,\\mathrm{m}$ to $235.07\\,\\mathrm{m}$, volumetric flow rates from $0.00355\\,\\mathrm{m^3/s}$ to $0.1229\\,\\mathrm{m^3/s}$, wall roughness heights from $9.0\\times 10^{-6}\\,\\mathrm{m}$ to $3.98\\times 10^{-4}\\,\\mathrm{m}$, dynamic viscosities from $5.74\\times 10^{-4}\\,\\mathrm{Pa\\cdot s}$ to $5.31\\times 10^{-3}\\,\\mathrm{Pa\\cdot s}$, and fluid densities from $878.63\\,\\mathrm{kg/m^3}$ to $1064.05\\,\\mathrm{kg/m^3}$.\n\nBecause industrial process lines frequently operate across wide ranges of Reynolds numbers and pipe surface conditions, purely empirical polynomial or tree-based models often fail to extrapolate reliably outside the narrow combinations seen during calibration. To preserve dimensional homogeneity and asymptotic hydraulic fidelity, this characterization adopts a calibrated literature-prior structure rooted in classical Darcy-Weisbach and explicit Colebrook-type friction factor mechanics, fitted under a log-relative loss objective to maintain uniform relative accuracy across the entire pressure-drop scale.",
+      "section_2_mathematical_derivation_and_terms": "Equations (1), (2), and (3) displayed above formalize the selected five-parameter hydraulic characterization. Rather than arising from unconstrained symbolic discovery, this structure is a calibrated literature-prior formulation combining the Darcy-Weisbach momentum balance with an explicit logarithmic friction-factor law analogous to the Haaland approximation. Every term in the expression is dimensionally consistent in SI units and maps directly to an identifiable physical mechanism.\n\nThe numerator factor $L Q^2 \\rho$ together with the denominator $D^5$ captures the classical inertial scaling of turbulent pipe flow: for a fixed friction factor, $\\Delta p$ scales linearly with pipe length $L$ and fluid density $\\rho$, quadratically with volumetric flow rate $Q$, and inversely with the fifth power of internal diameter $D$. The parameter $\\beta_{1} = 1.3578$ (relative standard error $1.859\\%$) absorbs the geometric conversion from mean velocity to volumetric flow rate ($8 / \\pi^2$) together with the logarithmic base and prefactor of the friction law.\n\nThe squared logarithmic denominator encodes the inverse Darcy friction factor as a smooth transition between hydraulically rough and hydraulically smooth regimes. Inside the logarithm, the first additive group $\\beta_{2} (\\varepsilon / D)^{\\beta_{3}}$ represents the relative roughness contribution, with calibrated scaling coefficient $\\beta_{2} = 0.1985$ ($3.103\\%$ RSE) and roughness exponent $\\beta_{3} = 1.0979$ ($0.827\\%$ RSE). The second additive group $\\beta_{4} (D \\mu / (Q \\rho))^{\\beta_{5}}$ represents the viscous inverse-Reynolds-number contribution, with scaling coefficient $\\beta_{4} = 4.4001$ ($3.615\\%$ RSE) and exponent $\\beta_{5} = 0.9824$ ($0.934\\%$ RSE).\n\nAll six active physical variables exhibit strictly monotonic ceteris paribus behavior across the entire evaluated domain, with zero sign mismatches against hydraulic theory. Specifically, $\\Delta p$ is strictly decreasing with internal diameter $D$, reflecting both the dominant $D^{-5}$ geometric expansion and the reduction in relative roughness $\\varepsilon / D$. Conversely, $\\Delta p$ is strictly increasing with pipe length $L$, volumetric flow rate $Q$, wall roughness height $\\varepsilon$, dynamic viscosity $\\mu$, and fluid density $\\rho$. Because $D$ appears in the denominator with a fifth-power singularity, $D = 0$ constitutes a physical origin pole, whereas all strictly positive operating points remain smooth and finite.",
+      "section_3_sensitivity_collinearity_and_alternatives": "Parameter identifiability and numerical conditioning are exceptionally strong for the selected five-parameter model. The maximum active Variance Inflation Factor (VIF) is $1.93$, well below standard collinearity warning thresholds, confirming that the inertial, geometric, roughness, and viscous terms carry orthogonal statistical information across the test-loop observations. Correspondingly, all five calibrated parameters exhibit tight relative standard errors ranging from $0.827\\%$ for $\\beta_{3}$ to $3.615\\%$ for $\\beta_{4}$.\n\nGlobal and local sensitivity analyses confirm that internal diameter $D$ and volumetric flow rate $Q$ dominate the variance of $\\Delta p$, owing to their respective $D^{-5}$ and $Q^2$ primary scalings, while pipe length $L$ and fluid density $\\rho$ exert direct proportional leverage. Wall roughness height $\\varepsilon$ and dynamic viscosity $\\mu$ modulate the logarithmic friction denominator, governing the transition between smooth-pipe and fully rough-pipe dissipation without introducing non-monotonic artifacts.\n\nComparison against the top three competing candidate structures evaluated during model selection demonstrates a clear accuracy advantage for the selected equation. The Rank 1 rival ($3$ parameters) achieves $R^2 = 0.99865$ with a selection RMSE of $1230.02\\,\\mathrm{Pa}$; the Rank 2 rival ($5$ parameters) achieves $R^2 = 0.99866$ with an RMSE of $1222.82\\,\\mathrm{Pa}$; and the Rank 3 rival ($2$ parameters) achieves $R^2 = 0.99850$ with an RMSE of $1295.25\\,\\mathrm{Pa}$. By reducing the selection RMSE to $816.87\\,\\mathrm{Pa}$ ($R^2 = 0.9994$) while retaining low collinearity and full physical interpretability, the selected five-parameter formulation delivers a substantial reduction in systematic friction-factor error relative to all lower- and equal-complexity alternatives.",
+      "section_4_statistical_validation_and_figures_walkthrough": "Figure 1a illustrates the out-of-sample parity between measured and predicted $\\Delta p$ on the sealed out-of-distribution extrapolation split. The plotted observations align tightly along the $45^{\\circ}$ identity line across the full pressure-drop range, reflecting an external linear-scale $R^2 = 0.99991$ ($R^2_{\\log} = 0.99997$) and an external RMSE of $1541.47\\,\\mathrm{Pa}$. This performance confirms that the calibrated Darcy-Weisbach logarithmic structure preserves high fidelity even when evaluated beyond the calibration operating envelope.\n\nFigure 1b presents the distribution of out-of-sample residuals defined as $e = y_{\\mathrm{measured}} - y_{\\mathrm{predicted}}$. The histogram is sharply centered near zero with an MAE of $730.35\\,\\mathrm{Pa}$ and a mean bias of $+109.99\\,\\mathrm{Pa}$. Under this sign convention, the small positive bias indicates a minor average underestimation of measured pressure drop, with no evidence of multimodal regime splitting or severe heavy-tailed systematic drift.\n\nFigure 2a and Table 5 benchmark the external extrapolation RMSE of the selected closed-form equation against four machine-learning baselines trained on identical data splits. Whereas the selected formula achieves an external RMSE of $1541.47\\,\\mathrm{Pa}$, Ridge regression degrades to $35106.78\\,\\mathrm{Pa}$, the Multi-Layer Perceptron (MLP) to $48451.91\\,\\mathrm{Pa}$, Gradient Boosting (GBM) to $145011.42\\,\\mathrm{Pa}$, and Random Forest (RF) to $150218.79\\,\\mathrm{Pa}$. The near hundred-fold error reduction relative to tree-based ensembles underscores why physically structured equations are essential for extrapolative hydraulic characterization.\n\nFigure 2b displays the univariate ceteris paribus response curves for all six active inputs across their operating spans. Consistent with the verified partial-derivative signs, every active variable exhibits a strictly monotonic response: $\\Delta p$ decreases strictly and nonlinearly with increasing internal diameter $D$, and increases strictly with pipe length $L$, volumetric flow rate $Q$, wall roughness height $\\varepsilon$, dynamic viscosity $\\mu$, and fluid density $\\rho$. No spurious inflection points, non-monotonic reversals, or numerical instabilities appear anywhere along the plotted profiles.",
+      "section_5_validity_domain_and_implementation": "For rigorous engineering characterization, a strict distinction must be maintained between the validated experimental domain and the broader contextual physical continuity envelope summarized in Table 6. The empirical accuracy metrics reported in this monograph ($R^2 = 0.9994$ in selection; $R^2 = 0.99991$ in sealed extrapolation) are grounded in the observed test-loop domain ($D \\in [0.0832, 0.1982]\\,\\mathrm{m}$, $L \\in [61.62, 235.07]\\,\\mathrm{m}$, $Q \\in [0.00355, 0.1229]\\,\\mathrm{m^3/s}$, $\\varepsilon \\in [9.0\\times 10^{-6}, 3.98\\times 10^{-4}]\\,\\mathrm{m}$, $\\mu \\in [5.74\\times 10^{-4}, 5.31\\times 10^{-3}]\\,\\mathrm{Pa\\cdot s}$, and $\\rho \\in [878.63, 1064.05]\\,\\mathrm{kg/m^3}$). Beyond these test-loop bounds, analytic continuity has been verified across $100\\%$ of the contextual physical envelope ($D \\in [0.025, 0.5]\\,\\mathrm{m}$, $L \\in [10.0, 1000.0]\\,\\mathrm{m}$, $Q \\in [3.55\\times 10^{-4}, 0.5]\\,\\mathrm{m^3/s}$, $\\varepsilon \\in [1.0\\times 10^{-6}, 0.002]\\,\\mathrm{m}$, $\\mu \\in [9.9\\times 10^{-5}, 0.05]\\,\\mathrm{Pa\\cdot s}$, and $\\rho \\in [700.0, 1300.0]\\,\\mathrm{kg/m^3}$), confirming the absence of poles, complex logarithms, or numerical blow-ups across standard industrial liquid piping services. However, empirical accuracy claims remain anchored to the validated experimental domain, and extrapolations into laminar or non-Newtonian regimes require independent experimental verification.\n\nIn experimental uncertainty propagation, the strong $D^{-5}$ and $Q^2$ sensitivities dictate instrumentation priorities. A $\\pm 1\\%$ measurement uncertainty in internal diameter $D$ propagates to approximately $\\pm 5\\%$ relative uncertainty in predicted $\\Delta p$, whereas a $\\pm 1\\%$ uncertainty in volumetric flow rate $Q$ propagates to roughly $\\pm 2\\%$ uncertainty in $\\Delta p$. By contrast, $\\pm 1\\%$ uncertainties in $L$ or $\\rho$ propagate linearly ($\\pm 1\\%$), and $\\pm 1\\%$ uncertainties in $\\varepsilon$ or $\\mu$ are strongly attenuated by the logarithmic friction denominator. Consequently, accurate caliper verification of internal pipe diameter (accounting for schedule tolerance and fouling) and calibrated flow metering are the primary determinants of experimental reproducibility.\n\nFor numerical implementation in engineering spreadsheets, hydraulic simulation scripts, or laboratory data-reduction pipelines, all inputs must be converted strictly to SI units ($\\mathrm{m}$, $\\mathrm{m^3/s}$, $\\mathrm{kg/m^3}$, $\\mathrm{Pa\\cdot s}$) using double-precision floating-point arithmetic, with explicit positivity guards ($D > 0$, $Q > 0$, $\\rho > 0$) to prevent evaluation near the $D = 0$ origin pole. Before adopting any software transcription of the formula, engineers should verify exact numerical reproducibility against the reference check vectors provided in Table 7.",
       "parameter_meanings_localized": [
         {
           "name": "beta_1",
-          "meaning": "Calibrated dimensionless friction-modulation coefficient in the rational denominator"
+          "meaning": "Overall Darcy-Weisbach geometric and logarithmic prefactor"
         },
         {
-          "name": "kappa_1",
-          "meaning": "Calibrated dimensional constitutive constant scaling inertial pressure drop"
+          "name": "beta_2",
+          "meaning": "Relative wall roughness scaling coefficient"
+        },
+        {
+          "name": "beta_3",
+          "meaning": "Relative wall roughness power exponent"
+        },
+        {
+          "name": "beta_4",
+          "meaning": "Inverse Reynolds number scaling coefficient"
+        },
+        {
+          "name": "beta_5",
+          "meaning": "Inverse Reynolds number power exponent"
         }
       ]
     }
@@ -770,7 +850,7 @@
   "verification_vectors": {
     "is_stateful": false,
     "float32_safe": true,
-    "max_f32_rel_error": 3.7e-07,
+    "max_f32_rel_error": 4.8e-07,
     "vectors": [
       {
         "label": "P10",
@@ -782,9 +862,9 @@
           "in_mu": 0.00090282183,
           "in_rho": 942.44496
         },
-        "expected_f64_plant": 6848.460600854081,
-        "expected_f32_plant": 6848.4609375,
-        "rel_diff_f32_vs_f64": 4.9156436500330934e-08
+        "expected_f64_plant": 7165.061042069373,
+        "expected_f32_plant": 7165.0625,
+        "rel_diff_f32_vs_f64": 2.0347776781683428e-07
       },
       {
         "label": "P50",
@@ -796,9 +876,9 @@
           "in_mu": 0.00411156,
           "in_rho": 899.96863
         },
-        "expected_f64_plant": 36543.64910170092,
-        "expected_f32_plant": 36543.64453125,
-        "rel_diff_f32_vs_f64": 1.2506826849193568e-07
+        "expected_f64_plant": 36746.42082849645,
+        "expected_f32_plant": 36746.4140625,
+        "rel_diff_f32_vs_f64": 1.841266794259321e-07
       },
       {
         "label": "P90",
@@ -810,9 +890,9 @@
           "in_mu": 0.0011733231,
           "in_rho": 1015.4257
         },
-        "expected_f64_plant": 145908.0765570891,
-        "expected_f32_plant": 145908.09375,
-        "rel_diff_f32_vs_f64": 1.1783385331859426e-07
+        "expected_f64_plant": 135238.55449141306,
+        "expected_f32_plant": 135238.578125,
+        "rel_diff_f32_vs_f64": 1.7475480294923984e-07
       }
     ],
     "dynamic_check_sequence": []
@@ -820,7 +900,7 @@
   "code_artifacts": {
     "plc_emitted": false,
     "cae_emitted": true,
-    "out_of_range_policy": "hold",
+    "out_of_range_policy": "extrapolate_warn",
     "plc_st_path": null,
     "c_header_path": "c99/formuladora_pipe_pressure_drop.h",
     "python_module_path": "python/formuladora_pipe_pressure_drop.py",
@@ -871,5 +951,5 @@
       "pdf_path": "Formuladora_Monografia_pipe_pressure_drop_en.pdf"
     }
   },
-  "dossier_sha256": "4280b4785815e24de6310c2f1a51e44305d1d8344d0767481f6e8bec84571272"
+  "dossier_sha256": "e0e076a1b397c950cc660d6b7b4135e547cd24c5599c75910138b8c76ed678b5"
 }

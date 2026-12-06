@@ -1,7 +1,7 @@
 """
 SASUD — Sistemas Avanzados de Sudameira | Servicio: Formuladora
 Módulo Python Determinista Autocontenido: formuladora_mining_slurry_tms.py
-Caso: mining_slurry_tms | SHA-256 Expediente: f345828231bca4052594ed63c864a56c9d98b26c18232faed864a631bb9db343
+Caso: mining_slurry_tms | SHA-256 Expediente: 3734a8a38924f0383e94d95208882167b9ce6e1116245999f87e60cb0499155f
 
 Códigos de calidad (`quality_code`):
   0 = OK
@@ -17,7 +17,7 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 import math
 
-DOSSIER_SHA256 = 'f345828231bca4052594ed63c864a56c9d98b26c18232faed864a631bb9db343'
+DOSSIER_SHA256 = '3734a8a38924f0383e94d95208882167b9ce6e1116245999f87e60cb0499155f'
 NOMINAL_DT_S = 1.0
 SAFE_DEFAULT_OUT = 398.32574999999997
 IS_STATEFUL = False

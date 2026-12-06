@@ -7,7 +7,7 @@
 **SASUD — Sistemas Avanzados de Sudameira | Service: Formuladora**  
 - **Case:** `fem_wind_foundation_mrc` — CAE / 3D Finite Element Simulation — Circular Wind Foundation Radial Bending Moment
 - **Files:** `formuladora_fem_wind_foundation_mrc_excel.txt` (macro-free Excel 365 `LAMBDA`) and `formuladora_fem_wind_foundation_mrc.bas` (VBA module `ModFrm_FemWindFoundationMrc`, UDF `Formuladora_FemWindFoundationMrc`)
-- **Dossier SHA-256 Fingerprint:** `20f55c796bf02f37c672aeddc28b045715b0a0622359f904e32940694b2e0544`
+- **Dossier SHA-256 Fingerprint:** `36c15e39fe6201a0d24c7fd7d4c5f139e87492ebc2f888f5c8f1deaada71e110`
 
 ---
 

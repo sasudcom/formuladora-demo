@@ -1,7 +1,7 @@
 (* ============================================================================ *)
 (* SASUD — Sistemas Avanzados de Sudameira | Servicio: Formuladora              *)
 (* Bloque Funcional Determinista IEC 61131-3: FB_Formuladora_MiningSlurryTms    *)
-(* Caso: mining_slurry_tms | SHA-256 Expediente: f345828231bca4052594ed63... *)
+(* Caso: mining_slurry_tms | SHA-256 Expediente: 3734a8a38924f0383e94d952... *)
 (* Códigos de calidad (iQualityCode):                                           *)
 (*   0 = OK                  1 = NAN_OR_INF_HOLD     2 = OUT_OF_RANGE_HOLD      *)
 (*   3 = DOMAIN_GUARD_HOLD   4 = DT_MISMATCH_HOLD                               *)

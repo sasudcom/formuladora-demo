@@ -7,7 +7,7 @@
 **SASUD — Sistemas Avanzados de Sudameira | Servicio: Formuladora**  
 - **Caso:** `mining_slurry_tms` — Minería / Concentradora — Tonelaje Seco de Sólidos en Pulpa sin Fuente Nuclear (TMS)
 - **Paquete:** `formuladora_mining_slurry_tms.fmu` (Estándar FMI 2.0 Co-Simulation con fuentes C99 + binarios compilados)
-- **Huella SHA-256 del Expediente:** `f345828231bca4052594ed63c864a56c9d98b26c18232faed864a631bb9db343`
+- **Huella SHA-256 del Expediente:** `3734a8a38924f0383e94d95208882167b9ce6e1116245999f87e60cb0499155f`
 
 ---
 

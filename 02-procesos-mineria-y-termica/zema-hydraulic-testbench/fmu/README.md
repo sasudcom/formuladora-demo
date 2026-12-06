@@ -7,7 +7,7 @@
 **SASUD — Sistemas Avanzados de Sudameira | Servicio: Formuladora**  
 - **Caso:** `zema_hydraulic_testbench` — Banco Hidráulico Físico ZeMA — Ciclo Completo y Extrapolación ante Fuga Interna + Fallo Térmico
 - **Paquete:** `formuladora_zema_hydraulic_testbench.fmu` (Estándar FMI 2.0 Co-Simulation con fuentes C99 + binarios compilados)
-- **Huella SHA-256 del Expediente:** `87321ea68afee7145b5ef9b170b1b020cfefe7cf11d3b18b5d661c2158f5d956`
+- **Huella SHA-256 del Expediente:** `7aae53bd0a8130122868e2d9aa2e3fcbdf74c7cdfae07fa2bf6156e526d686f4`
 
 ---
 

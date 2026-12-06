@@ -1,6 +1,6 @@
 Attribute VB_Name = "ModFrm_PipePressureDrop"
 ' SASUD — Sistemas Avanzados de Sudameira | Servicio: Formuladora
-' Modulo VBA Determinista (ModFrm_PipePressureDrop) | UDF: Formuladora_PipePressureDrop | Caso: pipe_pressure_drop | SHA-256: 4280b4785815e24de6310c2f
+' Modulo VBA Determinista (ModFrm_PipePressureDrop) | UDF: Formuladora_PipePressureDrop | Caso: pipe_pressure_drop | SHA-256: e0e076a1b397c950cc660d6b
 Option Explicit
 
 Private Function FrmTanh40(ByVal z As Double) As Double
@@ -36,21 +36,15 @@ Public Function Formuladora_PipePressureDrop(ByVal in_D As Double, ByVal in_L As
     Dim y_si_out As Double
     Dim out_plant As Double
 
-    If (in_D < 0.08209265177519705) Or (in_D > 0.19931871516034605) Then GoTo DomainFault
-    If (in_L < 59.883095170606936) Or (in_L > 236.8069262961379) Then GoTo DomainFault
-    If (in_Q < 0.002360670473285864) Or (in_Q > 0.12406423807453913) Then GoTo DomainFault
-    If (in_epsilon < 4.9634636555953295e-06) Or (in_epsilon > 0.0004016147304611585) Then GoTo DomainFault
-    If (in_mu < 0.000526163018492251) Or (in_mu > 0.005362109186285448) Then GoTo DomainFault
-    If (in_rho < 876.771217020281) Or (in_rho > 1065.906550807288) Then GoTo DomainFault
     si_D_raw = (in_D * 1.0) + 0
     si_L_raw = (in_L * 1.0) + 0
     si_Q_raw = (in_Q * 1.0) + 0
     si_epsilon_raw = (in_epsilon * 1.0) + 0
     si_mu_raw = (in_mu * 1.0) + 0
     si_rho_raw = (in_rho * 1.0) + 0
-    y_si_out = (((((1.6958947654119062e-05 * si_L_raw) * si_rho_raw) * ((si_Q_raw) ^ 2))) / (((((si_D_raw) ^ 5) * 0.0011934203675649105) * (((1.0 + (((0.03631118110850119 * si_Q_raw)) / (0.0345459168001793))) - (((0.03631118110850119 * si_epsilon_raw)) / (3.7035592937273e-05))) - (((0.03631118110850119 * si_mu_raw)) / (0.0017210391905492))))))
+    y_si_out = (((((1.3578468268827883 * si_L_raw) * si_rho_raw) * ((si_Q_raw) ^ 2))) / ((((si_D_raw) ^ 5) * ((Log(((4.400107854760307 * (((((si_D_raw * si_mu_raw)) / ((si_Q_raw * si_rho_raw)))) ^ (0.9824140205187968))) + (0.19854280883649725 * ((((si_epsilon_raw) / (si_D_raw))) ^ (1.0978774702421776)))))) ^ 2))))
     out_plant = (y_si_out - 0) / 1.0
-    If (out_plant < 0) Or (out_plant > 2022833.1232544922) Then GoTo DomainFault
+    If (out_plant < 0) Or (out_plant > 338374191757.7281) Then GoTo DomainFault
     Formuladora_PipePressureDrop = out_plant
     Exit Function
 DomainFault:

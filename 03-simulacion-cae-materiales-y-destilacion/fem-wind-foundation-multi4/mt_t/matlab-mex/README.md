@@ -7,7 +7,7 @@
 **SASUD — Sistemas Avanzados de Sudameira | Servicio: Formuladora**  
 - **Caso:** `fem_wind_foundation_mt_t` — Simulación CAE / Elementos Finitos — Momentos Flectores Acoplados en Zapata Eólica Circular — Mt_t
 - **Archivos:** `mex_formuladora_fem_wind_foundation_mt_t.c`, `formuladora_fem_wind_foundation_mt_t_matlab.m`, `formuladora_fem_wind_foundation_mt_t.h`
-- **Huella SHA-256 del Expediente:** `b8fcedcfb19b6d90e4ed08c9a9c178884c7ae3c48bbaa12016f093afe06b6b81`
+- **Huella SHA-256 del Expediente:** `d45267a06874c948422d4d94997a83dd48b00b7f250157419b69d25313dac010`
 
 ---
 

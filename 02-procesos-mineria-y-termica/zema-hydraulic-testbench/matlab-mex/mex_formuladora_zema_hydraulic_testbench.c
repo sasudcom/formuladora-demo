@@ -1,7 +1,7 @@
 /* ============================================================================ */
 /* SASUD — Sistemas Avanzados de Sudameira | Servicio: Formuladora              */
 /* Pasarela MATLAB / Simulink MEX (ISO C99): mex_formuladora_zema_hydraulic_testbench.c */
-/* Caso: zema_hydraulic_testbench | SHA-256 Expediente: 87321ea68afee7145b5ef9b1... */
+/* Caso: zema_hydraulic_testbench | SHA-256 Expediente: 7aae53bd0a8130122868e2d9... */
 /* Compilacion en MATLAB:  mex mex_formuladora_zema_hydraulic_testbench.c */
 /* Uso: [y, q] = mex_formuladora_zema_hydraulic_testbench(in_P_pump, in_Q_cool);  % opcional: (..., dt_s, reset) */
 /* ============================================================================ */

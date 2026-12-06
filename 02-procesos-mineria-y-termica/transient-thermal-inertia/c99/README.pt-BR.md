@@ -7,7 +7,7 @@
 **SASUD — Sistemas Avançados de Sudameira | Serviço: Formuladora**  
 - **Caso:** `transient_thermal_inertia` — Sistemas Térmicos — Acumulação Térmica Transitória com Inércia Dinâmica
 - **Cabeçalho:** `formuladora_transient_thermal_inertia.h` (somente `<math.h>`, `<stdbool.h>`, `<stddef.h>`, compatível `extern "C"`)
-- **Impressão Digital SHA-256 do Dossiê:** `d2a69325204168a5c656be0a4107eb5fb323b38918630eb6ebccbb46fe45796c`
+- **Impressão Digital SHA-256 do Dossiê:** `dae8c65804392de60cbf54cdf0a8234b43030d5bb69b3fe56bdaeb421726ddf2`
 
 ---
 

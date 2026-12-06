@@ -1,14 +1,14 @@
 """
 SASUD — Sistemas Avanzados de Sudameira | Servicio: Formuladora
 Envoltura Python ctypes de alto rendimiento: formuladora_combined_cycle_plant_ctypes.py
-Caso: combined_cycle_plant | SHA-256 Expediente: d49e798b5d12da4c44db8c3338164aea5ad29909656c01556eed1d522ae36932
+Caso: combined_cycle_plant | SHA-256 Expediente: 3fb81f776221713fa23ba218bcccdc2d4f03033fa7c3a930bdeb4d816f1e8ca9
 """
 from __future__ import annotations
 import ctypes
 from pathlib import Path
 import sys
 
-DOSSIER_SHA256 = 'd49e798b5d12da4c44db8c3338164aea5ad29909656c01556eed1d522ae36932'
+DOSSIER_SHA256 = '3fb81f776221713fa23ba218bcccdc2d4f03033fa7c3a930bdeb4d816f1e8ca9'
 
 def load_native_lib(lib_path: str | Path | None = None) -> ctypes.CDLL:
     if lib_path is None:

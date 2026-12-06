@@ -13,7 +13,7 @@
 - **[Monografía en Español (`Formuladora_Monografia_fem_wind_foundation_mrc_es.pdf`)](./Formuladora_Monografia_fem_wind_foundation_mrc_es.pdf)**
 - **[Monografia em Português do Brasil (`Formuladora_Monografia_fem_wind_foundation_mrc_pt_BR.pdf`)](./Formuladora_Monografia_fem_wind_foundation_mrc_pt_BR.pdf)**
 - **[Technical Monograph in English (`Formuladora_Monografia_fem_wind_foundation_mrc_en.pdf`)](./Formuladora_Monografia_fem_wind_foundation_mrc_en.pdf)**
-- **Expediente Auditable (`JSON` + `SHA-256`):** [`formuladora_dossier.json`](./formuladora_dossier.json) (`20f55c796bf02f37c672aedd...`)
+- **Expediente Auditable (`JSON` + `SHA-256`):** [`formuladora_dossier.json`](./formuladora_dossier.json) (`36c15e39fe6201a0d24c7fd7...`)
 
 ## Síntesis Física y Contraste Simétrico (`sealed_ood_extrapolation`)
 

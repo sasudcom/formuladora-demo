@@ -7,7 +7,7 @@
 **SASUD — Sistemas Avançados de Sudameira | Serviço: Formuladora**  
 - **Caso:** `gas_turbine_power_15k` — Turbina a Gás Industrial — Geração Elétrica Horária (15.039 linhas, 2011–2015)
 - **Módulo:** `formuladora_gas_turbine_power_15k.py` (biblioteca padrão Python 3.10+, zero dependências externas)
-- **Impressão Digital SHA-256 do Dossiê:** `56e29a3dda225a40ae2f67930111b7fe4df41e56ef3e3f46687e7a2b82200530`
+- **Impressão Digital SHA-256 do Dossiê:** `b3a95deab4ea7b79b1d75d4c0e97dd90add06df0bbc85fee5734f13ae57a5de1`
 
 ---
 

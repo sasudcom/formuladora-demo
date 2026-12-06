@@ -1,7 +1,7 @@
 {
   "organization": "SASUD — Sistemas Avanzados de Sudameira",
   "service": "Formuladora",
-  "generated_utc": "2026-12-06T03:12:58.747840+00:00",
+  "generated_utc": "2026-12-06T14:45:44.800681+00:00",
   "case_id": "gas_turbine_co_kinetics",
   "title": "Turbina de Gas Industrial — Monitoreo Predictivo de Emisiones de CO en Escape",
   "application_mode": "soft_sensor",
@@ -31,16 +31,16 @@
     "verdict_code": "CORRELACION_TENDENCIAL_ACOTADA",
     "loss_mode": "mse",
     "primary_external_split": "test_future",
-    "sel_r2": 0.66207,
-    "sel_r2_linear": 0.66207,
+    "sel_r2": 0.663,
+    "sel_r2_linear": 0.663,
     "id_r2": null,
     "ood_r2": null,
-    "future_r2": 0.61539,
-    "primary_external_r2": 0.61539,
+    "future_r2": 0.55654,
+    "primary_external_r2": 0.55654,
     "id_r2_linear": null,
     "ood_r2_linear": null,
-    "future_r2_linear": 0.61539,
-    "primary_external_r2_linear": 0.61539,
+    "future_r2_linear": 0.55654,
+    "primary_external_r2_linear": 0.55654,
     "linear_scale_gate_blocked": false,
     "beats_trivial_baselines": true,
     "domain_gate_downgraded": false,
@@ -51,46 +51,41 @@
     "decision_rule_en": "\\textbf{VALIDATED} if $R^2_{\\mathrm{sel}} \\ge 0.70$, $R^2_{\\mathrm{ext}} \\ge 0.80$ and analytic continuity holds on the nominal box ($+0\\%$); \\textbf{VALIDATED FOR INTERPOLATION ONLY} if $R^2_{\\mathrm{interp}} \\ge 0.85$ (linear $R^2_{\\mathrm{interp}} \\ge 0.80$, continuous nominal box, out-of-range hold enforced) with $R^2_{\\mathrm{extrap}} < 0.80$; \\textbf{BOUNDED TREND CORRELATION} if $R^2_{\\mathrm{sel}} \\ge 0.45$ and $0.35 \\le R^2_{\\mathrm{ext}} < 0.80$ (with linear $R^2_{\\mathrm{ext}} \\ge 0$ across all external splits) beating trivial references (or if a nominal-box singularity is detected); \\textbf{NOT VALIDATED} otherwise (including any model with $R^2 < 0$ lacking validated interpolation $\\ge 0.85$)."
   },
   "selected_formula": {
-    "expression_si": "AP**4*kappa_1*ref_AT**4*ref_TAT**3*ref_TEY**4*ref_TIT**3*(TEY/ref_TEY + beta_3 - ref_TAT*(TEY**3*beta_2/ref_TEY**3 + beta_1)/TAT)/(AT**4*TAT**3*TEY**4*TIT**3*ref_AP**4)",
-    "formula_si": "CO = AP**4*kappa_1*ref_AT**4*ref_TAT**3*ref_TEY**4*ref_TIT**3*(TEY/ref_TEY + beta_3 - ref_TAT*(TEY**3*beta_2/ref_TEY**3 + beta_1)/TAT)/(AT**4*TAT**3*TEY**4*TIT**3*ref_AP**4)",
-    "formula_plant_units": "CO [mg/m3] = 4.79091e+25*AP**4*(0.00747496*TEY - 6.67409 - 823.04*(1.88499e-7*TEY**3 - 6.22329)/(TAT + 273.15))/(TEY**4*(AT + 273.15)**4*(TAT + 273.15)**3*(TIT + 273.15)**3)",
+    "expression_si": "kappa_1*exp(AH + beta_1*(-1 + ref_TIT/TIT) - ref_AH)",
+    "formula_si": "CO = kappa_1*exp(AH + beta_1*(-1 + ref_TIT/TIT) - ref_AH)",
+    "formula_plant_units": "CO [mg/m3] = 4.42344e-20*exp(0.01*AH + 60139.8/(TIT + 273.15))",
     "equations_latex": {
-      "eq1_symbolic_si_latex": "C_{\\mathrm{co}} = \\frac{p_{\\mathrm{ap}}^{4} \\cdot \\left(T_{\\mathrm{at}}^{\\mathrm{ref}}\\right)^{4} \\cdot \\left(T_{\\mathrm{tat}}^{\\mathrm{ref}}\\right)^{3} \\cdot \\left(E_{\\mathrm{tey}}^{\\mathrm{ref}}\\right)^{4} \\cdot \\left(T_{\\mathrm{tit}}^{\\mathrm{ref}}\\right)^{3} \\cdot \\kappa_{1} \\cdot \\left(\\frac{E_{\\mathrm{tey}}}{E_{\\mathrm{tey}}^{\\mathrm{ref}}} + \\beta_{3} - \\frac{T_{\\mathrm{tat}}^{\\mathrm{ref}} \\cdot \\left(\\frac{E_{\\mathrm{tey}}^{3} \\cdot \\beta_{2}}{\\left(E_{\\mathrm{tey}}^{\\mathrm{ref}}\\right)^{3}} + \\beta_{1}\\right)}{T_{\\mathrm{tat}}}\\right)}{T_{\\mathrm{at}}^{4} \\cdot T_{\\mathrm{tat}}^{3} \\cdot E_{\\mathrm{tey}}^{4} \\cdot T_{\\mathrm{tit}}^{3} \\cdot \\left(p_{\\mathrm{ap}}^{\\mathrm{ref}}\\right)^{4}}",
-      "eq2_numeric_si_latex": "C_{\\mathrm{co}} = \\frac{8.04689 \\cdot 10^{49} \\cdot p_{\\mathrm{ap}}^{4} \\cdot \\left(2.07638 \\cdot 10^{-12} \\cdot E_{\\mathrm{tey}} - 6.67409 - \\frac{823.04 \\cdot \\left(4.0402 \\cdot 10^{-36} \\cdot E_{\\mathrm{tey}}^{3} - 6.22329\\right)}{T_{\\mathrm{tat}}}\\right)}{T_{\\mathrm{at}}^{4} \\cdot T_{\\mathrm{tat}}^{3} \\cdot E_{\\mathrm{tey}}^{4} \\cdot T_{\\mathrm{tit}}^{3}}",
-      "eq3_plant_units_latex": "C_{\\mathrm{co}} = \\frac{4.79091 \\cdot 10^{25} \\cdot p_{\\mathrm{ap}}^{4} \\cdot \\left(0.00747496 \\cdot E_{\\mathrm{tey}} - 6.67409 - \\frac{823.04 \\cdot \\left(1.88499 \\cdot 10^{-7} \\cdot E_{\\mathrm{tey}}^{3} - 6.22329\\right)}{T_{\\mathrm{tat}} + 273.15}\\right)}{E_{\\mathrm{tey}}^{4} \\cdot \\left(T_{\\mathrm{at}} + 273.15\\right)^{4} \\cdot \\left(T_{\\mathrm{tat}} + 273.15\\right)^{3} \\cdot \\left(T_{\\mathrm{tit}} + 273.15\\right)^{3}}",
-      "plain_plant_units_str": "CO [mg/m3] = 4.79091e+25*AP**4*(0.00747496*TEY - 6.67409 - 823.04*(1.88499e-7*TEY**3 - 6.22329)/(TAT + 273.15))/(TEY**4*(AT + 273.15)**4*(TAT + 273.15)**3*(TIT + 273.15)**3)"
+      "eq1_symbolic_si_latex": "C_{\\mathrm{co}} = \\kappa_{1} \\cdot e^{\\phi_{\\mathrm{ah}} + \\beta_{1} \\cdot \\left(-1 + \\frac{T_{\\mathrm{tit}}^{\\mathrm{ref}}}{T_{\\mathrm{tit}}}\\right) - \\phi_{\\mathrm{ah}}^{\\mathrm{ref}}}",
+      "eq2_numeric_si_latex": "C_{\\mathrm{co}} = 4.42344 \\cdot 10^{-26} \\cdot e^{\\phi_{\\mathrm{ah}} + \\frac{60139.8}{T_{\\mathrm{tit}}}}",
+      "eq3_plant_units_latex": "C_{\\mathrm{co}} = 4.42344 \\cdot 10^{-20} \\cdot e^{0.01 \\cdot \\phi_{\\mathrm{ah}} + \\frac{60139.8}{T_{\\mathrm{tit}} + 273.15}}",
+      "plain_plant_units_str": "CO [mg/m3] = 4.42344e-20*exp(0.01*AH + 60139.8/(TIT + 273.15))"
     },
     "used_features": [
-      "AP",
-      "AT",
-      "TAT",
-      "TEY",
+      "AH",
       "TIT"
     ],
-    "n_parameters": 4,
-    "n_reference_anchors": 5,
+    "n_parameters": 2,
+    "n_reference_anchors": 2,
     "parameters_si": {
-      "kappa_1": 1.551389681211228e-05,
-      "beta_1": -6.2232915879157735,
-      "beta_2": 0.45131926392394656,
-      "beta_3": -6.6740930757696155
+      "kappa_1": 1.5193352866494694e-06,
+      "beta_1": 44.16035319885575
     },
     "parameter_uncertainties": {
-      "n_fitted_parameters": 4,
-      "n_reference_anchors": 5,
-      "jacobian_condition_number": 1246.346,
-      "effective_sample_size": 7681.1,
-      "residual_lag1_autocorr": 0.4857,
-      "max_relative_std_error_pct": 24.591,
+      "n_fitted_parameters": 2,
+      "n_reference_anchors": 2,
+      "jacobian_condition_number": 3.506,
+      "effective_sample_size": 7873.7,
+      "residual_lag1_autocorr": 0.4762,
+      "max_relative_std_error_pct": 6.689,
       "well_conditioned": true,
       "parameters": [
         {
           "name": "kappa_1",
-          "estimate_si": 1.551389681211228e-05,
-          "std_error_si": 3.8150737960571395e-06,
-          "rel_std_error_pct": 24.591,
-          "ci95_low_si": 8.035310494070483e-06,
-          "ci95_high_si": 2.2992483130154074e-05,
+          "estimate_si": 1.5193352866494694e-06,
+          "std_error_si": 8.531601747760501e-08,
+          "rel_std_error_pct": 5.615,
+          "ci95_low_si": 1.352093250743541e-06,
+          "ci95_high_si": 1.6865773225553978e-06,
           "dimension": [
             -3.0,
             1.0,
@@ -100,15 +95,15 @@
             0.0,
             0.0
           ],
-          "meaning": "Escala nominal objetivo [L^-3 * M]"
+          "meaning": "Escala de concentracion masica de CO en el punto nominal"
         },
         {
           "name": "beta_1",
-          "estimate_si": -6.2232915879157735,
-          "std_error_si": 0.5529521170285616,
-          "rel_std_error_pct": 8.885,
-          "ci95_low_si": -7.307228716790151,
-          "ci95_high_si": -5.139354459041396,
+          "estimate_si": 44.16035319885575,
+          "std_error_si": 2.954067469981455,
+          "rel_std_error_pct": 6.689,
+          "ci95_low_si": 38.36959699047017,
+          "ci95_high_si": 49.95110940724133,
           "dimension": [
             0.0,
             0.0,
@@ -118,109 +113,25 @@
             0.0,
             0.0
           ],
-          "meaning": "Parámetro adimensional de acoplamiento secundario"
-        },
-        {
-          "name": "beta_2",
-          "estimate_si": 0.45131926392394656,
-          "std_error_si": 0.01525731646951122,
-          "rel_std_error_pct": 3.381,
-          "ci95_low_si": 0.42141075774594144,
-          "ci95_high_si": 0.48122777010195167,
-          "dimension": [
-            0.0,
-            0.0,
-            0.0,
-            0.0,
-            0.0,
-            0.0,
-            0.0
-          ],
-          "meaning": "Parámetro adimensional de acoplamiento secundario"
-        },
-        {
-          "name": "beta_3",
-          "estimate_si": -6.6740930757696155,
-          "std_error_si": 0.5212450340754446,
-          "rel_std_error_pct": 7.81,
-          "ci95_low_si": -7.695875664670673,
-          "ci95_high_si": -5.652310486868558,
-          "dimension": [
-            0.0,
-            0.0,
-            0.0,
-            0.0,
-            0.0,
-            0.0,
-            0.0
-          ],
-          "meaning": "Parámetro adimensional de acoplamiento secundario"
+          "meaning": "Sensibilidad exponencial termica al enfriamiento de llama"
         }
       ],
       "reference_anchors": [
         {
-          "name": "ref_AP",
-          "value_si": 101280.0,
+          "name": "ref_AH",
+          "value_si": 0.8226600000000001,
           "dimension": [
-            -1.0,
-            1.0,
-            -2.0,
+            0.0,
+            0.0,
+            0.0,
             0.0,
             0.0,
             0.0,
             0.0
           ],
-          "source_col": "AP",
+          "source_col": "AH",
           "role": "sample_centering_anchor",
-          "meaning": "Mediana muestral de referencia en entrenamiento para AP [L^-1 * M * T^-2]"
-        },
-        {
-          "name": "ref_AT",
-          "value_si": 291.33599999999996,
-          "dimension": [
-            0.0,
-            0.0,
-            0.0,
-            1.0,
-            0.0,
-            0.0,
-            0.0
-          ],
-          "source_col": "AT",
-          "role": "sample_centering_anchor",
-          "meaning": "Mediana muestral de referencia en entrenamiento para AT [Theta]"
-        },
-        {
-          "name": "ref_TAT",
-          "value_si": 823.04,
-          "dimension": [
-            0.0,
-            0.0,
-            0.0,
-            1.0,
-            0.0,
-            0.0,
-            0.0
-          ],
-          "source_col": "TAT",
-          "role": "sample_centering_anchor",
-          "meaning": "Mediana muestral de referencia en entrenamiento para TAT [Theta]"
-        },
-        {
-          "name": "ref_TEY",
-          "value_si": 481608000000.0,
-          "dimension": [
-            2.0,
-            1.0,
-            -2.0,
-            0.0,
-            0.0,
-            0.0,
-            0.0
-          ],
-          "source_col": "TEY",
-          "role": "sample_centering_anchor",
-          "meaning": "Mediana muestral de referencia en entrenamiento para TEY [L^2 * M * T^-2]"
+          "meaning": "Mediana muestral de referencia en entrenamiento para AH [1 (adimensional)]"
         },
         {
           "name": "ref_TIT",
@@ -240,135 +151,114 @@
         }
       ]
     },
-    "sel_r2": 0.66207,
-    "sel_rmse_unit": 1.37409,
-    "sel_mae_unit": 0.803477,
-    "sel_bias_unit": 0.595597
+    "sel_r2": 0.663,
+    "sel_rmse_unit": 1.372196,
+    "sel_mae_unit": 0.790042,
+    "sel_bias_unit": 0.544311
   },
   "domain_and_sensitivity": {
     "domain_audit": {
+      "envelope_mode": "contextual_physical",
+      "evaluated_physical_envelope": {
+        "AH": {
+          "unit": "percent",
+          "obs_min_unit": 27.504,
+          "obs_max_unit": 100.2,
+          "eval_min_unit": 5.0,
+          "eval_max_unit": 100.2,
+          "obs_min_si": 0.27504,
+          "obs_max_si": 1.002,
+          "eval_min_si": 0.05,
+          "eval_max_si": 1.002,
+          "source": "contextual_physical",
+          "rationale": "Humedad relativa ambiental operativa incluyendo aire seco y leve deriva de sensor saturado."
+        },
+        "TIT": {
+          "unit": "degC",
+          "obs_min_unit": 1000.8,
+          "obs_max_unit": 1100.8,
+          "eval_min_unit": 800.0,
+          "eval_max_unit": 1300.0,
+          "obs_min_si": 1273.95,
+          "obs_max_si": 1373.95,
+          "eval_min_si": 1073.15,
+          "eval_max_si": 1573.15,
+          "source": "contextual_physical",
+          "rationale": "Temperatura de entrada a turbina entre carga mínima estable y límite metalúrgico."
+        }
+      },
       "domain_healthy": true,
       "interior_domain_failure": false,
       "nominal_box_continuous": true,
-      "raw_max_safe_expansion_factor": 2.0,
-      "max_provably_safe_expansion_factor": 2.0,
-      "analytic_continuity_expansion_pct": 200,
-      "has_origin_pole": true,
-      "origin_pole_vars": [
-        "TEY"
-      ],
+      "raw_max_safe_expansion_factor": 1.0,
+      "max_provably_safe_expansion_factor": 1.0,
+      "analytic_continuity_expansion_pct": 100,
+      "has_origin_pole": false,
+      "origin_pole_vars": [],
       "boundary_derivative_singularities": [],
       "output_sign_violation_nominal": false,
       "runaway_explosion_at_50pct": false,
       "per_ring_status": {
-        "+0%": "CONTINUA_Y_ACOTADA",
-        "+25%": "CONTINUA_Y_ACOTADA",
-        "+50%": "CONTINUA_Y_ACOTADA",
-        "+100%": "CONTINUA_Y_ACOTADA",
-        "+200%": "CONTINUA_Y_ACOTADA"
+        "0% env.": "CONTINUA_Y_ACOTADA",
+        "25% env.": "CONTINUA_Y_ACOTADA",
+        "50% env.": "CONTINUA_Y_ACOTADA",
+        "75% env.": "CONTINUA_Y_ACOTADA",
+        "100% env.": "CONTINUA_Y_ACOTADA"
       },
       "first_breakdown_witness": null,
       "continuity_bounds_si": {
         "AT": {
-          "low_si": 256.120275,
-          "high_si": 325.39857499999994
+          "low_si": 253.14999999999998,
+          "high_si": 323.15
         },
         "AP": {
-          "low_si": 96053.9999999995,
-          "high_si": 105951.0000000005
+          "low_si": 92000.0,
+          "high_si": 106000.0
         },
         "AH": {
-          "low_si": 0.09168,
+          "low_si": 0.04999999999999999,
           "high_si": 1.002
         },
         "AFDP": {
-          "low_si": 0.0,
-          "high_si": 1037.2199999999998
+          "low_si": 50.0,
+          "high_si": 1500.0
         },
         "GTEP": {
-          "low_si": 811.5999999999998,
-          "high_si": 4716.400000000001
+          "low_si": 500.0,
+          "high_si": 6000.0
         },
         "TIT": {
-          "low_si": 1223.9499999999998,
-          "high_si": 1423.9499999999998
+          "low_si": 1073.15,
+          "high_si": 1573.15
         },
         "TAT": {
-          "low_si": 765.0237499995001,
-          "high_si": 844.3362500005
+          "low_si": 623.15,
+          "high_si": 923.15
         },
         "CDP": {
-          "low_si": 727260.0000000002,
-          "high_si": 2262150.0
+          "low_si": 500000.0,
+          "high_si": 2200000.0
         },
         "TEY": {
-          "low_si": 226620000000.0,
-          "high_si": 942894000000.0
+          "low_si": 144000000000.0,
+          "high_si": 792000000000.0
         }
       },
       "applied_domain_constraints": []
     },
     "collinearity_and_partials": {
       "partials_by_feature": {
-        "AP": {
+        "AH": {
           "sign_code": "strictly_increasing",
           "positive_fraction": 1.0,
           "negative_fraction": 0.0,
-          "median_partial_si": 5.878009491913092e-11,
-          "p05_partial_si": 3.334174902635496e-11,
-          "p95_partial_si": 1.9606111367716981e-10,
-          "characteristic_span_si": 2682.4000000000087,
-          "characteristic_effect_si": 1.576717266110773e-07,
-          "vif": 1.6,
-          "expected_open_loop_sign": "-",
-          "sign_inverted_vs_preflight": true,
-          "suspected_closed_loop_inversion": false,
-          "is_dead_active_variable": false,
-          "spurious_tail_turnaround": false
-        },
-        "AT": {
-          "sign_code": "strictly_decreasing",
-          "positive_fraction": 0.0,
-          "negative_fraction": 1.0,
-          "median_partial_si": -2.0336802750096745e-08,
-          "p05_partial_si": -6.896449740459072e-08,
-          "p95_partial_si": -1.1777437899438716e-08,
-          "characteristic_span_si": 27.26073600000001,
-          "characteristic_effect_si": -5.543962108544615e-07,
-          "vif": 12.0,
-          "expected_open_loop_sign": "-",
-          "sign_inverted_vs_preflight": false,
-          "suspected_closed_loop_inversion": false,
-          "is_dead_active_variable": false,
-          "spurious_tail_turnaround": false
-        },
-        "TAT": {
-          "sign_code": "strictly_decreasing",
-          "positive_fraction": 0.0,
-          "negative_fraction": 1.0,
-          "median_partial_si": -1.1154644993229201e-07,
-          "p05_partial_si": -3.046502970521279e-07,
-          "p95_partial_si": -6.254846161010305e-08,
-          "characteristic_span_si": 24.672399999999925,
-          "characteristic_effect_si": -2.752118631309473e-06,
-          "vif": 73.06,
-          "expected_open_loop_sign": "-",
-          "sign_inverted_vs_preflight": false,
-          "suspected_closed_loop_inversion": false,
-          "is_dead_active_variable": false,
-          "spurious_tail_turnaround": false
-        },
-        "TEY": {
-          "sign_code": "non_monotonic",
-          "positive_fraction": 0.0,
-          "negative_fraction": 0.0,
-          "median_partial_si": -2.5135290110568847e-17,
-          "p05_partial_si": -4.3742194939105204e-17,
-          "p95_partial_si": -1.9904867311337822e-17,
-          "characteristic_span_si": 205100640000.0,
-          "characteristic_effect_si": -5.1552640882633415e-06,
-          "vif": 443.95,
-          "expected_open_loop_sign": "-",
+          "median_partial_si": 1.5255702969429631e-06,
+          "p05_partial_si": 8.692862085898777e-07,
+          "p95_partial_si": 5.354195847727813e-06,
+          "characteristic_span_si": 0.5202844,
+          "characteristic_effect_si": 7.937304266027914e-07,
+          "vif": 1.07,
+          "expected_open_loop_sign": "any",
           "sign_inverted_vs_preflight": false,
           "suspected_closed_loop_inversion": false,
           "is_dead_active_variable": false,
@@ -378,80 +268,37 @@
           "sign_code": "strictly_decreasing",
           "positive_fraction": 0.0,
           "negative_fraction": 1.0,
-          "median_partial_si": -3.272111960183513e-09,
-          "p05_partial_si": -1.1240731783926916e-08,
-          "p95_partial_si": -1.841245294520999e-09,
+          "median_partial_si": -4.944898112986053e-08,
+          "p05_partial_si": -1.827937216995041e-07,
+          "p95_partial_si": -2.7761987022086897e-08,
           "characteristic_span_si": 56.19999999999982,
-          "characteristic_effect_si": -1.8389269216231283e-07,
-          "vif": 259.85,
-          "expected_open_loop_sign": "-",
+          "characteristic_effect_si": -2.779032739498153e-06,
+          "vif": 1.07,
+          "expected_open_loop_sign": "negative",
           "sign_inverted_vs_preflight": false,
           "suspected_closed_loop_inversion": false,
           "is_dead_active_variable": false,
           "spurious_tail_turnaround": false
         }
       },
-      "max_active_vif": 443.95,
+      "max_active_vif": 1.07,
       "closed_loop_inversion_flags": [],
-      "preflight_sign_mismatches": [
-        {
-          "feature": "AP",
-          "expected_open_loop_sign": "-",
-          "observed_partial_sign": "strictly_increasing",
-          "vif": 1.6
-        }
-      ],
+      "preflight_sign_mismatches": [],
       "dead_active_features": [],
       "spurious_tail_turnaround_flags": []
     },
     "measurement_tolerance_propagation": [
       {
-        "feature": "AP",
-        "unit": "mbar",
-        "p02_plant": 999.64,
-        "p50_plant": 1012.4,
-        "p98_plant": 1026.9,
-        "span_plant": 27.260000000000147,
-        "perturbation_plant": 0.27260000000000145,
+        "feature": "AH",
+        "unit": "percent",
+        "p02_plant": 47.444399999999995,
+        "p50_plant": 82.781,
+        "p98_plant": 99.8138,
+        "span_plant": 52.369400000000006,
+        "perturbation_plant": 0.5236940000000001,
         "perturbation_span_pct": 1.0,
-        "median_output_shift_unit": 0.001629529543661302,
-        "p95_output_shift_unit": 0.005491739655326085
-      },
-      {
-        "feature": "AT",
-        "unit": "degC",
-        "p02_plant": 4.479559999999992,
-        "p50_plant": 17.738999999999976,
-        "p98_plant": 31.137,
-        "span_plant": 26.65744000000001,
-        "perturbation_plant": 0.2665744000000001,
-        "perturbation_span_pct": 1.0,
-        "median_output_shift_unit": 0.005537198202692055,
-        "p95_output_shift_unit": 0.019051643123992053
-      },
-      {
-        "feature": "TAT",
-        "unit": "degC",
-        "p02_plant": 525.97,
-        "p50_plant": 549.9,
-        "p98_plant": 550.37,
-        "span_plant": 24.399999999999977,
-        "perturbation_plant": 0.24399999999999977,
-        "perturbation_span_pct": 1.0,
-        "median_output_shift_unit": 0.027672755954735857,
-        "p95_output_shift_unit": 0.0762299306833963
-      },
-      {
-        "feature": "TEY",
-        "unit": "MWh",
-        "p02_plant": 108.158,
-        "p50_plant": 133.77,
-        "p98_plant": 165.03,
-        "span_plant": 56.872,
-        "perturbation_plant": 0.56872,
-        "perturbation_span_pct": 1.0,
-        "median_output_shift_unit": 0.05166829665084275,
-        "p95_output_shift_unit": 0.0920246561079912
+        "median_output_shift_unit": 0.0081823403883883,
+        "p95_output_shift_unit": 0.029394452671472324
       },
       {
         "feature": "TIT",
@@ -462,8 +309,8 @@
         "span_plant": 56.19999999999982,
         "perturbation_plant": 0.5619999999999982,
         "perturbation_span_pct": 1.0,
-        "median_output_shift_unit": 0.0018729073306050193,
-        "p95_output_shift_unit": 0.0064926265882228745
+        "median_output_shift_unit": 0.028516195492614783,
+        "p95_output_shift_unit": 0.10789843856225043
       }
     ]
   },
@@ -484,20 +331,20 @@
     },
     {
       "rank": 3,
-      "expression_si": "kappa_1*(AP**4*beta_2*ref_AT**4*ref_TAT**3*ref_TEY**4*ref_TIT**3/(AT**4*TAT**3*TEY**4*TIT**3*ref_AP**4) + AP**4*beta_1*ref_AT**4*ref_TAT**4*ref_TEY**4*ref_TIT**3/(AT**4*TAT**4*TEY**4*TIT**3*ref_AP**4) - TEY**2/ref_TEY**2 + 1)",
-      "n_parameters": 3,
-      "sel_r2": 0.66204,
-      "sel_rmse_unit": 1.374143
+      "expression_si": "AP**4*kappa_1*ref_AT**4*ref_TAT**3*ref_TEY**4*ref_TIT**3*(TEY/ref_TEY + beta_3 - ref_TAT*(TEY**3*beta_2/ref_TEY**3 + beta_1)/TAT)/(AT**4*TAT**3*TEY**4*TIT**3*ref_AP**4)",
+      "n_parameters": 4,
+      "sel_r2": 0.66207,
+      "sel_rmse_unit": 1.37409
     }
   ],
   "benchmarks": {
     "selection": {
       "n_rows": 7152,
       "selected_equation": {
-        "r2": 0.66207,
-        "rmse": 1.37409,
-        "mae": 0.803477,
-        "bias": 0.595597
+        "r2": 0.663,
+        "rmse": 1.372196,
+        "mae": 0.790042,
+        "bias": 0.544311
       },
       "gbm_all_features": {
         "r2": 0.39679,
@@ -506,10 +353,10 @@
         "bias": 0.677037
       },
       "gbm_formula_features": {
-        "r2": 0.38921,
-        "rmse": 1.847346,
-        "mae": 1.077388,
-        "bias": 0.646457
+        "r2": 0.37532,
+        "rmse": 1.868235,
+        "mae": 1.095029,
+        "bias": 0.665197
       },
       "rf_all_features": {
         "r2": 0.7035,
@@ -518,10 +365,10 @@
         "bias": 0.468292
       },
       "rf_formula_features": {
-        "r2": 0.69203,
-        "rmse": 1.31177,
-        "mae": 0.783652,
-        "bias": 0.445131
+        "r2": 0.67135,
+        "rmse": 1.355097,
+        "mae": 0.803731,
+        "bias": 0.519716
       },
       "ridge_linear": {
         "r2": 0.58428,
@@ -548,10 +395,10 @@
         "bias": -0.033826
       },
       "selected_equation_recalibrated_168": {
-        "r2": 0.50823,
-        "rmse": 1.657609,
-        "mae": 1.11046,
-        "bias": 0.009634,
+        "r2": 0.53747,
+        "rmse": 1.607572,
+        "mae": 1.063568,
+        "bias": 0.104779,
         "period_steps": 168,
         "assay_protocol": "single_point_grab_sample_causal"
       },
@@ -569,10 +416,10 @@
       "test_future": {
         "n_rows": 14542,
         "selected_equation": {
-          "r2": 0.61539,
-          "rmse": 1.357768,
-          "mae": 0.817965,
-          "bias": 0.4588
+          "r2": 0.55654,
+          "rmse": 1.457963,
+          "mae": 0.917119,
+          "bias": 0.113797
         },
         "gbm_all_features": {
           "r2": 0.42752,
@@ -581,10 +428,10 @@
           "bias": 0.289411
         },
         "gbm_formula_features": {
-          "r2": 0.42901,
-          "rmse": 1.654369,
-          "mae": 0.915539,
-          "bias": 0.29092
+          "r2": 0.46173,
+          "rmse": 1.606264,
+          "mae": 0.868064,
+          "bias": 0.175425
         },
         "rf_all_features": {
           "r2": 0.57041,
@@ -593,10 +440,10 @@
           "bias": 0.115601
         },
         "rf_formula_features": {
-          "r2": 0.62051,
-          "rmse": 1.348703,
-          "mae": 0.790961,
-          "bias": 0.247988
+          "r2": 0.41374,
+          "rmse": 1.676347,
+          "mae": 1.012078,
+          "bias": -0.133377
         },
         "ridge_linear": {
           "r2": 0.23454,
@@ -623,10 +470,10 @@
           "bias": 0.021503
         },
         "selected_equation_recalibrated_168": {
-          "r2": 0.40688,
-          "rmse": 1.686118,
-          "mae": 0.848813,
-          "bias": -0.169875,
+          "r2": 0.34521,
+          "rmse": 1.771615,
+          "mae": 0.951186,
+          "bias": -0.176328,
           "period_steps": 168,
           "assay_protocol": "single_point_grab_sample_causal"
         },
@@ -644,130 +491,97 @@
   },
   "monograph_prose_by_lang": {
     "es": {
-      "document_subtitle": "Sensor virtual predictivo de emisiones de monóxido de carbono en turbina de gas industrial — Veredicto: Correlación tendencial acotada",
-      "executive_abstract": "Esta monografía técnica presenta y evalúa una formulación analítica cerrada obtenida mediante regresión simbólica dimensional en SASUD (Sistemas Avanzados de Sudameira) para el monitoreo predictivo de la concentración de monóxido de carbono en gases de escape ($C_{\\mathrm{co}}$, en $\\mathrm{mg/m^3}$) de una turbina de gas industrial en ciclo combinado, sin requerir mediciones de óxidos de nitrógeno. La ecuación seleccionada emplea cinco variables de proceso medidas de forma rutinaria —temperatura ambiente ($T_{\\mathrm{at}}$), presión atmosférica ($p_{\\mathrm{ap}}$), temperatura de entrada a turbina ($T_{\\mathrm{tit}}$), temperatura de escape ($T_{\\mathrm{tat}}$) y energía eléctrica horaria neta ($E_{\\mathrm{tey}}$)— junto con cuatro parámetros calibrados ($\\kappa_{1}$, $\\beta_{1}$, $\\beta_{2}$, $\\beta_{3}$) y cinco anclas de referencia dimensionales.\n\nEn el corte de validación externa temporal futura, el modelo alcanza un coeficiente de determinación $R^2 = 0.6154$ y un error cuadrático medio $\\mathrm{RMSE} = 1.3578\\ \\mathrm{mg/m^3}$ (con $\\mathrm{MAE} = 0.8180\\ \\mathrm{mg/m^3}$ y un sesgo medio $e = y_{\\mathrm{medido}} - y_{\\mathrm{predicho}} = +0.4588\\ \\mathrm{mg/m^3}$, indicativo de una subestimación promedio moderada), superando en precisión externa a los modelos de referencia Random Forest ($1.4350\\ \\mathrm{mg/m^3}$), perceptrón multicapa ($1.4633\\ \\mathrm{mg/m^3}$), potenciación por gradiente ($1.6565\\ \\mathrm{mg/m^3}$) y regresión Ridge ($1.9155\\ \\mathrm{mg/m^3}$). De acuerdo con la regla de decisión vigente, el veredicto es \\textbf{CORRELACIÓN TENDENCIAL ACOTADA}: la continuidad analítica está verificada sin singularidades hasta una expansión del $200\\%$ de la caja operativa nominal, pero la fracción de varianza no explicada impide su uso autónomo como sustituto regulatorio absoluto, recomendándose su despliegue como sensor virtual de vigilancia tendencial y soporte operativo con guardas de rango.",
-      "section_1_introduction_and_phenomenology": "En centrales térmicas de ciclo combinado, la formación de monóxido de carbono ($C_{\\mathrm{co}}$) en la cámara de combustión de una turbina de gas constituye un indicador directo de oxidación incompleta del combustible. Este fenómeno depende de la interacción entre la temperatura local de llama, el tiempo de residencia en la zona de reacción, la relación aire-combustible y el estado termodinámico del aire admitido por el compresor. A diferencia de los sistemas continuos de medición de emisiones basados en analizadores físicos de gases —sujetos a costos de mantenimiento, deriva de calibración y ventanas de indisponibilidad—, un sistema de monitoreo predictivo de emisiones (PEMS) opera como sensor virtual a partir de la instrumentación de proceso ya instalada en la unidad.\n\nEl conjunto de datos analizado corresponde a registros horarios de operación industrial (período 2011–2015) que documentan nueve variables de entrada potenciales: temperatura del aire ambiente ($T_{\\mathrm{at}}$), presión atmosférica ($p_{\\mathrm{ap}}$), humedad relativa ambiente ($\\phi_{\\mathrm{ah}}$), presión diferencial en el filtro de admisión ($p_{\\mathrm{afdp}}$), contrapresión de escape ($p_{\\mathrm{gtep}}$), temperatura de combustión a la entrada de turbina ($T_{\\mathrm{tit}}$), temperatura de escape tras la expansión ($T_{\\mathrm{tat}}$), presión de descarga del compresor ($p_{\\mathrm{cdp}}$) y energía eléctrica horaria neta entregada ($E_{\\mathrm{tey}}$). El objetivo técnico consiste en estimar $C_{\\mathrm{co}}$ en $\\mathrm{mg/m^3}$ prescindiendo deliberadamente de la concentración de óxidos de nitrógeno como predictor, de modo que el sensor virtual conserve independencia respecto de analizadores químicos de chimenea.\n\nDurante la identificación mediante regresión simbólica dimensional, el algoritmo descartó por redundancia o menor aporte predictivo las variables $\\phi_{\\mathrm{ah}}$, $p_{\\mathrm{afdp}}$, $p_{\\mathrm{gtep}}$ y $p_{\\mathrm{cdp}}$, reteniendo exclusivamente el subconjunto termodinámico y de carga compuesto por $T_{\\mathrm{at}}$, $p_{\\mathrm{ap}}$, $T_{\\mathrm{tit}}$, $T_{\\mathrm{tat}}$ y $E_{\\mathrm{tey}}$. Esta reducción refleja que el régimen de combustión y la densidad del flujo másico quedan capturados de forma compacta por las temperaturas características del ciclo, la presión barométrica y la potencia eléctrica generada, aunque variaciones no medidas —como fluctuaciones en la composición del gas natural, envejecimiento de inyectores o maniobras transitorias subhorarias— imponen un límite natural a la varianza explicable.",
-      "section_2_mathematical_derivation_and_terms": "La expresión analítica seleccionada, presentada en las Ecuaciones (1) a (3), no corresponde a una deducción analítica desde primeros principios de cinética química, sino a una estructura cerrada identificada mediante regresión simbólica con normalización dimensional estricta. Cada una de las cinco variables activas se adimensionaliza respecto de su ancla de referencia operativa, garantizando consistencia de unidades y permitiendo que el factor multiplicativo $\\kappa_{1}$ concentre íntegramente la escala dimensional del objetivo en $\\mathrm{mg/m^3}$.\n\nLa estructura se organiza en dos bloques multiplicativos claramente diferenciados. El primero actúa como un factor de escala potencial que agrupa las relaciones adimensionales de presión atmosférica elevada a la cuarta potencia en el numerador, frente al producto de las relaciones de $T_{\\mathrm{at}}$ y $E_{\\mathrm{tey}}$ a la cuarta potencia y de $T_{\\mathrm{tat}}$ y $T_{\\mathrm{tit}}$ al cubo en el denominador. Bajo esta arquitectura, manteniendo constantes las demás variables (\\emph{ceteris paribus}), $C_{\\mathrm{co}}$ resulta estrictamente decreciente con $T_{\\mathrm{at}}$, $T_{\\mathrm{tit}}$ y $T_{\\mathrm{tat}}$: mayores temperaturas de admisión, combustión y escape favorecen la oxidación completa del monóxido de carbono hacia dióxido de carbono. Por el contrario, $C_{\\mathrm{co}}$ resulta estrictamente creciente con $p_{\\mathrm{ap}}$ dentro del modelo condicionado.\n\nEl segundo bloque constituye un factor adimensional de modulación no lineal que acopla la energía eléctrica entregada $E_{\\mathrm{tey}}$ y la temperatura de escape $T_{\\mathrm{tat}}$ mediante los tres parámetros adimensionales $\\beta_{1}$, $\\beta_{2}$ y $\\beta_{3}$. En su interior, el término lineal en $E_{\\mathrm{tey}}$ sumado al desplazamiento $\\beta_{3}$ se balancea contra una contribución inversamente proporcional a $T_{\\mathrm{tat}}$ que combina un término constante ($\\beta_{1}$) y una potencia cúbica de $E_{\\mathrm{tey}}$ ponderada por $\\beta_{2}$. La competencia entre el decaimiento potencial inverso en $E_{\\mathrm{tey}}$ del primer bloque y esta modulación polinómica produce una respuesta global no monótona respecto de la carga eléctrica $E_{\\mathrm{tey}}$, capaz de representar regímenes diferenciados de carga parcial y carga base sin introducir singularidades dentro del dominio operativo.",
-      "section_3_sensitivity_collinearity_and_alternatives": "El análisis de sensibilidad local y colinealidad revela dos aspectos críticos para la interpretación física del sensor virtual. En primer lugar, el factor de inflación de varianza máximo entre las variables activas alcanza un valor de $443.95$, evidencia de una colinealidad severa inherente al ciclo Brayton industrial: en operación acoplada, las temperaturas $T_{\\mathrm{tit}}$ y $T_{\\mathrm{tat}}$ covarían estrechamente con la carga eléctrica $E_{\\mathrm{tey}}$ y la temperatura ambiente $T_{\\mathrm{at}}$. Esta interdependencia explica la incertidumbre paramétrica relativa observada en $\\kappa_{1}$ ($24.59\\%$), mientras que los coeficientes de acoplamiento $\\beta_{1}$ ($8.89\\%$), $\\beta_{2}$ ($3.38\\%$) y $\\beta_{3}$ ($7.81\\%$) presentan estimaciones considerablemente más estables.\n\nEn segundo lugar, la verificación de signos físicos detectó una discrepancia en la presión atmosférica $p_{\\mathrm{ap}}$: mientras la intuición de lazo abierto sugeriría un efecto negativo sobre $C_{\\mathrm{co}}$, la derivada parcial del modelo es estrictamente creciente con $p_{\\mathrm{ap}}$, pese a que esta variable exhibe un VIF reducido ($1.6$). Esta inversión responde a un efecto de condicionamiento \\emph{ceteris paribus}: al mantener fijas $T_{\\mathrm{tit}}$, $T_{\\mathrm{tat}}$ y $E_{\\mathrm{tey}}$, un incremento de $p_{\\mathrm{ap}}$ eleva la densidad del aire admitido y altera implícitamente la relación aire-combustible y el punto de operación de la cámara de combustión respecto de la trayectoria nominal sin restringir.\n\nEn cuanto a las alternativas generadas durante la búsqueda simbólica, los tres modelos rivales principales emplean tres parámetros en lugar de cuatro y alcanzan errores de selección muy próximos al modelo elegido: el rival de rango 1 registra $\\mathrm{RMSE} = 1.3728\\ \\mathrm{mg/m^3}$ ($R^2 = 0.6627$), el de rango 2 obtiene $1.3738\\ \\mathrm{mg/m^3}$ ($R^2 = 0.6622$) y el de rango 3 alcanza $1.3741\\ \\mathrm{mg/m^3}$ ($R^2 = 0.6620$), frente a $1.3741\\ \\mathrm{mg/m^3}$ ($R^2 = 0.6621$) de la ecuación seleccionada. Aunque los dos primeros rivales exhiben un error cuadrático medio marginalmente inferior en el conjunto de selección (una diferencia menor a $0.0014\\ \\mathrm{mg/m^3}$) con un parámetro menos, la selección final priorizó la estabilidad estructural, la ausencia de singularidades en el dominio expandido y el desempeño consistente en la validación temporal futura.",
-      "section_4_statistical_validation_and_figures_walkthrough": "La Figura 1a presenta el diagrama de paridad fuera de muestra correspondiente al corte temporal futuro, donde se contrastan los valores medidos de $C_{\\mathrm{co}}$ frente a las predicciones del sensor virtual. Los puntos se agrupan a lo largo de la diagonal de identidad en el régimen de bajas y medias emisiones, logrando un coeficiente de determinación externo $R^2 = 0.6154$ y un error absoluto medio de $0.8180\\ \\mathrm{mg/m^3}$. La dispersión crece hacia los episodios de emisiones elevadas, lo que refleja la sensibilidad de los picos de monóxido de carbono a transitorios de combustión no capturados por promedios horarios.\n\nLa Figura 1b exhibe el histograma de residuos definidos como $e = y_{\\mathrm{medido}} - y_{\\mathrm{predicho}}$ en el mismo corte externo. La distribución muestra una concentración principal centrada ligeramente a la derecha del cero, consistente con el sesgo medio positivo de $+0.4588\\ \\mathrm{mg/m^3}$, lo que indica una ligera tendencia del modelo a subestimar las concentraciones medidas durante el período futuro. Las colas asimétricas hacia valores positivos confirman que los mayores desvíos ocurren ante picos puntuales de emisión donde la predicción resulta conservadora.\n\nLa Figura 2a y la Tabla 5 comparan el desempeño predictivo en el corte temporal futuro frente a cuatro modelos de aprendizaje automático y regresión entrenados sobre exactamente las mismas filas de datos. La ecuación simbólica alcanza el menor error cuadrático medio externo ($\\mathrm{RMSE} = 1.3578\\ \\mathrm{mg/m^3}$), superando a Random Forest ($1.4350\\ \\mathrm{mg/m^3}$), perceptrón multicapa ($1.4633\\ \\mathrm{mg/m^3}$), potenciación por gradiente ($1.6565\\ \\mathrm{mg/m^3}$) y regresión Ridge ($1.9155\\ \\mathrm{mg/m^3}$). Este resultado demuestra que la restricción dimensional y la parsimonia analítica mitigan el sobreajuste temporal mejor que los modelos de caja negra evaluados.\n\nLa Figura 2b ilustra las curvas de sensibilidad univariada \\emph{ceteris paribus} alrededor del punto de referencia operativo. Se verifica que las respuestas frente a $T_{\\mathrm{at}}$, $T_{\\mathrm{tit}}$ y $T_{\\mathrm{tat}}$ son estrictamente decrecientes y suaves, mientras que la respuesta frente a $p_{\\mathrm{ap}}$ es estrictamente creciente en todo el rango evaluado. Por el contrario, la curva correspondiente a la energía eléctrica entregada $E_{\\mathrm{tey}}$ exhibe un comportamiento claramente no monótono con curvatura interior, reflejando la transición entre los regímenes de carga parcial y plena carga de la turbina.",
-      "section_5_validity_domain_and_implementation": "Para su despliegue como sensor virtual en planta, es imprescindible distinguir rigurosamente entre la continuidad analítica de la ecuación y el rango operativo validado por la instrumentación. Desde el punto de vista matemático, la Tabla 6 confirma que la expresión carece de polos o discontinuidades en la caja operativa nominal e incluso bajo una expansión geométrica del $200\\%$; no obstante, presenta un polo estructural en el origen de la variable $E_{\\mathrm{tey}}$ (así como en el cero absoluto de las temperaturas en el denominador). En consecuencia, el código de producción debe incorporar guardas de instrumentación estrictas que verifiquen que la turbina se encuentre en régimen de generación activa ($E_{\\mathrm{tey}}$ estrictamente por encima del mínimo operativo validado) y que las cinco entradas permanezcan dentro de la envolvente de validación, activando una bandera de retención o alerta de extrapolación ante cualquier excursión fuera de rango.\n\nDado que el modelo opera con potencias elevadas en el factor de escala (exponente cuatro en $p_{\\mathrm{ap}}$, $T_{\\mathrm{at}}$ y $E_{\\mathrm{tey}}$, y exponente tres en $T_{\\mathrm{tit}}$ y $T_{\\mathrm{tat}}$), la propagación de la deriva de medición de los transmisores de campo requiere vigilancia periódica. Un sesgo sistemático no corregido en los termopares de escape ($T_{\\mathrm{tat}}$), en la estimación de $T_{\\mathrm{tit}}$ o en el medidor de potencia $E_{\\mathrm{tey}}$ se amplifica de forma no lineal en la estimación de $C_{\\mathrm{co}}$. Se recomienda integrar el sensor virtual con rutinas de validación de sensores en el sistema de control distribuido y contrastar periódicamente su sesgo acumulado frente a muestreos de analizador de gases, teniendo presente el veredicto de \\textbf{CORRELACIÓN TENDENCIAL ACOTADA}.\n\nFinalmente, antes de habilitar la ecuación en un entorno operativo o historiador de procesos, el equipo de ingeniería debe ejecutar la verificación numérica determinista empleando los vectores de prueba provistos en la Tabla 7. La concordancia exacta hasta la tolerancia de punto flotante especificada garantiza la ausencia de errores de transcripción de constantes, anclas de referencia o conversión de unidades de ingeniería.",
+      "document_subtitle": "Monografía de ingeniería sobre el sensor virtual de emisiones de monóxido de carbono en turbina de gas industrial — Dictamen: Correlación tendencial acotada",
+      "executive_abstract": "Esta monografía presenta la formulación, calibración y validación temporal de una ecuación analítica compacta para la estimación predictiva de la concentración másica de monóxido de carbono en gases de escape ($C_{\\mathrm{co}}$, en $\\mathrm{mg/m^3}$) de una turbina de gas industrial en ciclo combinado, sin emplear mediciones de óxidos de nitrógeno. La estructura matemática seleccionada corresponde a una hipótesis calibrada de literatura cinética con únicamente dos parámetros ajustables ($\\kappa_{1}$ y $\\beta_{1}$) y dos anclas de referencia operativa, dependiente de la temperatura de combustión a la entrada de la turbina ($T_{\\mathrm{tit}}$) y la humedad relativa ambiente ($\\phi_{\\mathrm{ah}}$). En el conjunto de selección histórica alcanza un coeficiente de determinación $R^2_{\\mathrm{sel}} = 0.663$ con un error cuadrático medio $\\mathrm{RMSE} = 1.372\\,\\mathrm{mg/m^3}$, mientras que en la partición externa futura (\\texttt{test\\_future}) obtiene $R^2_{\\mathrm{ext}} = 0.557$, $\\mathrm{RMSE} = 1.458\\,\\mathrm{mg/m^3}$, $\\mathrm{MAE} = 0.917\\,\\mathrm{mg/m^3}$ y un sesgo medio de $+0.114\\,\\mathrm{mg/m^3}$. Bajo las reglas de validación de SASUD (Sistemas Avanzados de Sudameira), el modelo recibe el dictamen de \\textbf{CORRELACIÓN TENDENCIAL ACOTADA}: supera a referencias triviales y compite directamente frente a algoritmos de caja negra con decenas o cientos de grados de libertad, manteniendo continuidad analítica libre de singularidades en el $100\\%$ de la envolvente física contextual evaluada. Físicamente, el modelo captura el incremento estrictamente monótono de $C_{\\mathrm{co}}$ con $\\phi_{\\mathrm{ah}}$ y su disminución estrictamente monótona con $T_{\\mathrm{tit}}$, resultando apto para despliegue como sensor virtual tendencial acotado al dominio operativo histórico.",
+      "section_1_introduction_and_phenomenology": "En centrales térmicas de ciclo combinado, el monitoreo continuo de emisiones de monóxido de carbono ($C_{\\mathrm{co}}$) en el escape de la turbina de gas es crítico tanto para el cumplimiento ambiental como para el diagnóstico temprano de combustión incompleta. Los sistemas predictivos de monitoreo de emisiones (PEMS, por sus siglas en inglés) ofrecen una alternativa de respaldo o supervisión continua frente a analizadores físicos de gases sujetos a deriva y mantenimiento frecuente. El presente estudio aborda el conjunto de datos horario de una turbina de gas industrial (2011--2015), donde se registran nueve variables de proceso: temperatura del aire ambiente ($T_{\\mathrm{at}}$), presión atmosférica ($p_{\\mathrm{ap}}$), humedad relativa ambiente ($\\phi_{\\mathrm{ah}}$), presión diferencial en el filtro de admisión ($p_{\\mathrm{afdp}}$), contrapresión de escape ($p_{\\mathrm{gtep}}$), temperatura a la entrada de la turbina ($T_{\\mathrm{tit}}$), temperatura de escape tras expansión ($T_{\\mathrm{tat}}$), presión de descarga del compresor ($p_{\\mathrm{cdp}}$) y energía eléctrica horaria neta ($E_{\\mathrm{tey}}$). Desde el punto de vista fenomenológico, la formación y oxidación de monóxido de carbono en cámaras de combustión premezcladas magras está gobernada por la cinética de oxidación de $\\mathrm{CO}$ a $\\mathrm{CO}_2$, altamente sensible a la temperatura de llama y al tiempo de residencia. A cargas parciales, cuando $T_{\\mathrm{tit}}$ desciende, el enfriamiento de la zona primaria ralentiza abruptamente la oxidación de $\\mathrm{CO}$ (fenómeno de congelamiento cinético o \\emph{quenching}), elevando exponencialmente $C_{\\mathrm{co}}$. De forma complementaria, una mayor humedad relativa ambiente ($\\phi_{\\mathrm{ah}}$) incrementa la capacidad calorífica de la mezcla y diluye la concentración local de oxígeno, reduciendo la temperatura adiabática de llama y favoreciendo mayores emisiones de $C_{\\mathrm{co}}$. La exclusión deliberada de las emisiones de óxidos de nitrógeno como variable de entrada exige que el sensor virtual capture estos mecanismos directamente a partir de la telemetría termodinámica y ambiental de la máquina.",
+      "section_2_mathematical_derivation_and_terms": "La expresión analítica seleccionada, presentada en las Ecuaciones (1)--(3) en formato dimensional del Sistema Internacional y en unidades de ingeniería, no proviene de una derivación pura desde primeros principios ni de una regresión simbólica irrestricta, sino de una estructura cinética calibrada a partir de hipótesis de literatura. Su arquitectura multiplicativa separa de manera transparente la escala nominal de emisiones y las modulaciones exponenciales inducidas por las dos variables activas: $T_{\\mathrm{tit}}$ y $\\phi_{\\mathrm{ah}}$. El parámetro preexponencial $\\kappa_{1}$ (estimado en $1.519 \\times 10^{-6}$ en unidades SI, con un error estándar relativo de $5.615\\%$) fija la concentración másica de referencia de $C_{\\mathrm{co}}$ exactamente en el punto de anclaje nominal definido por las constantes de referencia de temperatura y humedad. El término térmico de tipo Arrhenius gobernado por $\\beta_{1}$ (estimado en $44.160$, con un error estándar relativo de $6.689\\%$) modela la sensibilidad exponencial al enfriamiento de la combustión mediante la relación inversa con la temperatura absoluta $T_{\\mathrm{tit}}$ respecto a su ancla de referencia. Dado que $\\beta_{1} > 0$, cualquier incremento de $T_{\\mathrm{tit}}$ reduce el argumento exponencial y provoca una caída estrictamente decreciente de $C_{\\mathrm{co}}$, reflejando la aceleración cinética de la oxidación completa del combustible a mayores temperaturas de turbina. Por su parte, el término lineal en el exponente asociado a la diferencia entre la humedad relativa ambiente $\\phi_{\\mathrm{ah}}$ y su valor de referencia introduce un efecto estrictamente creciente sobre $C_{\\mathrm{co}}$, coherente con el amortiguamiento térmico que aporta el vapor de agua en la cámara de combustión. Las siete variables restantes del conjunto de datos ($T_{\\mathrm{at}}$, $p_{\\mathrm{ap}}$, $p_{\\mathrm{afdp}}$, $p_{\\mathrm{gtep}}$, $T_{\\mathrm{tat}}$, $p_{\\mathrm{cdp}}$ y $E_{\\mathrm{tey}}$) no ingresan en la formulación final debido a que su información sobre el régimen de carga y densidad del aire queda absorbida de forma más parsimoniosa por $T_{\\mathrm{tit}}$ y $\\phi_{\\mathrm{ah}}$, evitando sobreajuste temporal.",
+      "section_3_sensitivity_collinearity_and_alternatives": "El análisis de condicionamiento estadístico confirma una ortogonalidad sobresaliente entre las dos variables activas seleccionadas: el factor de inflación de varianza máximo es $\\mathrm{VIF}_{\\max} = 1.07$, lo que descarta problemas de colinealidad entre $\\phi_{\\mathrm{ah}}$ y $T_{\\mathrm{tit}}$ y explica la estabilidad de las estimaciones paramétricas (errores estándar relativos inferiores al $6.7\\%$). Asimismo, la verificación analítica de signos parciales no registró discrepancias respecto al comportamiento físico esperado: la derivada parcial de $C_{\\mathrm{co}}$ respecto a $\\phi_{\\mathrm{ah}}$ es estrictamente positiva en todo el dominio evaluado, mientras que la derivada parcial respecto a $T_{\\mathrm{tit}}$ es estrictamente negativa. Al contrastar la ecuación seleccionada de dos parámetros ($R^2_{\\mathrm{sel}} = 0.663$, $\\mathrm{RMSE}_{\\mathrm{sel}} = 1.372\\,\\mathrm{mg/m^3}$) frente a las fórmulas rivales evaluadas durante la selección, se observa que el aumento de complejidad no aporta mejoras predictivas. El primer rival, con tres parámetros, alcanza $R^2_{\\mathrm{sel}} = 0.6627$ y $\\mathrm{RMSE}_{\\mathrm{sel}} = 1.373\\,\\mathrm{mg/m^3}$; el segundo rival, también de tres parámetros, registra $R^2_{\\mathrm{sel}} = 0.6622$ y $\\mathrm{RMSE}_{\\mathrm{sel}} = 1.374\\,\\mathrm{mg/m^3}$; y el tercer rival, con cuatro parámetros, obtiene $R^2_{\\mathrm{sel}} = 0.6621$ y $\\mathrm{RMSE}_{\\mathrm{sel}} = 1.374\\,\\mathrm{mg/m^3}$. En consecuencia, la estructura de dos parámetros domina simultáneamente en parsimonia y en ajuste sobre el conjunto de selección, justificando su elección frente a alternativas más densas.",
+      "section_4_statistical_validation_and_figures_walkthrough": "La Figura 1a presenta el diagrama de paridad fuera de muestra en la partición temporal futura (\\texttt{test\\_future}), contrastando las concentraciones medidas de $C_{\\mathrm{co}}$ frente a las predicciones del modelo. La nube de puntos sigue consistentemente la diagonal de identidad en el régimen operativo habitual, alcanzando $R^2_{\\mathrm{ext}} = 0.557$ y $\\mathrm{RMSE} = 1.458\\,\\mathrm{mg/m^3}$, aunque exhibe dispersión creciente en episodios de emisiones elevadas atribuibles a transitorios de carga y variables de combustión no instrumentadas. La Figura 1b muestra el histograma de residuos definidos como $e = y_{\\mathrm{medido}} - y_{\\mathrm{predicho}}$. La distribución se concentra en torno a cero con un error absoluto medio $\\mathrm{MAE} = 0.917\\,\\mathrm{mg/m^3}$ y un sesgo medio de $+0.114\\,\\mathrm{mg/m^3}$, lo que indica una leve subestimación promedio de las concentraciones medidas, especialmente influida por colas positivas asociadas a picos transitorios de monóxido de carbono. En la Figura 2a y la Tabla 5 se compara el desempeño externo en \\texttt{test\\_future} frente a cuatro modelos de referencia entrenados sobre las mismas filas: la ecuación analítica de dos parámetros ($\\mathrm{RMSE} = 1.458\\,\\mathrm{mg/m^3}$) supera claramente a la regresión lineal regularizada Ridge ($1.915\\,\\mathrm{mg/m^3}$), a Gradient Boosting ($1.657\\,\\mathrm{mg/m^3}$) y a una red neuronal multicapa MLP ($1.463\\,\\mathrm{mg/m^3}$), ubicándose a apenas $0.023\\,\\mathrm{mg/m^3}$ del modelo Random Forest ($1.435\\,\\mathrm{mg/m^3}$), pero con transparencia matemática total y costo computacional despreciable. Finalmente, la Figura 2b ilustra los perfiles de sensibilidad univariada \\emph{ceteris paribus} dentro del rango operativo: se confirma una respuesta estrictamente creciente y suave de $C_{\\mathrm{co}}$ frente a variaciones de $\\phi_{\\mathrm{ah}}$, y una respuesta estrictamente decreciente con curvatura exponencial pronunciada a medida que aumenta $T_{\\mathrm{tit}}$, sin oscilaciones espurias ni cambios de signo.",
+      "section_5_validity_domain_and_implementation": "Para el despliegue seguro de esta ecuación como sensor virtual (\\texttt{soft\\_sensor}) bajo el dictamen de \\textbf{CORRELACIÓN TENDENCIAL ACOTADA}, es indispensable distinguir rigurosamente entre el dominio operativo histórico validado y la envolvente física de continuidad analítica reportada en la Tabla 6. Las métricas de exactitud empírica ($\\mathrm{RMSE} = 1.458\\,\\mathrm{mg/m^3}$ y $\\mathrm{MAE} = 0.917\\,\\mathrm{mg/m^3}$) rigen exclusivamente dentro de la caja histórica observada: humedad relativa ambiente $\\phi_{\\mathrm{ah}} \\in [27.504, 100.2]\\,\\%$ y temperatura de entrada a turbina $T_{\\mathrm{tit}} \\in [1000.8, 1100.8]\\,^\\circ\\mathrm{C}$. En producción, el módulo de inferencia debe implementar guardas de retención de entrada sobre estos límites históricos, emitiendo una bandera de advertencia operativa si cualquiera de las señales excede dicha ventana. De manera complementaria, la auditoría de continuidad analítica verificó que la fórmula carece de polos, singularidades o divergencias numéricas en el $100\\%$ de la envolvente física contextual evaluada en la Tabla 6 ($\\phi_{\\mathrm{ah}} \\in [5.0, 100.2]\\,\\%$ y $T_{\\mathrm{tit}} \\in [800.0, 1300.0]\\,^\\circ\\mathrm{C}$), garantizando estabilidad numérica ante excursiones transitorias de aire seco o variaciones de carga hasta límites metalúrgicos, aunque sin pretender exactitud empírica fuera del rango histórico. Respecto a la propagación de deriva instrumental, dada la elevada sensibilidad exponencial $\\beta_{1} = 44.160$, una deriva negativa no corregida en el termopar o estimador de $T_{\\mathrm{tit}}$ amplificará significativamente la predicción de $C_{\\mathrm{co}}$, mientras que la deriva en el higrómetro de $\\phi_{\\mathrm{ah}}$ introduce un sesgo multiplicativo más moderado; por ello se recomienda auditar periódicamente la calibración de $T_{\\mathrm{tit}}$ y restringir el uso del modelo a monitoreo tendencial y supervisión de respaldo, sin control automático en lazo cerrado. Antes de la puesta en servicio en el sistema de control distribuido o historiador de planta, el código implementado debe superar la verificación numérica determinista contra los vectores de prueba de la Tabla 7 dentro de la tolerancia de punto flotante especificada.",
       "parameter_meanings_localized": [
         {
           "name": "kappa_1",
-          "meaning": "Factor de escala dimensional para la concentración de monóxido de carbono"
+          "meaning": "Escala nominal de concentración másica de CO en el punto de referencia"
         },
         {
           "name": "beta_1",
-          "meaning": "Coeficiente adimensional base del acoplamiento inverso con temperatura de escape"
-        },
-        {
-          "name": "beta_2",
-          "meaning": "Coeficiente adimensional del término cúbico de carga eléctrica sobre escape"
-        },
-        {
-          "name": "beta_3",
-          "meaning": "Desplazamiento adimensional del término lineal de modulación por carga eléctrica"
+          "meaning": "Sensibilidad exponencial térmica al enfriamiento de la combustión"
         }
       ]
     },
     "pt-BR": {
-      "document_subtitle": "Monografia Técnica de Sensor Virtual (PEMS) — Correlação Tendencial Limitada para Estimativa de Emissões de Monóxido de Carbono em Turbina a Gás de Ciclo Combinado",
-      "executive_abstract": "Esta monografia técnica, elaborada pela SASUD (Sistemas Avançados de Sudameira) por meio do serviço Formuladora, apresenta o desenvolvimento e a validação externa de um sensor virtual determinístico para a estimativa horária da concentração de monóxido de carbono ($C_{\\mathrm{co}}$, em $\\mathrm{mg/m^3}$) nos gases de exaustão de uma turbina a gás industrial em planta de ciclo combinado, sem dependência de medições de óxidos de nitrogênio. A equação fechada foi obtida por regressão simbólica dimensional sobre dados operacionais históricos (2011--2015), selecionando cinco variáveis ativas dentre nove grandezas monitoradas: temperatura do ar ambiente ($T_{\\mathrm{at}}$), pressão atmosférica ($p_{\\mathrm{ap}}$), temperatura de entrada da turbina ($T_{\\mathrm{tit}}$), temperatura de exaustão ($T_{\\mathrm{tat}}$) e energia elétrica horária líquida gerada ($E_{\\mathrm{tey}}$), parametrizada por quatro coeficientes ajustados ($\\kappa_1$, $\\beta_1$, $\\beta_2$ e $\\beta_3$) e cinco âncoras de referência.\n\nNa partição externa futura, o modelo alcançou coeficiente de determinação $R^2_{\\mathrm{ext}} = 0{,}61539$ e erro quadrático médio $\\mathrm{RMSE}_{\\mathrm{ext}} = 1{,}357768\\ \\mathrm{mg/m^3}$ (com $\\mathrm{MAE}_{\\mathrm{ext}} = 0{,}817965\\ \\mathrm{mg/m^3}$ e viés médio de $+0{,}4588\\ \\mathrm{mg/m^3}$, indicando subestimação média moderada), superando em precisão externa os quatro modelos de referência de aprendizado de máquina avaliados sobre as mesmas amostras (Random Forest, MLP, GBM e Ridge). Embora a continuidade analítica livre de polos tenha sido verificada até $+200\\%$ de expansão sobre a caixa operacional nominal, o veredicto de validação classifica a formulação como \\textbf{CORRELAÇÃO TENDENCIAL LIMITADA}, por situar-se abaixo do limiar de $R^2_{\\mathrm{ext}} \\ge 0{,}80$ exigido para validação plena. Sob análise \\emph{ceteris paribus}, $C_{\\mathrm{co}}$ cresce estritamente com $p_{\\mathrm{ap}}$, decresce estritamente com $T_{\\mathrm{at}}$, $T_{\\mathrm{tit}}$ e $T_{\\mathrm{tat}}$, e exibe comportamento não monótono em relação a $E_{\\mathrm{tey}}$.",
-      "section_1_introduction_and_phenomenology": "O monitoramento preditivo de emissões (PEMS, do inglês \\emph{Predictive Emissions Monitoring System}) em turbinas a gás industriais de ciclo combinado constitui uma alternativa complementar aos analisadores contínuos em chaminé, reduzindo custos de manutenção e ampliando a disponibilidade de supervisão ambiental. O conjunto de dados de referência empregado nesta investigação reúne registros horários coletados entre 2011 e 2015 em uma usina termelétrica de ciclo combinado, abrangendo nove variáveis de processo e ambiente: temperatura do ar ambiente na admissão do compressor ($T_{\\mathrm{at}}$), pressão atmosférica ($p_{\\mathrm{ap}}$), umidade relativa ambiente ($\\phi_{\\mathrm{ah}}$), pressão diferencial no filtro de admissão ($p_{\\mathrm{afdp}}$), contrapressão de exaustão ($p_{\\mathrm{gtep}}$), temperatura de combustão na entrada da turbina ($T_{\\mathrm{tit}}$), temperatura de exaustão após expansão ($T_{\\mathrm{tat}}$), pressão de descarga do compressor ($p_{\\mathrm{cdp}}$) e energia elétrica horária líquida gerada ($E_{\\mathrm{tey}}$), tendo como grandeza-alvo a concentração de monóxido de carbono nos gases de exaustão ($C_{\\mathrm{co}}$, em $\\mathrm{mg/m^3}$).\n\nDo ponto de vista fenomenológico, a formação e a oxidação incompleta de monóxido de carbono na câmara de combustão são governadas pelo balanço entre o tempo de residência na zona primária, a razão ar-combustível local e a temperatura da chama. Em cargas parciais ou regimes de baixa temperatura de entrada da turbina ($T_{\\mathrm{tit}}$), a cinética de oxidação do monóxido de carbono a dióxido de carbono desacelera-se, elevando $C_{\\mathrm{co}}$. Em contrapartida, o aumento das temperaturas de combustão e de exaustão tende a favorecer a oxidação completa, enquanto variações na densidade do ar de admissão e no despacho elétrico ($E_{\\mathrm{tey}}$) modulam o ponto operacional do compressor e da turbina.\n\nA arquitetura de sensor virtual proposta prescinde intencionalmente de medições de óxidos de nitrogênio como variável de entrada, garantindo autonomia em relação a analisadores de gases de chaminé. A formulação matemática resultante não foi deduzida analiticamente a partir de primeiros princípios de cinética química detalhada; trata-se de uma lei empírica estruturada, descoberta por regressão simbólica dimensional, que preserva consistência física de unidades e oferece transparência algébrica total para auditoria em sistemas de controle e supervisão industrial.",
-      "section_2_mathematical_derivation_and_terms": "A estrutura algébrica apresentada nas Equações (1) a (3) resulta de regressão simbólica dimensional com normalização por cinco âncoras de referência operacionais ($T_{\\mathrm{at,ref}}$, $p_{\\mathrm{ap,ref}}$, $T_{\\mathrm{tit,ref}}$, $T_{\\mathrm{tat,ref}}$ e $E_{\\mathrm{tey,ref}}$) e quatro parâmetros ajustados ($\\kappa_1$, $\\beta_1$, $\\beta_2$ e $\\beta_3$). O fator de escala nominal $\\kappa_1$ ($1{,}5514 \\times 10^{-5}$, com erro padrão relativo de $24{,}591\\%$) concentra a dimensão física de concentração mássica ($\\mathrm{L^{-3}\\cdot M}$), convertendo o produto adimensional das razões normalizadas em $\\mathrm{mg/m^3}$.\n\nO bloco multiplicativo externo combina a razão de pressão atmosférica à quarta potência no numerador com as razões normalizadas de $T_{\\mathrm{at}}^4$, $E_{\\mathrm{tey}}^4$, $T_{\\mathrm{tit}}^3$ e $T_{\\mathrm{tat}}^3$ no denominador. Essa estrutura impõe diretamente que, mantidas constantes as demais variáveis (\\emph{ceteris paribus}), $C_{\\mathrm{co}}$ decresce estritamente com o aumento de $T_{\\mathrm{at}}$, $T_{\\mathrm{tit}}$ e $T_{\\mathrm{tat}}$, refletindo a aceleração da oxidação do monóxido de carbono em temperaturas térmicas mais elevadas. Por outro lado, o expoente positivo em $p_{\\mathrm{ap}}$ determina um crescimento estrito de $C_{\\mathrm{co}}$ com a pressão atmosférica sob condição \\emph{ceteris paribus}.\n\nO fator aditivo interno acopla a razão de energia elétrica normalizada, o deslocamento adimensional $\\beta_3$ ($-6{,}6741$, erro padrão relativo de $7{,}810\\%$) e o termo racional dependente da razão inversa de $T_{\\mathrm{tat}}$ multiplicada pela combinação de $\\beta_1$ ($-6{,}2233$, erro padrão relativo de $8{,}885\\%$) e do termo cúbico em $E_{\\mathrm{tey}}$ ponderado por $\\beta_2$ ($0{,}4513$, erro padrão relativo de $3{,}381\\%$). A interação entre o decaimento de quarta ordem em $E_{\\mathrm{tey}}$ no denominador externo e os termos linear e cúbico em $E_{\\mathrm{tey}}$ no fator interno produz a resposta não monótona observada para a energia elétrica gerada, capturando a transição entre regimes de carga parcial e carga nominal sem exigir funções descontínuas ou tabelas de consulta. As quatro variáveis omitidas ($\\phi_{\\mathrm{ah}}$, $p_{\\mathrm{afdp}}$, $p_{\\mathrm{gtep}}$ e $p_{\\mathrm{cdp}}$) não aportaram ganho suficiente de generalização frente à penalização de complexidade.",
-      "section_3_sensitivity_collinearity_and_alternatives": "A análise de colinearidade entre as cinco variáveis ativas revelou um fator de inflação de variância máximo elevado ($\\mathrm{VIF}_{\\max} = 443{,}95$), consequência direta do forte acoplamento termodinâmico em malha fechada entre $E_{\\mathrm{tey}}$, $T_{\\mathrm{tit}}$ e $T_{\\mathrm{tat}}$ em uma turbina a gás controlada por despacho de carga. Essa multicolinearidade severa explica a incerteza relativa mais acentuada do fator de escala global $\\kappa_1$ ($24{,}591\\%$), enquanto os parâmetros adimensionais de acoplamento interno ($\\beta_1$, $\\beta_2$ e $\\beta_3$) mantêm erros padrão relativos abaixo de $9\\%$. Em decorrência desse acoplamento, variações isoladas de uma única grandeza térmica devem ser interpretadas estritamente no sentido condicionado (\\emph{ceteris paribus}).\n\nUm achado relevante da auditoria pré-voo de sinais diz respeito à pressão atmosférica ($p_{\\mathrm{ap}}$), cujo fator de inflação de variância é baixo ($\\mathrm{VIF} = 1{,}6$), mas cujo sinal parcial observado (estritamente crescente) diverge da intuição de malha aberta (sinal negativo esperado). Essa inversão decorre do condicionamento estatístico: ao manter fixos $E_{\\mathrm{tey}}$, $T_{\\mathrm{tit}}$ e $T_{\\mathrm{tat}}$ na equação, um aumento de $p_{\\mathrm{ap}}$ implica maior densidade do ar na admissão para uma mesma potência elétrica e mesmas temperaturas térmicas, deslocando a razão ar-combustível efetiva e o regime de mistura na câmara de combustão de modo a elevar a estimativa condicionada de $C_{\\mathrm{co}}$. Para as demais variáveis, $T_{\\mathrm{at}}$, $T_{\\mathrm{tit}}$ e $T_{\\mathrm{tat}}$ apresentam derivadas parciais estritamente decrescentes, enquanto $E_{\\mathrm{tey}}$ exibe comportamento não monótono.\n\nNa comparação com as formulações rivais geradas durante a busca simbólica, observa-se que as candidatas de posição 1 e 2, ambas com três parâmetros, atingiram erros ligeiramente inferiores na partição de seleção ($\\mathrm{RMSE}_{\\mathrm{sel}} = 1{,}37278\\ \\mathrm{mg/m^3}$ com $R^2_{\\mathrm{sel}} = 0{,}66271$, e $\\mathrm{RMSE}_{\\mathrm{sel}} = 1{,}373842\\ \\mathrm{mg/m^3}$ com $R^2_{\\mathrm{sel}} = 0{,}66219$, respectivamente) em relação à equação selecionada ($\\mathrm{RMSE}_{\\mathrm{sel}} = 1{,}37409\\ \\mathrm{mg/m^3}$ e $R^2_{\\mathrm{sel}} = 0{,}66207$), enquanto a rival de posição 3 apresentou desempenho marginalmente inferior ($\\mathrm{RMSE}_{\\mathrm{sel}} = 1{,}374143\\ \\mathrm{mg/m^3}$ e $R^2_{\\mathrm{sel}} = 0{,}66204$). A seleção da equação de quatro parâmetros justifica-se pelo equilíbrio superior entre consistência dimensional, estabilidade numérica e continuidade analítica verificada até $+200\\%$ de expansão sobre o domínio nominal, evitando fragilidades de extrapolação que penalizariam o sensor virtual em operação contínua.",
-      "section_4_statistical_validation_and_figures_walkthrough": "A Figura 1a apresenta o diagrama de paridade fora da amostra sobre a partição temporal futura, confrontando os valores medidos e preditos de $C_{\\mathrm{co}}$. O modelo atinge $R^2_{\\mathrm{ext}} = 0{,}61539$ e $\\mathrm{RMSE}_{\\mathrm{ext}} = 1{,}357768\\ \\mathrm{mg/m^3}$, acompanhando a tendência principal das emissões ao longo da faixa operacional, porém com dispersão residual apreciável em eventos de pico de concentração. Essa variabilidade não explicada reflete a ausência de variáveis cinéticas locais não medidas (como composição instantânea do gás combustível, estado de degradação dos queimadores e transientes rápidos sub-horários), fundamentando o veredicto de \\textbf{CORRELAÇÃO TENDENCIAL LIMITADA}.\n\nA Figura 1b exibe o histograma dos resíduos externos, definidos como $e = y_{\\mathrm{medido}} - y_{\\mathrm{predito}}$. A distribuição concentra-se próxima à origem, com erro absoluto médio $\\mathrm{MAE}_{\\mathrm{ext}} = 0{,}817965\\ \\mathrm{mg/m^3}$, mas apresenta viés médio positivo de $+0{,}4588\\ \\mathrm{mg/m^3}$, o que indica uma tendência sistemática moderada de subestimação ($e > 0$) na janela futura. A cauda positiva mais longa confirma que picos esporádicos de emissão de monóxido de carbono tendem a ser amortecidos pela resposta suave da equação fechada.\n\nA Figura 2a e a Tabela 5 comparam o erro quadrático médio externo da equação selecionada com quatro modelos de aprendizado de máquina treinados sobre exatamente as mesmas amostras. A expressão simbólica ($\\mathrm{RMSE}_{\\mathrm{ext}} = 1{,}357768\\ \\mathrm{mg/m^3}$) superou todos os referenciais avaliados: Random Forest ($1{,}434975\\ \\mathrm{mg/m^3}$), rede neural MLP ($1{,}463312\\ \\mathrm{mg/m^3}$), Gradient Boosting Machine ($1{,}65652\\ \\mathrm{mg/m^3}$) e regressão Ridge ($1{,}915489\\ \\mathrm{mg/m^3}$). Esse resultado evidencia que, apesar de o coeficiente de determinação externo permanecer abaixo de $0{,}80$, a regularização estrutural imposta pela forma simbólica dimensional generaliza melhor sob deriva temporal futura do que arquiteturas caixa-preta de alta capacidade.\n\nA Figura 2b ilustra as curvas de sensibilidade univariada \\emph{ceteris paribus} em torno do ponto operacional de referência. Confirmando a análise algébrica, as respostas não são globalmente monótonas para todas as entradas: enquanto $p_{\\mathrm{ap}}$ produz crescimento estritamente monótono de $C_{\\mathrm{co}}$ e as variáveis térmicas $T_{\\mathrm{at}}$, $T_{\\mathrm{tit}}$ e $T_{\\mathrm{tat}}$ exibem decaimento estritamente monótono, a energia elétrica horária líquida ($E_{\\mathrm{tey}}$) apresenta curvatura não monótona com inversão de tendência no interior da faixa operacional, refletindo a transição entre regimes de carga da turbina.",
-      "section_5_validity_domain_and_implementation": "Na implantação como sensor virtual (PEMS), é indispensável distinguir a faixa operacional estatisticamente validada da região de continuidade analítica livre de polos reportada na Tabela 6. Embora a auditoria simbólica tenha confirmado ausência de singularidades internas na caixa operacional nominal e em expansões contínuas de até $+200\\%$ (sem testemunha de colapso no domínio inspecionado), a variável $E_{\\mathrm{tey}}$ constitui um polo na origem ($E_{\\mathrm{tey}} \\to 0$). Consequentemente, a equação jamais deve ser avaliada em regimes de partida, parada ou marcha lenta próxima a potência nula; recomenda-se implementar travas determinísticas de domínio na entrada (\\emph{clamping} ou retenção de último valor válido com sinalização de qualidade) sempre que qualquer uma das cinco variáveis ativas sair da envoltória histórica calibrada.\n\nEm razão dos expoentes elevados presentes na formulação (quarta potência em $p_{\\mathrm{ap}}$, $T_{\\mathrm{at}}$ e $E_{\\mathrm{tey}}$; terceira potência em $T_{\\mathrm{tit}}$ e $T_{\\mathrm{tat}}$), o sensor virtual apresenta sensibilidade amplificada à deriva instrumental e a falhas de calibração nos transmissores de temperatura de combustão, exaustão e pressão atmosférica. Recomenda-se integrar rotinas de validação cruzada de sensores e monitoramento periódico do viés residual contra campanhas de medição em chaminé, especialmente considerando o viés positivo de $+0{,}4588\\ \\mathrm{mg/m^3}$ observado na partição futura e o enquadramento do modelo como \\textbf{CORRELAÇÃO TENDENCIAL LIMITADA}, adequado para supervisão tendencial e suporte operacional, mas não como substituto autônomo único para conformidade regulatória estrita sem calibração periódica.\n\nPara embarque em controladores lógicos programáveis (CLP) ou historiadores industriais, a Tabela 7 documenta a verificação determinística entre aritmética de precisão simples (32 bits) e precisão dupla (64 bits). A avaliação das razões adimensionais normalizadas antes da potenciação reduz o risco de \\emph{overflow} e \\emph{underflow} numérico, garantindo reprodutibilidade determinística imediata e latência desprezível na execução em tempo real.",
+      "document_subtitle": "Monografia de Engenharia de Sensor Virtual (PEMS) para Monitoramento Preditivo de Emissões de Monóxido de Carbono em Turbina a Gás Industrial — Veredito: Correlação Tendencial Limitada",
+      "executive_abstract": "Esta monografia técnica, elaborada pela equipe da SASUD (Sistemas Avançados de Sudameira — serviço Formuladora), apresenta o desenvolvimento, a calibração e a validação externa de uma equação fechada de sensor virtual para a estimativa da concentração mássica de monóxido de carbono no escape ($C_{\\mathrm{co}}$, em $\\mathrm{mg/m^3}$) de uma turbina a gás industrial operando em usina termelétrica de ciclo combinado, sem dependência de medições de óxidos de nitrogênio. A partir de uma hipótese estrutural cinética da literatura calibrada sobre dados horários do benchmark PEMS (2011--2015), selecionou-se uma formulação parcimoniosa com apenas dois parâmetros ajustáveis ($\\kappa_{1}$ e $\\beta_{1}$) e duas âncoras de referência, dependente exclusivamente da umidade relativa ambiente ($\\phi_{\\mathrm{ah}}$) e da temperatura de combustão na entrada da turbina ($T_{\\mathrm{tit}}$). Em coerência com a cinética de oxidação incompleta, o modelo exibe resposta estritamente crescente em relação a $\\phi_{\\mathrm{ah}}$ e estritamente decrescente em relação a $T_{\\mathrm{tit}}$. Na partição de seleção, a equação atingiu $R^2_{\\mathrm{sel}} = 0.663$ e $\\mathrm{RMSE}_{\\mathrm{sel}} = 1.372\\;\\mathrm{mg/m^3}$; na validação externa prospectiva (corte futuro), obteve $R^2_{\\mathrm{ext}} = 0.557$, $\\mathrm{RMSE}_{\\mathrm{ext}} = 1.458\\;\\mathrm{mg/m^3}$, $\\mathrm{MAE} = 0.917\\;\\mathrm{mg/m^3}$ e viés médio de $+0.114\\;\\mathrm{mg/m^3}$ (leve subestimação média). Sob a regra de decisão técnica da SASUD, o modelo recebe o veredito de \\textbf{CORRELAÇÃO TENDENCIAL LIMITADA}, superando referências triviais e modelos de caixa preta como regressão Ridge, máquinas de reforço de gradiente e redes neurais multicamadas no corte futuro, e aproximando-se do desempenho de florestas aleatórias. A continuidade analítica livre de polos foi verificada em 100\\% da envoltória física contextual avaliada na Tabela 6, embora a precisão empírica reportada permaneça estritamente restrita à faixa operacional histórica validada.",
+      "section_1_introduction_and_phenomenology": "O monitoramento contínuo de emissões atmosféricas em turbinas a gás industriais de ciclo combinado é um requisito crítico de conformidade ambiental e diagnóstico operacional. Em especial, a concentração de monóxido de carbono no gás de exaustão ($C_{\\mathrm{co}}$) atua como indicador direto da eficiência de combustão na câmara primária e da estabilidade da chama em regimes de carga parcial. A implantação de sensores virtuais (\\emph{soft sensors} ou sistemas PEMS) permite inferir $C_{\\mathrm{co}}$ a partir de variáveis de processo rotineiramente instrumentadas na planta, reduzindo a dependência de analisadores de gases contínuos de alto custo de manutenção. O conjunto de dados de referência (Kaya et al., 2019, abrangendo o período de 2011 a 2015) registra nove variáveis operacionais e ambientais horárias: temperatura do ar ambiente na admissão do compressor ($T_{\\mathrm{at}}$), pressão atmosférica ambiente ($p_{\\mathrm{ap}}$), umidade relativa ambiente ($\\phi_{\\mathrm{ah}}$), pressão diferencial no filtro de admissão de ar ($p_{\\mathrm{afdp}}$), contrapressão de exaustão da turbina a gás ($p_{\\mathrm{gtep}}$), temperatura de combustão na entrada da turbina ($T_{\\mathrm{tit}}$), temperatura de exaustão após expansão ($T_{\\mathrm{tat}}$), pressão de descarga do compressor ($p_{\\mathrm{cdp}}$) e energia elétrica horária líquida gerada ($E_{\\mathrm{tey}}$). Do ponto de vista fenomenológico, a formação e a sobrevivência do monóxido de carbono na exaustão resultam do congelamento cinético da reação de oxidação para dióxido de carbono quando a temperatura da zona de reação cai abaixo do limiar necessário para a conversão completa. Em cargas reduzidas, a diminuição de $T_{\\mathrm{tit}}$ desacelera exponencialmente a taxa de oxidação segundo a cinética de Arrhenius, elevando drasticamente $C_{\\mathrm{co}}$. Adicionalmente, o aumento da umidade relativa ambiente ($\\phi_{\\mathrm{ah}}$) introduz vapor de água como diluente inerte de alta capacidade calorífica na zona de combustão, promovendo o resfriamento local da chama e dificultando a oxidação terminal do monóxido de carbono. O objetivo desta investigação consiste em calibrar e validar uma lei fechada, dimensionalmente consistente e fisicamente transparente capaz de capturar essa tendência dominante sem recorrer a medições auxiliares de óxidos de nitrogênio.",
+      "section_2_mathematical_derivation_and_terms": "A estrutura matemática selecionada, apresentada nas Equações (1), (2) e (3) no quadro superior, origina-se de uma hipótese estrutural cinética da literatura calibrada empiricamente em unidades do Sistema Internacional (SI) por minimização do erro quadrático médio. Em vez de recorrer a polinômios arbitrários ou a redes neurais opacas, a formulação adota um fator pré-exponencial multiplicativo $\\kappa_{1}$ que representa a escala de concentração mássica de $C_{\\mathrm{co}}$ no estado nominal de referência, ancorado simultaneamente em valores de referência de umidade e de temperatura de entrada da turbina. O argumento da função exponencial decompõe-se em duas contribuições aditivas adimensionais fisicamente interpretáveis. A primeira contribuição incorpora o desvio da umidade relativa ambiente $\\phi_{\\mathrm{ah}}$ em relação à sua âncora nominal; com coeficiente unitário positivo, a derivada parcial em relação a $\\phi_{\\mathrm{ah}}$ é estritamente positiva em todo o domínio, refletindo o incremento monotônico de $C_{\\mathrm{co}}$ à medida que o ar admitido se torna mais úmido e resfria a chama. A segunda contribuição apresenta a estrutura térmica do tipo Arrhenius parametrizada pelo coeficiente adimensional $\\beta_{1} = 44.160$ (erro padrão relativo de $6.689\\%$), multiplicado pela razão inversa da temperatura absoluta de entrada da turbina em relação à sua âncora nominal menos a unidade. Como $\\beta_{1} > 0$ e $T_{\\mathrm{tit}}$ figura no denominador do expoente, a derivada parcial de $C_{\\mathrm{co}}$ em relação a $T_{\\mathrm{tit}}$ é estritamente negativa em todo o domínio positivo: reduções na temperatura de entrada da turbina elevam exponencialmente a emissão prevista de monóxido de carbono, ao passo que o aumento de $T_{\\mathrm{tit}}$ em regimes de carga mais alta acelera a oxidação e reduz $C_{\\mathrm{co}}$. Ambos os parâmetros calibrados exibem excelente precisão estatística, com erro padrão relativo de $5.615\\%$ para $\\kappa_{1}$ e $6.689\\%$ para $\\beta_{1}$, confirmando que o modelo não sofre de superparametrização.",
+      "section_3_sensitivity_collinearity_and_alternatives": "A análise de condicionamento estatístico das variáveis ativas confirma uma estrutura numérica altamente estável. O fator de inflação de variância máximo entre as variáveis preditoras ativas ($\\phi_{\\mathrm{ah}}$ e $T_{\\mathrm{tit}}$) é de apenas $1.07$, valor muito próximo da ortogonalidade ideal ($1.00$), o que assegura que os efeitos da umidade ambiente e da temperatura de combustão são estatisticamente separáveis e que as estimativas de $\\kappa_{1}$ e $\\beta_{1}$ não sofrem de colinearidade severa. Ademais, não foram detectadas divergências de sinal físico na verificação prévia, estando ambas as derivadas parciais em pleno acordo com a fenomenologia de combustão. A seleção da equação de dois parâmetros frente às candidatas rivais do espaço de busca foi fundamentada tanto em desempenho quanto em parcimônia estrita. A rival de primeira classificação, com 3 parâmetros, obteve $R^2_{\\mathrm{sel}} = 0.66271$ e $\\mathrm{RMSE}_{\\mathrm{sel}} = 1.37278\\;\\mathrm{mg/m^3}$; a segunda rival, também com 3 parâmetros, alcançou $R^2_{\\mathrm{sel}} = 0.66219$ e $\\mathrm{RMSE}_{\\mathrm{sel}} = 1.37384\\;\\mathrm{mg/m^3}$; e a terceira rival, com 4 parâmetros, registrou $R^2_{\\mathrm{sel}} = 0.66207$ e $\\mathrm{RMSE}_{\\mathrm{sel}} = 1.37409\\;\\mathrm{mg/m^3}$. Nenhuma das formulações mais complexas superou a equação selecionada ($R^2_{\\mathrm{sel}} = 0.663$ e $\\mathrm{RMSE}_{\\mathrm{sel}} = 1.37220\\;\\mathrm{mg/m^3}$), demonstrando que a inclusão de variáveis adicionais do conjunto disponível ($T_{\\mathrm{at}}$, $p_{\\mathrm{ap}}$, $p_{\\mathrm{afdp}}$, $p_{\\mathrm{gtep}}$, $T_{\\mathrm{tat}}$, $p_{\\mathrm{cdp}}$ ou $E_{\\mathrm{tey}}$) não agrega poder explicativo consistente na amostra de seleção e apenas elevaria o risco de sobreajuste e a exposição a falhas de instrumentação.",
+      "section_4_statistical_validation_and_figures_walkthrough": "A avaliação diagnóstica completa do sensor virtual na partição externa prospectiva (corte futuro) é sintetizada nas Figuras 1 e 2 e na Tabela 5. Na Figura 1a (gráfico de paridade fora da amostra), observa-se que as previsões de $C_{\\mathrm{co}}$ acompanham a tendência global das medições experimentais ao longo da faixa operacional, atingindo $R^2_{\\mathrm{ext}} = 0.557$ e $\\mathrm{RMSE}_{\\mathrm{ext}} = 1.458\\;\\mathrm{mg/m^3}$, embora se note dispersão residual relevante em picos transitórios de emissão, comportamento típico de regimes de combustão influenciados por variáveis não medidas como envelhecimento de injetores ou transientes de controle de combustível. Na Figura 1b (histograma de resíduos, definidos como $e = y_{\\mathrm{medido}} - y_{\\mathrm{predito}}$), a distribuição concentra-se em torno de zero com erro absoluto médio de $\\mathrm{MAE} = 0.917\\;\\mathrm{mg/m^3}$ e viés médio de $+0.114\\;\\mathrm{mg/m^3}$, indicando uma leve tendência média de subestimação ($e > 0$) acompanhada por caudas positivas correspondentes aos eventos de pico de monóxido de carbono. Na Figura 2a e na Tabela 5 (comparação de erro quadrático médio externo contra modelos de referência treinados sobre as mesmas linhas de dados), a equação fechada de apenas dois parâmetros ($\\mathrm{RMSE}_{\\mathrm{ext}} = 1.458\\;\\mathrm{mg/m^3}$) supera claramente a regressão linear regularizada Ridge ($1.915\\;\\mathrm{mg/m^3}$), as máquinas de reforço de gradiente GBM ($1.657\\;\\mathrm{mg/m^3}$) e a rede neural multicamadas MLP ($1.463\\;\\mathrm{mg/m^3}$), ficando a uma margem mínima da floresta aleatória RF ($1.435\\;\\mathrm{mg/m^3}$), o que evidencia notável capacidade de generalização temporal frente a algoritmos de caixa preta com centenas ou milhares de parâmetros. Por fim, a Figura 2b (análise de sensibilidade univariada \\emph{ceteris paribus}) ilustra o comportamento suave e globalmente monotônico da equação em relação a ambas as entradas ativas: $C_{\\mathrm{co}}$ cresce de forma estritamente monotônica com o aumento de $\\phi_{\\mathrm{ah}}$ e decresce de forma estritamente monotônica com a elevação de $T_{\\mathrm{tit}}$, sem oscilações espúrias ou inversões não físicas. Como $R^2_{\\mathrm{sel}} = 0.663 \\ge 0.45$ e $0.35 \\le R^2_{\\mathrm{ext}} = 0.557 < 0.80$, superando referências triviais em um domínio analiticamente saudável, o modelo é classificado formalmente como \\textbf{CORRELAÇÃO TENDENCIAL LIMITADA}.",
+      "section_5_validity_domain_and_implementation": "Para a implantação segura em ambiente industrial como sensor virtual de monitoramento tendencial, é indispensável distinguir rigorosamente a faixa operacional histórica validada da envoltória física contextual de continuidade analítica. A precisão empírica reportada ($\\mathrm{RMSE}_{\\mathrm{ext}} = 1.458\\;\\mathrm{mg/m^3}$ e $\\mathrm{MAE} = 0.917\\;\\mathrm{mg/m^3}$) vigora exclusivamente no interior da caixa histórica observada: umidade relativa ambiente $\\phi_{\\mathrm{ah}}$ entre $27.504\\%$ e $100.2\\%$ e temperatura de entrada da turbina $T_{\\mathrm{tit}}$ entre $1000.8\\,^\\circ\\mathrm{C}$ e $1100.8\\,^\\circ\\mathrm{C}$. Paralelamente, a verificação de continuidade analítica na envoltória física contextual da Tabela 6 confirmou que 100\\% dessa envoltória ampliada ($\\phi_{\\mathrm{ah}} \\in [5.0\\%,\\, 100.2\\%]$ e $T_{\\mathrm{tit}} \\in [800.0\\,^\\circ\\mathrm{C},\\, 1300.0\\,^\\circ\\mathrm{C}]$) está completamente livre de polos, singularidades ou divergências numéricas, garantindo avaliação robusta mesmo durante excursões operacionais transitórias; contudo, qualquer estimativa fora da caixa histórica deve ser sinalizada ao operador como extrapolação sem garantia metrológica do erro empírico. Em termos de sensibilidade instrumental, a dependência exponencial de $T_{\\mathrm{tit}}$ com coeficiente $\\beta_{1} = 44.160$ implica que desvios sistemáticos ou derivas nos termopares de entrada da turbina propagam-se de forma amplificada para $C_{\\mathrm{co}}$, exigindo rotinas periódicas de validação de sensores, filtros de plausibilidade e guardas de entrada no sistema supervisório ou controlador lógico programável (CLP). A execução determinística da equação foi verificada em precisão simples e dupla conforme registrado na Tabela 7, apresentando custo computacional desprezível e compatibilidade imediata com sistemas embarcados. Dado o veredito de \\textbf{CORRELAÇÃO TENDENCIAL LIMITADA}, recomenda-se o emprego desta formulação como ferramenta de apoio à decisão, detecção precoce de anomalias de combustão e estimativa tendencial de emissões, não devendo substituir de forma autônoma analisadores contínuos regulamentares em aplicações de reporte legal estrito.",
       "parameter_meanings_localized": [
         {
           "name": "kappa_1",
-          "meaning": "Fator de escala nominal com dimensão física de concentração mássica"
+          "meaning": "Escala de concentração mássica de CO no ponto nominal"
         },
         {
           "name": "beta_1",
-          "meaning": "Coeficiente adimensional de acoplamento térmico inverso da temperatura de exaustão"
-        },
-        {
-          "name": "beta_2",
-          "meaning": "Coeficiente adimensional do termo cúbico de energia elétrica gerada"
-        },
-        {
-          "name": "beta_3",
-          "meaning": "Deslocamento adimensional de linha de base no fator de acoplamento interno"
+          "meaning": "Sensibilidade exponencial térmica ao resfriamento da chama"
         }
       ]
     },
     "en": {
-      "document_subtitle": "Dimensional Symbolic Regression Soft-Sensor Model for Industrial Gas Turbine Exhaust Carbon Monoxide Monitoring (Bounded Trend Correlation)",
-      "executive_abstract": "This technical monograph documents a closed-form soft-sensor correlation for estimating exhaust carbon monoxide concentration ($C_{\\mathrm{co}}$, in $\\mathrm{mg/m^3}$) in an industrial combined-cycle gas turbine without relying on nitrogen oxides measurements. Discovered via dimensional symbolic regression on the 2011--2015 hourly predictive emissions monitoring benchmark (Kaya et al., 2019), the selected expression requires only five active process measurements---ambient air temperature ($T_{\\mathrm{at}}$), ambient atmospheric pressure ($p_{\\mathrm{ap}}$), turbine inlet combustion temperature ($T_{\\mathrm{tit}}$), turbine exhaust temperature ($T_{\\mathrm{tat}}$), and hourly net electrical energy yield ($E_{\\mathrm{tey}}$)---parameterized by four calibrated constants ($\\kappa_{1}$, $\\beta_{1}$, $\\beta_{2}$, $\\beta_{3}$) and five reference anchors.\n\nUnder the SASUD validation protocol, the model achieves a verdict of \\textbf{BOUNDED TREND CORRELATION}. On the selection split, it attains $R^2_{\\mathrm{sel}} = 0.66207$ with $\\mathrm{RMSE}_{\\mathrm{sel}} = 1.37409~\\mathrm{mg/m^3}$. On the chronological future external validation split, it maintains $R^2_{\\mathrm{ext}} = 0.61539$, $\\mathrm{RMSE}_{\\mathrm{ext}} = 1.357768~\\mathrm{mg/m^3}$, $\\mathrm{MAE}_{\\mathrm{ext}} = 0.817965~\\mathrm{mg/m^3}$, and a mean residual bias of $+0.4588~\\mathrm{mg/m^3}$ (indicating a modest average underestimation of measured $C_{\\mathrm{co}}$). Notably, this compact four-parameter formula outperforms all four black-box machine learning baselines evaluated on identical future data, including Random Forest ($1.434975~\\mathrm{mg/m^3}$), Multi-Layer Perceptron ($1.463312~\\mathrm{mg/m^3}$), Gradient Boosting ($1.65652~\\mathrm{mg/m^3}$), and Ridge Regression ($1.915489~\\mathrm{mg/m^3}$).\n\nAnalytic continuity is verified with zero interior singularities across the nominal operating box and up to a $+200\\%$ domain expansion, although $E_{\\mathrm{tey}}$ introduces an algebraic pole at zero load. Partial-derivative auditing confirms that $C_{\\mathrm{co}}$ is strictly decreasing with $T_{\\mathrm{at}}$, $T_{\\mathrm{tit}}$, and $T_{\\mathrm{tat}}$, strictly increasing with $p_{\\mathrm{ap}}$ under \\emph{ceteris paribus} conditioning, and non-monotonic with respect to $E_{\\mathrm{tey}}$. Because external $R^2_{\\mathrm{ext}}$ remains below the $0.80$ threshold due to unmeasured combustion kinetics and fuel-air staging dynamics, the correlation is recommended for advisory trend monitoring and sensor cross-checking rather than standalone regulatory compliance.",
-      "section_1_introduction_and_phenomenology": "Continuous monitoring of exhaust carbon monoxide ($C_{\\mathrm{co}}$) in industrial combined-cycle gas turbines is essential for combustion efficiency diagnostics, burner health assessment, and environmental reporting. Hardware continuous emissions monitoring systems (CEMS) entail substantial capital and maintenance costs, motivating the deployment of predictive emissions monitoring systems (PEMS) that infer $C_{\\mathrm{co}}$ from standard plant instrumentation. The benchmark dataset analyzed in this monograph comprises five years (2011--2015) of hourly operating records from an industrial gas turbine (Kaya et al., 2019), capturing nine candidate process variables: ambient air temperature ($T_{\\mathrm{at}}$), ambient atmospheric pressure ($p_{\\mathrm{ap}}$), ambient relative humidity ($\\phi_{\\mathrm{ah}}$), air intake filter differential pressure ($p_{\\mathrm{afdp}}$), gas turbine exhaust backpressure ($p_{\\mathrm{gtep}}$), turbine inlet combustion temperature ($T_{\\mathrm{tit}}$), turbine exhaust temperature after expansion ($T_{\\mathrm{tat}}$), compressor discharge pressure ($p_{\\mathrm{cdp}}$), and hourly net electrical energy yield ($E_{\\mathrm{tey}}$). Nitrogen oxides measurements are deliberately excluded from the predictor set to ensure independent soft-sensor redundancy.\n\nPhenomenologically, $C_{\\mathrm{co}}$ formation in dry low-emissions and conventional gas turbine combustors is governed by incomplete oxidation of fuel carbon during rapid expansion and cooling. At high firing temperatures ($T_{\\mathrm{tit}}$) and stable high-load operation, oxidation kinetics proceed rapidly toward carbon dioxide, suppressing $C_{\\mathrm{co}}$. Conversely, during part-load operation, combustor staging transitions, or flame quenching near liner cooling air, residence times and local temperatures drop, causing sharp nonlinear rises in $C_{\\mathrm{co}}$. Because unmeasured variables such as fuel composition, pilot-to-main fuel split, inlet guide vane schedules, and combustor degradation also influence oxidation kinetics, any steady-state hourly correlation based solely on macroscopic thermodynamic sensors faces an irreducible variance floor.",
-      "section_2_mathematical_derivation_and_terms": "The candidate soft-sensor structure presented in Equations (1)--(3) was discovered through dimensional symbolic regression rather than analytical derivation from first-principles chemical kinetics, and subsequently calibrated by nonlinear least squares in SI units. To guarantee dimensional homogeneity and numerical conditioning, every active input variable is normalized by a fixed physical reference anchor, leaving a single dimensional scale parameter ($\\kappa_{1}$) carrying the target units of mass per unit volume ($\\mathrm{mg/m^3}$ after unit conversion) alongside three dimensionless coupling parameters ($\\beta_{1}$, $\\beta_{2}$, $\\beta_{3}$). Four candidate sensors---$\\phi_{\\mathrm{ah}}$, $p_{\\mathrm{afdp}}$, $p_{\\mathrm{gtep}}$, and $p_{\\mathrm{cdp}}$---were pruned by the symbolic search as redundant or non-contributory once the core thermal and load state is specified.\n\nThe multiplicative prefactor in the selected expression combines the scale constant $\\kappa_{1}$ with a fourth-power direct scaling in normalized ambient pressure ($p_{\\mathrm{ap}}$) and inverse power-law scalings in normalized ambient temperature ($T_{\\mathrm{at}}$ to the fourth power), hourly electrical yield ($E_{\\mathrm{tey}}$ to the fourth power), turbine inlet temperature ($T_{\\mathrm{tit}}$ to the third power), and turbine exhaust temperature ($T_{\\mathrm{tat}}$ to the third power). Physically, the inverse powers on $T_{\\mathrm{tit}}$ and $T_{\\mathrm{tat}}$ capture the strong thermal acceleration of carbon monoxide oxidation at elevated combustion and expansion temperatures, whereas the inverse scaling in $T_{\\mathrm{at}}$ reflects the net thermodynamic shift in intake enthalpy under fixed firing and load conditions.\n\nInside the bracketed dimensionless coupling factor, a linear normalized load term in $E_{\\mathrm{tey}}$ and an additive offset $\\beta_{3}$ compete against a nonlinear thermal-load interaction scaled by the inverse of normalized $T_{\\mathrm{tat}}$ and containing both a constant contribution ($\\beta_{1}$) and a cubic load term weighted by $\\beta_{2}$. Because $E_{\\mathrm{tey}}$ appears simultaneously in the denominator prefactor ($E_{\\mathrm{tey}}^{-4}$) and inside the numerator polynomial (linear and cubic terms), the partial derivative of $C_{\\mathrm{co}}$ with respect to $E_{\\mathrm{tey}}$ is non-monotonic across the operating envelope. In contrast, partial-derivative auditing confirms strictly decreasing responses with respect to $T_{\\mathrm{at}}$, $T_{\\mathrm{tit}}$, and $T_{\\mathrm{tat}}$, and a strictly increasing response with respect to $p_{\\mathrm{ap}}$.\n\nThe positive \\emph{ceteris paribus} sensitivity to $p_{\\mathrm{ap}}$ warrants specific engineering interpretation, as it constitutes a preflight sign mismatch relative to open-loop physical intuition (where higher ambient pressure increases air mass flow and is ordinarily expected to reduce $C_{\\mathrm{co}}$). In a gas turbine operating under closed-loop control, however, holding $T_{\\mathrm{tit}}$, $T_{\\mathrm{tat}}$, and $E_{\\mathrm{tey}}$ fixed while increasing $p_{\\mathrm{ap}}$ implies a higher air density that requires a lower fuel-to-air equivalence ratio or altered compressor bleed to maintain the same net electrical output and firing temperature, shifting the combustor toward leaner, cooler local zones where $C_{\\mathrm{co}}$ oxidation slows. Thus, the strictly increasing partial derivative with respect to $p_{\\mathrm{ap}}$ reflects a conditioned \\emph{ceteris paribus} relationship rather than an unconditioned open-loop perturbation.",
-      "section_3_sensitivity_collinearity_and_alternatives": "A critical structural characteristic of gas turbine telemetry is severe multicollinearity among thermodynamic and load variables. Across the five active predictors in the selected model, the maximum Variance Inflation Factor reaches $\\mathrm{VIF}_{\\max} = 443.95$, driven by the tight physical coupling between $T_{\\mathrm{tit}}$, $T_{\\mathrm{tat}}$, and $E_{\\mathrm{tey}}$ along the turbine load curve. By contrast, ambient pressure $p_{\\mathrm{ap}}$ exhibits low collinearity ($\\mathrm{VIF} = 1.6$), confirming that its positive conditioned partial derivative is not an artifact of variance inflation. Severe collinearity among the thermal-load variables directly inflates parameter covariance, which explains why the overall scale factor $\\kappa_{1}$ carries a relative standard error of $24.591\\%$, whereas the dimensionless internal coupling parameters are much more tightly identified, with relative standard errors of $8.885\\%$ for $\\beta_{1}$, $3.381\\%$ for $\\beta_{2}$, and $7.810\\%$ for $\\beta_{3}$.\n\nDuring symbolic model selection, three competing three-parameter rival formulations were evaluated alongside the chosen four-parameter equation. On the selection split, Rival 1 achieved $R^2_{\\mathrm{sel}} = 0.66271$ ($\\mathrm{RMSE}_{\\mathrm{sel}} = 1.37278~\\mathrm{mg/m^3}$) and Rival 2 achieved $R^2_{\\mathrm{sel}} = 0.66219$ ($\\mathrm{RMSE}_{\\mathrm{sel}} = 1.373842~\\mathrm{mg/m^3}$), both marginally outperforming the selected model's selection accuracy ($R^2_{\\mathrm{sel}} = 0.66207$, $\\mathrm{RMSE}_{\\mathrm{sel}} = 1.37409~\\mathrm{mg/m^3}$) by less than $0.0014~\\mathrm{mg/m^3}$, while Rival 3 scored slightly worse at $R^2_{\\mathrm{sel}} = 0.66204$ ($\\mathrm{RMSE}_{\\mathrm{sel}} = 1.374143~\\mathrm{mg/m^3}$). Although Rivals 1 and 2 offer one fewer fitted parameter and a negligible $0.1\\%$ edge in in-sample RMSE, the selected four-parameter structure was retained because it preserves verified pole-free analytic continuity across a $+200\\%$ domain expansion and delivers superior out-of-sample generalization on the chronological future test split ($\\mathrm{RMSE}_{\\mathrm{ext}} = 1.357768~\\mathrm{mg/m^3}$).",
-      "section_4_statistical_validation_and_figures_walkthrough": "Figure 1a presents the out-of-sample parity plot of measured versus predicted $C_{\\mathrm{co}}$ on the chronological future external validation split. The model tracks the primary emissions trend with $R^2_{\\mathrm{ext}} = 0.61539$ and $\\mathrm{RMSE}_{\\mathrm{ext}} = 1.357768~\\mathrm{mg/m^3}$, closely matching its selection-split performance ($R^2_{\\mathrm{sel}} = 0.66207$, $\\mathrm{RMSE}_{\\mathrm{sel}} = 1.37409~\\mathrm{mg/m^3}$) and demonstrating stability against multi-year temporal drift. Dispersion widens at elevated $C_{\\mathrm{co}}$ concentrations corresponding to transient part-load or combustor staging events that are not fully resolved by hourly steady-state thermodynamic averages.\n\nFigure 1b illustrates the distribution of external prediction residuals, defined strictly as $e = y_{\\mathrm{measured}} - y_{\\mathrm{predicted}}$. The error distribution is centered near zero with a mean absolute error of $\\mathrm{MAE}_{\\mathrm{ext}} = 0.817965~\\mathrm{mg/m^3}$ and a positive mean bias of $+0.4588~\\mathrm{mg/m^3}$, indicating that the soft sensor slightly underestimates measured $C_{\\mathrm{co}}$ on average during the future evaluation period. The positive right tail reflects occasional high-emission spikes where measured $C_{\\mathrm{co}}$ exceeds the steady-state correlation.\n\nFigure 2a and Table 5 compare external RMSE on identical future validation rows against four reference machine learning models. The four-parameter symbolic equation achieves the lowest error of all tested methods at $1.357768~\\mathrm{mg/m^3}$, outperforming Random Forest ($1.434975~\\mathrm{mg/m^3}$), Multi-Layer Perceptron ($1.463312~\\mathrm{mg/m^3}$), Gradient Boosting ($1.65652~\\mathrm{mg/m^3}$), and Ridge Regression ($1.915489~\\mathrm{mg/m^3}$). This result confirms that the compact rational-polynomial structure resists temporal overfitting more effectively than high-capacity black-box ensembles on this benchmark.\n\nFigure 2b displays the univariate \\emph{ceteris paribus} sensitivity curves for each active input swept across its nominal operating range while holding the remaining four inputs fixed at their reference anchors. Consistent with the analytical partial-derivative audit, the responses are not globally monotonic across all variables: $C_{\\mathrm{co}}$ decreases strictly with $T_{\\mathrm{at}}$, $T_{\\mathrm{tit}}$, and $T_{\\mathrm{tat}}$, increases strictly with $p_{\\mathrm{ap}}$, and exhibits non-monotonic curvature with respect to $E_{\\mathrm{tey}}$ due to the competing inverse-quartic prefactor and numerator load polynomial.",
-      "section_5_validity_domain_and_implementation": "For industrial soft-sensor deployment, a strict engineering distinction must be maintained between the statistically validated operating envelope and the broader region of mathematical continuity summarized in Table 6. Symbolic domain auditing confirms that the expression is completely free of interior singularities, poles, or non-finite evaluations throughout the nominal operating box and up to a $+200\\%$ domain expansion. Nevertheless, $E_{\\mathrm{tey}}$ is identified as an origin-pole variable: if electrical output approaches zero during turbine shutdown, startup, or spinning-reserve idle, the $E_{\\mathrm{tey}}^{-4}$ denominator diverges. Consequently, production software must enforce strict input validity clamps on all five sensors and automatically suspend soft-sensor inference whenever $E_{\\mathrm{tey}}$ falls below the minimum validated load threshold, holding the last valid state or flagging an out-of-envelope status.\n\nBecause the formula incorporates high-order power-law sensitivities---specifically fourth-power exponents on $p_{\\mathrm{ap}}$, $T_{\\mathrm{at}}$, and $E_{\\mathrm{tey}}$ and third-power exponents on $T_{\\mathrm{tit}}$ and $T_{\\mathrm{tat}}$---transmitter calibration drift propagates non-negligibly into $C_{\\mathrm{co}}$ estimates. In particular, thermocouple drift in $T_{\\mathrm{tit}}$ or $T_{\\mathrm{tat}}$ or barometric drift in $p_{\\mathrm{ap}}$ will shift the predicted baseline proportionally to the corresponding exponent, making periodic instrument validation essential. Furthermore, because the validation verdict is \\textbf{BOUNDED TREND CORRELATION} ($R^2_{\\mathrm{ext}} = 0.61539 < 0.80$), the soft sensor should be deployed for advisory emissions trending, anomaly alerting, and CEMS plausibility cross-checking rather than autonomous regulatory compliance reporting.\n\nTo guarantee bit-exact portability across plant distributed control systems (DCS), programmable logic controllers (PLC), and edge analytics gateways, Table 7 provides deterministic verification vectors evaluated in IEEE-754 64-bit double precision alongside 32-bit single-precision tolerances. Implementing engineers must evaluate the normalized ratios in SI units (converting temperatures to Kelvin prior to division by reference anchors) before applying the final unit conversion to $\\mathrm{mg/m^3}$, and verify that their compiled runtime reproduces every Table 7 test vector within the specified floating-point tolerance prior to commissioning.",
+      "document_subtitle": "Calibrated Arrhenius-Humidity Soft Sensor for Industrial Gas Turbine Exhaust CO Monitoring — Bounded Trend Correlation Validation",
+      "executive_abstract": "This monograph documents the calibration, physical conditioning, and out-of-sample temporal validation of a two-parameter analytical soft sensor developed by SASUD (Sistemas Avanzados de Sudameira — Formuladora) to estimate exhaust Carbon Monoxide mass concentration ($C_{\\mathrm{co}}$, in $\\mathrm{mg/m^3}$) in an industrial combined-cycle gas turbine without relying on $\\mathrm{NO_x}$ analyzers. Grounded in a calibrated literature-prior kinetic structure rather than unconstrained black-box fitting, the selected formulation expresses $C_{\\mathrm{co}}$ solely as a function of turbine inlet combustion temperature ($T_{\\mathrm{tit}}$) and ambient relative humidity ($\\phi_{\\mathrm{ah}}$), anchored by two nominal reference points. Across the full physical domain, the partial derivatives confirm that $C_{\\mathrm{co}}$ is strictly decreasing with $T_{\\mathrm{tit}}$ and strictly increasing with $\\phi_{\\mathrm{ah}}$, with zero sign mismatches against combustion phenomenology and negligible predictor collinearity (maximum active variance inflation factor $\\mathrm{VIF} = 1.07$). Under strict future-split external validation, the two-parameter law achieves $R^2_{\\mathrm{ext}} = 0.557$ and $\\mathrm{RMSE} = 1.458\\,\\mathrm{mg/m^3}$ (selection $R^2_{\\mathrm{sel}} = 0.663$, $\\mathrm{RMSE} = 1.372\\,\\mathrm{mg/m^3}$), outperforming Ridge regression ($1.915\\,\\mathrm{mg/m^3}$), Gradient Boosting ($1.657\\,\\mathrm{mg/m^3}$), and a Multilayer Perceptron ($1.463\\,\\mathrm{mg/m^3}$), while closely tracking a Random Forest benchmark ($1.435\\,\\mathrm{mg/m^3}$). Analytic continuity is verified across $100\\%$ of the contextual physical envelope in Table 6 without interior singularities or blow-ups. Under SASUD validation governance, the model receives the verdict \\textbf{BOUNDED TREND CORRELATION}: it is cleared for deterministic soft-sensor code emission and trend-monitoring deployment within the validated historical operating box, while empirical accuracy claims remain bounded to that historical domain.",
+      "section_1_introduction_and_phenomenology": "Predictive Emissions Monitoring Systems (PEMS) provide a continuous, low-maintenance analytical alternative or backup to extractive Continuous Emissions Monitoring Systems (CEMS) in combined-cycle power plants. This study evaluates an hourly industrial gas turbine benchmark dataset spanning 2011--2015 (Kaya et al., 2019), in which nine operational and ambient measurements are logged: ambient air temperature ($T_{\\mathrm{at}}$), ambient atmospheric pressure ($p_{\\mathrm{ap}}$), ambient relative humidity ($\\phi_{\\mathrm{ah}}$), air intake filter differential pressure ($p_{\\mathrm{afdp}}$), gas turbine exhaust backpressure ($p_{\\mathrm{gtep}}$), turbine inlet combustion temperature ($T_{\\mathrm{tit}}$), turbine exhaust temperature after expansion ($T_{\\mathrm{tat}}$), compressor discharge pressure ($p_{\\mathrm{cdp}}$), and hourly net electrical energy yield ($E_{\\mathrm{tey}}$). The engineering objective is to estimate exhaust Carbon Monoxide concentration ($C_{\\mathrm{co}}$, in $\\mathrm{mg/m^3}$) strictly from these thermodynamic and ambient signals, excluding $\\mathrm{NO_x}$ measurements so that the soft sensor remains independent of gas-analyzer availability. Phenomenologically, Carbon Monoxide formation in lean-premixed gas turbine combustors is governed by incomplete oxidation of hydrocarbon intermediates during rapid flame quenching. At elevated $T_{\\mathrm{tit}}$, faster chemical kinetics drive the oxidation of $\\mathrm{CO}$ to $\\mathrm{CO_2}$ toward equilibrium, suppressing tailpipe $C_{\\mathrm{co}}$. Conversely, reductions in $T_{\\mathrm{tit}}$ during part-load operation cool the primary combustion zone and freeze $\\mathrm{CO}$ oxidation before completion. Ambient moisture, represented by $\\phi_{\\mathrm{ah}}$, acts as an inert thermal diluent in the combustor charge, lowering local flame temperature and modestly elevating $C_{\\mathrm{co}}$ emissions. Because gas turbine combustion also experiences unmeasured disturbances—such as fuel-composition drift, burner staging transitions, and circumferential pattern-factor variations—any purely thermodynamic soft sensor exhibits an irreducible variance floor that must be quantified transparently under future-time testing.",
+      "section_2_mathematical_derivation_and_terms": "The selected formulation presented in Equations (1)--(3) originates from a calibrated literature-prior kinetic hypothesis rather than unconstrained symbolic discovery. It combines an Arrhenius-like inverse-temperature exponential factor with a linear-in-exponent ambient humidity modulation, scaled by a nominal concentration prefactor $\\kappa_{1}$ and governed by a dimensionless thermal sensitivity exponent $\\beta_{1}$. Both active inputs are centered at fixed nominal reference anchors, ensuring that when $T_{\\mathrm{tit}}$ and $\\phi_{\\mathrm{ah}}$ coincide with their reference operating point, the exponential argument vanishes and $C_{\\mathrm{co}}$ reduces cleanly to the nominal scale $\\kappa_{1} = 1.519 \\times 10^{-6}$ (SI basis, relative standard error $5.615\\%$). The thermal term, weighted by $\\beta_{1} = 44.160$ (relative standard error $6.689\\%$), compares the inverse absolute turbine inlet temperature against its reference anchor. Because $\\beta_{1} > 0$ and absolute $T_{\\mathrm{tit}}$ appears in the denominator of the positive exponent ratio, increasing $T_{\\mathrm{tit}}$ strictly reduces the exponent and therefore strictly decreases $C_{\\mathrm{co}}$, capturing the rapid exponential quenching of $\\mathrm{CO}$ oxidation as the combustor cools. The humidity term enters additively inside the exponential with unit positive sensitivity relative to the reference humidity anchor; consequently, increasing $\\phi_{\\mathrm{ah}}$ strictly increases $C_{\\mathrm{co}}$, reflecting the thermal dilution effect of water vapor in the intake air. Both partial derivatives are globally signed without sign reversals or preflight mismatches against physical expectations: $C_{\\mathrm{co}}$ is strictly decreasing with $T_{\\mathrm{tit}}$ and strictly increasing with $\\phi_{\\mathrm{ah}}$. The remaining seven recorded variables ($T_{\\mathrm{at}}$, $p_{\\mathrm{ap}}$, $p_{\\mathrm{afdp}}$, $p_{\\mathrm{gtep}}$, $T_{\\mathrm{tat}}$, $p_{\\mathrm{cdp}}$, and $E_{\\mathrm{tey}}$) are excluded from the selected structure because their marginal predictive contribution is absorbed by $T_{\\mathrm{tit}}$ and $\\phi_{\\mathrm{ah}}$ without improving out-of-sample generalization.",
+      "section_3_sensitivity_collinearity_and_alternatives": "Structural identifiability of the two-parameter law is exceptionally strong. The maximum active variance inflation factor between $T_{\\mathrm{tit}}$ and $\\phi_{\\mathrm{ah}}$ is $\\mathrm{VIF} = 1.07$, confirming near-orthogonal predictor conditioning and preventing the parameter trade-offs that commonly destabilize multi-variable polynomial or neural PEMS models. Correspondingly, both calibrated parameters exhibit tight relative standard errors ($5.615\\%$ for $\\kappa_{1}$ and $6.689\\%$ for $\\beta_{1}$). In the sensitivity hierarchy, $T_{\\mathrm{tit}}$ dominates the dynamic range of $C_{\\mathrm{co}}$ due to the large thermal activation factor $\\beta_{1} = 44.160$, whereas $\\phi_{\\mathrm{ah}}$ provides a secondary, smooth upward modulation as ambient humidity rises. Comparison against the top three competing candidate structures reinforces the selection of the two-parameter law on both accuracy and parsimony grounds. The selected equation achieves $R^2_{\\mathrm{sel}} = 0.663$ and $\\mathrm{RMSE} = 1.372\\,\\mathrm{mg/m^3}$ with only $2$ free parameters. By contrast, Rank 1 ($3$ parameters, $R^2_{\\mathrm{sel}} = 0.66271$, $\\mathrm{RMSE} = 1.373\\,\\mathrm{mg/m^3}$), Rank 2 ($3$ parameters, $R^2_{\\mathrm{sel}} = 0.66219$, $\\mathrm{RMSE} = 1.374\\,\\mathrm{mg/m^3}$), and Rank 3 ($4$ parameters, $R^2_{\\mathrm{sel}} = 0.66207$, $\\mathrm{RMSE} = 1.374\\,\\mathrm{mg/m^3}$) each require additional fitted parameters while yielding slightly higher selection RMSE and lower $R^2_{\\mathrm{sel}}$. Retaining the two-parameter literature-prior equation therefore avoids unnecessary degrees of freedom, preserves strict physical monotonicity, and minimizes overfitting risk under temporal drift.",
+      "section_4_statistical_validation_and_figures_walkthrough": "Figure 1a presents the out-of-sample parity scatter on the chronological future test split, where the selected soft sensor achieves $R^2_{\\mathrm{ext}} = 0.557$, $\\mathrm{RMSE} = 1.458\\,\\mathrm{mg/m^3}$, and $\\mathrm{MAE} = 0.917\\,\\mathrm{mg/m^3}$. Measured and predicted $C_{\\mathrm{co}}$ align cleanly along the main low-to-moderate emission trend, while scatter widens at isolated high-$C_{\\mathrm{co}}$ excursions caused by unmeasured combustion transients and part-load staging events that are not observable from $T_{\\mathrm{tit}}$ and $\\phi_{\\mathrm{ah}}$ alone. Figure 1b displays the corresponding external residual distribution, defined as $e = C_{\\mathrm{co,measured}} - C_{\\mathrm{co,predicted}}$. The residuals are tightly centered near zero with a slight positive mean bias of $+0.114\\,\\mathrm{mg/m^3}$, indicating mild average underestimation driven by the upper-tail emission spikes, while the bulk of steady-state hourly predictions remain well balanced around zero. Figure 2a and Table 5 benchmark the two-parameter analytical law against four machine-learning baselines trained on identical rows under the same future-split protocol. The selected equation ($\\mathrm{RMSE} = 1.458\\,\\mathrm{mg/m^3}$) substantially outperforms regularized linear Ridge regression ($1.915\\,\\mathrm{mg/m^3}$) and Gradient Boosting ($1.657\\,\\mathrm{mg/m^3}$), edges out the Multilayer Perceptron ($1.463\\,\\mathrm{mg/m^3}$), and trails the Random Forest benchmark ($1.435\\,\\mathrm{mg/m^3}$) by only $0.023\\,\\mathrm{mg/m^3}$ despite using orders of magnitude fewer parameters and offering full closed-form transparency. Figure 2b illustrates the univariate ceteris paribus response curves across the operating range, confirming strictly monotonic behavior for both active inputs: $C_{\\mathrm{co}}$ declines smoothly and nonlinearly as $T_{\\mathrm{tit}}$ increases, and rises smoothly as $\\phi_{\\mathrm{ah}}$ increases, with zero spurious inflection points or non-monotonic artifacts. Taken together, these results satisfy the \\textbf{BOUNDED TREND CORRELATION} verdict ($R^2_{\\mathrm{sel}} \\ge 0.45$ and $0.35 \\le R^2_{\\mathrm{ext}} < 0.80$ beating trivial baselines with verified nominal continuity).",
+      "section_5_validity_domain_and_implementation": "For industrial soft-sensor deployment, a strict operational distinction must be maintained between the validated historical operating guard and the evaluated physical continuity envelope. Empirical accuracy metrics ($\\mathrm{RMSE} = 1.458\\,\\mathrm{mg/m^3}$, $\\mathrm{MAE} = 0.917\\,\\mathrm{mg/m^3}$) are supported strictly within the historical training-and-validation box: $\\phi_{\\mathrm{ah}} \\in [27.504, 100.2]\\,\\%$ and $T_{\\mathrm{tit}} \\in [1000.8, 1100.8]\\,^\\circ\\mathrm{C}$. Runtime implementation in DCS or PLC logic should therefore enforce input-range monitoring and out-of-range holding or operator flagging whenever live transmitters exit this historical box. Independently of empirical accuracy, analytic continuity has been verified across $100\\%$ of the contextual physical envelope documented in Table 6 ($\\phi_{\\mathrm{ah}} \\in [5.0, 100.2]\\,\\%$ covering dry ambient air and slight saturated-sensor drift, and $T_{\\mathrm{tit}} \\in [800.0, 1300.0]\\,^\\circ\\mathrm{C}$ spanning minimum stable load to metallurgical limits), confirming that the closed-form expression is completely free of interior poles, branch-cut failures, or numerical blow-ups. From an instrumentation-engineering standpoint, transmitter drift propagation is dominated by $T_{\\mathrm{tit}}$: because $\\beta_{1} = 44.160$ amplifies fractional changes in absolute inlet temperature, a negative thermocouple bias in $T_{\\mathrm{tit}}$ will systematically overpredict $C_{\\mathrm{co}}$, whereas humidity-transmitter drift in $\\phi_{\\mathrm{ah}}$ introduces a much milder proportional bias; routine calibration checks should therefore prioritize the $T_{\\mathrm{tit}}$ measurement chain. Finally, because the model is cleared for deterministic code emission under its \\textbf{BOUNDED TREND CORRELATION} verdict, the 64-bit and 32-bit floating-point verification vectors in Table 7 provide bit-reproducible reference checkpoints to confirm exact unit conversion (Celsius to Kelvin for $T_{\\mathrm{tit}}$, percentage to decimal fraction for $\\phi_{\\mathrm{ah}}$, and SI mass concentration to $\\mathrm{mg/m^3}$) during plant historian or edge-controller commissioning.",
       "parameter_meanings_localized": [
         {
           "name": "kappa_1",
-          "meaning": "Nominal target concentration scale factor in SI mass per volume"
+          "meaning": "Nominal-point CO mass concentration scale factor"
         },
         {
           "name": "beta_1",
-          "meaning": "Dimensionless constant coupling coefficient in exhaust temperature interaction term"
-        },
-        {
-          "name": "beta_2",
-          "meaning": "Dimensionless cubic electrical load coupling coefficient in thermal interaction"
-        },
-        {
-          "name": "beta_3",
-          "meaning": "Dimensionless additive baseline offset in numerator coupling factor"
+          "meaning": "Exponential thermal sensitivity to flame quenching"
         }
       ]
     }
   },
   "verification_vectors": {
     "is_stateful": false,
-    "float32_safe": false,
-    "max_f32_rel_error": 1.0,
+    "float32_safe": true,
+    "max_f32_rel_error": 5.46e-06,
     "vectors": [
       {
         "label": "P10",
         "inputs_plant": {
-          "in_AP": 1019.5,
-          "in_AT": 5.0382,
-          "in_TAT": 521.43,
-          "in_TEY": 169.43,
+          "in_AH": 59.612,
           "in_TIT": 1099.9
         },
-        "expected_f64_plant": 0.7181899457307617,
-        "expected_f32_plant": 1.5242,
-        "rel_diff_f32_vs_f64": 1.0
+        "expected_f64_plant": 0.8449447189704546,
+        "expected_f32_plant": 0.8449453711509705,
+        "rel_diff_f32_vs_f64": 7.71861757546766e-07
       },
       {
         "label": "P50",
         "inputs_plant": {
-          "in_AP": 1016.4,
-          "in_AT": 13.615,
-          "in_TAT": 550.16,
-          "in_TEY": 132.57,
+          "in_AH": 95.714,
           "in_TIT": 1084.7
         },
-        "expected_f64_plant": 1.7358119292176832,
-        "expected_f32_plant": 1.5242,
-        "rel_diff_f32_vs_f64": 1.0
+        "expected_f64_plant": 1.9794954223545853,
+        "expected_f32_plant": 1.9794968366622925,
+        "rel_diff_f32_vs_f64": 7.144788976011551e-07
       },
       {
         "label": "P90",
         "inputs_plant": {
-          "in_AP": 999.78,
-          "in_AT": 20.72,
-          "in_TAT": 549.82,
-          "in_TEY": 103.6,
+          "in_AH": 62.787,
           "in_TIT": 1047.3
         },
-        "expected_f64_plant": 4.971946268501048,
-        "expected_f32_plant": 1.5242,
-        "rel_diff_f32_vs_f64": 1.0
+        "expected_f64_plant": 4.993016214999503,
+        "expected_f32_plant": 4.992997646331787,
+        "rel_diff_f32_vs_f64": 3.718927981956315e-06
       }
     ],
     "dynamic_check_sequence": []
@@ -813,7 +627,7 @@
       "excel_vba_path": "excel-vba/formuladora_gas_turbine_co_kinetics.bas"
     },
     "is_stateful": false,
-    "float32_safe": false
+    "float32_safe": true
   },
   "monographs": {
     "es": {
@@ -829,5 +643,5 @@
       "pdf_path": "Formuladora_Monografia_gas_turbine_co_kinetics_en.pdf"
     }
   },
-  "dossier_sha256": "160f60ef9d91d1a9c7eb36d3ddaf50bfa1c3e0d06cdbb5db3c0bfab3821bbf38"
+  "dossier_sha256": "b88c2575ca5c1c048592a2ca91c304cc6bd11d5568c795ff24eba8054609baef"
 }

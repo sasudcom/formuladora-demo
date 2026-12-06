@@ -13,7 +13,7 @@
 - **[Monografía en Español (`Formuladora_Monografia_gas_turbine_power_15k_es.pdf`)](./Formuladora_Monografia_gas_turbine_power_15k_es.pdf)**
 - **[Monografia em Português do Brasil (`Formuladora_Monografia_gas_turbine_power_15k_pt_BR.pdf`)](./Formuladora_Monografia_gas_turbine_power_15k_pt_BR.pdf)**
 - **[Technical Monograph in English (`Formuladora_Monografia_gas_turbine_power_15k_en.pdf`)](./Formuladora_Monografia_gas_turbine_power_15k_en.pdf)**
-- **Expediente Auditable (`JSON` + `SHA-256`):** [`formuladora_dossier.json`](./formuladora_dossier.json) (`56e29a3dda225a40ae2f6793...`)
+- **Expediente Auditable (`JSON` + `SHA-256`):** [`formuladora_dossier.json`](./formuladora_dossier.json) (`b3a95deab4ea7b79b1d75d4c...`)
 
 ## Síntesis Física y Contraste Simétrico (`test_future`)
 

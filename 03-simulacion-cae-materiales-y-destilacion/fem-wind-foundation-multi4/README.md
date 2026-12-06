@@ -6,7 +6,7 @@
 
 - **Origen de los datos:** `Simulación 3D FEM (6,224 casos)`
 - **Salidas acopladas validadas:** `4 / 4` (`Mr_c`, `Mr_t`, `Mt_c`, `Mt_t`)
-- **Huella criptográfica combinada (`SHA-256`):** `eb49ab6228439157e48643ce3d9034edf2895baf37af8f48f4463af916e40afa`
+- **Huella criptográfica combinada (`SHA-256`):** `69a05e7c30725f4d06655d75c379921d56d61faef3777f3a2032d8fd549fbe85`
 
 ## Resumen de Subrogados 3D FEM Acoplados (Extrapolación `N >= 4400 kN`)
 

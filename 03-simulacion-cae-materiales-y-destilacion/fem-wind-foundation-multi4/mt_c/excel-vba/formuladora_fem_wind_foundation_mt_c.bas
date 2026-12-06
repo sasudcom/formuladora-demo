@@ -1,6 +1,6 @@
 Attribute VB_Name = "ModFrm_FemWindFoundationMtC"
 ' SASUD — Sistemas Avanzados de Sudameira | Servicio: Formuladora
-' Modulo VBA Determinista (ModFrm_FemWindFoundationMtC) | UDF: Formuladora_FemWindFoundationMtC | Caso: fem_wind_foundation_mt_c | SHA-256: 8318eeecf2f8bfa0e6fde8a1
+' Modulo VBA Determinista (ModFrm_FemWindFoundationMtC) | UDF: Formuladora_FemWindFoundationMtC | Caso: fem_wind_foundation_mt_c | SHA-256: 3f3f873f269b2179dabd1ce3
 Option Explicit
 
 Private Function FrmTanh40(ByVal z As Double) As Double

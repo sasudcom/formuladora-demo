@@ -7,7 +7,7 @@
 **SASUD — Sistemas Avanzados de Sudameira | Service: Formuladora**  
 - **Case:** `zema_hydraulic_testbench` — ZeMA Physical Hydraulic Test Rig — Full-Cycle Power & Internal Leakage / Thermal Fault Extrapolation
 - **Files:** `formuladora_zema_hydraulic_testbench_excel.txt` (macro-free Excel 365 `LAMBDA`) and `formuladora_zema_hydraulic_testbench.bas` (VBA module `ModFrm_ZemaHydraulicTestbench`, UDF `Formuladora_ZemaHydraulicTestbench`)
-- **Dossier SHA-256 Fingerprint:** `87321ea68afee7145b5ef9b170b1b020cfefe7cf11d3b18b5d661c2158f5d956`
+- **Dossier SHA-256 Fingerprint:** `7aae53bd0a8130122868e2d9aa2e3fcbdf74c7cdfae07fa2bf6156e526d686f4`
 
 ---
 

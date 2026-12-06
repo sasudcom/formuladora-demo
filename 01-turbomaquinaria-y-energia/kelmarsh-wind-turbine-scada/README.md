@@ -13,20 +13,20 @@
 - **[Monografía en Español (`Formuladora_Monografia_kelmarsh_wind_scada_es.pdf`)](./Formuladora_Monografia_kelmarsh_wind_scada_es.pdf)**
 - **[Monografia em Português do Brasil (`Formuladora_Monografia_kelmarsh_wind_scada_pt_BR.pdf`)](./Formuladora_Monografia_kelmarsh_wind_scada_pt_BR.pdf)**
 - **[Technical Monograph in English (`Formuladora_Monografia_kelmarsh_wind_scada_en.pdf`)](./Formuladora_Monografia_kelmarsh_wind_scada_en.pdf)**
-- **Expediente Auditable (`JSON` + `SHA-256`):** [`formuladora_dossier.json`](./formuladora_dossier.json) (`bf9690737b95c2c60a21fc0c...`)
+- **Expediente Auditable (`JSON` + `SHA-256`):** [`formuladora_dossier.json`](./formuladora_dossier.json) (`31d7b694c6f85a494d6f43dc...`)
 
 ## Síntesis Física y Contraste Simétrico (`test_id — interpolación validada (retención activa fuera de rango)`)
 
 - **Dictamen:** `SOLO INTERPOLACIÓN (Guarda Activa)`
-- **Parámetros Calibrados:** `2` | **Variables Activas:** `T_amb, v_wind`
+- **Parámetros Calibrados:** `3` | **Variables Activas:** `T_amb, v_wind`
 - **Ecuación Operativa (Unidades de Ingeniería):**
   ```text
-  P_act [kW] = 4348.67*tanh(0.137095*v_wind**3/(T_amb + 273.15))
+  P_act [kW] = 659884.0/((1 + 244.861*exp(-0.670444*v_wind))*(T_amb + 273.15))
   ```
 
 | Estimador (Mismas Filas de Entrenamiento) | $R^2$ Externo | RMSE | MAE | Sesgo Medio |
 | :--- | :---: | :---: | :---: | :---: |
-| **Ecuación Seleccionada (2 parám.)** | **`0.9732`** | **`73.2263`** | **`55.5800`** | `-4.5924` |
+| **Ecuación Seleccionada (3 parám.)** | **`0.9741`** | **`72.0008`** | **`53.5518`** | `-1.1470` |
 | Gradient Boosting (`GBM`) | `0.9754` | `70.1375` | `51.9457` | `-4.9585` |
 | Random Forest (`RF`) | `0.9737` | `72.5441` | `53.5300` | `-3.8166` |
 | Red Neuronal (`MLP`) | `0.9750` | `70.6925` | `53.1577` | `-12.0591` |

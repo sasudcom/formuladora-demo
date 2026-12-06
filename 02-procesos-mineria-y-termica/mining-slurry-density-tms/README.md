@@ -13,7 +13,7 @@
 - **[Monografía en Español (`Formuladora_Monografia_mining_slurry_tms_es.pdf`)](./Formuladora_Monografia_mining_slurry_tms_es.pdf)**
 - **[Monografia em Português do Brasil (`Formuladora_Monografia_mining_slurry_tms_pt_BR.pdf`)](./Formuladora_Monografia_mining_slurry_tms_pt_BR.pdf)**
 - **[Technical Monograph in English (`Formuladora_Monografia_mining_slurry_tms_en.pdf`)](./Formuladora_Monografia_mining_slurry_tms_en.pdf)**
-- **Expediente Auditable (`JSON` + `SHA-256`):** [`formuladora_dossier.json`](./formuladora_dossier.json) (`f345828231bca4052594ed63...`)
+- **Expediente Auditable (`JSON` + `SHA-256`):** [`formuladora_dossier.json`](./formuladora_dossier.json) (`3734a8a38924f0383e94d952...`)
 
 ## Síntesis Física y Contraste Simétrico (`sealed_ood_extrapolation`)
 

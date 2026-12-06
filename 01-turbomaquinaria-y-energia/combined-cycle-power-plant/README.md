@@ -13,20 +13,20 @@
 - **[Monografía en Español (`Formuladora_Monografia_combined_cycle_plant_es.pdf`)](./Formuladora_Monografia_combined_cycle_plant_es.pdf)**
 - **[Monografia em Português do Brasil (`Formuladora_Monografia_combined_cycle_plant_pt_BR.pdf`)](./Formuladora_Monografia_combined_cycle_plant_pt_BR.pdf)**
 - **[Technical Monograph in English (`Formuladora_Monografia_combined_cycle_plant_en.pdf`)](./Formuladora_Monografia_combined_cycle_plant_en.pdf)**
-- **Expediente Auditable (`JSON` + `SHA-256`):** [`formuladora_dossier.json`](./formuladora_dossier.json) (`d49e798b5d12da4c44db8c33...`)
+- **Expediente Auditable (`JSON` + `SHA-256`):** [`formuladora_dossier.json`](./formuladora_dossier.json) (`3fb81f776221713fa23ba218...`)
 
 ## Síntesis Física y Contraste Simétrico (`sealed_id_test — interpolación validada (retención activa fuera de rango)`)
 
 - **Dictamen:** `SOLO INTERPOLACIÓN (Guarda Activa)`
-- **Parámetros Calibrados:** `4` | **Variables Activas:** `AP, AT, RH, V`
+- **Parámetros Calibrados:** `5` | **Variables Activas:** `AP, AT, RH, V`
 - **Ecuación Operativa (Unidades de Ingeniería):**
   ```text
-  PE [MW] = -494.332*(9.73653e-7*AP**2 - 1.06817)**2 + 494.332*(1.14224e-11*AP**2*(AT + 273.15)**2 - 1.02708)**2 + 144325.0/(AT + 273.15) - 13507.5*(0.00342513*AT + 0.01*RH + 0.0204415*V + 0.935573)/AP
+  PE [MW] = -0.134185*RH + 0.00405069*(AT + 273.15)**2 - 1126.37 + 368174.0/(AT + 273.15) - 287.982*V/AP
   ```
 
 | Estimador (Mismas Filas de Entrenamiento) | $R^2$ Externo | RMSE | MAE | Sesgo Medio |
 | :--- | :---: | :---: | :---: | :---: |
-| **Ecuación Seleccionada (4 parám.)** | **`0.9275`** | **`4.2764`** | **`3.3846`** | `0.1128` |
+| **Ecuación Seleccionada (5 parám.)** | **`0.9248`** | **`4.3544`** | **`3.4540`** | `0.1257` |
 | Gradient Boosting (`GBM`) | `0.9567` | `3.3037` | `2.4107` | `0.035` |
 | Random Forest (`RF`) | `0.9556` | `3.3459` | `2.4213` | `0.003529` |
 | Red Neuronal (`MLP`) | `0.9388` | `3.9282` | `2.9928` | `0.09243` |

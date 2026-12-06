@@ -1,7 +1,7 @@
 /* ============================================================================ */
 /* SASUD — Sistemas Avanzados de Sudameira | Servicio: Formuladora              */
 /* Pasarela MATLAB / Simulink MEX (ISO C99): mex_formuladora_electric_motor_thermal.c */
-/* Caso: electric_motor_thermal | SHA-256 Expediente: 3c76887e8265788923591b9b... */
+/* Caso: electric_motor_thermal | SHA-256 Expediente: 640dfd35b024595149033adc... */
 /* Compilacion en MATLAB:  mex mex_formuladora_electric_motor_thermal.c */
 /* Uso: [y, q] = mex_formuladora_electric_motor_thermal(in_G_base, in_G_forced, in_I, in_P_other, in_R_amb, in_T_amb, in_alpha_R, in_v_air, in_v_rated);  % opcional: (..., dt_s, reset) */
 /* ============================================================================ */

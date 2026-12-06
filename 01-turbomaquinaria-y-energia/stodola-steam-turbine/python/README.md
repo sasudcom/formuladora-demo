@@ -7,7 +7,7 @@
 **SASUD — Sistemas Avanzados de Sudameira | Servicio: Formuladora**  
 - **Caso:** `stodola_steam_turbine` — Turbomáquinas Térmicas — Descarga Compresible Elíptica con Estrangulamiento (Ley de Stodola)
 - **Módulo:** `formuladora_stodola_steam_turbine.py` (Python 3.10+ estándar puro, cero dependencias externas)
-- **Huella SHA-256 del Expediente:** `4873be0d6c73f2f1af99db3e055f5686e4dbe28d29e3b6bc167b91bf3db386d2`
+- **Huella SHA-256 del Expediente:** `c709965a4edf19608252e96f1de297091c58d3e5b1d75cd7ce6257ea57203aef`
 
 ---
 

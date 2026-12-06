@@ -1,7 +1,7 @@
 """
 SASUD — Sistemas Avanzados de Sudameira | Servicio: Formuladora
 Módulo Python Determinista Autocontenido: formuladora_zema_hydraulic_testbench.py
-Caso: zema_hydraulic_testbench | SHA-256 Expediente: 87321ea68afee7145b5ef9b170b1b020cfefe7cf11d3b18b5d661c2158f5d956
+Caso: zema_hydraulic_testbench | SHA-256 Expediente: 7aae53bd0a8130122868e2d9aa2e3fcbdf74c7cdfae07fa2bf6156e526d686f4
 
 Códigos de calidad (`quality_code`):
   0 = OK
@@ -17,7 +17,7 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 import math
 
-DOSSIER_SHA256 = '87321ea68afee7145b5ef9b170b1b020cfefe7cf11d3b18b5d661c2158f5d956'
+DOSSIER_SHA256 = '7aae53bd0a8130122868e2d9aa2e3fcbdf74c7cdfae07fa2bf6156e526d686f4'
 NOMINAL_DT_S = 1.0
 SAFE_DEFAULT_OUT = 2477.497
 IS_STATEFUL = False

@@ -1,7 +1,7 @@
 /* ============================================================================ */
 /* SASUD — Sistemas Avanzados de Sudameira | Servicio: Formuladora              */
 /* Cabecera ISO C99 Autocontenida: formuladora_centrifugal_pump_power.h        */
-/* Caso: centrifugal_pump_power | SHA-256 Expediente: d0408d6dd1bfb7719aae2a43... */
+/* Caso: centrifugal_pump_power | SHA-256 Expediente: a38be65f55904b8c62b2f0f9... */
 /* ============================================================================ */
 #ifndef SASUD_FORMULADORA_CENTRIFUGAL_PUMP_POWER_H
 #define SASUD_FORMULADORA_CENTRIFUGAL_PUMP_POWER_H
@@ -38,7 +38,7 @@ static inline void formuladora_centrifugal_pump_power_init(formuladora_centrifug
     state->last_valid_out = clean_default;
 }
 
-static inline double formuladora_centrifugal_pump_power_step(formuladora_centrifugal_pump_power_state_t *state, double in_D, double in_Q, double in_delta_p, double in_n, double dt_scan_s, bool reset, int *quality_code) {
+static inline double formuladora_centrifugal_pump_power_step(formuladora_centrifugal_pump_power_state_t *state, double in_D, double in_Q, double in_delta_p, double in_mu, double in_n, double in_rho, double dt_scan_s, bool reset, int *quality_code) {
     if (state == NULL) {
         if (quality_code != NULL) { *quality_code = (int)FORMULADORA_CENTRIFUGAL_PUMP_POWER_QUALITY_NULL_STATE_ERR; }
         return 16724.667415888507;
@@ -48,25 +48,27 @@ static inline double formuladora_centrifugal_pump_power_step(formuladora_centrif
     }
     (void)dt_scan_s;
     (void)reset;
-    if (!isfinite(in_D) || !isfinite(in_Q) || !isfinite(in_delta_p) || !isfinite(in_n)) {
+    if (!isfinite(in_D) || !isfinite(in_Q) || !isfinite(in_delta_p) || !isfinite(in_mu) || !isfinite(in_n) || !isfinite(in_rho)) {
         if (quality_code != NULL) { *quality_code = (int)FORMULADORA_CENTRIFUGAL_PUMP_POWER_QUALITY_NAN_OR_INF_HOLD; }
         return state->last_valid_out;
     }
-    const bool input_out_of_range = ((in_D < 0.22744901227713013) || (in_D > 0.4803827465598631) || (in_Q < 0.0042927227674676655) || (in_Q > 0.709233564318794) || (in_delta_p < 8062.969747860198) || (in_delta_p > 583180.9166566945) || (in_n < 19.614271962919574) || (in_n > 58.36533601810979));
+    const bool input_out_of_range = ((in_D < 0.22744901227713013) || (in_D > 0.4803827465598631) || (in_Q < 0.0042927227674676655) || (in_Q > 0.709233564318794) || (in_delta_p < 8062.969747860198) || (in_delta_p > 583180.9166566945) || (in_mu < 0.00048626454507695604) || (in_mu > 0.0077551260430908445) || (in_n < 19.614271962919574) || (in_n > 58.36533601810979) || (in_rho < 846.5396935614529) || (in_rho > 1083.8319846615668));
 
     const double si_D_raw = in_D;
     const double si_Q_raw = in_Q;
     const double si_delta_p_raw = in_delta_p;
+    const double si_mu_raw = in_mu;
     const double si_n_raw = in_n;
+    const double si_rho_raw = in_rho;
     state->initialized = true;
 
     bool domain_fault = false;
-    double g_den_1 = ((si_D_raw * si_D_raw * si_D_raw) * si_n_raw);
+    const double t_ssa_0 = (si_D_raw * si_D_raw * si_D_raw);
+    if (!isfinite(t_ssa_0)) { domain_fault = true; }
+    double g_den_1 = (t_ssa_0 * si_n_raw);
     if (!isfinite(g_den_1) || fabs(g_den_1) <= 1e-15) { domain_fault = true; g_den_1 = 1.0; }
-    const double g_pw_2 = (17.74543587775192 - (((118.33316719148597 * si_Q_raw)) / g_den_1));
-    double g_den_3 = ((si_D_raw * si_D_raw * si_D_raw * si_D_raw * si_D_raw * si_D_raw * si_D_raw * si_D_raw * si_D_raw) * (si_n_raw * si_n_raw * si_n_raw));
-    if (!isfinite(g_den_3) || fabs(g_den_3) <= 1e-15) { domain_fault = true; g_den_3 = 1.0; }
-    const double y_si_out = ((si_Q_raw * si_delta_p_raw) * (1.5310710834108923 - ((((si_Q_raw * si_Q_raw * si_Q_raw) * (g_pw_2 * g_pw_2 * g_pw_2))) / g_den_3)));
+    const double g_pw_2 = (0.038321670332246066 - ((si_Q_raw) / g_den_1));
+    const double y_si_out = ((((0.8044398896978341 * si_Q_raw) * si_delta_p_raw) + (((560.7910000601842 * t_ssa_0) * si_mu_raw) * (si_n_raw * si_n_raw))) + ((((4.694134927185168 * si_rho_raw) * (si_D_raw * si_D_raw * si_D_raw * si_D_raw * si_D_raw)) * (si_n_raw * si_n_raw * si_n_raw)) * (0.0035731192877010536 + (g_pw_2 * g_pw_2))));
     if (!isfinite(y_si_out)) { domain_fault = true; }
     if (domain_fault) {
         if (quality_code != NULL) { *quality_code = (int)FORMULADORA_CENTRIFUGAL_PUMP_POWER_QUALITY_DOMAIN_GUARD_HOLD; }
@@ -82,10 +84,10 @@ static inline double formuladora_centrifugal_pump_power_step(formuladora_centrif
     return out_plant;
 }
 
-static inline double formuladora_centrifugal_pump_power_eval(double in_D, double in_Q, double in_delta_p, double in_n, double safe_default, int *quality_code) {
+static inline double formuladora_centrifugal_pump_power_eval(double in_D, double in_Q, double in_delta_p, double in_mu, double in_n, double in_rho, double safe_default, int *quality_code) {
     formuladora_centrifugal_pump_power_state_t tmp_state;
     formuladora_centrifugal_pump_power_init(&tmp_state, safe_default);
-    return formuladora_centrifugal_pump_power_step(&tmp_state, in_D, in_Q, in_delta_p, in_n, 1.0, false, quality_code);
+    return formuladora_centrifugal_pump_power_step(&tmp_state, in_D, in_Q, in_delta_p, in_mu, in_n, in_rho, 1.0, false, quality_code);
 }
 
 #ifdef __cplusplus

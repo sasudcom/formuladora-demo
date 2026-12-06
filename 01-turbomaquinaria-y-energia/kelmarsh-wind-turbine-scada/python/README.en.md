@@ -7,7 +7,7 @@
 **SASUD — Sistemas Avanzados de Sudameira | Service: Formuladora**  
 - **Case:** `kelmarsh_wind_scada` — Senvion MM92 Wind Turbine (Kelmarsh Wind Farm) — Cross-Turbine IEC 61400-12-1 Power Curve
 - **Module:** `formuladora_kelmarsh_wind_scada.py` (pure Python 3.10+ standard library, zero third-party dependencies)
-- **Dossier SHA-256 Fingerprint:** `bf9690737b95c2c60a21fc0ca7340a96ae9c662f7f949e0c9c71c789bf112b58`
+- **Dossier SHA-256 Fingerprint:** `31d7b694c6f85a494d6f43dc5facd6dcf11e5ad6c270f1fcbadf708dfa29a05a`
 
 ---
 
@@ -32,6 +32,6 @@ print(f"Output = {y_val:.9g} [kW] | quality_code = {q_code}")
 ## 4. Deterministic Verification Vectors
 | Quantile | Inputs (`in_T_amb` [degC], `in_v_wind` [m/s]) | 64-bit `float` Output (`kW`) | 32-bit Reference (`kW`) |
 | :--- | :--- | ---: | ---: |
-| **P10** | `in_T_amb=24.26111`, `in_v_wind=4.10895` | `139.015757` | `139.0158` |
-| **P50** | `in_T_amb=15.04`, `in_v_wind=6.06016` | `458.702916` | `458.7029` |
-| **P90** | `in_T_amb=13.5675`, `in_v_wind=8.63083` | `1296.26335` | `1296.263` |
+| **P10** | `in_T_amb=24.26111`, `in_v_wind=4.10895` | `133.83392` | `133.8339` |
+| **P50** | `in_T_amb=15.04`, `in_v_wind=6.06016` | `439.402647` | `439.4025` |
+| **P90** | `in_T_amb=13.5675`, `in_v_wind=8.63083` | `1314.07396` | `1314.074` |

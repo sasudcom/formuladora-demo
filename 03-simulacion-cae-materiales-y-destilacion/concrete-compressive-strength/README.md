@@ -13,20 +13,20 @@
 - **[Monografía en Español (`Formuladora_Monografia_concrete_strength_uci165_es.pdf`)](./Formuladora_Monografia_concrete_strength_uci165_es.pdf)**
 - **[Monografia em Português do Brasil (`Formuladora_Monografia_concrete_strength_uci165_pt_BR.pdf`)](./Formuladora_Monografia_concrete_strength_uci165_pt_BR.pdf)**
 - **[Technical Monograph in English (`Formuladora_Monografia_concrete_strength_uci165_en.pdf`)](./Formuladora_Monografia_concrete_strength_uci165_en.pdf)**
-- **Expediente Auditable (`JSON` + `SHA-256`):** [`formuladora_dossier.json`](./formuladora_dossier.json) (`89926b743307f5a3c2d6628d...`)
+- **Expediente Auditable (`JSON` + `SHA-256`):** [`formuladora_dossier.json`](./formuladora_dossier.json) (`fcc860b1bd638c4b32d957db...`)
 
 ## Síntesis Física y Contraste Simétrico (`sealed_ood_extrapolation`)
 
-- **Dictamen:** `NO VALIDADO — Código Bloqueado`
-- **Parámetros Calibrados:** `5` | **Variables Activas:** `Age, Cement, Coarse_Agg, Fine_Agg, Slag, Superplasticizer, Water`
+- **Dictamen:** `CORRELACIÓN TENDENCIAL`
+- **Parámetros Calibrados:** `5` | **Variables Activas:** `Age, Cement, Fly_Ash, Slag, Water`
 - **Ecuación Operativa (Unidades de Ingeniería):**
   ```text
-  Strength [MPa] = 0.0308676*Slag - 2.73085*(1.38204 - 0.181818*Superplasticizer)**2 + 30515.8*(134352.0*Cement/(Coarse_Agg*Water**2) + 0.227779)/(Fine_Agg*sqrt(0.004*Cement + 0.0287474*Coarse_Agg/Age))
+  Strength [MPa] = 244.418*((Cement + 0.576753*Fly_Ash + 0.745783*Slag)/(Cement + 0.576753*Fly_Ash + 0.745783*Slag + Water))**3.4637*exp(-2.37469*(1/Age)**0.5)
   ```
 
 | Estimador (Mismas Filas de Entrenamiento) | $R^2$ Externo | RMSE | MAE | Sesgo Medio |
 | :--- | :---: | :---: | :---: | :---: |
-| **Ecuación Seleccionada (5 parám.)** | **`0.2565`** | **`13.1100`** | **`9.8532`** | `2.1896` |
+| **Ecuación Seleccionada (5 parám.)** | **`0.4975`** | **`10.7775`** | **`9.2666`** | `1.9568` |
 | Gradient Boosting (`GBM`) | `0.5513` | `10.1845` | `9.0371` | `4.7784` |
 | Random Forest (`RF`) | `0.4075` | `11.7029` | `10.3172` | `7.9207` |
 | Red Neuronal (`MLP`) | `0.5269` | `10.4574` | `8.1376` | `0.1207` |
@@ -36,6 +36,12 @@
 
 ![Diagnóstico fuera de muestra](./assets/diagnostico.png)
 
-## Bloqueo Preventivo de Código Ejecutable
+## Módulos Ejecutables por Tecnología
 
-> Al no superarse la validación cuantitativa fuera de muestra (`NO_VALIDADO`) (en interpolación `sealed_id_test` alcanzó $R^2 = 0.7584$, pero cayó en extrapolación `sealed_ood_extrapolation` a $R^2 = 0.2565$), se bloqueó preventivamente la emisión de subdirectorios ejecutables (`plc-iec61131/`, `c99/`, `fmu/`, `matlab-mex/`, `python/`, `excel-vba/`), conservando únicamente las monografías de diagnóstico físico.
+| Directorio | Tecnología | Entorno / Contenido |
+| :--- | :--- | :--- |
+| [**`c99/`**](./c99/) | ISO C99 (`*.h` y `*_lean.h`) | Sistemas embebidos, gateways C/C++ y solvers FEM/CFD *(incluye `README` en `es`, `pt-BR`, `en`)* |
+| [**`fmu/`**](./fmu/) | Co-Simulación `FMI 2.0` (`*.fmu`) | Simulink, ANSYS, OpenModelica, FMPy (`sources/` + `win64`) *(incluye `README` en `es`, `pt-BR`, `en`)* |
+| [**`matlab-mex/`**](./matlab-mex/) | MATLAB / Simulink (`mex_*.c` + `*.m`) | Pasarela C-MEX escalar/vectorial y autocomprobación *(incluye `README` en `es`, `pt-BR`, `en`)* |
+| [**`python/`**](./python/) | Python y puente nativo `ctypes/` | Módulo autónomo sin dependencias + subcarpeta `ctypes/` C99/DLL *(incluye `README` en `es`, `pt-BR`, `en`)* |
+| [**`excel-vba/`**](./excel-vba/) | Hojas de Cálculo (`LAMBDA` + `*.bas`) | Fórmulas Excel 365 (`;` y `,`) y módulo VBA clásico *(incluye `README` en `es`, `pt-BR`, `en`)* |

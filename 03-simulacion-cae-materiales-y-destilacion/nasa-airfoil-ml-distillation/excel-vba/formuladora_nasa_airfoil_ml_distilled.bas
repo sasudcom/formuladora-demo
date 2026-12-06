@@ -1,6 +1,6 @@
 Attribute VB_Name = "ModFrm_NasaAirfoilMlDistilled"
 ' SASUD — Sistemas Avanzados de Sudameira | Servicio: Formuladora
-' Modulo VBA Determinista (ModFrm_NasaAirfoilMlDistilled) | UDF: Formuladora_NasaAirfoilMlDistilled | Caso: nasa_airfoil_ml_distilled | SHA-256: bf951bd273ca9ddfc8cc9e94
+' Modulo VBA Determinista (ModFrm_NasaAirfoilMlDistilled) | UDF: Formuladora_NasaAirfoilMlDistilled | Caso: nasa_airfoil_ml_distilled | SHA-256: ad193d5037a0699cb7a12c12
 Option Explicit
 
 Private Function FrmTanh40(ByVal z As Double) As Double

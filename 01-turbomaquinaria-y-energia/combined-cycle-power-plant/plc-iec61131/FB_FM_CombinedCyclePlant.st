@@ -1,7 +1,7 @@
 (* ============================================================================ *)
 (* SASUD — Sistemas Avanzados de Sudameira | Servicio: Formuladora              *)
 (* Bloque Funcional Determinista IEC 61131-3: FB_FM_CombinedCyclePlant          *)
-(* Caso: combined_cycle_plant | SHA-256 Expediente: d49e798b5d12da4c44db8c33... *)
+(* Caso: combined_cycle_plant | SHA-256 Expediente: 3fb81f776221713fa23ba218... *)
 (* Códigos de calidad (iQualityCode):                                           *)
 (*   0 = OK                  1 = NAN_OR_INF_HOLD     2 = OUT_OF_RANGE_HOLD      *)
 (*   3 = DOMAIN_GUARD_HOLD   4 = DT_MISMATCH_HOLD                               *)
@@ -31,11 +31,8 @@ VAR
     si_AT_raw : LREAL := 0.0;
     si_RH_raw : LREAL := 0.0;
     si_V_raw : LREAL := 0.0;
-    g_pw_1 : LREAL := 0.0;
+    g_den_1 : LREAL := 0.0;
     g_den_2 : LREAL := 0.0;
-    g_pw_3 : LREAL := 0.0;
-    g_den_4 : LREAL := 0.0;
-    t_ssa_0 : LREAL := 0.0;
     y_si_out : LREAL := 0.0;
     rOutCandidate : LREAL := 0.0;
 END_VAR
@@ -78,14 +75,11 @@ ELSE
     xInitialized := TRUE;
 
     (* 5. Evaluación SSA con guardas de dominio matemático *)
-    t_ssa_0 := (((si_AP_raw * si_AP_raw)) / 10270606336.0);
-    g_pw_1 := ((((t_ssa_0 * (si_AT_raw * si_AT_raw))) / 85240.64159999999) - 1.0270771073826057);
-    g_den_2 := si_AT_raw;
+    g_den_1 := si_AT_raw;
+    IF (g_den_1 <> g_den_1) OR (ABS(g_den_1) <= 1.0E-15) THEN xDomainFault := TRUE; g_den_1 := 1.0; END_IF;
+    g_den_2 := si_AP_raw;
     IF (g_den_2 <> g_den_2) OR (ABS(g_den_2) <= 1.0E-15) THEN xDomainFault := TRUE; g_den_2 := 1.0; END_IF;
-    g_pw_3 := (t_ssa_0 - 1.0681650842939143);
-    g_den_4 := si_AP_raw;
-    IF (g_den_4 <> g_den_4) OR (ABS(g_den_4) <= 1.0E-15) THEN xDomainFault := TRUE; g_den_4 := 1.0; END_IF;
-    y_si_out := ((((494331859.50599504 * (g_pw_1 * g_pw_1)) + ((144325129701.3703) / g_den_2)) - (494331859.50599504 * (g_pw_3 * g_pw_3))) - (((1350749672023.742 * ((si_RH_raw + ((si_AT_raw) / 291.96)) + ((si_V_raw) / 65221.311923418005)))) / g_den_4));
+    y_si_out := ((((((368174037156.4601) / g_den_1) + (4050.702392765829 * (si_AT_raw * si_AT_raw))) - 1126369573.7102566) - (13418464.859216968 * si_RH_raw)) - (((21600529.779082198 * si_V_raw)) / g_den_2));
     IF (NOT xDomainFault) AND (y_si_out = y_si_out) AND (ABS(y_si_out) < 1.0E300) THEN
         rOutCandidate := (y_si_out - 0.0) / 1000000.0;
         IF (rOutCandidate = rOutCandidate) AND (ABS(rOutCandidate) < 1.0E300) AND (rOutCandidate >= 0.0) AND (rOutCandidate <= 873.26) THEN

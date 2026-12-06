@@ -1,6 +1,6 @@
 Attribute VB_Name = "ModFrm_ZemaHydraulicTestbench"
 ' SASUD — Sistemas Avanzados de Sudameira | Servicio: Formuladora
-' Modulo VBA Determinista (ModFrm_ZemaHydraulicTestbench) | UDF: Formuladora_ZemaHydraulicTestbench | Caso: zema_hydraulic_testbench | SHA-256: 87321ea68afee7145b5ef9b1
+' Modulo VBA Determinista (ModFrm_ZemaHydraulicTestbench) | UDF: Formuladora_ZemaHydraulicTestbench | Caso: zema_hydraulic_testbench | SHA-256: 7aae53bd0a8130122868e2d9
 Option Explicit
 
 Private Function FrmTanh40(ByVal z As Double) As Double

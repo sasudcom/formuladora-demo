@@ -1,14 +1,14 @@
 """
 SASUD — Sistemas Avanzados de Sudameira | Servicio: Formuladora
 Envoltura Python ctypes de alto rendimiento: formuladora_mining_slurry_tms_ctypes.py
-Caso: mining_slurry_tms | SHA-256 Expediente: f345828231bca4052594ed63c864a56c9d98b26c18232faed864a631bb9db343
+Caso: mining_slurry_tms | SHA-256 Expediente: 3734a8a38924f0383e94d95208882167b9ce6e1116245999f87e60cb0499155f
 """
 from __future__ import annotations
 import ctypes
 from pathlib import Path
 import sys
 
-DOSSIER_SHA256 = 'f345828231bca4052594ed63c864a56c9d98b26c18232faed864a631bb9db343'
+DOSSIER_SHA256 = '3734a8a38924f0383e94d95208882167b9ce6e1116245999f87e60cb0499155f'
 
 def load_native_lib(lib_path: str | Path | None = None) -> ctypes.CDLL:
     if lib_path is None:

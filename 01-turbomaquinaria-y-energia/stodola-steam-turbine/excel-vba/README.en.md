@@ -7,7 +7,7 @@
 **SASUD — Sistemas Avanzados de Sudameira | Service: Formuladora**  
 - **Case:** `stodola_steam_turbine` — Thermal Turbomachinery — Choked Elliptic Compressible Steam Flow (Stodola Law)
 - **Files:** `formuladora_stodola_steam_turbine_excel.txt` (macro-free Excel 365 `LAMBDA`) and `formuladora_stodola_steam_turbine.bas` (VBA module `ModFrm_StodolaSteamTurbine`, UDF `Formuladora_StodolaSteamTurbine`)
-- **Dossier SHA-256 Fingerprint:** `4873be0d6c73f2f1af99db3e055f5686e4dbe28d29e3b6bc167b91bf3db386d2`
+- **Dossier SHA-256 Fingerprint:** `c709965a4edf19608252e96f1de297091c58d3e5b1d75cd7ce6257ea57203aef`
 
 ---
 

@@ -7,7 +7,7 @@
 **SASUD — Sistemas Avanzados de Sudameira | Servicio: Formuladora**  
 - **Caso:** `combined_cycle_plant` — Central Termoeléctrica de Ciclo Combinado — Potencia Neta Horaria (UCI 294)
 - **Bloque Funcional:** `FB_FM_CombinedCyclePlant` (`FB_FM_CombinedCyclePlant.st`)
-- **Huella SHA-256 del Expediente:** `d49e798b5d12da4c44db8c3338164aea5ad29909656c01556eed1d522ae36932`
+- **Huella SHA-256 del Expediente:** `3fb81f776221713fa23ba218bcccdc2d4f03033fa7c3a930bdeb4d816f1e8ca9`
 
 ---
 
@@ -54,6 +54,6 @@ fbModel(
 ## 5. Vectores de Verificación Determinista (Comisionamiento)
 | Cuantil | Entradas de Ingeniería (`in_AP` [mbar], `in_AT` [degC], `in_RH` [percent], `in_V` [cmHg]) | Salida 64-bit `LREAL` (`MW`) | Salida 32-bit `REAL` (`MW`) |
 | :--- | :--- | ---: | ---: |
-| **P10** | `in_AP=1011.73`, `in_AT=23.7`, `in_RH=73.18`, `in_V=69.23` | `441.425669` | `441.4257` |
-| **P50** | `in_AP=1012.89`, `in_AT=19.4`, `in_RH=75.53`, `in_V=49.69` | `454.271482` | `454.2715` |
-| **P90** | `in_AP=1016.54`, `in_AT=10.93`, `in_RH=90.56`, `in_V=39.16` | `473.288007` | `473.2881` |
+| **P10** | `in_AP=1011.73`, `in_AT=23.7`, `in_RH=73.18`, `in_V=69.23` | `441.322055` | `441.322` |
+| **P50** | `in_AP=1012.89`, `in_AT=19.4`, `in_RH=75.53`, `in_V=49.69` | `454.548599` | `454.5486` |
+| **P90** | `in_AP=1016.54`, `in_AT=10.93`, `in_RH=90.56`, `in_V=39.16` | `473.304648` | `473.3047` |

@@ -7,7 +7,7 @@
 **SASUD — Sistemas Avanzados de Sudameira | Servicio: Formuladora**  
 - **Caso:** `gas_turbine_power_15k` — Turbina de Gas Industrial — Generación Eléctrica Horaria (15,039 filas, 2011–2015)
 - **Archivos:** `mex_formuladora_gas_turbine_power_15k.c`, `formuladora_gas_turbine_power_15k_matlab.m`, `formuladora_gas_turbine_power_15k.h`
-- **Huella SHA-256 del Expediente:** `56e29a3dda225a40ae2f67930111b7fe4df41e56ef3e3f46687e7a2b82200530`
+- **Huella SHA-256 del Expediente:** `b3a95deab4ea7b79b1d75d4c0e97dd90add06df0bbc85fee5734f13ae57a5de1`
 
 ---
 

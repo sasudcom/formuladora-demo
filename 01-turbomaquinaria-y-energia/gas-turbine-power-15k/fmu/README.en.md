@@ -7,7 +7,7 @@
 **SASUD — Sistemas Avanzados de Sudameira | Service: Formuladora**  
 - **Case:** `gas_turbine_power_15k` — Industrial Gas Turbine — Hourly Electrical Energy Generation (15,039 rows, 2011–2015)
 - **Package:** `formuladora_gas_turbine_power_15k.fmu` (FMI 2.0 Co-Simulation standard archive with C99 sources + compiled binaries)
-- **Dossier SHA-256 Fingerprint:** `56e29a3dda225a40ae2f67930111b7fe4df41e56ef3e3f46687e7a2b82200530`
+- **Dossier SHA-256 Fingerprint:** `b3a95deab4ea7b79b1d75d4c0e97dd90add06df0bbc85fee5734f13ae57a5de1`
 
 ---
 

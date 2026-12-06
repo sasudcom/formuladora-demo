@@ -1,6 +1,6 @@
 % SASUD — Sistemas Avanzados de Sudameira | Servicio: Formuladora
 % Script de Compilacion y Verificacion MATLAB/Simulink: formuladora_transient_thermal_inertia_matlab.m
-% Caso: transient_thermal_inertia | SHA-256 Expediente: d2a69325204168a5c656be0a4107eb5fb323b38918630eb6ebccbb46fe45796c
+% Caso: transient_thermal_inertia | SHA-256 Expediente: dae8c65804392de60cbf54cdf0a8234b43030d5bb69b3fe56bdaeb421726ddf2
 
 fprintf('Compilando mex_formuladora_transient_thermal_inertia.c ...\n');
 mex('mex_formuladora_transient_thermal_inertia.c');

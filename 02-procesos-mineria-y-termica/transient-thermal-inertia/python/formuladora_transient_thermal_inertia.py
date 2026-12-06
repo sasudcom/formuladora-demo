@@ -1,7 +1,7 @@
 """
 SASUD — Sistemas Avanzados de Sudameira | Servicio: Formuladora
 Módulo Python Determinista Autocontenido: formuladora_transient_thermal_inertia.py
-Caso: transient_thermal_inertia | SHA-256 Expediente: d2a69325204168a5c656be0a4107eb5fb323b38918630eb6ebccbb46fe45796c
+Caso: transient_thermal_inertia | SHA-256 Expediente: dae8c65804392de60cbf54cdf0a8234b43030d5bb69b3fe56bdaeb421726ddf2
 
 Códigos de calidad (`quality_code`):
   0 = OK
@@ -17,7 +17,7 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 import math
 
-DOSSIER_SHA256 = 'd2a69325204168a5c656be0a4107eb5fb323b38918630eb6ebccbb46fe45796c'
+DOSSIER_SHA256 = 'dae8c65804392de60cbf54cdf0a8234b43030d5bb69b3fe56bdaeb421726ddf2'
 NOMINAL_DT_S = 5.0
 SAFE_DEFAULT_OUT = 331.5784526365835
 IS_STATEFUL = True

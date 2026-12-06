@@ -1,6 +1,6 @@
 % SASUD — Sistemas Avanzados de Sudameira | Servicio: Formuladora
 % Script de Compilacion y Verificacion MATLAB/Simulink: formuladora_gas_turbine_power_15k_matlab.m
-% Caso: gas_turbine_power_15k | SHA-256 Expediente: 56e29a3dda225a40ae2f67930111b7fe4df41e56ef3e3f46687e7a2b82200530
+% Caso: gas_turbine_power_15k | SHA-256 Expediente: b3a95deab4ea7b79b1d75d4c0e97dd90add06df0bbc85fee5734f13ae57a5de1
 
 fprintf('Compilando mex_formuladora_gas_turbine_power_15k.c ...\n');
 mex('mex_formuladora_gas_turbine_power_15k.c');

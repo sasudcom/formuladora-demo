@@ -1,0 +1,40 @@
+**Idioma / Language:** **Español** · [Português (Brasil)](./README.pt-BR.md) · [English](./README.en.md)
+
+---
+
+# Guía de Uso del Módulo Python — `formuladora_concrete_strength_uci165.py`
+
+**SASUD — Sistemas Avanzados de Sudameira | Servicio: Formuladora**  
+- **Caso:** `concrete_strength_uci165` — Dosificación Industrial de Hormigones — Resistencia a Compresión (UCI 165)
+- **Módulo:** `formuladora_concrete_strength_uci165.py` (Python 3.10+ estándar puro, cero dependencias externas)
+- **Huella SHA-256 del Expediente:** `fcc860b1bd638c4b32d957db0d05580d706b2a990dee7a9d18a39915d05c816e`
+
+---
+
+## 1. Uso en Caracterización, Laboratorio y Servicios
+Diseñado tanto para estudios de caracterización experimental y evaluación de tablas por lotes como para integración directa en cuadernos de ingeniería o microservicios (Google Cloud Run / FastAPI).
+
+## 2. Argumentos y Unidades
+| Argumento Python | Variable Original | Unidad | Rango Validado | Descripción |
+| :--- | :--- | :---: | :--- | :--- |
+| `in_Age` | `Age` | `d` | `[0.5, 368.64]` | Edad de curado al ensayo de compresión |
+| `in_Cement` | `Cement` | `kg/m**3` | `[97.74, 532.26]` | Dosificación de cemento Portland |
+| `in_Fly_Ash` | `Fly Ash` | `kg/m**3` | `[0, 202.101]` | Dosificación de ceniza volante |
+| `in_Slag` | `Blast Furnace Slag` | `kg/m**3` | `[0, 362.994]` | Dosificación de escoria de alto horno |
+| `in_Water` | `Water` | `kg/m**3` | `[120.548, 248.252]` | Dosificación de agua de amasado |
+| **`out_Strength`** | `Strength` | `MPa` | *(salida)* | Resistencia a la compresión uniaxial |
+
+## 3. Ejemplo Rápido
+```python
+from formuladora_concrete_strength_uci165 import evaluate, init_state, step
+
+y_val, q_code = evaluate(in_Age=28, in_Cement=149, in_Fly_Ash=0, in_Slag=236, in_Water=176)
+print(f"Salida = {y_val:.9g} [MPa] | quality_code = {q_code}")
+```
+
+## 4. Vectores de Verificación Determinista
+| Cuantil | Entradas (`in_Age` [d], `in_Cement` [kg/m**3], `in_Fly_Ash` [kg/m**3], `in_Slag` [kg/m**3], `in_Water` [kg/m**3]) | Salida `float` 64-bit (`MPa`) | Referencia 32-bit (`MPa`) |
+| :--- | :--- | ---: | ---: |
+| **P10** | `in_Age=3`, `in_Cement=212.5`, `in_Fly_Ash=100.4`, `in_Slag=0`, `in_Water=159.3` | `12.4727525` | `12.47276` |
+| **P50** | `in_Age=28`, `in_Cement=149`, `in_Fly_Ash=0`, `in_Slag=236`, `in_Water=176` | `34.8516281` | `34.85163` |
+| **P90** | `in_Age=90`, `in_Cement=380`, `in_Fly_Ash=0`, `in_Slag=0`, `in_Water=228` | `37.3604846` | `37.36049` |

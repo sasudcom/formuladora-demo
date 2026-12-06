@@ -1,6 +1,6 @@
 % SASUD — Sistemas Avanzados de Sudameira | Servicio: Formuladora
 % Script de Compilacion y Verificacion MATLAB/Simulink: formuladora_nasa_airfoil_ml_distilled_matlab.m
-% Caso: nasa_airfoil_ml_distilled | SHA-256 Expediente: bf951bd273ca9ddfc8cc9e94ccb9d42b8c5dc819b9d131fb850631914727c516
+% Caso: nasa_airfoil_ml_distilled | SHA-256 Expediente: ad193d5037a0699cb7a12c12492e54fe40e8f23f19ba7ffe8535aaba9bbc578f
 
 fprintf('Compilando mex_formuladora_nasa_airfoil_ml_distilled.c ...\n');
 mex('mex_formuladora_nasa_airfoil_ml_distilled.c');

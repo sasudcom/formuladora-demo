@@ -1,4 +1,4 @@
-/* SASUD — Sistemas Avanzados de Sudameira | Formuladora | mining_slurry_tms | SHA-256: f345828231bca4052594ed63 */
+/* SASUD — Sistemas Avanzados de Sudameira | Formuladora | mining_slurry_tms | SHA-256: 3734a8a38924f0383e94d952 */
 #ifndef SASUD_FORMULADORA_MINING_SLURRY_TMS_LEAN_H
 #define SASUD_FORMULADORA_MINING_SLURRY_TMS_LEAN_H
 #include <math.h>

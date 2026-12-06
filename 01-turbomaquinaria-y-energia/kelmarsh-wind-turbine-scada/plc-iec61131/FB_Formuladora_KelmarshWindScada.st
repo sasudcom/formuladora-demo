@@ -1,7 +1,7 @@
 (* ============================================================================ *)
 (* SASUD — Sistemas Avanzados de Sudameira | Servicio: Formuladora              *)
 (* Bloque Funcional Determinista IEC 61131-3: FB_Formuladora_KelmarshWindScada  *)
-(* Caso: kelmarsh_wind_scada | SHA-256 Expediente: bf9690737b95c2c60a21fc0c... *)
+(* Caso: kelmarsh_wind_scada | SHA-256 Expediente: 31d7b694c6f85a494d6f43dc... *)
 (* Códigos de calidad (iQualityCode):                                           *)
 (*   0 = OK                  1 = NAN_OR_INF_HOLD     2 = OUT_OF_RANGE_HOLD      *)
 (*   3 = DOMAIN_GUARD_HOLD   4 = DT_MISMATCH_HOLD                               *)
@@ -27,8 +27,8 @@ VAR
     xDomainFault : BOOL := FALSE;
     si_T_amb_raw : LREAL := 0.0;
     si_v_wind_raw : LREAL := 0.0;
-    g_den_1 : LREAL := 0.0;
-    g_th_2 : LREAL := 0.0;
+    g_ex_1 : LREAL := 0.0;
+    g_den_2 : LREAL := 0.0;
     y_si_out : LREAL := 0.0;
     rOutCandidate : LREAL := 0.0;
 END_VAR
@@ -65,11 +65,11 @@ ELSE
     xInitialized := TRUE;
 
     (* 5. Evaluación SSA con guardas de dominio matemático *)
-    g_den_1 := si_T_amb_raw;
-    IF (g_den_1 <> g_den_1) OR (ABS(g_den_1) <= 1.0E-15) THEN xDomainFault := TRUE; g_den_1 := 1.0; END_IF;
-    g_th_2 := (((0.13709461355543084 * (si_v_wind_raw * si_v_wind_raw * si_v_wind_raw))) / g_den_1);
-    IF (g_th_2 <> g_th_2) THEN xDomainFault := TRUE; g_th_2 := 0.0; ELSIF g_th_2 > 40.0 THEN g_th_2 := 40.0; ELSIF g_th_2 < -40.0 THEN g_th_2 := -40.0; END_IF;
-    y_si_out := (4348668.066896207 * ((EXP(2.0 * g_th_2) - 1.0) / (EXP(2.0 * g_th_2) + 1.0)));
+    g_ex_1 := (((-((4.1336163202509475 * si_v_wind_raw)))) / 6.1655);
+    IF (g_ex_1 <> g_ex_1) OR (ABS(g_ex_1) > 80.0) THEN xDomainFault := TRUE; g_ex_1 := 0.0; END_IF;
+    g_den_2 := (si_T_amb_raw * (1.0 + (244.864621896756 * EXP(g_ex_1))));
+    IF (g_den_2 <> g_den_2) OR (ABS(g_den_2) <= 1.0E-15) THEN xDomainFault := TRUE; g_den_2 := 1.0; END_IF;
+    y_si_out := ((659883673.2081804) / g_den_2);
     IF (NOT xDomainFault) AND (y_si_out = y_si_out) AND (ABS(y_si_out) < 1.0E300) THEN
         rOutCandidate := (y_si_out - 0.0) / 1000.0;
         IF (rOutCandidate = rOutCandidate) AND (ABS(rOutCandidate) < 1.0E300) AND (rOutCandidate >= 0.0) AND (rOutCandidate <= 11012.486869999999) THEN

@@ -7,7 +7,7 @@
 **SASUD — Sistemas Avanzados de Sudameira | Servicio: Formuladora**  
 - **Caso:** `gas_turbine_co_kinetics` — Turbina de Gas Industrial — Monitoreo Predictivo de Emisiones de CO en Escape
 - **Archivos:** `mex_formuladora_gas_turbine_co_kinetics.c`, `formuladora_gas_turbine_co_kinetics_matlab.m`, `formuladora_gas_turbine_co_kinetics.h`
-- **Huella SHA-256 del Expediente:** `160f60ef9d91d1a9c7eb36d3ddaf50bfa1c3e0d06cdbb5db3c0bfab3821bbf38`
+- **Huella SHA-256 del Expediente:** `b88c2575ca5c1c048592a2ca91c304cc6bd11d5568c795ff24eba8054609baef`
 
 ---
 
@@ -15,23 +15,20 @@
 Ejecute `formuladora_gas_turbine_co_kinetics_matlab.m` para compilar la pasarela C99 MEX y verificar automáticamente los cuantiles `P10 / P50 / P90` y el manejo seguro de arreglos vacíos `[]`:
 ```matlab
 run('formuladora_gas_turbine_co_kinetics_matlab.m');
-[y, q] = mex_formuladora_gas_turbine_co_kinetics(1016.4, 13.615, 550.16, 132.57, 1084.7);
+[y, q] = mex_formuladora_gas_turbine_co_kinetics(95.714, 1084.7);
 ```
 Admite evaluación escalar (conservando estado dinámico en lazos Simulink) y evaluación vectorizada `N x 1`.
 
 ## 2. Entradas y Rango Validado
 | Entrada MEX | Variable Original | Unidad | Rango Validado | Descripción |
 | :--- | :--- | :---: | :--- | :--- |
-| `in_AP` | `AP` | `mbar` | `[985.366, 1034.68]` | Presión atmosférica ambiente |
-| `in_AT` | `AT` | `degC` | `[-0.0565415, 35.2754]` | Temperatura del aire ambiente en admisión del compresor |
-| `in_TAT` | `TAT` | `degC` | `[512.068, 550.992]` | Temperatura de escape de turbina tras expansión |
-| `in_TEY` | `TEY` | `MWh` | `[99.4256, 175.354]` | Energía eléctrica horaria neta entregada |
+| `in_AH` | `AH` | `percent` | `[26.777, 100.2]` | Humedad relativa ambiente |
 | `in_TIT` | `TIT` | `degC` | `[999.8, 1101.8]` | Temperatura de combustión a la entrada de turbina |
 | **`out_CO`** | `CO` | `mg/m3` | *(salida)* | Concentración másica de monóxido de carbono (CO) en escape |
 
 ## 3. Vectores de Verificación Determinista
-| Cuantil | Entradas (`in_AP` [mbar], `in_AT` [degC], `in_TAT` [degC], `in_TEY` [MWh], `in_TIT` [degC]) | Salida `double` (`mg/m3`) | Salida 32-bit (`mg/m3`) |
+| Cuantil | Entradas (`in_AH` [percent], `in_TIT` [degC]) | Salida `double` (`mg/m3`) | Salida 32-bit (`mg/m3`) |
 | :--- | :--- | ---: | ---: |
-| **P10** | `in_AP=1019.5`, `in_AT=5.0382`, `in_TAT=521.43`, `in_TEY=169.43`, `in_TIT=1099.9` | `0.718189946` | `1.5242` |
-| **P50** | `in_AP=1016.4`, `in_AT=13.615`, `in_TAT=550.16`, `in_TEY=132.57`, `in_TIT=1084.7` | `1.73581193` | `1.5242` |
-| **P90** | `in_AP=999.78`, `in_AT=20.72`, `in_TAT=549.82`, `in_TEY=103.6`, `in_TIT=1047.3` | `4.97194627` | `1.5242` |
+| **P10** | `in_AH=59.612`, `in_TIT=1099.9` | `0.844944719` | `0.8449454` |
+| **P50** | `in_AH=95.714`, `in_TIT=1084.7` | `1.97949542` | `1.979497` |
+| **P90** | `in_AH=62.787`, `in_TIT=1047.3` | `4.99301621` | `4.992998` |

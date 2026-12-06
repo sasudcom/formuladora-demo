@@ -1,7 +1,7 @@
 /* ============================================================================ */
 /* SASUD — Sistemas Avanzados de Sudameira | Servicio: Formuladora              */
 /* Cabecera ISO C99 Autocontenida: formuladora_chemical_reactor_cstr.h         */
-/* Caso: chemical_reactor_cstr | SHA-256 Expediente: fafe58e942466f9bc950326d... */
+/* Caso: chemical_reactor_cstr | SHA-256 Expediente: fd001d852146d408f2fa77ea... */
 /* ============================================================================ */
 #ifndef SASUD_FORMULADORA_CHEMICAL_REACTOR_CSTR_H
 #define SASUD_FORMULADORA_CHEMICAL_REACTOR_CSTR_H
@@ -64,15 +64,15 @@ static inline double formuladora_chemical_reactor_cstr_step(formuladora_chemical
     state->initialized = true;
 
     bool domain_fault = false;
-    const double t_ssa_0 = ((si_T_react_raw) / 354.91999999999996);
-    if (!isfinite(t_ssa_0)) { domain_fault = true; }
-    double g_den_1 = (si_V_liq_raw * 0.0012085432807803437);
+    double g_den_1 = si_T_react_raw;
     if (!isfinite(g_den_1) || fabs(g_den_1) <= 1e-15) { domain_fault = true; g_den_1 = 1.0; }
-    double g_sq_2 = ((si_F_feed_raw) / g_den_1);
-    if (!isfinite(g_sq_2) || g_sq_2 < (-1e-12)) { domain_fault = true; g_sq_2 = 0.0; } else if (g_sq_2 < 0.0) { g_sq_2 = 0.0; }
-    double g_den_3 = (t_ssa_0 - 0.2472668327139449);
+    double g_ex_2 = (((37015.95344143902 * (0.0028175363462188663 - ((1.0) / g_den_1)))) / 8.314462618);
+    if (!isfinite(g_ex_2) || fabs(g_ex_2) > 80.0) { domain_fault = true; g_ex_2 = 0.0; }
+    const double t_ssa_0 = (si_V_liq_raw * exp(g_ex_2));
+    if (!isfinite(t_ssa_0)) { domain_fault = true; }
+    double g_den_3 = (si_F_feed_raw + (0.01506076183627673 * t_ssa_0));
     if (!isfinite(g_den_3) || fabs(g_den_3) <= 1e-15) { domain_fault = true; g_den_3 = 1.0; }
-    const double y_si_out = (-(((si_C_A0_raw * si_F_feed_raw) * ((0.2087594920056615 + ((t_ssa_0 - 1.114621539597509) * ((t_ssa_0 + (((si_T_react_raw * si_T_react_raw)) / 125968.20639999997)) - ((sqrt(g_sq_2)) / g_den_3)))) - t_ssa_0))));
+    const double y_si_out = (((((0.014156353006648983 * t_ssa_0) * si_C_A0_raw) * si_F_feed_raw)) / g_den_3);
     if (!isfinite(y_si_out)) { domain_fault = true; }
     if (domain_fault) {
         if (quality_code != NULL) { *quality_code = (int)FORMULADORA_CHEMICAL_REACTOR_CSTR_QUALITY_DOMAIN_GUARD_HOLD; }

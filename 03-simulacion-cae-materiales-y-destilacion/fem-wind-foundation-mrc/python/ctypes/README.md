@@ -7,7 +7,7 @@
 **SASUD — Sistemas Avanzados de Sudameira | Servicio: Formuladora**  
 - **Caso:** `fem_wind_foundation_mrc` — Simulación CAE / Elementos Finitos — Momento Flector Radial en Zapata Eólica Circular
 - **Archivos:** `formuladora_fem_wind_foundation_mrc_ctypes.py`, `formuladora_fem_wind_foundation_mrc_ctypes.c` + librería compartida precompilada (`.dll` / `.so`)
-- **Huella SHA-256 del Expediente:** `20f55c796bf02f37c672aeddc28b045715b0a0622359f904e32940694b2e0544`
+- **Huella SHA-256 del Expediente:** `36c15e39fe6201a0d24c7fd7d4c5f139e87492ebc2f888f5c8f1deaada71e110`
 
 ---
 
