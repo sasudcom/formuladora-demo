@@ -1,7 +1,7 @@
 /* ============================================================================ */
 /* SASUD — Sistemas Avanzados de Sudameira | Servicio: Formuladora              */
 /* Cabecera ISO C99 Autocontenida: formuladora_concrete_strength_uci165.h      */
-/* Caso: concrete_strength_uci165 | SHA-256 Expediente: fcc860b1bd638c4b32d957db... */
+/* Caso: concrete_strength_uci165 | SHA-256 Expediente: 07636db6bfcdbf6e5728422d... */
 /* ============================================================================ */
 #ifndef SASUD_FORMULADORA_CONCRETE_STRENGTH_UCI165_H
 #define SASUD_FORMULADORA_CONCRETE_STRENGTH_UCI165_H
@@ -62,20 +62,20 @@ static inline double formuladora_concrete_strength_uci165_step(formuladora_concr
     state->initialized = true;
 
     bool domain_fault = false;
-    const double t_ssa_0 = ((si_Cement_raw + (0.7457829281367889 * si_Slag_raw)) + (0.5767530705981381 * si_Fly_Ash_raw));
+    const double t_ssa_0 = ((si_Cement_raw + (0.576753060641148 * si_Fly_Ash_raw)) + (0.7457829282053078 * si_Slag_raw));
     if (!isfinite(t_ssa_0)) { domain_fault = true; }
     double g_den_1 = (t_ssa_0 + si_Water_raw);
     if (!isfinite(g_den_1) || fabs(g_den_1) <= 1e-15) { domain_fault = true; g_den_1 = 1.0; }
     double g_rpb_2 = ((t_ssa_0) / g_den_1);
     if (!isfinite(g_rpb_2) || g_rpb_2 <= 1.0e-18) { domain_fault = true; g_rpb_2 = 1.0; }
-    if (fabs((3.463700380918267) * log(g_rpb_2)) > 80.0) { domain_fault = true; g_rpb_2 = 1.0; }
+    if (fabs((3.463700502537962) * log(g_rpb_2)) > 80.0) { domain_fault = true; g_rpb_2 = 1.0; }
     double g_den_3 = si_Age_raw;
     if (!isfinite(g_den_3) || fabs(g_den_3) <= 1e-15) { domain_fault = true; g_den_3 = 1.0; }
     double g_sq_4 = ((2419200.0) / g_den_3);
     if (!isfinite(g_sq_4) || g_sq_4 < (-1e-12)) { domain_fault = true; g_sq_4 = 0.0; } else if (g_sq_4 < 0.0) { g_sq_4 = 0.0; }
-    double g_ex_5 = (-((0.4487741942271961 * sqrt(g_sq_4))));
+    double g_ex_5 = (-((0.4487741833779071 * sqrt(g_sq_4))));
     if (!isfinite(g_ex_5) || fabs(g_ex_5) > 80.0) { domain_fault = true; g_ex_5 = 0.0; }
-    const double y_si_out = ((244417937.5556346 * pow(g_rpb_2, 3.463700380918267)) * exp(g_ex_5));
+    const double y_si_out = ((244417947.31569383 * pow(g_rpb_2, 3.463700502537962)) * exp(g_ex_5));
     if (!isfinite(y_si_out)) { domain_fault = true; }
     if (domain_fault) {
         if (quality_code != NULL) { *quality_code = (int)FORMULADORA_CONCRETE_STRENGTH_UCI165_QUALITY_DOMAIN_GUARD_HOLD; }

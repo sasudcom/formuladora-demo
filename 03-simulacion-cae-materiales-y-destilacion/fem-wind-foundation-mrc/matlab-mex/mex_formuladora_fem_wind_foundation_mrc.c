@@ -1,7 +1,7 @@
 /* ============================================================================ */
 /* SASUD — Sistemas Avanzados de Sudameira | Servicio: Formuladora              */
 /* Pasarela MATLAB / Simulink MEX (ISO C99): mex_formuladora_fem_wind_foundation_mrc.c */
-/* Caso: fem_wind_foundation_mrc | SHA-256 Expediente: 36c15e39fe6201a0d24c7fd7... */
+/* Caso: fem_wind_foundation_mrc | SHA-256 Expediente: d79d6a20c00b2e6d1a9969a3... */
 /* Compilacion en MATLAB:  mex mex_formuladora_fem_wind_foundation_mrc.c */
 /* Uso: [y, q] = mex_formuladora_fem_wind_foundation_mrc(in_Dbot, in_Esoil, in_H1, in_N, in_ecc);  % opcional: (..., dt_s, reset) */
 /* ============================================================================ */

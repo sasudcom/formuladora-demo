@@ -1,24 +1,24 @@
 SASUD — Sistemas Avanzados de Sudameira | Servicio: Formuladora
 Fórmulas Excel 365 LAMBDA — Caso: gas_turbine_co_kinetics
-SHA-256 Expediente: b88c2575ca5c1c048592a2ca91c304cc6bd11d5568c795ff24eba8054609baef
+SHA-256 Expediente: ca2959ab3eaf1943593cd09ff425a76a4a66dbb665826b4b629f802eefba809f
 
 ==============================================================================
 A) EXCEL EN ESPAÑOL (Hispanoamérica / España — separador ';' y coma decimal ',')
    Fórmulas -> Administrador de nombres -> Nuevo -> Nombre: Formuladora_GasTurbineCoKinetics
 ==============================================================================
-=LAMBDA(in_AH; in_TIT; LET(si_AH_raw; (in_AH*0,01); si_TIT_raw; (in_TIT+273,15); y_si_out; (1,0070613101304819e-25*EXP(((si_AH_raw+((60139,7770038617)/(si_TIT_raw)))-0,8226600000000001))); out_plant; (y_si_out/1e-06); SI.ERROR(SI(O(in_AH<26,777040000000003;in_AH>100,2;in_TIT<999,7999999999998;in_TIT>1101,7999999999997;out_plant<0;out_plant>264,61606245); NOD(); out_plant); NOD())))
+=LAMBDA(in_AH; in_TIT; LET(si_AH_raw; (in_AH*0,01); si_TIT_raw; (in_TIT+273,15); y_si_out; ((4,776179177275866e-26*(1,0+si_AH_raw))*EXP(((60357,26724402808)/(si_TIT_raw)))); out_plant; (y_si_out/1e-06); SI.ERROR(SI(O(in_AH<26,777040000000003;in_AH>100,2;in_TIT<999,7999999999998;in_TIT>1101,7999999999997;out_plant<0;out_plant>264,61606245); NOD(); out_plant); NOD())))
 
 ==============================================================================
 B) EXCEL EM PORTUGUÊS DO BRASIL (separador ';' e vírgula decimal ',')
    Fórmulas -> Gerenciador de Nomes -> Novo -> Nome: Formuladora_GasTurbineCoKinetics
 ==============================================================================
-=LAMBDA(in_AH; in_TIT; LET(si_AH_raw; (in_AH*0,01); si_TIT_raw; (in_TIT+273,15); y_si_out; (1,0070613101304819e-25*EXP(((si_AH_raw+((60139,7770038617)/(si_TIT_raw)))-0,8226600000000001))); out_plant; (y_si_out/1e-06); SEERRO(SE(OU(in_AH<26,777040000000003;in_AH>100,2;in_TIT<999,7999999999998;in_TIT>1101,7999999999997;out_plant<0;out_plant>264,61606245); NÃO.DISP(); out_plant); NÃO.DISP())))
+=LAMBDA(in_AH; in_TIT; LET(si_AH_raw; (in_AH*0,01); si_TIT_raw; (in_TIT+273,15); y_si_out; ((4,776179177275866e-26*(1,0+si_AH_raw))*EXP(((60357,26724402808)/(si_TIT_raw)))); out_plant; (y_si_out/1e-06); SEERRO(SE(OU(in_AH<26,777040000000003;in_AH>100,2;in_TIT<999,7999999999998;in_TIT>1101,7999999999997;out_plant<0;out_plant>264,61606245); NÃO.DISP(); out_plant); NÃO.DISP())))
 
 ==============================================================================
 C) EXCEL IN ENGLISH / INTERNATIONAL (separator ',' and decimal point '.')
    Formulas -> Name Manager -> New -> Name: Formuladora_GasTurbineCoKinetics
 ==============================================================================
-=LAMBDA(in_AH, in_TIT, LET(si_AH_raw, (in_AH*0.01), si_TIT_raw, (in_TIT+273.15), y_si_out, (1.0070613101304819e-25*EXP(((si_AH_raw+((60139.7770038617)/(si_TIT_raw)))-0.8226600000000001))), out_plant, (y_si_out/1e-06), IFERROR(IF(OR(in_AH<26.777040000000003,in_AH>100.2,in_TIT<999.7999999999998,in_TIT>1101.7999999999997,out_plant<0,out_plant>264.61606245), NA(), out_plant), NA())))
+=LAMBDA(in_AH, in_TIT, LET(si_AH_raw, (in_AH*0.01), si_TIT_raw, (in_TIT+273.15), y_si_out, ((4.776179177275866e-26*(1.0+si_AH_raw))*EXP(((60357.26724402808)/(si_TIT_raw)))), out_plant, (y_si_out/1e-06), IFERROR(IF(OR(in_AH<26.777040000000003,in_AH>100.2,in_TIT<999.7999999999998,in_TIT>1101.7999999999997,out_plant<0,out_plant>264.61606245), NA(), out_plant), NA())))
 
 Entradas y unidades / Inputs & Units:
   - in_AH [percent]: Ambient relative humidity (rango validado: [26.777, 100.2])
@@ -27,9 +27,9 @@ Entradas y unidades / Inputs & Units:
   - Política fuera de rango: hold
 
 Vectores de verificación determinista (P10 / P50 / P90):
-  - P10 (EN): =Formuladora_GasTurbineCoKinetics(59.612, 1099.9)  -->  0.844944719 [mg/m3]
-  - P50 (EN): =Formuladora_GasTurbineCoKinetics(95.714, 1084.7)  -->  1.97949542 [mg/m3]
-  - P90 (EN): =Formuladora_GasTurbineCoKinetics(62.787, 1047.3)  -->  4.99301621 [mg/m3]
-  - P10 (ES/PT-BR): =Formuladora_GasTurbineCoKinetics(59,612; 1099,9)  -->  0.844944719 [mg/m3]
-  - P50 (ES/PT-BR): =Formuladora_GasTurbineCoKinetics(95,714; 1084,7)  -->  1.97949542 [mg/m3]
-  - P90 (ES/PT-BR): =Formuladora_GasTurbineCoKinetics(62,787; 1047,3)  -->  4.99301621 [mg/m3]
+  - P10 (EN): =Formuladora_GasTurbineCoKinetics(59.612, 1099.9)  -->  0.939930137 [mg/m3]
+  - P50 (EN): =Formuladora_GasTurbineCoKinetics(95.714, 1084.7)  -->  1.88520772 [mg/m3]
+  - P90 (EN): =Formuladora_GasTurbineCoKinetics(62.787, 1047.3)  -->  5.52250232 [mg/m3]
+  - P10 (ES/PT-BR): =Formuladora_GasTurbineCoKinetics(59,612; 1099,9)  -->  0.939930137 [mg/m3]
+  - P50 (ES/PT-BR): =Formuladora_GasTurbineCoKinetics(95,714; 1084,7)  -->  1.88520772 [mg/m3]
+  - P90 (ES/PT-BR): =Formuladora_GasTurbineCoKinetics(62,787; 1047,3)  -->  5.52250232 [mg/m3]

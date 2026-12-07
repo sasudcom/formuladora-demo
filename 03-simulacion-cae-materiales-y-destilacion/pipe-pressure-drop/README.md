@@ -13,7 +13,7 @@
 - **[Monografía en Español (`Formuladora_Monografia_pipe_pressure_drop_es.pdf`)](./Formuladora_Monografia_pipe_pressure_drop_es.pdf)**
 - **[Monografia em Português do Brasil (`Formuladora_Monografia_pipe_pressure_drop_pt_BR.pdf`)](./Formuladora_Monografia_pipe_pressure_drop_pt_BR.pdf)**
 - **[Technical Monograph in English (`Formuladora_Monografia_pipe_pressure_drop_en.pdf`)](./Formuladora_Monografia_pipe_pressure_drop_en.pdf)**
-- **Expediente Auditable (`JSON` + `SHA-256`):** [`formuladora_dossier.json`](./formuladora_dossier.json) (`e0e076a1b397c950cc660d6b...`)
+- **Expediente Auditable (`JSON` + `SHA-256`):** [`formuladora_dossier.json`](./formuladora_dossier.json) (`e0ca27a7c428cfb89ccce786...`)
 
 ## Síntesis Física y Contraste Simétrico (`sealed_ood_extrapolation`)
 

@@ -1,4 +1,4 @@
-/* SASUD — Sistemas Avanzados de Sudameira | Formuladora | mining_slurry_tms | SHA-256: 3734a8a38924f0383e94d952 */
+/* SASUD — Sistemas Avanzados de Sudameira | Formuladora | mining_slurry_tms | SHA-256: d2a2ac134fb80d413904bfc4 */
 #ifndef SASUD_FORMULADORA_MINING_SLURRY_TMS_LEAN_H
 #define SASUD_FORMULADORA_MINING_SLURRY_TMS_LEAN_H
 #include <math.h>
@@ -14,7 +14,7 @@ static inline double formuladora_mining_slurry_tms_fast(double in_Q_pulp, double
   const double s1=(in_dP_exc * 1000.0);
   const double s2=(in_dP_fric * 1000.0);
   bool df=false;(void)df;
-  const double y_si=((0.021961531806729117*s0)*((2.955664011446686*s1)-s2));
+  const double y_si=((0.06491090917609064*s0)*(s1-(0.3383334484578687*s2)));
   if (df||!isfinite(y_si)) { if (q) *q=3; return 398.32574999999997; }
   const double out=(y_si / 0.2777777777777778);
   if (!isfinite(out)||out<0.0||out>6408.557999999999) { if (q) *q=3; return 398.32574999999997; }

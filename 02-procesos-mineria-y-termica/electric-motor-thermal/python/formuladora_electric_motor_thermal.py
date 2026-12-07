@@ -1,7 +1,7 @@
 """
 SASUD — Sistemas Avanzados de Sudameira | Servicio: Formuladora
 Módulo Python Determinista Autocontenido: formuladora_electric_motor_thermal.py
-Caso: electric_motor_thermal | SHA-256 Expediente: 640dfd35b024595149033adcc2898828258f4a9758f701750197f7284852bad7
+Caso: electric_motor_thermal | SHA-256 Expediente: 1cb9719fc86883cdbe0ae4a69a69df39e347677e7accbd2b68d79b6f58f9d6e0
 
 Códigos de calidad (`quality_code`):
   0 = OK
@@ -17,7 +17,7 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 import math
 
-DOSSIER_SHA256 = '640dfd35b024595149033adcc2898828258f4a9758f701750197f7284852bad7'
+DOSSIER_SHA256 = '1cb9719fc86883cdbe0ae4a69a69df39e347677e7accbd2b68d79b6f58f9d6e0'
 NOMINAL_DT_S = 1.0
 SAFE_DEFAULT_OUT = 328.2405129218611
 IS_STATEFUL = False
@@ -105,15 +105,12 @@ def step(state: FormuladoraState, in_G_base: float, in_G_forced: float, in_I: fl
     g_rpb_2 = ((si_v_air_raw) / g_den_1)
     if (not math.isfinite(g_rpb_2)) or g_rpb_2 <= 1.0e-18:
         domain_fault = True; g_rpb_2 = 1.0
-    if abs((0.7143305079728175) * math.log(g_rpb_2)) > 80.0:
+    if abs((0.6248606322798242) * math.log(g_rpb_2)) > 80.0:
         domain_fault = True; g_rpb_2 = 1.0
-    g_den_3 = ((1.1032986092367452 * si_G_base_raw) + ((1.11206932807287 * si_G_forced_raw) * math.pow(g_rpb_2, 0.7143305079728175)))
+    g_den_3 = ((si_G_base_raw + ((0.969275265172042 * si_G_forced_raw) * math.pow(g_rpb_2, 0.6248606322798242))) - (t_ssa_0 * si_alpha_R_raw))
     if (not math.isfinite(g_den_3)) or abs(g_den_3) <= 1e-15:
         domain_fault = True; g_den_3 = 1.0
-    t_ssa_1 = ((1.0) / g_den_3)
-    if not math.isfinite(t_ssa_1):
-        domain_fault = True
-    y_si_out = (si_T_amb_raw + ((t_ssa_1 * (1.0 + (((2.238842774533931 * t_ssa_0) * t_ssa_1) * si_alpha_R_raw))) * (t_ssa_0 + (0.9890919449577233 * si_P_other_raw))))
+    y_si_out = (si_T_amb_raw + (((t_ssa_0 + (0.8787965928105397 * si_P_other_raw))) / g_den_3))
     if not math.isfinite(y_si_out):
         domain_fault = True
     if domain_fault:

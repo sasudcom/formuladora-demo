@@ -1,7 +1,7 @@
 /* ============================================================================ */
 /* SASUD — Sistemas Avanzados de Sudameira | Servicio: Formuladora              */
 /* Cabecera ISO C99 Autocontenida: formuladora_transient_thermal_inertia.h     */
-/* Caso: transient_thermal_inertia | SHA-256 Expediente: dae8c65804392de60cbf54cd... */
+/* Caso: transient_thermal_inertia | SHA-256 Expediente: 0867f18cabab5f20a4140721... */
 /* ============================================================================ */
 #ifndef SASUD_FORMULADORA_TRANSIENT_THERMAL_INERTIA_H
 #define SASUD_FORMULADORA_TRANSIENT_THERMAL_INERTIA_H
@@ -73,11 +73,15 @@ static inline double formuladora_transient_thermal_inertia_step(formuladora_tran
     }
 
     bool domain_fault = false;
-    double g_den_1 = si_x2_raw;
+    double g_den_1 = si_x3_raw;
     if (!isfinite(g_den_1) || fabs(g_den_1) <= 1e-15) { domain_fault = true; g_den_1 = 1.0; }
-    double g_den_2 = si_x3_raw;
+    const double t_ssa_0 = ((1.0) / g_den_1);
+    if (!isfinite(t_ssa_0)) { domain_fault = true; }
+    double g_den_2 = si_x1_raw;
     if (!isfinite(g_den_2) || fabs(g_den_2) <= 1e-15) { domain_fault = true; g_den_2 = 1.0; }
-    const double y_si_out = (si_x1_raw + (((si_dyn_x2_lpf * (0.9978744589385777 + ((((0.00012474022968003988 * si_x1_raw) * si_x3_raw)) / g_den_1)))) / g_den_2));
+    double g_ex_3 = (((-(((0.0013221198637112476 * t_ssa_0) * si_x2_raw)))) / g_den_2);
+    if (!isfinite(g_ex_3) || fabs(g_ex_3) > 80.0) { domain_fault = true; g_ex_3 = 0.0; }
+    const double y_si_out = ((t_ssa_0 * si_dyn_x2_lpf) + (si_x1_raw * exp(g_ex_3)));
     if (!isfinite(y_si_out)) { domain_fault = true; }
     if (domain_fault) {
         *state = prev_state;

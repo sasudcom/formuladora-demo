@@ -1,7 +1,7 @@
 (* ============================================================================ *)
 (* SASUD — Sistemas Avanzados de Sudameira | Servicio: Formuladora              *)
 (* Bloque Funcional Determinista IEC 61131-3: FB_FM_TransientThermalInertia     *)
-(* Caso: transient_thermal_inertia | SHA-256 Expediente: dae8c65804392de60cbf54cd... *)
+(* Caso: transient_thermal_inertia | SHA-256 Expediente: 0867f18cabab5f20a4140721... *)
 (* Códigos de calidad (iQualityCode):                                           *)
 (*   0 = OK                  1 = NAN_OR_INF_HOLD     2 = OUT_OF_RANGE_HOLD      *)
 (*   3 = DOMAIN_GUARD_HOLD   4 = DT_MISMATCH_HOLD                               *)
@@ -36,6 +36,8 @@ VAR
     rPrevState_zoh_x2_lpf : LREAL := 0.0;
     g_den_1 : LREAL := 0.0;
     g_den_2 : LREAL := 0.0;
+    g_ex_3 : LREAL := 0.0;
+    t_ssa_0 : LREAL := 0.0;
     y_si_out : LREAL := 0.0;
     rOutCandidate : LREAL := 0.0;
 END_VAR
@@ -90,11 +92,14 @@ ELSE
     END_IF;
 
     (* 5. Evaluación SSA con guardas de dominio matemático *)
-    g_den_1 := si_x2_raw;
+    g_den_1 := si_x3_raw;
     IF (g_den_1 <> g_den_1) OR (ABS(g_den_1) <= 1.0E-15) THEN xDomainFault := TRUE; g_den_1 := 1.0; END_IF;
-    g_den_2 := si_x3_raw;
+    t_ssa_0 := ((1.0) / g_den_1);
+    g_den_2 := si_x1_raw;
     IF (g_den_2 <> g_den_2) OR (ABS(g_den_2) <= 1.0E-15) THEN xDomainFault := TRUE; g_den_2 := 1.0; END_IF;
-    y_si_out := (si_x1_raw + (((si_dyn_x2_lpf * (0.9978744589385777 + ((((0.00012474022968003988 * si_x1_raw) * si_x3_raw)) / g_den_1)))) / g_den_2));
+    g_ex_3 := (((-(((0.0013221198637112476 * t_ssa_0) * si_x2_raw)))) / g_den_2);
+    IF (g_ex_3 <> g_ex_3) OR (ABS(g_ex_3) > 80.0) THEN xDomainFault := TRUE; g_ex_3 := 0.0; END_IF;
+    y_si_out := ((t_ssa_0 * si_dyn_x2_lpf) + (si_x1_raw * EXP(g_ex_3)));
     IF (NOT xDomainFault) AND (y_si_out = y_si_out) AND (ABS(y_si_out) < 1.0E300) THEN
         rOutCandidate := (y_si_out - 0.0) / 1.0;
         IF (rOutCandidate = rOutCandidate) AND (ABS(rOutCandidate) < 1.0E300) AND (rOutCandidate >= 0.0) AND (rOutCandidate <= 738.1043610415882) THEN

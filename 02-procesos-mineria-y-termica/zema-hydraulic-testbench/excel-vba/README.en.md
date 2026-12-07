@@ -7,7 +7,7 @@
 **SASUD — Sistemas Avanzados de Sudameira | Service: Formuladora**  
 - **Case:** `zema_hydraulic_testbench` — ZeMA Physical Hydraulic Test Rig — Full-Cycle Power & Internal Leakage / Thermal Fault Extrapolation
 - **Files:** `formuladora_zema_hydraulic_testbench_excel.txt` (macro-free Excel 365 `LAMBDA`) and `formuladora_zema_hydraulic_testbench.bas` (VBA module `ModFrm_ZemaHydraulicTestbench`, UDF `Formuladora_ZemaHydraulicTestbench`)
-- **Dossier SHA-256 Fingerprint:** `7aae53bd0a8130122868e2d9aa2e3fcbdf74c7cdfae07fa2bf6156e526d686f4`
+- **Dossier SHA-256 Fingerprint:** `75cc9e58d6bcb861f9babe615e5a9f5669c1f13aed6079af53f70a22e60509fb`
 
 ---
 
@@ -18,8 +18,8 @@ Open `formuladora_zema_hydraulic_testbench_excel.txt` and copy section **C) EXCE
 Press `Alt + F11` in Excel -> **File -> Import File...** -> select `formuladora_zema_hydraulic_testbench.bas` (module `ModFrm_ZemaHydraulicTestbench` <= 31 chars, distinct from `Formuladora_ZemaHydraulicTestbench`).
 
 ## 3. Deterministic Verification Vectors
-| Quantile | Inputs (`in_P_pump` [bar], `in_Q_cool` [L/min]) | Excel / VBA (64-bit) (`W`) | 32-bit (`W`) |
+| Quantile | Inputs (`in_P_pump` [bar], `in_T_oil` [degC]) | Excel / VBA (64-bit) (`W`) | 32-bit (`W`) |
 | :--- | :--- | ---: | ---: |
-| **P10** | `in_P_pump=149.21097`, `in_Q_cool=9.71975` | `2339.38024` | `2339.38` |
-| **P50** | `in_P_pump=156.2591`, `in_Q_cool=10.17257` | `2483.85246` | `2483.852` |
-| **P90** | `in_P_pump=191.4866`, `in_Q_cool=10.16547` | `2950.73574` | `2950.735` |
+| **P10** | `in_P_pump=149.21097`, `in_T_oil=44.5547` | `2338.53822` | `2338.538` |
+| **P50** | `in_P_pump=156.2591`, `in_T_oil=36.2562` | `2480.46368` | `2480.463` |
+| **P90** | `in_P_pump=191.4866`, `in_T_oil=35.3358` | `2953.24728` | `2953.247` |

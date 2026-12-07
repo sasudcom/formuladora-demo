@@ -1,7 +1,7 @@
 /* ============================================================================ */
 /* SASUD — Sistemas Avanzados de Sudameira | Servicio: Formuladora              */
 /* Cabecera ISO C99 Autocontenida: formuladora_electric_motor_thermal.h        */
-/* Caso: electric_motor_thermal | SHA-256 Expediente: 640dfd35b024595149033adc... */
+/* Caso: electric_motor_thermal | SHA-256 Expediente: 1cb9719fc86883cdbe0ae4a6... */
 /* ============================================================================ */
 #ifndef SASUD_FORMULADORA_ELECTRIC_MOTOR_THERMAL_H
 #define SASUD_FORMULADORA_ELECTRIC_MOTOR_THERMAL_H
@@ -75,12 +75,10 @@ static inline double formuladora_electric_motor_thermal_step(formuladora_electri
     if (!isfinite(g_den_1) || fabs(g_den_1) <= 1e-15) { domain_fault = true; g_den_1 = 1.0; }
     double g_rpb_2 = ((si_v_air_raw) / g_den_1);
     if (!isfinite(g_rpb_2) || g_rpb_2 <= 1.0e-18) { domain_fault = true; g_rpb_2 = 1.0; }
-    if (fabs((0.7143305079728175) * log(g_rpb_2)) > 80.0) { domain_fault = true; g_rpb_2 = 1.0; }
-    double g_den_3 = ((1.1032986092367452 * si_G_base_raw) + ((1.11206932807287 * si_G_forced_raw) * pow(g_rpb_2, 0.7143305079728175)));
+    if (fabs((0.6248606322798242) * log(g_rpb_2)) > 80.0) { domain_fault = true; g_rpb_2 = 1.0; }
+    double g_den_3 = ((si_G_base_raw + ((0.969275265172042 * si_G_forced_raw) * pow(g_rpb_2, 0.6248606322798242))) - (t_ssa_0 * si_alpha_R_raw));
     if (!isfinite(g_den_3) || fabs(g_den_3) <= 1e-15) { domain_fault = true; g_den_3 = 1.0; }
-    const double t_ssa_1 = ((1.0) / g_den_3);
-    if (!isfinite(t_ssa_1)) { domain_fault = true; }
-    const double y_si_out = (si_T_amb_raw + ((t_ssa_1 * (1.0 + (((2.238842774533931 * t_ssa_0) * t_ssa_1) * si_alpha_R_raw))) * (t_ssa_0 + (0.9890919449577233 * si_P_other_raw))));
+    const double y_si_out = (si_T_amb_raw + (((t_ssa_0 + (0.8787965928105397 * si_P_other_raw))) / g_den_3));
     if (!isfinite(y_si_out)) { domain_fault = true; }
     if (domain_fault) {
         if (quality_code != NULL) { *quality_code = (int)FORMULADORA_ELECTRIC_MOTOR_THERMAL_QUALITY_DOMAIN_GUARD_HOLD; }

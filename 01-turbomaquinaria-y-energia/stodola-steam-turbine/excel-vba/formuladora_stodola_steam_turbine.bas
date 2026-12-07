@@ -1,6 +1,6 @@
 Attribute VB_Name = "ModFrm_StodolaSteamTurbine"
 ' SASUD — Sistemas Avanzados de Sudameira | Servicio: Formuladora
-' Modulo VBA Determinista (ModFrm_StodolaSteamTurbine) | UDF: Formuladora_StodolaSteamTurbine | Caso: stodola_steam_turbine | SHA-256: c709965a4edf19608252e96f
+' Modulo VBA Determinista (ModFrm_StodolaSteamTurbine) | UDF: Formuladora_StodolaSteamTurbine | Caso: stodola_steam_turbine | SHA-256: 4be902b4468c200802a88bdb
 Option Explicit
 
 Private Function FrmTanh40(ByVal z As Double) As Double
@@ -44,7 +44,7 @@ Public Function Formuladora_StodolaSteamTurbine(ByVal in_x1 As Double, ByVal in_
     si_x3_raw = (in_x3 * 1.0) + 0
     si_x4_raw = (in_x4 * 1.0) + 0
     t_ssa_0 = ((si_x1_raw) / (si_x2_raw))
-    y_si_out = (((si_x4_raw * Sqr(si_x1_raw)) * Sqr(si_x3_raw)) * (((((0.6810405703093608 * t_ssa_0) - 0.6569166186078269)) / ((t_ssa_0 - 0.9501245593975524))) - ((0.3088361791192245) / ((((((si_x1_raw) ^ 2)) / (((si_x2_raw) ^ 2))) - 0.2795450301059121)))))
+    y_si_out = (((si_x4_raw * Sqr(si_x1_raw)) * Sqr(si_x3_raw)) * (((((0.6810405703093613 * t_ssa_0) - 0.6569166186078248)) / ((t_ssa_0 - 0.9501245593975466))) - ((0.3088361791192223) / ((((((si_x1_raw) ^ 2)) / (((si_x2_raw) ^ 2))) - 0.27954503010590015)))))
     out_plant = (y_si_out - 0) / 1.0
     If (out_plant < 0) Or (out_plant > 69.86079166515063) Then GoTo DomainFault
     Formuladora_StodolaSteamTurbine = out_plant

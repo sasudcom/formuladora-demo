@@ -1,7 +1,7 @@
 """
 SASUD — Sistemas Avanzados de Sudameira | Servicio: Formuladora
 Módulo Python Determinista Autocontenido: formuladora_transient_thermal_inertia.py
-Caso: transient_thermal_inertia | SHA-256 Expediente: dae8c65804392de60cbf54cdf0a8234b43030d5bb69b3fe56bdaeb421726ddf2
+Caso: transient_thermal_inertia | SHA-256 Expediente: 0867f18cabab5f20a4140721498aaca5d5a9bcc957272774ba8bc2cd2e642ca2
 
 Códigos de calidad (`quality_code`):
   0 = OK
@@ -17,7 +17,7 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 import math
 
-DOSSIER_SHA256 = 'dae8c65804392de60cbf54cdf0a8234b43030d5bb69b3fe56bdaeb421726ddf2'
+DOSSIER_SHA256 = '0867f18cabab5f20a4140721498aaca5d5a9bcc957272774ba8bc2cd2e642ca2'
 NOMINAL_DT_S = 5.0
 SAFE_DEFAULT_OUT = 331.5784526365835
 IS_STATEFUL = True
@@ -73,13 +73,19 @@ def step(state: FormuladoraState, in_x1: float, in_x2: float, in_x3: float, dt_s
         state.state_zoh_x2_lpf = ((1.0 - alpha_zoh_x2_lpf) * si_x2_raw) + (alpha_zoh_x2_lpf * state.state_zoh_x2_lpf)
         si_dyn_x2_lpf = state.state_zoh_x2_lpf
     domain_fault = False
-    g_den_1 = si_x2_raw
+    g_den_1 = si_x3_raw
     if (not math.isfinite(g_den_1)) or abs(g_den_1) <= 1e-15:
         domain_fault = True; g_den_1 = 1.0
-    g_den_2 = si_x3_raw
+    t_ssa_0 = ((1.0) / g_den_1)
+    if not math.isfinite(t_ssa_0):
+        domain_fault = True
+    g_den_2 = si_x1_raw
     if (not math.isfinite(g_den_2)) or abs(g_den_2) <= 1e-15:
         domain_fault = True; g_den_2 = 1.0
-    y_si_out = (si_x1_raw + (((si_dyn_x2_lpf * (0.9978744589385777 + ((((0.00012474022968003988 * si_x1_raw) * si_x3_raw)) / g_den_1)))) / g_den_2))
+    g_ex_3 = (((-(((0.0013221198637112476 * t_ssa_0) * si_x2_raw)))) / g_den_2)
+    if (not math.isfinite(g_ex_3)) or abs(g_ex_3) > 80.0:
+        domain_fault = True; g_ex_3 = 0.0
+    y_si_out = ((t_ssa_0 * si_dyn_x2_lpf) + (si_x1_raw * math.exp(g_ex_3)))
     if not math.isfinite(y_si_out):
         domain_fault = True
     if domain_fault:

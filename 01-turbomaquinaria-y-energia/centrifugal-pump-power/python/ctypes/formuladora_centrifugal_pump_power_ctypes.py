@@ -1,14 +1,14 @@
 """
 SASUD — Sistemas Avanzados de Sudameira | Servicio: Formuladora
 Envoltura Python ctypes de alto rendimiento: formuladora_centrifugal_pump_power_ctypes.py
-Caso: centrifugal_pump_power | SHA-256 Expediente: a38be65f55904b8c62b2f0f91aee8b103419a6896c3caebe53e1951cdd795baa
+Caso: centrifugal_pump_power | SHA-256 Expediente: a2845ed0f81b8e0b3fa7a52e602db61cd17d3842814dc2c63f08f54422f8db87
 """
 from __future__ import annotations
 import ctypes
 from pathlib import Path
 import sys
 
-DOSSIER_SHA256 = 'a38be65f55904b8c62b2f0f91aee8b103419a6896c3caebe53e1951cdd795baa'
+DOSSIER_SHA256 = 'a2845ed0f81b8e0b3fa7a52e602db61cd17d3842814dc2c63f08f54422f8db87'
 
 def load_native_lib(lib_path: str | Path | None = None) -> ctypes.CDLL:
     if lib_path is None:

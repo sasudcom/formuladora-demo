@@ -1,7 +1,7 @@
 /* ============================================================================ */
 /* SASUD — Sistemas Avanzados de Sudameira | Servicio: Formuladora              */
 /* Pasarela MATLAB / Simulink MEX (ISO C99): mex_formuladora_stodola_steam_turbine.c */
-/* Caso: stodola_steam_turbine | SHA-256 Expediente: c709965a4edf19608252e96f... */
+/* Caso: stodola_steam_turbine | SHA-256 Expediente: 4be902b4468c200802a88bdb... */
 /* Compilacion en MATLAB:  mex mex_formuladora_stodola_steam_turbine.c */
 /* Uso: [y, q] = mex_formuladora_stodola_steam_turbine(in_x1, in_x2, in_x3, in_x4);  % opcional: (..., dt_s, reset) */
 /* ============================================================================ */

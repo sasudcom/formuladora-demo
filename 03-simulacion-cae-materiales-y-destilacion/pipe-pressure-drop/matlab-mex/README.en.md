@@ -7,7 +7,7 @@
 **SASUD — Sistemas Avanzados de Sudameira | Service: Formuladora**  
 - **Case:** `pipe_pressure_drop` — Industrial Piping — Frictional Pressure Drop Across Process Lines
 - **Files:** `mex_formuladora_pipe_pressure_drop.c`, `formuladora_pipe_pressure_drop_matlab.m`, `formuladora_pipe_pressure_drop.h`
-- **Dossier SHA-256 Fingerprint:** `e0e076a1b397c950cc660d6b7b4135e547cd24c5599c75910138b8c76ed678b5`
+- **Dossier SHA-256 Fingerprint:** `e0ca27a7c428cfb89ccce78674101e1b67b0038a0a6cdd51768a47497031e9f4`
 
 ---
 

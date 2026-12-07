@@ -7,7 +7,7 @@
 **SASUD — Sistemas Avançados de Sudameira | Serviço: Formuladora**  
 - **Caso:** `gas_turbine_co_kinetics` — Turbina a Gás Industrial — Monitoramento Preditivo de Emissões de CO na Exaustão
 - **Cabeçalho:** `formuladora_gas_turbine_co_kinetics.h` (somente `<math.h>`, `<stdbool.h>`, `<stddef.h>`, compatível `extern "C"`)
-- **Impressão Digital SHA-256 do Dossiê:** `b88c2575ca5c1c048592a2ca91c304cc6bd11d5568c795ff24eba8054609baef`
+- **Impressão Digital SHA-256 do Dossiê:** `ca2959ab3eaf1943593cd09ff425a76a4a66dbb665826b4b629f802eefba809f`
 
 ---
 
@@ -46,9 +46,9 @@ gcc -std=c99 -O2 -Wall -Wextra -Werror main.c -lm -o app
 ## 4. Vetores de Verificação Determinística
 | Quantil | Entradas (`in_AH` [percent], `in_TIT` [degC]) | Saída `double` (64-bit) (`mg/m3`) | Saída `float` (32-bit) (`mg/m3`) |
 | :--- | :--- | ---: | ---: |
-| **P10** | `in_AH=59.612`, `in_TIT=1099.9` | `0.844944719` | `0.8449454` |
-| **P50** | `in_AH=95.714`, `in_TIT=1084.7` | `1.97949542` | `1.979497` |
-| **P90** | `in_AH=62.787`, `in_TIT=1047.3` | `4.99301621` | `4.992998` |
+| **P10** | `in_AH=59.612`, `in_TIT=1099.9` | `0.939930137` | `0.9399289` |
+| **P50** | `in_AH=95.714`, `in_TIT=1084.7` | `1.88520772` | `1.885208` |
+| **P90** | `in_AH=62.787`, `in_TIT=1047.3` | `5.52250232` | `5.522491` |
 
 
 ### Variante Ultra-Compacta Sem Estado (`formuladora_gas_turbine_co_kinetics_lean.h`)

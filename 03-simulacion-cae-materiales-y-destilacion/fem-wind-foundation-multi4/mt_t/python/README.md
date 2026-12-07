@@ -7,7 +7,7 @@
 **SASUD — Sistemas Avanzados de Sudameira | Servicio: Formuladora**  
 - **Caso:** `fem_wind_foundation_mt_t` — Simulación CAE / Elementos Finitos — Momentos Flectores Acoplados en Zapata Eólica Circular — Mt_t
 - **Módulo:** `formuladora_fem_wind_foundation_mt_t.py` (Python 3.10+ estándar puro, cero dependencias externas)
-- **Huella SHA-256 del Expediente:** `d45267a06874c948422d4d94997a83dd48b00b7f250157419b69d25313dac010`
+- **Huella SHA-256 del Expediente:** `3212c90a9632a0986585b2c6badcc7abf642813cdd857b2cd052ef38d7faf914`
 
 ---
 
@@ -36,5 +36,5 @@ print(f"Salida = {y_val:.9g} [MN*m/m] | quality_code = {q_code}")
 | Cuantil | Entradas (`in_Dbot` [m], `in_H1` [m], `in_H2` [m], `in_N` [kN], `in_ecc` [m]) | Salida `float` 64-bit (`MN*m/m`) | Referencia 32-bit (`MN*m/m`) |
 | :--- | :--- | ---: | ---: |
 | **P10** | `in_Dbot=20`, `in_H1=1.2`, `in_H2=2`, `in_N=2000`, `in_ecc=26` | `-1.00141415` | `-1.001414` |
-| **P50** | `in_Dbot=17`, `in_H1=1.6`, `in_H2=1`, `in_N=2000`, `in_ecc=18` | `-0.584143729` | `-0.5841439` |
-| **P90** | `in_Dbot=19.52819`, `in_H1=0.87827`, `in_H2=1.37375`, `in_N=2071.3077`, `in_ecc=0` | `0.0441755603` | `0.04417555` |
+| **P50** | `in_Dbot=17`, `in_H1=1.6`, `in_H2=1`, `in_N=2000`, `in_ecc=18` | `-0.584143714` | `-0.5841438` |
+| **P90** | `in_Dbot=19.52819`, `in_H1=0.87827`, `in_H2=1.37375`, `in_N=2071.3077`, `in_ecc=0` | `0.0441755449` | `0.04417554` |

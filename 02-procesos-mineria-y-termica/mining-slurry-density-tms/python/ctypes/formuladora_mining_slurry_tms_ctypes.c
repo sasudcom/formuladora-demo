@@ -1,5 +1,5 @@
 /* SASUD — Sistemas Avanzados de Sudameira | Servicio: Formuladora */
-/* Puente C99 para Python ctypes / FFI: formuladora_mining_slurry_tms_ctypes.c | SHA-256: 3734a8a38924f0383e94d952 */
+/* Puente C99 para Python ctypes / FFI: formuladora_mining_slurry_tms_ctypes.c | SHA-256: d2a2ac134fb80d413904bfc4 */
 #if defined(__has_include) && __has_include("../../c99/formuladora_mining_slurry_tms.h")
 #include "../../c99/formuladora_mining_slurry_tms.h"
 #else

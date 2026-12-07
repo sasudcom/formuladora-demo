@@ -13,7 +13,7 @@
 - **[Monografía en Español (`Formuladora_Monografia_concrete_strength_uci165_es.pdf`)](./Formuladora_Monografia_concrete_strength_uci165_es.pdf)**
 - **[Monografia em Português do Brasil (`Formuladora_Monografia_concrete_strength_uci165_pt_BR.pdf`)](./Formuladora_Monografia_concrete_strength_uci165_pt_BR.pdf)**
 - **[Technical Monograph in English (`Formuladora_Monografia_concrete_strength_uci165_en.pdf`)](./Formuladora_Monografia_concrete_strength_uci165_en.pdf)**
-- **Expediente Auditable (`JSON` + `SHA-256`):** [`formuladora_dossier.json`](./formuladora_dossier.json) (`fcc860b1bd638c4b32d957db...`)
+- **Expediente Auditable (`JSON` + `SHA-256`):** [`formuladora_dossier.json`](./formuladora_dossier.json) (`07636db6bfcdbf6e5728422d...`)
 
 ## Síntesis Física y Contraste Simétrico (`sealed_ood_extrapolation`)
 

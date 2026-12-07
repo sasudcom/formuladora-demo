@@ -7,7 +7,7 @@
 **SASUD — Sistemas Avanzados de Sudameira | Servicio: Formuladora**  
 - **Caso:** `combined_cycle_plant` — Central Termoeléctrica de Ciclo Combinado — Potencia Neta Horaria (UCI 294)
 - **Bloque Funcional:** `FB_FM_CombinedCyclePlant` (`FB_FM_CombinedCyclePlant.st`)
-- **Huella SHA-256 del Expediente:** `3fb81f776221713fa23ba218bcccdc2d4f03033fa7c3a930bdeb4d816f1e8ca9`
+- **Huella SHA-256 del Expediente:** `deba3fcec88a9625eee071f4744f5eefc1bd4ba2360b96c0d88552802678b1d9`
 
 ---
 
@@ -21,8 +21,8 @@
 | `in_AP` | `AP` | `mbar` | `[992.708, 1033.7]` | Presión atmosférica ambiente |
 | `in_AT` | `AT` | `degC` | `[1.5036, 32.7564]` | Temperatura del aire ambiente |
 | `in_RH` | `RH` | `percent` | `[28.0965, 100.16]` | Humedad relativa ambiente |
-| `in_V` | `V` | `cmHg` | `[24.8111, 80.7989]` | Steam turbine exhaust vacuum pressure |
-| **`out_PE`** | `PE` | `MW` | *(salida)* | Net hourly electrical power output |
+| `in_V` | `V` | `cmHg` | `[24.8111, 80.7989]` | Presión de vacío de escape de la turbina de vapor |
+| **`out_PE`** | `PE` | `MW` | *(salida)* | Potencia eléctrica neta horaria generada |
 
 ## 3. Importación en CODESYS 3.5 / TwinCAT 3
 1. Agregue `FB_FM_CombinedCyclePlant.st` a su proyecto como bloque funcional (`POU -> Structured Text`).
@@ -54,6 +54,6 @@ fbModel(
 ## 5. Vectores de Verificación Determinista (Comisionamiento)
 | Cuantil | Entradas de Ingeniería (`in_AP` [mbar], `in_AT` [degC], `in_RH` [percent], `in_V` [cmHg]) | Salida 64-bit `LREAL` (`MW`) | Salida 32-bit `REAL` (`MW`) |
 | :--- | :--- | ---: | ---: |
-| **P10** | `in_AP=1011.73`, `in_AT=23.7`, `in_RH=73.18`, `in_V=69.23` | `441.322055` | `441.322` |
-| **P50** | `in_AP=1012.89`, `in_AT=19.4`, `in_RH=75.53`, `in_V=49.69` | `454.548599` | `454.5486` |
-| **P90** | `in_AP=1016.54`, `in_AT=10.93`, `in_RH=90.56`, `in_V=39.16` | `473.304648` | `473.3047` |
+| **P10** | `in_AP=1011.73`, `in_AT=23.7`, `in_RH=73.18`, `in_V=69.23` | `441.295052` | `441.295` |
+| **P50** | `in_AP=1012.89`, `in_AT=19.4`, `in_RH=75.53`, `in_V=49.69` | `454.518017` | `454.518` |
+| **P90** | `in_AP=1016.54`, `in_AT=10.93`, `in_RH=90.56`, `in_V=39.16` | `473.277914` | `473.278` |

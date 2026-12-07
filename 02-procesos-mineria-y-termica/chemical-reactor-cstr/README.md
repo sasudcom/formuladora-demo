@@ -13,7 +13,7 @@
 - **[Monografía en Español (`Formuladora_Monografia_chemical_reactor_cstr_es.pdf`)](./Formuladora_Monografia_chemical_reactor_cstr_es.pdf)**
 - **[Monografia em Português do Brasil (`Formuladora_Monografia_chemical_reactor_cstr_pt_BR.pdf`)](./Formuladora_Monografia_chemical_reactor_cstr_pt_BR.pdf)**
 - **[Technical Monograph in English (`Formuladora_Monografia_chemical_reactor_cstr_en.pdf`)](./Formuladora_Monografia_chemical_reactor_cstr_en.pdf)**
-- **Expediente Auditable (`JSON` + `SHA-256`):** [`formuladora_dossier.json`](./formuladora_dossier.json) (`fd001d852146d408f2fa77ea...`)
+- **Expediente Auditable (`JSON` + `SHA-256`):** [`formuladora_dossier.json`](./formuladora_dossier.json) (`480ca7524bcc7036600797c1...`)
 
 ## Síntesis Física y Contraste Simétrico (`sealed_ood_extrapolation`)
 
@@ -21,7 +21,7 @@
 - **Parámetros Calibrados:** `3` | **Variables Activas:** `C_A0, F_feed, T_react, V_liq`
 - **Ecuación Operativa (Unidades de Ingeniería):**
   ```text
-  r_prod [mol/s] = 0.0661384*C_A0*F_feed*V_liq*exp(-4452.0/(T_react + 273.15))/(1.66667e-5*F_feed + 4221.82*V_liq*exp(-4452.0/(T_react + 273.15)))
+  r_prod [mol/s] = 3967.95*C_A0*V_liq*exp(-4451.97/(T_react + 273.15))/(1 + 2.53286e+8*V_liq*exp(-4451.97/(T_react + 273.15))/F_feed)
   ```
 
 | Estimador (Mismas Filas de Entrenamiento) | $R^2$ Externo | RMSE | MAE | Sesgo Medio |

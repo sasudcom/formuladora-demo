@@ -2,7 +2,7 @@
   "organization": "SASUD — Sistemas Avanzados de Sudameira",
   "service": "Formuladora",
   "base_case_id": "fem_wind_foundation",
-  "combined_sha256": "69a05e7c30725f4d06655d75c379921d56d61faef3777f3a2032d8fd549fbe85",
+  "combined_sha256": "616ee207d7f40726d67da9496baf3a92541f8cf6cc88de85a8745bcfd4adee35",
   "targets": [
     {
       "target": "Mr_c",
@@ -15,14 +15,14 @@
         "N",
         "ecc"
       ],
-      "formula_plant_units": "Mr_c [MN*m/m] = 1.34749*(1 + 2.09762/(Dbot*H1))*(2.61889e-7*Dbot**4*(0.05*Dbot + 0.00767031*ecc)**4 + 0.064554*ecc*(-0.00259451*Esoil + 2.09684e-8*N**2 + 0.0005*N))",
+      "formula_plant_units": "Mr_c [MN*m/m] = 3.75321e-7*Dbot**4*(0.05*Dbot + 0.0108803*ecc)**4 + 0.0921548*ecc*(-0.00266613*Esoil + 2.50462e-8*N**2 + 0.0005*N) - 0.142072*(2.62911e-7*Dbot**4*(0.05*Dbot + 0.0108803*ecc)**4 + 0.064554*ecc*(-0.00266613*Esoil + 2.50462e-8*N**2 + 0.0005*N))*((2.62911e-7*Dbot**4*(0.05*Dbot + 0.0108803*ecc)**4 + 0.064554*ecc*(-0.00266613*Esoil + 2.50462e-8*N**2 + 0.0005*N))*log(0.05*Dbot) + log(0.833333*H1))",
       "ood_metrics": {
-        "r2": 0.97673,
-        "rmse": 0.426934,
-        "mae": 0.264052,
-        "bias": 0.078849
+        "r2": 0.98738,
+        "rmse": 0.31436,
+        "mae": 0.202828,
+        "bias": 0.046629
       },
-      "dossier_sha256": "bdf6f77e79789a5ca07e8545d9a3e4a1d4b64a2401a3185f1e2d8c514a2806d8",
+      "dossier_sha256": "a6d27baa1d1579e139e0e903e8b785151f04d8ae5ed9695923b8a5f21b517526",
       "audit_passed": true
     },
     {
@@ -38,39 +38,18 @@
         "ecc",
         "gammaG"
       ],
-      "formula_plant_units": "Mr_t [MN*m/m] = -0.060601*Dbot*(0.0795207*H2 + 0.064554*ecc*log(0.0005*N) + 0.064554*ecc - 0.212472) - 0.0064982*H1*ecc*(0.0142072*Esoil + 0.666667*H2) + 0.0782408*ecc*(0.0142072*Esoil - 3.87995)*(-0.064554*ecc + gammaG)*log(0.05*Dbot)*log(0.0025*Dbot**2)",
+      "formula_plant_units": "Mr_t [MN*m/m] = -0.0602889*Dbot*(0.077558*H2 + 0.064554*ecc*log(0.0005*N) + 0.064554*ecc - 0.200306) - 0.0067916*H1*ecc*(0.0142072*Esoil + 0.666667*H2) + 0.000496473*ecc**3*log(0.05*Dbot)**2/gammaG**3",
       "ood_metrics": {
-        "r2": 0.97164,
-        "rmse": 0.27774,
-        "mae": 0.20074,
-        "bias": -0.102557
+        "r2": 0.97117,
+        "rmse": 0.280018,
+        "mae": 0.203443,
+        "bias": -0.10916
       },
-      "dossier_sha256": "f23bbbba7dcc7f2f35152367b0e7283037df784e5819d987bb66caf702919b67",
+      "dossier_sha256": "04cadd92bee01b8d1c23a84566a4ded9ce0596db552cdb103b72a93e2851545a",
       "audit_passed": true
     },
     {
       "target": "Mt_c",
-      "verdict_code": "VALIDADO",
-      "n_parameters": 2,
-      "used_features": [
-        "Dbot",
-        "H1",
-        "H2",
-        "N",
-        "ecc"
-      ],
-      "formula_plant_units": "Mt_c [MN*m/m] = 0.000341888*N*sqrt(0.0032277*Dbot*ecc + 0.666667*H2)*(0.050886*H1**2*sqrt(H2) + 0.254075*sqrt(ecc))",
-      "ood_metrics": {
-        "r2": 0.98644,
-        "rmse": 0.160758,
-        "mae": 0.123154,
-        "bias": -0.102776
-      },
-      "dossier_sha256": "3f3f873f269b2179dabd1ce3cbf9dcfce4b5fa7c178b7438772e33991edac79e",
-      "audit_passed": true
-    },
-    {
-      "target": "Mt_t",
       "verdict_code": "VALIDADO",
       "n_parameters": 5,
       "used_features": [
@@ -80,30 +59,51 @@
         "N",
         "ecc"
       ],
-      "formula_plant_units": "Mt_t [MN*m/m] = 0.000208826*N*(0.254075*sqrt(ecc) - 0.149988*ecc) + 0.417651*(0.155907*H2 - 0.01136*ecc)*log(0.00138889*Dbot**2*H1*H2) + 0.084231",
+      "formula_plant_units": "Mt_c [MN*m/m] = 0.00054749*N*sqrt(0.00134873*Dbot*ecc + 0.22507*H2)*(0.0502794*H1**1.6292*H2 + 0.254075*sqrt(ecc))",
+      "ood_metrics": {
+        "r2": 0.98609,
+        "rmse": 0.162851,
+        "mae": 0.123305,
+        "bias": -0.100342
+      },
+      "dossier_sha256": "7700d64c39b9f7bf18072a3ca2398379d9b0bd3dab18dd383dee304088da8091",
+      "audit_passed": true
+    },
+    {
+      "target": "Mt_t",
+      "verdict_code": "VALIDADO",
+      "n_parameters": 6,
+      "used_features": [
+        "Dbot",
+        "H1",
+        "H2",
+        "N",
+        "ecc"
+      ],
+      "formula_plant_units": "Mt_t [MN*m/m] = 0.00026492*N*(0.200277*sqrt(ecc) - 0.118229*ecc) + 0.52984*(0.122895*H2 - 0.00895455*ecc)*log(0.00138889*Dbot**2*H1*H2) + 0.0842313",
       "ood_metrics": {
         "r2": 0.98793,
         "rmse": 0.109617,
         "mae": 0.073642,
         "bias": 0.003298
       },
-      "dossier_sha256": "d45267a06874c948422d4d94997a83dd48b00b7f250157419b69d25313dac010",
+      "dossier_sha256": "3212c90a9632a0986585b2c6badcc7abf642813cdd857b2cd052ef38d7faf914",
       "audit_passed": true
     }
   ],
   "unified_artifacts": {
     "c_header_path": "c99/formuladora_fem_wind_foundation_multi.h",
-    "c_header_bytes": 26136,
+    "c_header_bytes": 26794,
     "python_module_path": "python/formuladora_fem_wind_foundation_multi.py",
     "matlab_mex_path": "matlab-mex/mex_formuladora_fem_wind_foundation_multi.c",
     "fmu_info": {
       "fmu_path": "fmu/formuladora_fem_wind_foundation_multi.fmu",
-      "guid": "{489a42d9-4a6c-52bd-90c2-51a358413083}",
+      "guid": "{4c0253f2-afa5-55ff-a1aa-dc8dbdbe81c8}",
       "binary_included": true,
       "binary_entries": [
         "binaries/win64/formuladora_fem_wind_foundation_multi.dll"
       ],
-      "size_bytes": 72464
+      "size_bytes": 79651
     },
     "c99_verification": {
       "compiled": true,

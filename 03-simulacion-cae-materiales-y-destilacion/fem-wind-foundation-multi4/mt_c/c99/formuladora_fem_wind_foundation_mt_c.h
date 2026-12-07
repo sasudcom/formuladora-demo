@@ -1,7 +1,7 @@
 /* ============================================================================ */
 /* SASUD — Sistemas Avanzados de Sudameira | Servicio: Formuladora              */
 /* Cabecera ISO C99 Autocontenida: formuladora_fem_wind_foundation_mt_c.h      */
-/* Caso: fem_wind_foundation_mt_c | SHA-256 Expediente: 3f3f873f269b2179dabd1ce3... */
+/* Caso: fem_wind_foundation_mt_c | SHA-256 Expediente: 7700d64c39b9f7bf18072a3c... */
 /* ============================================================================ */
 #ifndef SASUD_FORMULADORA_FEM_WIND_FOUNDATION_MT_C_H
 #define SASUD_FORMULADORA_FEM_WIND_FOUNDATION_MT_C_H
@@ -66,13 +66,14 @@ static inline double formuladora_fem_wind_foundation_mt_c_step(formuladora_fem_w
     if (!isfinite(t_ssa_0)) { domain_fault = true; }
     const double t_ssa_1 = ((si_ecc_raw) / 15.49095);
     if (!isfinite(t_ssa_1)) { domain_fault = true; }
-    double g_sq_1 = (t_ssa_0 + (((t_ssa_1 * si_Dbot_raw)) / 20.0));
+    double g_sq_1 = ((0.3376048087461514 * t_ssa_0) + ((0.020893022344105373 * t_ssa_1) * si_Dbot_raw));
     if (!isfinite(g_sq_1) || g_sq_1 < (-1e-12)) { domain_fault = true; g_sq_1 = 0.0; } else if (g_sq_1 < 0.0) { g_sq_1 = 0.0; }
     double g_sq_2 = t_ssa_1;
     if (!isfinite(g_sq_2) || g_sq_2 < (-1e-12)) { domain_fault = true; g_sq_2 = 0.0; } else if (g_sq_2 < 0.0) { g_sq_2 = 0.0; }
-    double g_sq_3 = t_ssa_0;
-    if (!isfinite(g_sq_3) || g_sq_3 < (-1e-12)) { domain_fault = true; g_sq_3 = 0.0; } else if (g_sq_3 < 0.0) { g_sq_3 = 0.0; }
-    const double y_si_out = (((0.3418883140984096 * si_N_raw) * sqrt(g_sq_1)) * (sqrt(g_sq_2) + ((0.062322384482775765 * sqrt(g_sq_3)) * (si_H1_raw * si_H1_raw))));
+    double g_rpb_3 = ((si_H1_raw) / 1.2);
+    if (!isfinite(g_rpb_3) || g_rpb_3 <= 1.0e-18) { domain_fault = true; g_rpb_3 = 1.0; }
+    if (fabs((1.6291972277343758) * log(g_rpb_3)) > 80.0) { domain_fault = true; g_rpb_3 = 1.0; }
+    const double y_si_out = (((((1094981.3655736682 * si_N_raw) * sqrt(g_sq_1)) * (sqrt(g_sq_2) + ((0.10150440318636818 * t_ssa_0) * pow(g_rpb_3, 1.6291972277343758))))) / 2000000.0);
     if (!isfinite(y_si_out)) { domain_fault = true; }
     if (domain_fault) {
         if (quality_code != NULL) { *quality_code = (int)FORMULADORA_FEM_WIND_FOUNDATION_MT_C_QUALITY_DOMAIN_GUARD_HOLD; }

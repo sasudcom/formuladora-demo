@@ -13,20 +13,20 @@
 - **[Monografía en Español (`Formuladora_Monografia_heat_exchanger_deadtime_es.pdf`)](./Formuladora_Monografia_heat_exchanger_deadtime_es.pdf)**
 - **[Monografia em Português do Brasil (`Formuladora_Monografia_heat_exchanger_deadtime_pt_BR.pdf`)](./Formuladora_Monografia_heat_exchanger_deadtime_pt_BR.pdf)**
 - **[Technical Monograph in English (`Formuladora_Monografia_heat_exchanger_deadtime_en.pdf`)](./Formuladora_Monografia_heat_exchanger_deadtime_en.pdf)**
-- **Expediente Auditable (`JSON` + `SHA-256`):** [`formuladora_dossier.json`](./formuladora_dossier.json) (`ec67aa6ccae437cc0ca85a7f...`)
+- **Expediente Auditable (`JSON` + `SHA-256`):** [`formuladora_dossier.json`](./formuladora_dossier.json) (`4e17782752405ba8b617e5de...`)
 
 ## Síntesis Física y Contraste Simétrico (`sealed_ood_extrapolation`)
 
 - **Dictamen:** `VALIDADO`
-- **Parámetros Calibrados:** `2` | **Variables Activas:** `T_cold_in, T_hot_in, m_dot_cold, m_dot_hot`
+- **Parámetros Calibrados:** `4` | **Variables Activas:** `T_cold_in, T_hot_in, m_dot_cold, m_dot_hot`
 - **Ecuación Operativa (Unidades de Ingeniería):**
   ```text
-  Q_duty [kW] = 27.0056*m_dot_cold*m_dot_hot*(-T_cold_in + T_hot_in)/(6.8291*m_dot_cold + 2*m_dot_hot)
+  Q_duty [kW] = 3.74769*m_dot_hot*(1 - exp(-1.61915*m_dot_cold**0.601586*(1/m_dot_hot)**0.576824))*(-T_cold_in + T_hot_in)
   ```
 
 | Estimador (Mismas Filas de Entrenamiento) | $R^2$ Externo | RMSE | MAE | Sesgo Medio |
 | :--- | :---: | :---: | :---: | :---: |
-| **Ecuación Seleccionada (2 parám.)** | **`0.9916`** | **`62.0239`** | **`34.8515`** | `9.3178` |
+| **Ecuación Seleccionada (4 parám.)** | **`0.9920`** | **`60.6506`** | **`33.9235`** | `5.1227` |
 | Gradient Boosting (`GBM`) | `0.4390` | `507.48` | `376.94` | `363.72` |
 | Random Forest (`RF`) | `0.3965` | `526.35` | `394.30` | `382.68` |
 | Red Neuronal (`MLP`) | `0.9034` | `210.54` | `157.86` | `144.82` |

@@ -1,7 +1,7 @@
 {
   "organization": "SASUD — Sistemas Avanzados de Sudameira",
   "service": "Formuladora",
-  "generated_utc": "2026-12-06T15:02:39.120022+00:00",
+  "generated_utc": "2026-12-07T15:00:29.453194+00:00",
   "case_id": "electric_motor_thermal",
   "title": "Máquinas Eléctricas — Temperatura Estacionaria de Devanados Bajo Convección Forzada",
   "application_mode": "soft_sensor",
@@ -32,16 +32,16 @@
     "verdict_code": "VALIDADO",
     "loss_mode": "mse",
     "primary_external_split": "sealed_ood_extrapolation",
-    "sel_r2": 0.99675,
-    "sel_r2_linear": 0.99675,
-    "id_r2": 0.99377,
-    "ood_r2": 0.99953,
+    "sel_r2": 0.9983,
+    "sel_r2_linear": 0.9983,
+    "id_r2": 0.9948,
+    "ood_r2": 0.99977,
     "future_r2": null,
-    "primary_external_r2": 0.99953,
-    "id_r2_linear": 0.99377,
-    "ood_r2_linear": 0.99953,
+    "primary_external_r2": 0.99977,
+    "id_r2_linear": 0.9948,
+    "ood_r2_linear": 0.99977,
     "future_r2_linear": null,
-    "primary_external_r2_linear": 0.99953,
+    "primary_external_r2_linear": 0.99977,
     "linear_scale_gate_blocked": false,
     "beats_trivial_baselines": true,
     "domain_gate_downgraded": false,
@@ -52,14 +52,14 @@
     "decision_rule_en": "\\textbf{VALIDATED} if $R^2_{\\mathrm{sel}} \\ge 0.70$, $R^2_{\\mathrm{ext}} \\ge 0.80$ and analytic continuity holds on the nominal box ($+0\\%$); \\textbf{VALIDATED FOR INTERPOLATION ONLY} if $R^2_{\\mathrm{interp}} \\ge 0.85$ (linear $R^2_{\\mathrm{interp}} \\ge 0.80$, continuous nominal box, out-of-range hold enforced) with $R^2_{\\mathrm{extrap}} < 0.80$; \\textbf{BOUNDED TREND CORRELATION} if $R^2_{\\mathrm{sel}} \\ge 0.45$ and $0.35 \\le R^2_{\\mathrm{ext}} < 0.80$ (with linear $R^2_{\\mathrm{ext}} \\ge 0$ across all external splits) beating trivial references (or if a nominal-box singularity is detected); \\textbf{NOT VALIDATED} otherwise (including any model with $R^2 < 0$ lacking validated interpolation $\\ge 0.85$)."
   },
   "selected_formula": {
-    "expression_si": "T_amb + (I**2*R_amb + P_other*beta_1)*(I**2*R_amb*alpha_R*beta_5/(G_base*beta_2 + G_forced*beta_3*(v_air/v_rated)**beta_4) + 1)/(G_base*beta_2 + G_forced*beta_3*(v_air/v_rated)**beta_4)",
-    "formula_si": "T_w = T_amb + (I**2*R_amb + P_other*beta_1)*(I**2*R_amb*alpha_R*beta_5/(G_base*beta_2 + G_forced*beta_3*(v_air/v_rated)**beta_4) + 1)/(G_base*beta_2 + G_forced*beta_3*(v_air/v_rated)**beta_4)",
-    "formula_plant_units": "T_w [K] = T_amb + (I**2*R_amb + 0.989092*P_other)*(2.23884*I**2*R_amb*alpha_R/(1.1033*G_base + 1.11207*G_forced*(v_air/v_rated)**0.714331) + 1)/(1.1033*G_base + 1.11207*G_forced*(v_air/v_rated)**0.714331)",
+    "expression_si": "T_amb + (I**2*R_amb + P_other*beta_1)/(G_base + G_forced*beta_2*(v_air/v_rated)**beta_3 - I**2*R_amb*alpha_R)",
+    "formula_si": "T_w = T_amb + (I**2*R_amb + P_other*beta_1)/(G_base + G_forced*beta_2*(v_air/v_rated)**beta_3 - I**2*R_amb*alpha_R)",
+    "formula_plant_units": "T_w [K] = T_amb + (I**2*R_amb + 0.878797*P_other)/(G_base + 0.969275*G_forced*(v_air/v_rated)**0.624861 - I**2*R_amb*alpha_R)",
     "equations_latex": {
-      "eq1_symbolic_si_latex": "\\begin{aligned} T_{\\mathrm{w}} &= T_{\\mathrm{amb}} + \\Psi_{2} \\cdot \\left(P_{\\mathrm{other}} \\cdot \\beta_{1} + \\Psi_{1}\\right) \\cdot \\left(\\Psi_{1} \\cdot \\Psi_{2} \\cdot \\alpha_{\\mathrm{r}} \\cdot \\beta_{5} + 1\\right) \\\\ \\Psi_{1} &= I^{2} \\cdot R_{\\mathrm{amb}} \\\\ \\Psi_{2} &= \\frac{1}{G_{\\mathrm{base}} \\cdot \\beta_{2} + G_{\\mathrm{forced}} \\cdot \\beta_{3} \\cdot \\left(\\frac{v_{\\mathrm{air}}}{v_{\\mathrm{rated}}}\\right)^{\\beta_{4}}} \\end{aligned}",
-      "eq2_numeric_si_latex": "\\begin{aligned} T_{\\mathrm{w}} &= T_{\\mathrm{amb}} + \\Psi_{2} \\cdot \\left(0.989092 \\cdot P_{\\mathrm{other}} + \\Psi_{1}\\right) \\cdot \\left(2.23884 \\cdot \\Psi_{1} \\cdot \\Psi_{2} \\cdot \\alpha_{\\mathrm{r}} + 1\\right) \\\\ \\Psi_{1} &= I^{2} \\cdot R_{\\mathrm{amb}} \\\\ \\Psi_{2} &= \\frac{1}{1.1033 \\cdot G_{\\mathrm{base}} + 1.11207 \\cdot G_{\\mathrm{forced}} \\cdot \\left(\\frac{v_{\\mathrm{air}}}{v_{\\mathrm{rated}}}\\right)^{0.714331}} \\end{aligned}",
-      "eq3_plant_units_latex": "\\begin{aligned} T_{\\mathrm{w}} &= T_{\\mathrm{amb}} + \\Psi_{2} \\cdot \\left(0.989092 \\cdot P_{\\mathrm{other}} + \\Psi_{1}\\right) \\cdot \\left(2.23884 \\cdot \\Psi_{1} \\cdot \\Psi_{2} \\cdot \\alpha_{\\mathrm{r}} + 1\\right) \\\\ \\Psi_{1} &= I^{2} \\cdot R_{\\mathrm{amb}} \\\\ \\Psi_{2} &= \\frac{1}{1.1033 \\cdot G_{\\mathrm{base}} + 1.11207 \\cdot G_{\\mathrm{forced}} \\cdot \\left(\\frac{v_{\\mathrm{air}}}{v_{\\mathrm{rated}}}\\right)^{0.714331}} \\end{aligned}",
-      "plain_plant_units_str": "T_w [K] = T_amb + (I**2*R_amb + 0.989092*P_other)*(2.23884*I**2*R_amb*alpha_R/(1.1033*G_base + 1.11207*G_forced*(v_air/v_rated)**0.714331) + 1)/(1.1033*G_base + 1.11207*G_forced*(v_air/v_rated)**0.714331)"
+      "eq1_symbolic_si_latex": "T_{\\mathrm{w}} = T_{\\mathrm{amb}} + \\frac{I^{2} \\cdot R_{\\mathrm{amb}} + P_{\\mathrm{other}} \\cdot \\beta_{1}}{G_{\\mathrm{base}} + G_{\\mathrm{forced}} \\cdot \\beta_{2} \\cdot \\left(\\frac{v_{\\mathrm{air}}}{v_{\\mathrm{rated}}}\\right)^{\\beta_{3}} - I^{2} \\cdot R_{\\mathrm{amb}} \\cdot \\alpha_{\\mathrm{r}}}",
+      "eq2_numeric_si_latex": "T_{\\mathrm{w}} = T_{\\mathrm{amb}} + \\frac{I^{2} \\cdot R_{\\mathrm{amb}} + 0.878797 \\cdot P_{\\mathrm{other}}}{G_{\\mathrm{base}} + 0.969275 \\cdot G_{\\mathrm{forced}} \\cdot \\left(\\frac{v_{\\mathrm{air}}}{v_{\\mathrm{rated}}}\\right)^{0.624861} - I^{2} \\cdot R_{\\mathrm{amb}} \\cdot \\alpha_{\\mathrm{r}}}",
+      "eq3_plant_units_latex": "T_{\\mathrm{w}} = T_{\\mathrm{amb}} + \\frac{I^{2} \\cdot R_{\\mathrm{amb}} + 0.878797 \\cdot P_{\\mathrm{other}}}{G_{\\mathrm{base}} + 0.969275 \\cdot G_{\\mathrm{forced}} \\cdot \\left(\\frac{v_{\\mathrm{air}}}{v_{\\mathrm{rated}}}\\right)^{0.624861} - I^{2} \\cdot R_{\\mathrm{amb}} \\cdot \\alpha_{\\mathrm{r}}}",
+      "plain_plant_units_str": "T_w [K] = T_amb + (I**2*R_amb + 0.878797*P_other)/(G_base + 0.969275*G_forced*(v_air/v_rated)**0.624861 - I**2*R_amb*alpha_R)"
     },
     "used_features": [
       "G_base",
@@ -72,31 +72,29 @@
       "v_air",
       "v_rated"
     ],
-    "n_parameters": 5,
+    "n_parameters": 3,
     "n_reference_anchors": 0,
     "parameters_si": {
-      "beta_1": 0.9890919449577233,
-      "beta_2": 1.1032986092367452,
-      "beta_3": 1.11206932807287,
-      "beta_4": 0.7143305079728175,
-      "beta_5": 2.238842774533931
+      "beta_1": 0.8787965928105397,
+      "beta_2": 0.969275265172042,
+      "beta_3": 0.6248606322798242
     },
     "parameter_uncertainties": {
-      "n_fitted_parameters": 5,
+      "n_fitted_parameters": 3,
       "n_reference_anchors": 0,
-      "jacobian_condition_number": 19.3378,
+      "jacobian_condition_number": 3.805,
       "effective_sample_size": 4096.0,
       "residual_lag1_autocorr": 0.0,
-      "max_relative_std_error_pct": 3.362,
+      "max_relative_std_error_pct": 1.563,
       "well_conditioned": true,
       "parameters": [
         {
           "name": "beta_1",
-          "estimate_si": 0.9890919449577233,
-          "std_error_si": 0.014755548528391742,
-          "rel_std_error_pct": 1.492,
-          "ci95_low_si": 0.9601630423978349,
-          "ci95_high_si": 1.0180208475176118,
+          "estimate_si": 0.8787965928105397,
+          "std_error_si": 0.009115387819459447,
+          "rel_std_error_pct": 1.037,
+          "ci95_low_si": 0.8609254762347047,
+          "ci95_high_si": 0.8966677093863746,
           "dimension": [
             0.0,
             0.0,
@@ -106,15 +104,15 @@
             0.0,
             0.0
           ],
-          "meaning": "Effective auxiliary loss weighting factor"
+          "meaning": "Effective fraction of auxiliary iron and mechanical losses heating the stator winding"
         },
         {
           "name": "beta_2",
-          "estimate_si": 1.1032986092367452,
-          "std_error_si": 0.009476394269929718,
-          "rel_std_error_pct": 0.859,
-          "ci95_low_si": 1.0847197210357138,
-          "ci95_high_si": 1.1218774974377765,
+          "estimate_si": 0.969275265172042,
+          "std_error_si": 0.0024807073069154635,
+          "rel_std_error_pct": 0.256,
+          "ci95_low_si": 0.9644117299774373,
+          "ci95_high_si": 0.9741388003666467,
           "dimension": [
             0.0,
             0.0,
@@ -124,15 +122,15 @@
             0.0,
             0.0
           ],
-          "meaning": "Natural conductance calibration factor"
+          "meaning": "Calibration factor for nominal forced-air thermal conductance"
         },
         {
           "name": "beta_3",
-          "estimate_si": 1.11206932807287,
-          "std_error_si": 0.008345952647257002,
-          "rel_std_error_pct": 0.75,
-          "ci95_low_si": 1.095706720445144,
-          "ci95_high_si": 1.1284319357005959,
+          "estimate_si": 0.6248606322798242,
+          "std_error_si": 0.00976656490623665,
+          "rel_std_error_pct": 1.563,
+          "ci95_low_si": 0.6057128545393963,
+          "ci95_high_si": 0.6440084100202522,
           "dimension": [
             0.0,
             0.0,
@@ -142,51 +140,15 @@
             0.0,
             0.0
           ],
-          "meaning": "Forced conductance calibration factor"
-        },
-        {
-          "name": "beta_4",
-          "estimate_si": 0.7143305079728175,
-          "std_error_si": 0.012684710105534854,
-          "rel_std_error_pct": 1.776,
-          "ci95_low_si": 0.6894615753175944,
-          "ci95_high_si": 0.7391994406280405,
-          "dimension": [
-            0.0,
-            0.0,
-            0.0,
-            0.0,
-            0.0,
-            0.0,
-            0.0
-          ],
-          "meaning": "Forced convection velocity exponent"
-        },
-        {
-          "name": "beta_5",
-          "estimate_si": 2.238842774533931,
-          "std_error_si": 0.07527523407719618,
-          "rel_std_error_pct": 3.362,
-          "ci95_low_si": 2.0912623638428656,
-          "ci95_high_si": 2.386423185224997,
-          "dimension": [
-            0.0,
-            0.0,
-            0.0,
-            0.0,
-            0.0,
-            0.0,
-            0.0
-          ],
-          "meaning": "First-order feedback perturbation coefficient"
+          "meaning": "Forced-convection Reynolds/velocity power-law exponent"
         }
       ],
       "reference_anchors": []
     },
-    "sel_r2": 0.99675,
-    "sel_rmse_unit": 1.806066,
-    "sel_mae_unit": 1.44303,
-    "sel_bias_unit": 1.356855
+    "sel_r2": 0.9983,
+    "sel_rmse_unit": 1.307638,
+    "sel_mae_unit": 0.887434,
+    "sel_bias_unit": 0.673469
   },
   "domain_and_sensitivity": {
     "domain_audit": {
@@ -310,12 +272,12 @@
           "rationale": "Velocidad nominal de diseño en sistemas de ventilación de motores industriales."
         }
       },
-      "domain_healthy": true,
+      "domain_healthy": false,
       "interior_domain_failure": false,
       "nominal_box_continuous": true,
-      "raw_max_safe_expansion_factor": 1.0,
-      "max_provably_safe_expansion_factor": 1.0,
-      "analytic_continuity_expansion_pct": 100,
+      "raw_max_safe_expansion_factor": 0.0,
+      "max_provably_safe_expansion_factor": 0.0,
+      "analytic_continuity_expansion_pct": 0,
       "has_origin_pole": false,
       "origin_pole_vars": [],
       "boundary_derivative_singularities": [],
@@ -323,48 +285,112 @@
       "runaway_explosion_at_50pct": false,
       "per_ring_status": {
         "0% env.": "CONTINUA_Y_ACOTADA",
-        "25% env.": "CONTINUA_Y_ACOTADA",
-        "50% env.": "CONTINUA_Y_ACOTADA",
-        "75% env.": "CONTINUA_Y_ACOTADA",
-        "100% env.": "CONTINUA_Y_ACOTADA"
+        "25% env.": "RUPTURA (cruce de polo en denominador `G_base + 0.969275265172042*G_forced*(v_air/v_rated)**0.6248606322798242 - I**2*R_amb*alpha_R`)",
+        "50% env.": "HEREDA_RUPTURA (cruce de polo en denominador `G_base + 0.969275265172042*G_forced*(v_air/v_rated)**0.6248606322798242 - I**2*R_amb*alpha_R`)",
+        "75% env.": "HEREDA_RUPTURA (cruce de polo en denominador `G_base + 0.969275265172042*G_forced*(v_air/v_rated)**0.6248606322798242 - I**2*R_amb*alpha_R`)",
+        "100% env.": "HEREDA_RUPTURA (cruce de polo en denominador `G_base + 0.969275265172042*G_forced*(v_air/v_rated)**0.6248606322798242 - I**2*R_amb*alpha_R`)"
       },
-      "first_breakdown_witness": null,
+      "first_breakdown_witness": {
+        "ring_pct": 25,
+        "envelope_mode": "contextual_physical",
+        "reason": "cruce de polo en denominador `G_base + 0.969275265172042*G_forced*(v_air/v_rated)**0.6248606322798242 - I**2*R_amb*alpha_R`",
+        "point_si": {
+          "I": 126.47260004943831,
+          "R_amb": 0.4635331537022538,
+          "P_other": 312.60916198443806,
+          "G_base": 19.0358070787629,
+          "G_forced": 8.60101958505186,
+          "v_air": 4.512732628077938,
+          "v_rated": 6.0448088843520935,
+          "alpha_R": 0.0036700074929114646,
+          "T_amb": 303.2141388283493
+        },
+        "point_plant": {
+          "I": {
+            "value": 126.4726,
+            "unit": "A"
+          },
+          "R_amb": {
+            "value": 0.463533,
+            "unit": "ohm"
+          },
+          "P_other": {
+            "value": 312.609162,
+            "unit": "W"
+          },
+          "G_base": {
+            "value": 19.035807,
+            "unit": "W/K"
+          },
+          "G_forced": {
+            "value": 8.60102,
+            "unit": "W/K"
+          },
+          "v_air": {
+            "value": 4.512733,
+            "unit": "m/s"
+          },
+          "v_rated": {
+            "value": 6.044809,
+            "unit": "m/s"
+          },
+          "alpha_R": {
+            "value": 0.00367,
+            "unit": "1/K"
+          },
+          "T_amb": {
+            "value": 303.214139,
+            "unit": "K"
+          }
+        },
+        "point_formatted": {
+          "I": "126.47 A",
+          "R_amb": "0.46353 ohm",
+          "P_other": "312.61 W",
+          "G_base": "19.036 W/K",
+          "G_forced": "8.601 W/K",
+          "v_air": "4.5127 m/s",
+          "v_rated": "6.0448 m/s",
+          "alpha_R": "0.00367 1/K",
+          "T_amb": "303.21 K"
+        }
+      },
       "continuity_bounds_si": {
         "I": {
-          "low_si": 5.0,
-          "high_si": 200.0
+          "low_si": 19.928143485229583,
+          "high_si": 106.42734347245474
         },
         "R_amb": {
-          "low_si": 0.020000000000000004,
-          "high_si": 1.0
+          "low_si": 0.1029601662167103,
+          "high_si": 0.3410578058363319
         },
         "P_other": {
-          "low_si": 10.0,
-          "high_si": 600.0
+          "low_si": 34.86834825647104,
+          "high_si": 282.52296552149045
         },
         "G_base": {
-          "low_si": 5.0,
-          "high_si": 50.0
+          "low_si": 13.47289176966018,
+          "high_si": 29.88091666805406
         },
         "G_forced": {
-          "low_si": 5.0,
-          "high_si": 50.0
+          "low_si": 8.997580663551064,
+          "high_si": 23.91042754291989
         },
         "v_air": {
-          "low_si": 0.04324902909228445,
-          "high_si": 15.0
+          "low_si": 0.4324902909228444,
+          "high_si": 6.066720501070181
         },
         "v_rated": {
-          "low_si": 1.0,
-          "high_si": 12.0
+          "low_si": 2.016465673252511,
+          "high_si": 5.069103475791138
         },
         "alpha_R": {
-          "low_si": 0.003,
-          "high_si": 0.0045
+          "low_si": 0.0037641543008555,
+          "high_si": 0.0040865079332079
         },
         "T_amb": {
-          "low_si": 243.15,
-          "high_si": 333.15
+          "low_si": 277.5381669848299,
+          "high_si": 316.2404203456369
         }
       },
       "applied_domain_constraints": []
@@ -375,11 +401,11 @@
           "sign_code": "strictly_decreasing",
           "positive_fraction": 0.0,
           "negative_fraction": 1.0,
-          "median_partial_si": -0.9860936978706735,
-          "p05_partial_si": -3.2753064763975956,
-          "p95_partial_si": -0.28188673678915277,
+          "median_partial_si": -0.9571788211675331,
+          "p05_partial_si": -3.2430234968491454,
+          "p95_partial_si": -0.2732667808303496,
           "characteristic_span_si": 14.942924132047885,
-          "characteristic_effect_si": -14.735123314372023,
+          "characteristic_effect_si": -14.303050505509477,
           "vif": 2.37,
           "expected_open_loop_sign": "negative",
           "sign_inverted_vs_preflight": false,
@@ -391,11 +417,11 @@
           "sign_code": "strictly_decreasing",
           "positive_fraction": 0.0,
           "negative_fraction": 1.0,
-          "median_partial_si": -0.7854256576932355,
-          "p05_partial_si": -3.283944445584304,
-          "p95_partial_si": -0.11431356008910933,
+          "median_partial_si": -0.757026262639648,
+          "p05_partial_si": -3.1479276260793854,
+          "p95_partial_si": -0.12038085803639326,
           "characteristic_span_si": 14.276601830531988,
-          "characteristic_effect_si": -11.213209382370035,
+          "characteristic_effect_si": -10.807762526961987,
           "vif": 1.5,
           "expected_open_loop_sign": "negative",
           "sign_inverted_vs_preflight": false,
@@ -407,11 +433,11 @@
           "sign_code": "strictly_increasing",
           "positive_fraction": 1.0,
           "negative_fraction": 0.0,
-          "median_partial_si": 0.918345591238227,
-          "p05_partial_si": 0.3405316359940009,
-          "p95_partial_si": 2.168940669102482,
+          "median_partial_si": 0.8940291261847435,
+          "p05_partial_si": 0.34779625526630964,
+          "p95_partial_si": 2.148385520284502,
           "characteristic_span_si": 81.34252416390922,
-          "characteristic_effect_si": 74.70054844611498,
+          "characteristic_effect_si": 72.72258579992115,
           "vif": 8.9,
           "expected_open_loop_sign": "positive",
           "sign_inverted_vs_preflight": false,
@@ -423,11 +449,11 @@
           "sign_code": "strictly_increasing",
           "positive_fraction": 1.0,
           "negative_fraction": 0.0,
-          "median_partial_si": 0.031748534534790866,
-          "p05_partial_si": 0.02395281051244739,
-          "p95_partial_si": 0.05192381744905289,
+          "median_partial_si": 0.029056726560276004,
+          "p05_partial_si": 0.02190204800956075,
+          "p95_partial_si": 0.046989578094337243,
           "characteristic_span_si": 182.2983785344368,
-          "characteristic_effect_si": 5.787706366536945,
+          "characteristic_effect_si": 5.296994137456819,
           "vif": 1.83,
           "expected_open_loop_sign": "positive",
           "sign_inverted_vs_preflight": false,
@@ -439,11 +465,11 @@
           "sign_code": "strictly_increasing",
           "positive_fraction": 1.0,
           "negative_fraction": 0.0,
-          "median_partial_si": 141.38343414929204,
-          "p05_partial_si": 21.945182696795353,
-          "p95_partial_si": 451.5848466170279,
+          "median_partial_si": 137.2735363575813,
+          "p05_partial_si": 22.325580689691375,
+          "p95_partial_si": 449.5461906500561,
           "characteristic_span_si": 0.19311077536520194,
-          "characteristic_effect_si": 27.302664592364756,
+          "characteristic_effect_si": 26.508999043135763,
           "vif": 1.49,
           "expected_open_loop_sign": "positive",
           "sign_inverted_vs_preflight": false,
@@ -471,11 +497,11 @@
           "sign_code": "strictly_increasing",
           "positive_fraction": 1.0,
           "negative_fraction": 0.0,
-          "median_partial_si": 1101.978399008643,
-          "p05_partial_si": 75.46966296623312,
-          "p95_partial_si": 6703.091489022559,
+          "median_partial_si": 715.0209906835073,
+          "p05_partial_si": 38.367707530198466,
+          "p95_partial_si": 6368.374422208916,
           "characteristic_span_si": 0.0003223536323524005,
-          "characteristic_effect_si": 0.35522673969431906,
+          "characteristic_effect_si": 0.23048961355504052,
           "vif": 2.28,
           "expected_open_loop_sign": "positive",
           "sign_inverted_vs_preflight": false,
@@ -487,11 +513,11 @@
           "sign_code": "strictly_decreasing",
           "positive_fraction": 0.0,
           "negative_fraction": 1.0,
-          "median_partial_si": -3.802841586836733,
-          "p05_partial_si": -12.360343089734034,
-          "p95_partial_si": -1.4091088862259027,
+          "median_partial_si": -3.203377318088666,
+          "p05_partial_si": -10.193458819090667,
+          "p95_partial_si": -1.265381438234032,
           "characteristic_span_si": 4.62960532318733,
-          "characteristic_effect_si": -17.605655653657493,
+          "characteristic_effect_si": -14.830372684000842,
           "vif": 12.15,
           "expected_open_loop_sign": "negative",
           "sign_inverted_vs_preflight": false,
@@ -503,11 +529,11 @@
           "sign_code": "strictly_increasing",
           "positive_fraction": 1.0,
           "negative_fraction": 0.0,
-          "median_partial_si": 2.7825079558884696,
-          "p05_partial_si": 0.4277461425267973,
-          "p95_partial_si": 11.735381786305274,
+          "median_partial_si": 2.340977989791196,
+          "p05_partial_si": 0.38886637179818445,
+          "p95_partial_si": 9.950312474660823,
           "characteristic_span_si": 2.9131029018098604,
-          "characteristic_effect_si": 8.105732000607723,
+          "characteristic_effect_si": 6.8195097751337475,
           "vif": 5.54,
           "expected_open_loop_sign": "positive",
           "sign_inverted_vs_preflight": false,
@@ -522,6 +548,70 @@
       "dead_active_features": [],
       "spurious_tail_turnaround_flags": []
     },
+    "dimensional_purity_and_scaling": {
+      "structural_tier": "pure_dimensional_closure",
+      "n_sample_anchors": 0,
+      "parameters_si_units": [
+        {
+          "name": "beta_1",
+          "si_unit": "1",
+          "si_dimension": "1 (adimensional)",
+          "has_fractional_si_exponents": false,
+          "nnz_si_axes": 0,
+          "dim_l1_norm": 0.0
+        },
+        {
+          "name": "beta_2",
+          "si_unit": "1",
+          "si_dimension": "1 (adimensional)",
+          "has_fractional_si_exponents": false,
+          "nnz_si_axes": 0,
+          "dim_l1_norm": 0.0
+        },
+        {
+          "name": "beta_3",
+          "si_unit": "1",
+          "si_dimension": "1 (adimensional)",
+          "has_fractional_si_exponents": false,
+          "nnz_si_axes": 0,
+          "dim_l1_norm": 0.0
+        }
+      ],
+      "dimensional_sponge_flags": [],
+      "unpaired_same_dim_anchors": [],
+      "shared_dimension_scaling": {
+        "m^2*kg*s^-3*K^-1": {
+          "available_features": [
+            "G_base",
+            "G_forced"
+          ],
+          "used_features_in_group": [
+            "G_base",
+            "G_forced"
+          ],
+          "median_scaling_exponent": -0.0936,
+          "p05_scaling_exponent": -0.2688,
+          "p95_scaling_exponent": -0.0275,
+          "two_scale_exponent_drift": 0.0239,
+          "is_power_homogeneous": false
+        },
+        "m*s^-1": {
+          "available_features": [
+            "v_air",
+            "v_rated"
+          ],
+          "used_features_in_group": [
+            "v_air",
+            "v_rated"
+          ],
+          "median_scaling_exponent": 0.0,
+          "p05_scaling_exponent": 0.0,
+          "p95_scaling_exponent": 0.0,
+          "two_scale_exponent_drift": 0.0,
+          "is_power_homogeneous": true
+        }
+      }
+    },
     "measurement_tolerance_propagation": [
       {
         "feature": "G_base",
@@ -532,8 +622,8 @@
         "span_plant": 16.40802489839388,
         "perturbation_plant": 0.1640802489839388,
         "perturbation_span_pct": 1.0,
-        "median_output_shift_unit": 0.1640462896546495,
-        "p95_output_shift_unit": 0.5598532546013288
+        "median_output_shift_unit": 0.15969253087426694,
+        "p95_output_shift_unit": 0.5605539722586741
       },
       {
         "feature": "G_forced",
@@ -544,8 +634,8 @@
         "span_plant": 14.912846879368827,
         "perturbation_plant": 0.14912846879368827,
         "perturbation_span_pct": 1.0,
-        "median_output_shift_unit": 0.11906902640824057,
-        "p95_output_shift_unit": 0.5175701126305228
+        "median_output_shift_unit": 0.11408920510234566,
+        "p95_output_shift_unit": 0.49612902503989886
       },
       {
         "feature": "I",
@@ -556,8 +646,8 @@
         "span_plant": 81.23853679874031,
         "perturbation_plant": 0.8123853679874031,
         "perturbation_span_pct": 1.0,
-        "median_output_shift_unit": 0.7923279772148675,
-        "p95_output_shift_unit": 1.8925096249696693
+        "median_output_shift_unit": 0.7710474178508662,
+        "p95_output_shift_unit": 1.8674524817322578
       },
       {
         "feature": "P_other",
@@ -568,8 +658,8 @@
         "span_plant": 178.67061324206472,
         "perturbation_plant": 1.7867061324206472,
         "perturbation_span_pct": 1.0,
-        "median_output_shift_unit": 0.05598946251888037,
-        "p95_output_shift_unit": 0.09146187315042908
+        "median_output_shift_unit": 0.050889361539702804,
+        "p95_output_shift_unit": 0.08264043819133349
       },
       {
         "feature": "R_amb",
@@ -580,8 +670,8 @@
         "span_plant": 0.21949651607794746,
         "perturbation_plant": 0.0021949651607794745,
         "perturbation_span_pct": 1.0,
-        "median_output_shift_unit": 0.30715958416777767,
-        "p95_output_shift_unit": 1.0001206530245952
+        "median_output_shift_unit": 0.29782284346492816,
+        "p95_output_shift_unit": 0.9973862976435441
       },
       {
         "feature": "T_amb",
@@ -604,8 +694,8 @@
         "span_plant": 0.0003223536323524005,
         "perturbation_plant": 3.2235363235240054e-06,
         "perturbation_span_pct": 1.0,
-        "median_output_shift_unit": 0.00382607873292784,
-        "p95_output_shift_unit": 0.02279025310236449
+        "median_output_shift_unit": 0.0025135203838004827,
+        "p95_output_shift_unit": 0.022003489809556243
       },
       {
         "feature": "v_air",
@@ -616,8 +706,8 @@
         "span_plant": 4.6224548756428945,
         "perturbation_plant": 0.046224548756428945,
         "perturbation_span_pct": 1.0,
-        "median_output_shift_unit": 0.17940915729067797,
-        "p95_output_shift_unit": 0.5743431192686401
+        "median_output_shift_unit": 0.1510623713354846,
+        "p95_output_shift_unit": 0.48223655445026026
       },
       {
         "feature": "v_rated",
@@ -628,42 +718,42 @@
         "span_plant": 3.0526378025386274,
         "perturbation_plant": 0.030526378025386273,
         "perturbation_span_pct": 1.0,
-        "median_output_shift_unit": 0.08663107453264729,
-        "p95_output_shift_unit": 0.36965914916935816
+        "median_output_shift_unit": 0.07278747160523835,
+        "p95_output_shift_unit": 0.31344658952042437
       }
     ]
   },
   "alternatives": [
     {
       "rank": 1,
-      "expression_si": "T_amb + (1.0*I**2*R_amb + 1.0*P_other)/(G_base*(1 + G_forced*(v_air/v_rated)**beta_1/G_base - I**2*R_amb*alpha_R/G_base))",
+      "expression_si": "T_amb + (1.0*I**2*R_amb + 1.0*P_other)/(G_base*(1 + G_forced*(v_rated/v_air)**beta_1/G_base - I**2*R_amb*alpha_R/G_base))",
       "n_parameters": 1,
       "sel_r2": 0.99791,
       "sel_rmse_unit": 1.450571
     },
     {
       "rank": 2,
-      "expression_si": "T_amb + (I**2*R_amb + P_other)/(G_base*beta_1 + G_forced*(v_air/v_rated)**beta_2 - I**2*R_amb*alpha_R*beta_3)",
-      "n_parameters": 3,
-      "sel_r2": 0.99762,
-      "sel_rmse_unit": 1.546882
+      "expression_si": "T_amb + 1.0*P_other*(beta_1 + beta_2*sqrt(G_base/G_forced)*(I**2*R_amb/P_other + P_other*alpha_R/G_base))/G_base",
+      "n_parameters": 2,
+      "sel_r2": 0.98222,
+      "sel_rmse_unit": 4.227763
     },
     {
       "rank": 3,
-      "expression_si": "T_amb + 1.0*P_other*(beta_1 + P_other*alpha_R/G_base)*(sqrt(G_base/G_forced)*(I**2*R_amb/P_other + beta_2) + 1)/G_base",
+      "expression_si": "T_amb + (1.0*I**2*R_amb*beta_2*sqrt(G_base/G_forced) + 1.0*P_other*beta_1)/G_base",
       "n_parameters": 2,
-      "sel_r2": 0.98387,
-      "sel_rmse_unit": 4.026413
+      "sel_r2": 0.98217,
+      "sel_rmse_unit": 4.233733
     }
   ],
   "benchmarks": {
     "selection": {
       "n_rows": 756,
       "selected_equation": {
-        "r2": 0.99675,
-        "rmse": 1.806066,
-        "mae": 1.44303,
-        "bias": 1.356855
+        "r2": 0.9983,
+        "rmse": 1.307638,
+        "mae": 0.887434,
+        "bias": 0.673469
       },
       "gbm_all_features": {
         "r2": 0.92791,
@@ -713,10 +803,10 @@
       "sealed_id_test": {
         "n_rows": 1024,
         "selected_equation": {
-          "r2": 0.99377,
-          "rmse": 2.252694,
-          "mae": 1.495612,
-          "bias": -0.090631
+          "r2": 0.9948,
+          "rmse": 2.057073,
+          "mae": 1.350795,
+          "bias": -0.260759
         },
         "gbm_all_features": {
           "r2": 0.91302,
@@ -765,10 +855,10 @@
       "sealed_ood_extrapolation": {
         "n_rows": 4096,
         "selected_equation": {
-          "r2": 0.99953,
-          "rmse": 0.737624,
-          "mae": 0.528664,
-          "bias": -0.07192
+          "r2": 0.99977,
+          "rmse": 0.517197,
+          "mae": 0.355225,
+          "bias": -0.182014
         },
         "gbm_all_features": {
           "r2": 0.89801,
@@ -818,95 +908,71 @@
   },
   "monograph_prose_by_lang": {
     "es": {
-      "document_subtitle": "Monografía de Ingeniería y Validación Externa de Sensor Virtual para la Temperatura Estacionaria de Devanados en Máquinas Eléctricas Bajo Convección Forzada",
-      "executive_abstract": "El presente informe técnico de SASUD (Sistemas Avanzados de Sudameira) documenta la calibración, el análisis fenomenológico y la validación externa de una ecuación cerrada para estimar la temperatura estacionaria de devanados ($T_{\\mathrm{w}}$) en motores eléctricos industriales sometidos a enfriamiento por convección forzada. El modelo, formulado como un sensor virtual a partir de una estructura de balance térmico de la literatura con cinco parámetros calibrados ($\\beta_{1}$ a $\\beta_{5}$), vincula las pérdidas Joule dependientes de la temperatura y las pérdidas auxiliares con la disipación térmica combinada por convección natural y forzada.\n\nLa formulación seleccionada obtuvo el veredicto de \\textbf{VALIDADO} bajo los criterios de SASUD. En el conjunto de selección alcanzó un coeficiente de determinación $R^{2} = 0.99675$ con un error cuadrático medio (RMSE) de $1.806\\,\\mathrm{K}$, mientras que en interpolación registró $R^{2} = 0.99377$. En la prueba crítica de extrapolación sellada fuera de distribución, el modelo demostró una capacidad de generalización sobresaliente con $R^{2} = 0.99953$, RMSE de $0.738\\,\\mathrm{K}$, error absoluto medio (MAE) de $0.529\\,\\mathrm{K}$ y un sesgo prácticamente nulo de $-0.072\\,\\mathrm{K}$. Este desempeño supera por un orden de magnitud a los modelos de caja negra entrenados sobre los mismos registros, cuyo mejor exponente (perceptrón multicapa) registró un RMSE externo de $7.127\\,\\mathrm{K}$.\n\nTodas las derivadas parciales verifican una monotonicidad física estricta y consistente con la termodinámica del motor: $T_{\\mathrm{w}}$ crece de forma estricta con $I$, $R_{\\mathrm{amb}}$, $P_{\\mathrm{other}}$, $T_{\\mathrm{amb}}$, $\\alpha_{\\mathrm{r}}$ y $v_{\\mathrm{rated}}$, y decrece de forma estricta con $G_{\\mathrm{base}}$, $G_{\\mathrm{forced}}$ y $v_{\\mathrm{air}}$. Asimismo, la continuidad analítica libre de polos y singularidades fue verificada en el $100\\%$ de la envolvente física contextual definida en la Tabla 6, respaldando su despliegue determinista en sistemas de monitoreo industrial.",
-      "section_1_introduction_and_phenomenology": "El monitoreo térmico continuo de los devanados constituye un requisito crítico para preservar la integridad del aislamiento dieléctrico y extender la vida útil de los motores eléctricos industriales. La instalación de sensores físicos embebidos en las ranuras del estator suele ser costosa, invasiva o inviable en parques de motores ya instalados de distintos tamaños de bastidor. Frente a esta limitación, los sensores virtuales basados en relaciones termodinámicas cerradas permiten inferir la temperatura estacionaria del devanado ($T_{\\mathrm{w}}$) a partir de variables eléctricas, geométricas y de ventilación accesibles en planta.\n\nEn régimen permanente, la temperatura de equilibrio del devanado resulta del balance entre el calor generado internamente y el calor evacuado hacia el entorno. La generación térmica proviene de dos fuentes principales: las pérdidas por efecto Joule en los conductores, proporcionales al cuadrado de la corriente eficaz ($I$) y a la resistencia eléctrica de fase, y las pérdidas auxiliares ($P_{\\mathrm{other}}$) asociadas al núcleo magnético y a la fricción mecánica. Un fenómeno acoplado de gran relevancia es la realimentación electrotérmica positiva: al incrementarse la temperatura del devanado respecto de la temperatura ambiente ($T_{\\mathrm{amb}}$), la resistencia eléctrica aumenta según el coeficiente térmico de resistividad ($\\alpha_{\\mathrm{r}}$), lo que amplifica las pérdidas Joule para una misma corriente de carga.\n\nLa evacuación de calor hacia el aire ambiente ocurre mediante dos mecanismos en paralelo: la convección natural y radiación de la carcasa, caracterizadas por una conductancia basal ($G_{\\mathrm{base}}$), y la convección forzada provista por el sistema de ventilación, caracterizada por una conductancia nominal ($G_{\\mathrm{forced}}$) modulada por la relación entre la velocidad medida del aire de enfriamiento ($v_{\\mathrm{air}}$) y su velocidad nominal de diseño ($v_{\\mathrm{rated}}$). La ecuación calibrada en este estudio captura ambos acoplamientos —la realimentación resistiva y la dependencia potencial del enfriamiento forzado— en una expresión compacta apta para ejecución en tiempo real.",
-      "section_2_mathematical_derivation_and_terms": "La estructura matemática seleccionada proviene de una hipótesis de balance térmico estacionario de la literatura calibrada empíricamente mediante cinco parámetros adimensionales ($\\beta_{1}$ a $\\beta_{5}$), sin requerir puntos de anclaje de referencia adicionales. En las ecuaciones presentadas en el recuadro superior, el incremento térmico sobre $T_{\\mathrm{amb}}$ se expresa como el producto de la potencia térmica base por un factor de amplificación electrotérmica de primer orden, dividido por la conductancia térmica global efectiva.\n\nEn el numerador base, las pérdidas Joule evaluadas a temperatura ambiente ($I^{2} R_{\\mathrm{amb}}$) se suman a las pérdidas auxiliares ponderadas por $\\beta_{1} = 0.9891$ (error estándar relativo de $1.492\\%$), valor muy próximo a la unidad que confirma una transferencia casi directa de $P_{\\mathrm{other}}$ al balance térmico del devanado. El denominador representa la conductancia térmica total efectiva, conformada por la suma de la contribución natural calibrada por $\\beta_{2} = 1.1033$ ($0.859\\%$) y la contribución forzada calibrada por $\\beta_{3} = 1.1121$ ($0.750\\%$), esta última escalada por la razón de velocidades $(v_{\\mathrm{air}} / v_{\\mathrm{rated}})$ elevada al exponente $\\beta_{4} = 0.7143$ ($1.776\\%$). Dicho exponente sublineal es plenamente consistente con las correlaciones clásicas de transferencia de calor por convección forzada en flujos turbulentos sobre superficies aletadas.\n\nEl factor multiplicativo adicional en el numerador introduce una corrección perturbativa de primer orden para la realimentación positiva de la resistencia con la temperatura, gobernada por el parámetro $\\beta_{5} = 2.2388$ ($3.362\\%$). Este término acopla el producto $I^{2} R_{\\mathrm{amb}} \\alpha_{\\mathrm{r}}$ con el inverso de la conductancia total efectiva, capturando el calentamiento adicional no lineal que se manifiesta bajo cargas elevadas o ventilación reducida.\n\nEl análisis de derivadas parciales confirma una coherencia física impecable en todo el dominio operativo: $T_{\\mathrm{w}}$ es estrictamente creciente respecto de $I$, $R_{\\mathrm{amb}}$, $P_{\\mathrm{other}}$, $T_{\\mathrm{amb}}$, $\\alpha_{\\mathrm{r}}$ y $v_{\\mathrm{rated}}$, y estrictamente decreciente respecto de $G_{\\mathrm{base}}$, $G_{\\mathrm{forced}}$ y $v_{\\mathrm{air}}$. El signo creciente con $v_{\\mathrm{rated}}$ responde a que, manteniendo fija $v_{\\mathrm{air}}$ \\emph{ceteris paribus}, un mayor valor nominal de referencia reduce la razón adimensional $v_{\\mathrm{air}} / v_{\\mathrm{rated}}$ y disminuye la fracción aprovechada de $G_{\\mathrm{forced}}$.",
-      "section_3_sensitivity_collinearity_and_alternatives": "El diagnóstico de condicionamiento numérico arroja un factor de inflación de la varianza máximo activo ($\\mathrm{VIF}_{\\max}$) de $12.15$. Si bien este valor supera el umbral clásico de $10$ e indica una colinealidad moderada entre las combinaciones de términos térmicos en el conjunto de calibración, la precisión de estimación paramétrica se mantiene sumamente sólida: los errores estándar relativos de $\\beta_{1}$ a $\\beta_{5}$ oscilan entre $0.750\\%$ y $3.362\\%$, lo que descarta inestabilidad estructural o indeterminación de los coeficientes.\n\nAl contrastar la formulación seleccionada con las ecuaciones rivales evaluadas durante la búsqueda, resulta necesario señalar con rigor que los candidatos de rango 1 (un parámetro, $R^{2}_{\\mathrm{sel}} = 0.99791$, $\\mathrm{RMSE}_{\\mathrm{sel}} = 1.451\\,\\mathrm{K}$) y de rango 2 (tres parámetros, $R^{2}_{\\mathrm{sel}} = 0.99762$, $\\mathrm{RMSE}_{\\mathrm{sel}} = 1.547\\,\\mathrm{K}$) alcanzaron errores ligeramente inferiores en el conjunto de selección frente a los $1.806\\,\\mathrm{K}$ del modelo elegido, mientras que el rival de rango 3 (dos parámetros) exhibió un ajuste sensiblemente menor ($R^{2}_{\\mathrm{sel}} = 0.98387$, $\\mathrm{RMSE}_{\\mathrm{sel}} = 4.026\\,\\mathrm{K}$). La elección de la estructura de cinco parámetros no se basó únicamente en el error interno de selección, sino en su completitud fenomenológica al desacoplar la ponderación de pérdidas auxiliares, las conductancias natural y forzada, el exponente de velocidad del aire y la perturbación por realimentación resistiva, lo que se tradujo en una extrapolación sellada excepcional ($\\mathrm{RMSE} = 0.738\\,\\mathrm{K}$).",
-      "section_4_statistical_validation_and_figures_walkthrough": "La Figura 1a presenta el diagrama de paridad fuera de muestra correspondiente al corte primario de extrapolación sellada fuera de distribución. Los puntos predichos se alinean con precisión notable sobre la recta de identidad a lo largo de todo el espectro térmico evaluado, reflejando un coeficiente de determinación $R^{2} = 0.99953$ y un RMSE de $0.738\\,\\mathrm{K}$ (MAE de $0.529\\,\\mathrm{K}$). Esta concordancia confirma que la estructura física calibrada trasciende el rango histórico de entrenamiento sin sufrir degradación en regímenes de mayor exigencia térmica.\n\nEn la Figura 1b se analiza la distribución de los residuos definidos como $e = T_{\\mathrm{w,medido}} - T_{\\mathrm{w,predicho}}$, donde valores positivos indican subestimación y valores negativos indican sobreestimación. El histograma muestra una concentración estrecha y simétrica alrededor del origen, con un sesgo medio de apenas $-0.072\\,\\mathrm{K}$ (una ligerísima tendencia a la sobreestimación de orden despreciable frente a la resolución instrumental típica en planta), sin colas pesadas ni asimetrías sistemáticas.\n\nLa Figura 2a y la Tabla 5 comparan el desempeño en extrapolación externa frente a cuatro algoritmos de aprendizaje automático entrenados sobre exactamente las mismas observaciones. Mientras la ecuación cerrada de SASUD alcanza un RMSE de $0.738\\,\\mathrm{K}$, los modelos empíricos de caja negra sufren pérdidas severas de precisión al abandonar la envoltura de entrenamiento: el perceptrón multicapa (MLP) registra $7.127\\,\\mathrm{K}$, el modelo de potenciación por gradiente (GBM) alcanza $10.915\\,\\mathrm{K}$, los bosques aleatorios (Random Forest) $12.505\\,\\mathrm{K}$ y la regresión Ridge $12.569\\,\\mathrm{K}$. La reducción del error en casi un orden de magnitud respecto del mejor modelo neuronal evidencia el valor decisivo de respetar la estructura física subyacente.\n\nFinalmente, la Figura 2b despliega las curvas de sensibilidad univariada \\emph{ceteris paribus} para cada una de las nueve variables activas. Todas las respuestas verifican un comportamiento estrictamente monótono y suave en sus respectivos rangos: $T_{\\mathrm{w}}$ aumenta de manera continua con $I$, $R_{\\mathrm{amb}}$, $P_{\\mathrm{other}}$, $T_{\\mathrm{amb}}$, $\\alpha_{\\mathrm{r}}$ y $v_{\\mathrm{rated}}$, y disminuye de manera continua con $G_{\\mathrm{base}}$, $G_{\\mathrm{forced}}$ y $v_{\\mathrm{air}}$, sin presentar oscilaciones espurias ni inversiones de pendiente.",
-      "section_5_validity_domain_and_implementation": "Para el despliegue seguro de este sensor virtual en entornos industriales, debe establecerse una distinción rigurosa entre dos dominios complementarios detallados en la Tabla 6. Por un lado, el dominio operativo histórico validado —donde rigen las métricas empíricas de precisión reportadas— abarca corrientes $I$ de $19.93$ a $106.43\\,\\mathrm{A}$, resistencias $R_{\\mathrm{amb}}$ de $0.103$ a $0.341\\,\\mathrm{ohm}$, pérdidas auxiliares $P_{\\mathrm{other}}$ de $34.87$ a $282.52\\,\\mathrm{W}$, conductancias $G_{\\mathrm{base}}$ de $13.47$ a $29.88\\,\\mathrm{W/K}$ y $G_{\\mathrm{forced}}$ de $9.00$ a $23.91\\,\\mathrm{W/K}$, velocidades $v_{\\mathrm{air}}$ de $0.432$ a $6.067\\,\\mathrm{m/s}$ y $v_{\\mathrm{rated}}$ de $2.016$ a $5.069\\,\\mathrm{m/s}$, coeficientes $\\alpha_{\\mathrm{r}}$ de $0.00376$ a $0.00409\\,\\mathrm{1/K}$ y temperaturas ambiente $T_{\\mathrm{amb}}$ de $277.54$ a $316.24\\,\\mathrm{K}$. Por otro lado, la envolvente física contextual evaluada —que se extiende hasta $I \\in [5.0, 200.0]\\,\\mathrm{A}$, $T_{\\mathrm{amb}} \\in [243.15, 333.15]\\,\\mathrm{K}$ y $v_{\\mathrm{air}} \\in [0.043, 15.0]\\,\\mathrm{m/s}$, entre otros límites físicos— fue verificada en un $100\\%$ libre de polos, singularidades o divergencias numéricas. No obstante, las afirmaciones de exactitud empírica permanecen acotadas al dominio histórico validado, por lo que se recomienda implementar guardas de retención de entrada que emitan advertencias cuando alguna señal exceda dicho rango.\n\nEn términos de propagación de incertidumbre y deriva instrumental, el sensor virtual exhibe mayor sensibilidad relativa ante errores de medición en la corriente $I$ (por su incidencia cuadrática en las pérdidas Joule y en el término de realimentación) y en la velocidad de aire $v_{\\mathrm{air}}$ cuando el motor opera cerca de ventilación reducida. Asimismo, una deriva aditiva en el termómetro de $T_{\\mathrm{amb}}$ se traslada con ganancia unitaria directamente sobre $T_{\\mathrm{w}}$. Se recomienda contrastar periódicamente las lecturas de corriente y flujo de aire, así como validar la implementación determinista del algoritmo en el controlador o sistema SCADA utilizando los vectores de prueba numérica provistos en la Tabla 7 antes de su puesta en servicio.",
+      "document_subtitle": "Sensor virtual de temperatura estacionaria en devanados de motores eléctricos industriales bajo convección forzada — Estructura calibrada de literatura con cierre dimensional puro",
+      "executive_abstract": "Esta monografía técnica documenta la formulación, calibración y validación externa de un sensor virtual para estimar la temperatura estacionaria de devanados $T_{\\mathrm{w}}$ en motores eléctricos industriales sometidos a convección forzada. El modelo responde a una estructura calibrada de literatura con cierre dimensional puro y tres parámetros adimensionales ($\\beta_{1}$, $\\beta_{2}$ y $\\beta_{3}$), sin anclajes de referencia fijos. En la partición de selección alcanzó $R^{2} = 0.9983$ con un error cuadrático medio $\\mathrm{RMSE} = 1.3076\\,\\mathrm{K}$, mientras que en la evaluación externa de extrapolación sellada fuera de distribución obtuvo $R^{2} = 0.99977$, $\\mathrm{RMSE} = 0.5172\\,\\mathrm{K}$, $\\mathrm{MAE} = 0.3552\\,\\mathrm{K}$ y un sesgo medio de $-0.1820\\,\\mathrm{K}$ (ligera sobreestimación promedio bajo la convención $e = y_{\\mathrm{medido}} - y_{\\mathrm{predicho}}$), superando ampliamente a los modelos de referencia de aprendizaje automático (GBM, Random Forest, Ridge y MLP, cuyos $\\mathrm{RMSE}$ externos oscilan entre $7.1268\\,\\mathrm{K}$ y $12.5694\\,\\mathrm{K}$). La formulación recibe el veredicto \\textbf{VALIDADO} para operación dentro de la caja nominal histórica verificada sin singularidades interiores. No obstante, el análisis de continuidad sobre la envolvente física contextual ampliada detectó un cruce de polo en el denominador al $25\\%$ de expansión de dicha envolvente (condición física de embalamiento térmico por realimentación resistiva), por lo que la expansión verificada libre de polos en la envolvente física contextual es de $0\\%$ y su despliegue en planta exige guardas estrictas de dominio y de margen térmico en el denominador. Coherente con la física del balance energético, $T_{\\mathrm{w}}$ es estrictamente creciente respecto de $I$, $R_{\\mathrm{amb}}$, $P_{\\mathrm{other}}$, $T_{\\mathrm{amb}}$, $\\alpha_{\\mathrm{r}}$ y $v_{\\mathrm{rated}}$, y estrictamente decreciente respecto de $G_{\\mathrm{base}}$, $G_{\\mathrm{forced}}$ y $v_{\\mathrm{air}}$.",
+      "section_1_introduction_and_phenomenology": "El monitoreo térmico estacionario de los devanados estatóricos constituye una variable crítica para la integridad del aislamiento y la continuidad operativa en motores eléctricos industriales de diversos tamaños de bastidor. Dado que la instrumentación directa embebida en las ranuras del estator suele ser costosa, invasiva o propensa a fallas en servicio, el enfoque de sensor virtual permite inferir $T_{\\mathrm{w}}$ a partir de magnitudes eléctricas, constructivas y de ventilación disponibles en planta o en bancos de ensayo. En el régimen estacionario considerado, el calentamiento del devanado sobre la temperatura ambiente $T_{\\mathrm{amb}}$ resulta del equilibrio entre la potencia térmica generada internamente y la capacidad de disipación hacia el aire de enfriamiento. Las fuentes de calor comprenden las pérdidas óhmicas por efecto Joule asociadas a la corriente eficaz $I$ y a la resistencia de fase a temperatura ambiente $R_{\\mathrm{amb}}$, amplificadas por el coeficiente térmico de resistencia $\\alpha_{\\mathrm{r}}$ conforme aumenta $T_{\\mathrm{w}}$, junto con las pérdidas auxiliares de núcleo y mecánicas representadas por $P_{\\mathrm{other}}$. Por el lado de la disipación, el calor se evacua en paralelo mediante una conductancia térmica basal por convección natural y radiación $G_{\\mathrm{base}}$ y una vía de convección forzada gobernada por la conductancia nominal $G_{\\mathrm{forced}}$ modulada por la relación entre la velocidad medida del aire $v_{\\mathrm{air}}$ y la velocidad nominal de diseño $v_{\\mathrm{rated}}$. La interacción entre la realimentación positiva de la resistencia eléctrica dependiente de la temperatura y la conductancia térmica total define tanto el comportamiento estacionario normal como el límite físico de estabilidad térmica de la máquina.",
+      "section_2_mathematical_derivation_and_terms": "La expresión seleccionada, presentada en las Ecuaciones (1), (2) y (3) del cuadro superior, corresponde a una estructura calibrada de literatura con cierre dimensional puro, donde la temperatura estacionaria $T_{\\mathrm{w}}$ se obtiene sumando a $T_{\\mathrm{amb}}$ el cociente entre la generación térmica efectiva a temperatura ambiente y la conductancia térmica neta ajustada por realimentación óhmica. En el numerador intervienen dos términos con dimensión de potencia térmica ($\\mathrm{W}$): las pérdidas por efecto Joule de referencia asociadas a $I^{2}$ y $R_{\\mathrm{amb}}$, y la fracción efectiva de las pérdidas auxiliares $P_{\\mathrm{other}}$ ponderada por el parámetro adimensional $\\beta_{1} = 0.8788$ (error estándar relativo de $1.037\\%$), lo que refleja que una parte de las pérdidas magnéticas y mecánicas se disipa directamente a través de la carcasa o los rodamientos sin elevar íntegramente la temperatura del devanado. En el denominador, todos los sumandos poseen dimensión de conductancia térmica ($\\mathrm{W/K}$): la conductancia basal $G_{\\mathrm{base}}$, la conductancia forzada escalada por el factor de calibración adimensional $\\beta_{2} = 0.9693$ (error estándar relativo de $0.256\\%$) y por el grupo adimensional de velocidades $v_{\\mathrm{air}} / v_{\\mathrm{rated}}$ elevado al exponente empírico $\\beta_{3} = 0.6249$ (error estándar relativo de $1.563\\%$), y finalmente el término sustractivo de realimentación térmica proporcional a $I^{2}$, $R_{\\mathrm{amb}}$ y $\\alpha_{\\mathrm{r}}$. El análisis de escalamiento dimensional compartido confirma homogeneidad de potencia exacta para el par de velocidades $v_{\\mathrm{air}}$ y $v_{\\mathrm{rated}}$ (exponente mediano $0.0$ y deriva nula), ya que ingresan exclusivamente como cociente adimensional, mientras que el par de conductancias $G_{\\mathrm{base}}$ y $G_{\\mathrm{forced}}$ exhibe un comportamiento no homogéneo en potencia debido a su combinación aditiva en paralelo y a la sustracción del término de realimentación resistiva. Desde el punto de vista direccional, todas las derivadas parciales verificadas sobre el dominio operativo son consistentes con la física: $T_{\\mathrm{w}}$ crece de forma estrictamente monótona con $I$, $R_{\\mathrm{amb}}$, $P_{\\mathrm{other}}$, $T_{\\mathrm{amb}}$, $\\alpha_{\\mathrm{r}}$ y $v_{\\mathrm{rated}}$ (al aumentar $v_{\\mathrm{rated}}$ manteniendo fija $v_{\\mathrm{air}}$, disminuye la fracción de ventilación relativa y con ello la conductancia forzada), y decrece de forma estrictamente monótona con $G_{\\mathrm{base}}$, $G_{\\mathrm{forced}}$ y $v_{\\mathrm{air}}$.",
+      "section_3_sensitivity_collinearity_and_alternatives": "Los tres parámetros ajustados exhiben una precisión estadística elevada, con errores estándar relativos entre $0.256\\%$ para $\\beta_{2}$ y $1.563\\%$ para $\\beta_{3}$, lo que respalda la identificabilidad práctica de la estructura seleccionada. No obstante, el factor de inflación de varianza máximo entre variables activas alcanza $\\mathrm{VIF} = 12.15$, indicando colinealidad moderada-alta inherente a la correlación constructiva entre el tamaño de bastidor, la capacidad de ventilación y los niveles de corriente y pérdidas en motores industriales. Esta colinealidad no invalida las predicciones dentro del corredor operativo, pero exige cautela al interpretar extrapolaciones ortogonales a las relaciones constructivas habituales. En la Tabla 4 se contrastan las tres estructuras rivales evaluadas durante la selección. El rival de rango 1 (un parámetro, $R^{2} = 0.99791$, $\\mathrm{RMSE} = 1.4506\\,\\mathrm{K}$, $\\mathrm{VIF} = 12.15$) presentó un desempeño ligeramente inferior en selección y fue descartado por ruptura en la envolvente física. El rival de rango 2 (dos parámetros, $R^{2} = 0.98222$, $\\mathrm{RMSE} = 4.2278\\,\\mathrm{K}$, $\\mathrm{VIF} = 1.52$) y el rival de rango 3 (dos parámetros, $R^{2} = 0.98217$, $\\mathrm{RMSE} = 4.2337\\,\\mathrm{K}$, $\\mathrm{VIF} = 1.51$), si bien redujeron la colinealidad, sacrificaron drásticamente la precisión predictiva (más que triplicando el $\\mathrm{RMSE}$ de selección) y el rival de rango 2 presentó además una variable activa inerte. En consecuencia, la estructura de tres parámetros seleccionada ofrece el mejor compromiso entre exactitud en selección ($\\mathrm{RMSE} = 1.3076\\,\\mathrm{K}$), parsimonia paramétrica y fidelidad fenomenológica.",
+      "section_4_statistical_validation_and_figures_walkthrough": "La Figura 1a muestra el diagrama de paridad fuera de muestra correspondiente a la partición externa sellada de extrapolación, donde los valores predichos de $T_{\\mathrm{w}}$ se alinean con notable precisión sobre la diagonal de identidad a lo largo de todo el rango térmico evaluado, reflejando un coeficiente de determinación externo $R^{2} = 0.99977$ y un $\\mathrm{RMSE} = 0.5172\\,\\mathrm{K}$ (frente a $R^{2} = 0.9948$ en interpolación interna y $R^{2} = 0.9983$ en selección). Esta capacidad de generalización fuera de distribución confirma que la estructura física del balance térmico captura adecuadamente el escalamiento entre regímenes de carga y tamaños de bastidor sin sobreajuste. En la Figura 1b, el histograma de residuos externos (definidos como $e = y_{\\mathrm{medido}} - y_{\\mathrm{predicho}}$) presenta una distribución estrecha y concentrada alrededor de cero, con un error absoluto medio $\\mathrm{MAE} = 0.3552\\,\\mathrm{K}$ y un sesgo medio de $-0.1820\\,\\mathrm{K}$, lo que evidencia una leve tendencia a sobreestimar la temperatura real del devanado por debajo de dos décimas de kelvin, un margen conservador desde el punto de vista de protección térmica. La Figura 2a y la Tabla 5 comparan el desempeño externo del modelo seleccionado frente a cuatro referencias de aprendizaje automático entrenadas exactamente sobre los mismos registros: Gradient Boosting ($\\mathrm{RMSE} = 10.9153\\,\\mathrm{K}$), Random Forest ($\\mathrm{RMSE} = 12.5052\\,\\mathrm{K}$), regresión Ridge ($\\mathrm{RMSE} = 12.5694\\,\\mathrm{K}$) y perceptrón multicapa MLP ($\\mathrm{RMSE} = 7.1268\\,\\mathrm{K}$). La brecha de más de un orden de magnitud en favor de la ecuación calibrada ($0.5172\\,\\mathrm{K}$) ilustra la ventaja decisiva de incorporar la estructura no lineal del acoplamiento electro-térmico frente a aproximadores puramente empíricos cuando se evalúa extrapolación fuera de distribución. Finalmente, la Figura 2b despliega el análisis de sensibilidad univariada \\emph{ceteris paribus} para las nueve entradas activas, verificando que todas las respuestas individuales son estrictamente monótonas dentro del dominio nominal: $T_{\\mathrm{w}}$ exhibe una respuesta estrictamente creciente ante incrementos de $I$, $R_{\\mathrm{amb}}$, $P_{\\mathrm{other}}$, $T_{\\mathrm{amb}}$, $\\alpha_{\\mathrm{r}}$ y $v_{\\mathrm{rated}}$, y estrictamente decreciente ante aumentos de $G_{\\mathrm{base}}$, $G_{\\mathrm{forced}}$ y $v_{\\mathrm{air}}$, destacándose la curvatura convexa pronunciada respecto de $I$ debido al efecto combinado de la potencia cuadrática y la realimentación resistiva en el denominador.",
+      "section_5_validity_domain_and_implementation": "Para la implementación del modelo como sensor virtual en sistemas de supervisión industrial de SASUD (Sistemas Avanzados de Sudameira), es indispensable distinguir con rigor entre el rango operativo histórico validado y la envolvente física contextual evaluada en la Tabla 6. Las métricas de exactitud reportadas ($\\mathrm{RMSE} = 0.5172\\,\\mathrm{K}$ en extrapolación sellada) rigen dentro del dominio histórico observado: $I \\in [19.93, 106.43]\\,\\mathrm{A}$, $R_{\\mathrm{amb}} \\in [0.1030, 0.3411]\\,\\mathrm{ohm}$, $P_{\\mathrm{other}} \\in [34.87, 282.52]\\,\\mathrm{W}$, $G_{\\mathrm{base}} \\in [13.47, 29.88]\\,\\mathrm{W/K}$, $G_{\\mathrm{forced}} \\in [9.00, 23.91]\\,\\mathrm{W/K}$, $v_{\\mathrm{air}} \\in [0.4325, 6.0667]\\,\\mathrm{m/s}$, $v_{\\mathrm{rated}} \\in [2.0165, 5.0691]\\,\\mathrm{m/s}$, $\\alpha_{\\mathrm{r}} \\in [0.003764, 0.004087]\\,\\mathrm{1/K}$ y $T_{\\mathrm{amb}} \\in [277.54, 316.24]\\,\\mathrm{K}$. Dentro de esta caja nominal ($+0\\%$) no se detectaron fallas interiores de dominio. Sin embargo, al explorar la envolvente física contextual ampliada de la Tabla 6, el análisis de continuidad analítica registró una expansión libre de polos de $0\\%$ porque en el anillo de $25\\%$ ocurrió un cruce de polo en el denominador en el punto testigo $I = 126.47\\,\\mathrm{A}$, $R_{\\mathrm{amb}} = 0.46353\\,\\mathrm{ohm}$, $P_{\\mathrm{other}} = 312.61\\,\\mathrm{W}$, $G_{\\mathrm{base}} = 19.036\\,\\mathrm{W/K}$, $G_{\\mathrm{forced}} = 8.601\\,\\mathrm{W/K}$, $v_{\\mathrm{air}} = 4.5127\\,\\mathrm{m/s}$, $v_{\\mathrm{rated}} = 6.0448\\,\\mathrm{m/s}$, $\\alpha_{\\mathrm{r}} = 0.00367\\,\\mathrm{1/K}$ y $T_{\\mathrm{amb}} = 303.21\\,\\mathrm{K}$. Físicamente, dicha singularidad corresponde al umbral de embalamiento térmico donde la tasa de incremento de pérdidas Joule por temperatura iguala o supera la conductancia térmica total del motor. Por ello, el código de producción debe incorporar obligatoriamente guardas de retención de entrada sobre la caja histórica validada y una verificación explícita de positividad estricta del denominador con un margen de seguridad mínimo antes de ejecutar la división, disparando una alarma de condición térmica crítica si el denominador se aproxima a cero. En cuanto a la propagación de deriva de medición, la sensibilidad elevada respecto de $I$ y $v_{\\mathrm{air}}$ implica que descalibraciones en los transformadores de corriente o en los sensores de flujo de aire (o ensuciamiento de aletas que degrade $G_{\\mathrm{forced}}$ sin reflejarse en el parámetro nominal) introducirán sesgos crecientes a alta carga; se recomienda verificar periódicamente el contraste entre $T_{\\mathrm{w}}$ estimado y mediciones termográficas o de resistencia en frío. Antes de habilitar el módulo en planta, la implementación en el controlador o sistema SCADA debe validarse de forma determinista reproduciendo exactamente los vectores de prueba numéricos provistos en la Tabla 7.",
       "parameter_meanings_localized": [
         {
           "name": "beta_1",
-          "meaning": "Factor de ponderación efectiva de las pérdidas auxiliares"
+          "meaning": "Fracción efectiva de pérdidas auxiliares que calientan el devanado estatórico"
         },
         {
           "name": "beta_2",
-          "meaning": "Factor de calibración de la conductancia térmica natural"
+          "meaning": "Factor de calibración para la conductancia térmica nominal por convección forzada"
         },
         {
           "name": "beta_3",
-          "meaning": "Factor de calibración de la conductancia térmica forzada"
-        },
-        {
-          "name": "beta_4",
-          "meaning": "Exponente de velocidad del aire en convección forzada"
-        },
-        {
-          "name": "beta_5",
-          "meaning": "Coeficiente de perturbación de primer orden por realimentación térmica"
+          "meaning": "Exponente potencial de la velocidad de aire en convección forzada"
         }
       ]
     },
     "pt-BR": {
-      "document_subtitle": "Modelagem Analítica Calibrada e Validação Externa de Sensor Virtual para Temperatura Estacionária de Enrolamentos de Motores Elétricos sob Convecção Forçada",
-      "executive_abstract": "Esta monografia técnica, elaborada pela SASUD (Sistemas Avançados de Sudameira — serviço Formuladora), documenta a calibração, a verificação de continuidade analítica e a validação externa de uma estrutura física de literatura destinada à estimação em regime permanente da temperatura de enrolamentos ($T_{\\mathrm{w}}$, em $\\mathrm{K}$) de motores elétricos industriais sob resfriamento por convecção natural e forçada. O modelo selecionado emprega cinco parâmetros calibrados ($\\beta_{1}$ a $\\beta_{5}$) sobre nove variáveis operacionais e construtivas mensuráveis, alcançando veredito de \\textbf{VALIDADO} segundo os critérios rigorosos de generalização fora da distribuição.\n\nNo conjunto de seleção interna, a formulação apresentou coeficiente de determinação $R^2_{\\mathrm{sel}} = 0,99675$ e erro quadrático médio $\\mathrm{RMSE} = 1,806\\,\\mathrm{K}$. Na avaliação externa selada em regime de extrapolação fora da distribuição (\\emph{sealed OOD extrapolation}), o desempenho demonstrou elevada robustez física, atingindo $R^2_{\\mathrm{ext}} = 0,99953$, $\\mathrm{RMSE} = 0,738\\,\\mathrm{K}$, erro absoluto médio $\\mathrm{MAE} = 0,529\\,\\mathrm{K}$ e viés médio de $-0,072\\,\\mathrm{K}$ (indicando superestimação média residual inferior a um décimo de kelvin). Esse resultado supera em cerca de uma ordem de grandeza modelos empíricos de caixa-preta treinados sobre os mesmos dados, cujo $\\mathrm{RMSE}$ externo variou de $7,127\\,\\mathrm{K}$ (MLP) a $12,569\\,\\mathrm{K}$ (Ridge).\n\nA análise das derivadas parciais confirma coerência termodinâmica estrita em todo o domínio: $T_{\\mathrm{w}}$ é estritamente crescente com $I$, $R_{\\mathrm{amb}}$, $P_{\\mathrm{other}}$, $\\alpha_{\\mathrm{r}}$, $T_{\\mathrm{amb}}$ e $v_{\\mathrm{rated}}$, e estritamente decrescente com $G_{\\mathrm{base}}$, $G_{\\mathrm{forced}}$ e $v_{\\mathrm{air}}$, sem divergências de sinal. Ademais, $100\\%$ da envoltória física contextual avaliada na Tabela 6 foi verificada livre de polos e singularidades numéricas, viabilizando a implementação determinística do modelo como sensor virtual (\\emph{soft sensor}) industrial sob guardas estritas da faixa histórica validada.",
-      "section_1_introduction_and_phenomenology": "O monitoramento contínuo da temperatura estacionária dos enrolamentos ($T_{\\mathrm{w}}$) em motores elétricos industriais de diferentes carcaças é crítico para a preservação da classe de isolamento dielétrico, a prevenção de falhas prematuras e a otimização da capacidade de sobrecarga. Em instalações industriais, a instrumentação direta de todos os enrolamentos por sensores embutidos nem sempre está disponível ou apresenta vulnerabilidade à deriva e a falhas mecânicas, motivando o desenvolvimento de sensores virtuais (\\emph{soft sensors}) fundamentados no balanço térmico estacionário da máquina.\n\nFenomenologicamente, o aquecimento do enrolamento resulta da dissipação de potência elétrica por efeito Joule — dependente da corrente eficaz $I$ e da resistência elétrica de fase à temperatura ambiente $R_{\\mathrm{amb}}$ — somada às perdas auxiliares no núcleo ferromagnético e às perdas mecânicas ($P_{\\mathrm{other}}$). Como a resistividade elétrica dos condutores de cobre ou alumínio cresce com a temperatura segundo o coeficiente térmico de resistência $\\alpha_{\\mathrm{r}}$, estabelece-se um acoplamento de realimentação térmica positiva: o aumento de $T_{\\mathrm{w}}$ eleva a resistência efetiva do enrolamento, amplificando a geração interna de calor em regime permanente.\n\nA dissipação desse calor para o ambiente à temperatura $T_{\\mathrm{amb}}$ ocorre por meio de dois mecanismos paralelos de transferência térmica: a condutância basal por convecção natural e radiação da carcaça ($G_{\\mathrm{base}}$) e a condutância nominal por convecção forçada ($G_{\\mathrm{forced}}$), modulada pela razão entre a velocidade efetiva do ar de resfriamento ($v_{\\mathrm{air}}$) e a velocidade nominal de projeto ($v_{\\mathrm{rated}}$). A estrutura matemática adotada nesta monografia parte de uma hipótese física prévia consolidada na literatura de máquinas elétricas, calibrada empiricamente para capturar tanto o escoamento forçado em regime não linear quanto a perturbação de primeira ordem da realimentação resistiva.",
-      "section_2_mathematical_derivation_and_terms": "As Equações (1), (2) e (3) apresentadas no quadro acima expressam o balanço térmico estacionário do enrolamento a partir de uma estrutura calibrada de literatura, evitando a complexidade de modelos de elementos finitos sem sacrificar a interpretabilidade física. A temperatura estimada $T_{\\mathrm{w}}$ é construída como a soma da temperatura do ar ambiente $T_{\\mathrm{amb}}$ com a elevação térmica líquida em regime permanente, resultante da razão entre a potência térmica efetivamente gerada e a condutância térmica equivalente total do conjunto motor-ventilador.\n\nNo numerador da elevação térmica, o termo de perdas de base combina a dissipação ôhmica à temperatura ambiente ($I^2 R_{\\mathrm{amb}}$) com as perdas auxiliares do núcleo e mecânicas ponderadas pelo fator adimensional $\\beta_{1} = 0,9891$ (erro padrão relativo de $1,492\\%$). A proximidade de $\\beta_{1}$ em relação à unidade confirma que praticamente a totalidade das perdas auxiliares $P_{\\mathrm{other}}$ contribui para o aquecimento estacionário observado no enrolamento. Esse numerador é então multiplicado por um fator corretivo de realimentação térmica de primeira ordem, no qual o quociente entre o termo $I^2 R_{\\mathrm{amb}} \\alpha_{\\mathrm{r}} \\beta_{5}$ e a condutância térmica total captura o incremento de resistência elétrica decorrente do próprio aquecimento. O coeficiente $\\beta_{5} = 2,2388$ (erro padrão relativo de $3,362\\%$) absorve os efeitos de ordem superior da realimentação não linear e os gradientes internos entre o ponto quente do enrolamento e a resistência média.\n\nNo denominador, a condutância térmica equivalente total soma a parcela de convecção natural calibrada ($G_{\\mathrm{base}} \\beta_{2}$, com $\\beta_{2} = 1,1033$ e erro padrão relativo de $0,859\\%$) à parcela de convecção forçada ($G_{\\mathrm{forced}} \\beta_{3}$, com $\\beta_{3} = 1,1121$ e erro padrão relativo de $0,750\\%$), esta última escalonada pela lei de potência da velocidade adimensional do ar $(v_{\\mathrm{air}} / v_{\\mathrm{rated}})^{\\beta_{4}}$. O expoente calibrado $\\beta_{4} = 0,7143$ (erro padrão relativo de $1,776\\%$) situa-se na faixa clássica esperada para transferência de calor por convecção forçada turbulenta em carcaças aletadas.\n\nA verificação simbólica das derivadas parciais confirma integralmente a consistência física da formulação: $T_{\\mathrm{w}}$ cresce estritamente com o aumento de $I$, $R_{\\mathrm{amb}}$, $P_{\\mathrm{other}}$, $\\alpha_{\\mathrm{r}}$, $T_{\\mathrm{amb}}$ e $v_{\\mathrm{rated}}$ (uma vez que maior $v_{\\mathrm{rated}}$ para um mesmo $v_{\\mathrm{air}}$ reduz a razão de ventilação relativa), e decresce estritamente com o aumento de $G_{\\mathrm{base}}$, $G_{\\mathrm{forced}}$ e $v_{\\mathrm{air}}$. Não foi registrada nenhuma inversão de sinal ou comportamento anômalo em todo o espaço de parâmetros.",
-      "section_3_sensitivity_collinearity_and_alternatives": "A inspeção de condicionamento estatístico indica que todos os cinco parâmetros calibrados apresentam incertezas relativas reduzidas, variando de $0,750\\%$ em $\\beta_{3}$ até $3,362\\%$ em $\\beta_{5}$, o que atesta boa identificabilidade global. O fator de inflação de variância máximo entre as variáveis ativas é $\\mathrm{VIF}_{\\max} = 12,15$, valor que sinaliza colinearidade moderada — esperada em frotas de motores industriais de diferentes carcaças, nas quais grandezas como corrente nominal, resistência de fase, perdas no núcleo e condutâncias térmicas escalam conjuntamente com o porte da máquina. Apesar dessa correlação estrutural nos dados históricos, a forma física parametrizada preservou estimativas estáveis e fisicamente coerentes.\n\nDurante o processo de seleção, a estrutura escolhida foi confrontada com três formulações rivais mais compactas. A rival de posição 1 (com $1$ parâmetro) obteve $R^2_{\\mathrm{sel}} = 0,99791$ e $\\mathrm{RMSE} = 1,451\\,\\mathrm{K}$ na partição de seleção, enquanto a rival de posição 2 (com $3$ parâmetros) alcançou $R^2_{\\mathrm{sel}} = 0,99762$ e $\\mathrm{RMSE} = 1,547\\,\\mathrm{K}$; ambas apresentaram $\\mathrm{RMSE}$ de seleção ligeiramente inferior ao da equação selecionada ($1,806\\,\\mathrm{K}$ com $5$ parâmetros). Já a rival de posição 3 (com $2$ parâmetros) exibiu degradação acentuada, com $R^2_{\\mathrm{sel}} = 0,98387$ e $\\mathrm{RMSE} = 4,026\\,\\mathrm{K}$.\n\nA preferência pela estrutura calibrada de cinco parâmetros frente às rivais de menor $\\mathrm{RMSE}$ na seleção fundamenta-se na fidelidade mecanística completa: ao parametrizar separadamente a ponderação das perdas auxiliares ($\\beta_{1}$), os ganhos das condutâncias natural e forçada ($\\beta_{2}$ e $\\beta_{3}$), o expoente hidrodinâmico de convecção ($\\beta_{4}$) e a realimentação térmica resistiva ($\\beta_{5}$), o modelo evita o sobreajuste a regimes específicos da amostra de treino e assegura extrapolação rigorosa fora da distribuição, como comprovado pela redução do $\\mathrm{RMSE}$ para $0,738\\,\\mathrm{K}$ no conjunto externo selado.",
-      "section_4_statistical_validation_and_figures_walkthrough": "A Figura 1a apresenta o gráfico de paridade fora da amostra (valores medidos versus preditos de $T_{\\mathrm{w}}$) na partição externa selada de extrapolação fora da distribuição. Os pontos alinham-se de forma estreita ao longo da diagonal unitária em toda a faixa térmica avaliada, refletindo $R^2_{\\mathrm{ext}} = 0,99953$ e $\\mathrm{RMSE} = 0,738\\,\\mathrm{K}$ (além de $R^2_{\\mathrm{id}} = 0,99377$ em interpolação). A aderência mantida mesmo sob regimes extrapolados demonstra que a lei física calibrada captura corretamente o escalonamento não linear do balanço térmico.\n\nA Figura 1b exibe o histograma dos resíduos externos, definidos como $e = T_{\\mathrm{w,medido}} - T_{\\mathrm{w,predito}}$ (de modo que $e > 0$ corresponde a subestimação e $e < 0$ a superestimação). A distribuição residual concentra-se de maneira simétrica e estreita em torno de zero, com erro absoluto médio $\\mathrm{MAE} = 0,529\\,\\mathrm{K}$ e viés médio de $-0,072\\,\\mathrm{K}$, indicando ausência de erro sistemático relevante e apenas uma levíssima tendência média à superestimação, conservadora do ponto de vista da proteção térmica do motor.\n\nA Figura 2a e a Tabela 5 contrastam o $\\mathrm{RMSE}$ externo da equação selecionada frente a quatro modelos de aprendizado de máquina treinados exatamente sobre os mesmos registros. Enquanto a formulação física calibrada atinge $\\mathrm{RMSE} = 0,738\\,\\mathrm{K}$, a rede neural MLP apresenta erro quase dez vezes maior ($7,127\\,\\mathrm{K}$), seguida por Gradient Boosting ($10,915\\,\\mathrm{K}$), Random Forest ($12,505\\,\\mathrm{K}$) e regressão Ridge ($12,569\\,\\mathrm{K}$). Essa disparidade ilustra a incapacidade de regressões puramente empíricas de extrapolar o acoplamento quadrático da corrente com a convecção forçada e a realimentação térmica fora da envoltória de treinamento.\n\nA Figura 2b ilustra a análise de sensibilidade univariada \\emph{ceteris paribus}, variando cada entrada individualmente enquanto as demais permanecem fixas em seus valores de referência. Todas as nove variáveis ativas exibem respostas estritamente monótonas e suaves, sem inflexões espúrias ou extremos interiores: observa-se elevação estritamente crescente de $T_{\\mathrm{w}}$ com $I$, $R_{\\mathrm{amb}}$, $P_{\\mathrm{other}}$, $\\alpha_{\\mathrm{r}}$, $T_{\\mathrm{amb}}$ e $v_{\\mathrm{rated}}$, e redução estritamente decrescente com $G_{\\mathrm{base}}$, $G_{\\mathrm{forced}}$ e $v_{\\mathrm{air}}$, em plena concordância com a análise simbólica das derivadas parciais.",
-      "section_5_validity_domain_and_implementation": "Para a implantação segura do modelo em modo de sensor virtual (\\emph{soft sensor}), é indispensável distinguir a faixa operacional histórica validada da envoltória física contextual de continuidade analítica. A acurácia empírica reportada ($\\mathrm{RMSE} = 0,738\\,\\mathrm{K}$ em extrapolação selada e $1,806\\,\\mathrm{K}$ em seleção) vigora estritamente dentro dos limites históricos observados, onde devem ser configuradas as guardas operacionais de entrada: $I \\in [19,93;\\,106,43]\\,\\mathrm{A}$, $R_{\\mathrm{amb}} \\in [0,103;\\,0,341]\\,\\mathrm{ohm}$, $P_{\\mathrm{other}} \\in [34,87;\\,282,52]\\,\\mathrm{W}$, $G_{\\mathrm{base}} \\in [13,47;\\,29,88]\\,\\mathrm{W/K}$, $G_{\\mathrm{forced}} \\in [9,00;\\,23,91]\\,\\mathrm{W/K}$, $v_{\\mathrm{air}} \\in [0,432;\\,6,067]\\,\\mathrm{m/s}$, $v_{\\mathrm{rated}} \\in [2,016;\\,5,069]\\,\\mathrm{m/s}$, $\\alpha_{\\mathrm{r}} \\in [0,00376;\\,0,00409]\\,\\mathrm{1/K}$ e $T_{\\mathrm{amb}} \\in [277,54;\\,316,24]\\,\\mathrm{K}$.\n\nPor sua vez, a verificação de continuidade analítica cobriu $100\\%$ da envoltória física contextual definida na Tabela 6 (abrangendo, por exemplo, $I$ de $5,0$ a $200,0\\,\\mathrm{A}$, $v_{\\mathrm{air}}$ de $0,043$ a $15,0\\,\\mathrm{m/s}$ e $T_{\\mathrm{amb}}$ de $243,15$ a $333,15\\,\\mathrm{K}$), confirmando ausência total de polos, raízes negativas ou divergências numéricas. Contudo, operações fora da faixa histórica validada — ainda que numericamente contínuas dentro da envoltória física — devem acionar sinalizadores de alerta no sistema supervisório, uma vez que não possuem garantia empírica do mesmo nível de erro.\n\nNo que tange à robustez operacional do sensor virtual, deve-se monitorar a deriva instrumental em sensores de corrente ($I$, cujo efeito é quadrático sobre a dissipação térmica), na medição da velocidade do ar ($v_{\\mathrm{air}}$, sujeita a obstrução de dutos ou desgaste do ventilador) e no termômetro ambiente ($T_{\\mathrm{amb}}$, que entra aditivamente com ganho unitário). Recomenda-se implementar verificações de plausibilidade e saturação antes da avaliação da expressão algébrica, bem como conferir a reprodutibilidade determinística em aritmética de precisão simples e dupla conforme os casos de teste da Tabela 7 antes da entrada em produção em CLPs ou controladores embarcados.",
+      "document_subtitle": "Modelagem Termodinâmica Estacionária e Sensor Virtual para Temperatura de Enrolamentos de Motores Elétricos sob Convecção Forçada — Validação em Extrapolação Fora da Distribuição",
+      "executive_abstract": "Esta monografia apresenta a formulação calibrada, a análise estrutural e a validação estatística de um sensor virtual determinístico para a temperatura estacionária de enrolamentos ($T_{\\mathrm{w}}$, em $\\mathrm{K}$) em motores elétricos industriais de diferentes carcaças sob resfriamento combinado por convecção natural e forçada. Partindo de uma estrutura física de literatura com fechamento dimensional puro e apenas três parâmetros ajustados ($\\beta_{1}$, $\\beta_{2}$ e $\\beta_{3}$), o modelo obteve veredito \\textbf{VALIDADO}, alcançando coeficiente de determinação $R^2_{\\mathrm{sel}} = 0.9983$ e erro quadrático médio $\\mathrm{RMSE} = 1.3076\\,\\mathrm{K}$ na seleção interna, bem como $R^2 = 0.9948$ em interpolação. No corte externo selado de extrapolação fora da distribuição, a formulação atingiu $R^2_{\\mathrm{ext}} = 0.99977$, $\\mathrm{RMSE} = 0.5172\\,\\mathrm{K}$, $\\mathrm{MAE} = 0.3552\\,\\mathrm{K}$ e viés médio de $-0.1820\\,\\mathrm{K}$, superando amplamente os modelos de caixa-preta de referência, cujos erros variaram de $7.1268\\,\\mathrm{K}$ (MLP) a $12.5694\\,\\mathrm{K}$ (Ridge). A resposta do modelo é estritamente crescente com $I$, $R_{\\mathrm{amb}}$, $P_{\\mathrm{other}}$, $T_{\\mathrm{amb}}$, $\\alpha_{\\mathrm{r}}$ e $v_{\\mathrm{rated}}$, e estritamente decrescente com $G_{\\mathrm{base}}$, $G_{\\mathrm{forced}}$ e $v_{\\mathrm{air}}$. Embora a caixa operacional nominal observada ($+0\\%$) seja livre de singularidades, a auditoria na envoltória física contextual detectou cruzamento de polo no denominador a $25\\%$ de expansão, caracterizando o limite físico de instabilidade térmica (thermal runaway) e exigindo guardas rigorosas de domínio e de positividade do denominador na implantação industrial.",
+      "section_1_introduction_and_phenomenology": "O monitoramento térmico em regime permanente de enrolamentos estatóricos é um requisito crítico para a integridade do isolamento elétrico e para a gestão da vida útil de motores industriais. A temperatura estacionária do enrolamento ($T_{\\mathrm{w}}$) resulta do equilíbrio entre a geração interna de calor e a capacidade de dissipação térmica para o ambiente. A geração térmica compreende as perdas por efeito Joule nos condutores, governadas pela corrente eficaz de fase ($I$) e pela resistência elétrica à temperatura ambiente ($R_{\\mathrm{amb}}$), acrescidas das perdas auxiliares no núcleo magnético e por atrito mecânico ($P_{\\mathrm{other}}$). Um aspecto fenomenológico central é a realimentação eletrotérmica positiva: conforme $T_{\\mathrm{w}}$ se eleva acima da temperatura ambiente ($T_{\\mathrm{amb}}$), a resistência elétrica do condutor cresce proporcionalmente ao coeficiente térmico de resistência ($\\alpha_{\\mathrm{r}}$), amplificando a dissipação Joule para uma mesma corrente aplicada. Em contrapartida, a rejeição de calor ocorre por duas vias paralelas: a condutância térmica basal por convecção natural e radiação da carcaça ($G_{\\mathrm{base}}$) e a condutância por convecção forçada, parametrizada pela condutância nominal de projeto ($G_{\\mathrm{forced}}$) modulada pela razão entre a velocidade medida do ar de resfriamento ($v_{\\mathrm{air}}$) e sua velocidade nominal de referência ($v_{\\mathrm{rated}}$). O objetivo deste estudo, desenvolvido pela SASUD (Sistemas Avançados de Sudameira), é estabelecer uma equação compacta, dimensionalmente fechada e fisicamente interpretável para operar como sensor virtual de $T_{\\mathrm{w}}$ em toda a frota de motores monitorados.",
+      "section_2_mathematical_derivation_and_terms": "A equação selecionada origina-se de uma hipótese estrutural de literatura calibrada empiricamente, pertencente ao nível de fechamento dimensional puro e livre de âncoras de referência arbitrárias. Na expressão apresentada acima, o termo de linha de base $T_{\\mathrm{amb}}$ estabelece o patamar térmico do ar de resfriamento, ao qual se soma o incremento estacionário de temperatura do enrolamento. O numerador da fração representa a potência térmica efetiva incidente no enrolamento à temperatura de referência, combinando a dissipação Joule nominal proporcional a $I^2 R_{\\mathrm{amb}}$ com a parcela das perdas auxiliares ponderada pelo parâmetro adimensional $\\beta_{1} = 0.8788$ (erro padrão relativo de $1.037\\%$). O denominador traduz a condutância térmica líquida efetiva do sistema, composta pela soma da condutância natural $G_{\\mathrm{base}}$ com a parcela convectiva forçada, na qual $\\beta_{2} = 0.9693$ (erro padrão relativo de $0.256\\%$) calibra $G_{\\mathrm{forced}}$ e o expoente adimensional $\\beta_{3} = 0.6249$ (erro padrão relativo de $1.563\\%$) governa a lei de potência aplicada à razão adimensional de velocidades $v_{\\mathrm{air}}/v_{\\mathrm{rated}}$. Desse total de condutância subtrai-se o termo de realimentação eletrotérmica $I^2 R_{\\mathrm{amb}} \\alpha_{\\mathrm{r}}$, cuja dimensão física é idêntica à de condutância térmica ($\\mathrm{W/K}$), refletindo a redução da margem de estabilidade térmica devido ao aumento da resistência com a temperatura. Do ponto de vista de escala dimensional compartilhada, o par de velocidades $v_{\\mathrm{air}}$ e $v_{\\mathrm{rated}}$ apresenta homogeneidade exata de potência (expoente mediano nulo e deriva nula), enquanto o grupo de condutâncias $G_{\\mathrm{base}}$ e $G_{\\mathrm{forced}}$ exibe expoente mediano de $-0.0936$ sem homogeneidade de potência estrita devido à competição com o termo subtrativo de realimentação. Em total conformidade com a análise de monotonicidade parcial, $T_{\\mathrm{w}}$ cresce estritamente com $I$, $R_{\\mathrm{amb}}$, $P_{\\mathrm{other}}$, $T_{\\mathrm{amb}}$, $\\alpha_{\\mathrm{r}}$ e $v_{\\mathrm{rated}}$, e decresce estritamente com $G_{\\mathrm{base}}$, $G_{\\mathrm{forced}}$ e $v_{\\mathrm{air}}$, sem divergências de sinal pré-voo.",
+      "section_3_sensitivity_collinearity_and_alternatives": "A análise de condicionamento numérico indica um fator de inflação de variância máximo entre variáveis ativas de $\\mathrm{VIF} = 12.15$, valor moderado que reflete correlações construtivas esperadas entre porte do motor, resistência de fase, perdas auxiliares e condutâncias térmicas, mas que não comprometeu a identificabilidade dos três parâmetros ajustados, todos com erros padrão relativos inferiores a $1.6\\%$. A seleção da formulação final frente aos candidatos rivais da Tabela 4 baseou-se em critérios conjuntos de precisão, integridade física e utilidade operacional. O rival de posto 1, com apenas 1 parâmetro e $\\mathrm{VIF} = 12.15$, atingiu $R^2_{\\mathrm{sel}} = 0.99791$ e $\\mathrm{RMSE} = 1.4506\\,\\mathrm{K}$, desempenho ligeiramente inferior ao da equação selecionada ($\\mathrm{RMSE} = 1.3076\\,\\mathrm{K}$), sendo descartado por apresentar ruptura na envoltória física. O rival de posto 2, com 2 parâmetros e menor colinearidade ($\\mathrm{VIF} = 1.52$), degradou substancialmente o ajuste ($R^2_{\\mathrm{sel}} = 0.98222$, $\\mathrm{RMSE} = 4.2278\\,\\mathrm{K}$) e foi rejeitado por manter variável ativa inerte. De modo análogo, o rival de posto 3 (2 parâmetros, $\\mathrm{VIF} = 1.51$) apresentou $R^2_{\\mathrm{sel}} = 0.98217$ e $\\mathrm{RMSE} = 4.2337\\,\\mathrm{K}$, sendo preterido pelo maior erro na seleção. Assim, a equação escolhida oferece o melhor compromisso entre fidelidade fenomenológica, baixa incerteza paramétrica e precisão preditiva.",
+      "section_4_statistical_validation_and_figures_walkthrough": "Na Figura 1a, o diagrama de paridade fora da amostra no corte selado de extrapolação evidencia alinhamento rigoroso ao longo da linha de identidade, confirmado pelo coeficiente de determinação $R^2_{\\mathrm{ext}} = 0.99977$ e pelo erro quadrático médio de apenas $0.5172\\,\\mathrm{K}$ ($\\mathrm{MAE} = 0.3552\\,\\mathrm{K}$), comprovando que a estrutura física preserva a precisão mesmo além dos limites de treinamento. Na Figura 1b, o histograma de resíduos — definidos como $e = T_{\\mathrm{w,medido}} - T_{\\mathrm{w,predito}}$, onde valores positivos indicam subestimação e negativos indicam superestimação — exibe distribuição concentrada em torno de zero com viés médio discreto de $-0.1820\\,\\mathrm{K}$ (leve tendência de superestimação), sem caudas patológicas ou desvios sistemáticos relevantes. Na Figura 2a e na Tabela 5, o confronto de desempenho no mesmo conjunto de extrapolação selada demonstra a superioridade decisiva da formulação física sobre modelos empíricos de caixa-preta treinados exatamente nas mesmas observações: enquanto a equação selecionada alcança $\\mathrm{RMSE} = 0.5172\\,\\mathrm{K}$, a rede neural MLP registra $7.1268\\,\\mathrm{K}$, o Gradient Boosting (GBM) atinge $10.9153\\,\\mathrm{K}$, a Floresta Aleatória (Random Forest) alcança $12.5052\\,\\mathrm{K}$ e a regressão Ridge chega a $12.5694\\,\\mathrm{K}$, ou seja, erros mais de treze vezes superiores ao do modelo físico. Na Figura 2b, as curvas de sensibilidade univariada ceteris paribus confirmam comportamento estritamente monótono para todas as nove variáveis ativas: $T_{\\mathrm{w}}$ aumenta de forma estritamente crescente com $I$, $R_{\\mathrm{amb}}$, $P_{\\mathrm{other}}$, $T_{\\mathrm{amb}}$, $\\alpha_{\\mathrm{r}}$ e $v_{\\mathrm{rated}}$, e diminui de forma estritamente decrescente com $G_{\\mathrm{base}}$, $G_{\\mathrm{forced}}$ e $v_{\\mathrm{air}}$, validando a coerência termodinâmica local e global do sensor virtual.",
+      "section_5_validity_domain_and_implementation": "Para a implantação como sensor virtual em ambiente industrial, é imperativo distinguir a faixa operacional histórica validada — onde vigora a precisão empírica documentada ($\\mathrm{RMSE} = 0.5172\\,\\mathrm{K}$ em extrapolação e $1.3076\\,\\mathrm{K}$ na seleção) — da envoltória física contextual avaliada na Tabela 6. Embora a caixa nominal observada ($+0\\%$) esteja isenta de falhas internas, a auditoria de continuidade analítica sobre a envoltória física contextual classificou a saúde global do domínio como não contínua ($0\\%$ da envoltória contextual livre de polos), identificando um cruzamento de polo no denominador a $25\\%$ de expansão no ponto testemunha $I = 126.47\\,\\mathrm{A}$, $R_{\\mathrm{amb}} = 0.46353\\,\\mathrm{ohm}$, $P_{\\mathrm{other}} = 312.61\\,\\mathrm{W}$, $G_{\\mathrm{base}} = 19.036\\,\\mathrm{W/K}$, $G_{\\mathrm{forced}} = 8.601\\,\\mathrm{W/K}$, $v_{\\mathrm{air}} = 4.5127\\,\\mathrm{m/s}$, $v_{\\mathrm{rated}} = 6.0448\\,\\mathrm{m/s}$, $\\alpha_{\\mathrm{r}} = 0.00367\\,\\mathrm{1/K}$ e $T_{\\mathrm{amb}} = 303.21\\,\\mathrm{K}$. Fisicamente, esse polo corresponde ao limiar de fuga térmica (thermal runaway), no qual a realimentação Joule $I^2 R_{\\mathrm{amb}} \\alpha_{\\mathrm{r}}$ iguala ou supera a condutância térmica total. Consequentemente, a implementação em controlador lógico programável ou sistema supervisório deve incluir guardas de entrada estritas na faixa histórica observada (por exemplo, $I \\in [19.93, 106.43]\\,\\mathrm{A}$, $R_{\\mathrm{amb}} \\in [0.1030, 0.3411]\\,\\mathrm{ohm}$, $v_{\\mathrm{air}} \\in [0.4325, 6.0667]\\,\\mathrm{m/s}$ e $T_{\\mathrm{amb}} \\in [277.54, 316.24]\\,\\mathrm{K}$) e uma trava explícita de positividade estrita do denominador, acionando alarme de sobrecarga térmica caso a margem de condutância líquida se aproxime de zero. Ademais, recomenda-se monitorar a deriva instrumental dos sensores de corrente $I$ e de velocidade do ar $v_{\\mathrm{air}}$, pois erros quadráticos em $I$ ou obstruções no fluxo de ventilação impactam diretamente a margem do denominador, bem como executar a verificação determinística de precisão simples e dupla especificada na Tabela 7 antes da entrada em operação.",
       "parameter_meanings_localized": [
         {
           "name": "beta_1",
-          "meaning": "Fator de ponderação efetivo das perdas auxiliares"
+          "meaning": "Fração efetiva das perdas auxiliares magnéticas e mecânicas aquecendo o enrolamento"
         },
         {
           "name": "beta_2",
-          "meaning": "Fator de calibração da condutância térmica natural"
+          "meaning": "Fator de calibração da condutância térmica nominal por convecção forçada"
         },
         {
           "name": "beta_3",
-          "meaning": "Fator de calibração da condutância térmica forçada"
-        },
-        {
-          "name": "beta_4",
-          "meaning": "Expoente da velocidade na convecção forçada"
-        },
-        {
-          "name": "beta_5",
-          "meaning": "Coeficiente de perturbação da realimentação térmica de primeira ordem"
+          "meaning": "Expoente de lei de potência da velocidade na convecção forçada"
         }
       ]
     },
     "en": {
-      "document_subtitle": "Validated Soft-Sensor Formulation for Steady-State Electric Motor Winding Temperature Under Forced Convection",
-      "executive_abstract": "This technical monograph documents a validated soft-sensor formulation developed by SASUD (Sistemas Avanzados de Sudameira) to estimate the steady-state winding temperature $T_{\\mathrm{w}}$ of industrial electric motors operating under forced-air cooling. Built upon a calibrated literature-prior thermal balance structure with five dimensionless parameters ($\\beta_{1}$ through $\\beta_{5}$), the model integrates Joule heating, auxiliary core and mechanical losses, parallel natural and forced convective heat rejection, and first-order electro-thermal resistance feedback.\n\nAcross the selection split, the model achieves $R^2 = 0.99675$ with an RMSE of $1.806\\,\\mathrm{K}$. On the primary sealed out-of-distribution extrapolation split, predictive fidelity reaches $R^2 = 0.99953$, an RMSE of $0.738\\,\\mathrm{K}$, a MAE of $0.529\\,\\mathrm{K}$, and a mean residual bias of $-0.072\\,\\mathrm{K}$ (indicating a negligible average overestimation under the residual convention $e = y_{\\mathrm{measured}} - y_{\\mathrm{predicted}}$). This performance surpasses all benchmark black-box and linear baselines trained on identical data by roughly one order of magnitude, outperforming MLP ($7.127\\,\\mathrm{K}$), GBM ($10.915\\,\\mathrm{K}$), Random Forest ($12.505\\,\\mathrm{K}$), and Ridge regression ($12.569\\,\\mathrm{K}$).\n\nAll partial derivatives exhibit strictly consistent physical monotonicity across the operating domain: $T_{\\mathrm{w}}$ is strictly increasing with $I$, $R_{\\mathrm{amb}}$, $P_{\\mathrm{other}}$, $T_{\\mathrm{amb}}$, $\\alpha_{\\mathrm{r}}$, and $v_{\\mathrm{rated}}$, and strictly decreasing with $G_{\\mathrm{base}}$, $G_{\\mathrm{forced}}$, and $v_{\\mathrm{air}}$. Analytic continuity is verified across $100\\%$ of the contextual physical envelope defined in Table 6 without poles or interior singularities, while empirical accuracy claims remain bounded to the historical validated operating domain. The formulation receives the formal verdict of \\textbf{VALIDATED} and is cleared for deterministic soft-sensor deployment.",
-      "section_1_introduction_and_phenomenology": "Reliable estimation of steady-state winding temperature $T_{\\mathrm{w}}$ is critical for asset protection, insulation life management, and thermal derating in industrial electric motors spanning diverse frame ratings. Direct embedded temperature sensing via resistance temperature detectors (RTDs) or thermocouples is often unavailable, degraded, or economically prohibitive across legacy motor fleets. A physics-grounded soft sensor bridges this gap by inferring $T_{\\mathrm{w}}$ continuously from readily available electrical, ambient, and ventilation measurements.\n\nAt thermal equilibrium, the winding temperature rise above the ambient cooling air temperature $T_{\\mathrm{amb}}$ is governed by the balance between internal heat generation and external heat dissipation. Internal heat sources consist of stator and rotor copper losses driven by the RMS winding electrical current $I$ and the ambient-reference winding resistance $R_{\\mathrm{amb}}$, combined with auxiliary iron and mechanical heat dissipation $P_{\\mathrm{other}}$. Because metallic winding resistance rises with temperature according to the temperature coefficient of winding resistance $\\alpha_{\\mathrm{r}}$, elevated temperatures amplify Joule heating in a positive electro-thermal feedback loop.\n\nHeat rejection to the surrounding environment occurs through two parallel thermal pathways: natural basal thermal conductance $G_{\\mathrm{base}}$ (representing free convection and casing radiation) and forced-air convection scaled from the nominal forced-air thermal conductance $G_{\\mathrm{forced}}$ by the ratio of measured cooling air velocity $v_{\\mathrm{air}}$ to rated reference cooling air velocity $v_{\\mathrm{rated}}$. Capturing the nonlinear interplay between convective velocity scaling and resistance-temperature feedback is essential for accurate extrapolation across varying load and ventilation regimes.",
-      "section_2_mathematical_derivation_and_terms": "The selected formulation originates from a calibrated literature-prior thermal balance hypothesis rather than unconstrained symbolic discovery. Equations (1), (2), and (3) above express the steady-state winding temperature $T_{\\mathrm{w}}$ as the sum of the ambient cooling air temperature $T_{\\mathrm{amb}}$ and a coupled thermal rise term governed by five calibrated dimensionless parameters.\n\nThe total effective heat generation numerator combines baseline Joule heating, proportional to $I^{2} R_{\\mathrm{amb}}$, with the weighted auxiliary core and mechanical loss term scaled by $\\beta_{1} = 0.98909$ (relative standard error $1.492\\%$). Because $\\beta_{1}$ lies very close to unity, the calibration confirms that nearly the full auxiliary loss $P_{\\mathrm{other}}$ contributes directly to the thermal network governing winding temperature rise.\n\nThe denominator represents the total effective thermal conductance of the motor housing and cooling circuit. It sums the calibrated natural basal conductance, weighted by $\\beta_{2} = 1.10330$ ($0.859\\%$ RSE), and the calibrated forced-air conductance, weighted by $\\beta_{3} = 1.11207$ ($0.750\\%$ RSE) and modulated by the dimensionless air-velocity ratio raised to the power $\\beta_{4} = 0.71433$ ($1.776\\%$ RSE). The exponent $\\beta_{4} \\approx 0.71$ aligns closely with classical turbulent forced-convection Nusselt-Reynolds correlations for finned industrial motor frames.\n\nElectro-thermal coupling is captured by the multiplicative first-order feedback perturbation factor containing $\\alpha_{\\mathrm{r}}$ and the calibration coefficient $\\beta_{5} = 2.23884$ ($3.362\\%$ RSE). This term accounts for the self-reinforcing increase in copper losses as winding resistance rises above $R_{\\mathrm{amb}}$, scaled inversely by the total effective thermal conductance. Consistent with physical first principles and confirmed by preflight monotonicity checks, $T_{\\mathrm{w}}$ increases strictly with $I$, $R_{\\mathrm{amb}}$, $P_{\\mathrm{other}}$, $T_{\\mathrm{amb}}$, $\\alpha_{\\mathrm{r}}$, and $v_{\\mathrm{rated}}$ (since a higher rated reference speed reduces the normalized cooling ratio at fixed $v_{\\mathrm{air}}$), while decreasing strictly with $G_{\\mathrm{base}}$, $G_{\\mathrm{forced}}$, and $v_{\\mathrm{air}}$.",
-      "section_3_sensitivity_collinearity_and_alternatives": "Parameter identifiability and structural conditioning were evaluated alongside competing candidate structures. The maximum active variance inflation factor across the model terms is $\\mathrm{VIF}_{\\max} = 12.15$, reflecting moderate-to-elevated collinearity inherent to multi-frame motor datasets where current, resistance, auxiliary losses, and thermal conductances co-vary with machine size. Despite this covariate correlation, all five dimensionless parameters remain tightly identified, with relative standard errors ranging from $0.750\\%$ ($\\beta_{3}$) to $3.362\\%$ ($\\beta_{5}$), demonstrating that the literature-prior parameterization avoids severe rank deficiency.\n\nComparison against alternative candidate formulations reveals an instructive trade-off between selection-split fit and physical completeness. On the selection split, the Rank 1 rival (1 parameter, $R^2 = 0.99791$, RMSE $= 1.451\\,\\mathrm{K}$) and the Rank 2 rival (3 parameters, $R^2 = 0.99762$, RMSE $= 1.547\\,\\mathrm{K}$) achieved slightly lower selection RMSE than the selected 5-parameter formulation ($R^2 = 0.99675$, RMSE $= 1.806\\,\\mathrm{K}$), whereas the Rank 3 rival (2 parameters, $R^2 = 0.98387$, RMSE $= 4.026\\,\\mathrm{K}$) exhibited substantially higher error. The 5-parameter structure was retained because it explicitly resolves all governing physical mechanisms—separating natural conductance, forced-convection velocity scaling, auxiliary loss weighting, and electro-thermal resistance feedback—yielding superior physical transparency, pole-free domain continuity, and exceptional sealed out-of-distribution extrapolation ($R^2 = 0.99953$, RMSE $= 0.738\\,\\mathrm{K}$).",
-      "section_4_statistical_validation_and_figures_walkthrough": "Figure 1a presents the out-of-sample parity plot comparing measured and predicted $T_{\\mathrm{w}}$ across the sealed out-of-distribution extrapolation split. Data points align tightly along the $1:1$ identity line across the full temperature span, reflecting $R^2 = 0.99953$, an RMSE of $0.738\\,\\mathrm{K}$, and a MAE of $0.529\\,\\mathrm{K}$. This confirms that the calibrated thermal balance generalizes accurately beyond the training distribution without systematic slope distortion.\n\nFigure 1b displays the distribution of prediction residuals defined as $e = y_{\\mathrm{measured}} - y_{\\mathrm{predicted}}$. The histogram is sharply centered near zero with a mean bias of $-0.072\\,\\mathrm{K}$, indicating a negligible average overestimation. The absence of heavy asymmetric tails or multimodal clustering confirms that no major unmodeled thermal regime or systematic offset corrupts the extrapolation performance.\n\nFigure 2a and Table 5 benchmark the selected soft sensor against four machine-learning and linear baselines trained on identical rows. On the sealed out-of-distribution split, the selected formulation achieves an RMSE of $0.738\\,\\mathrm{K}$, outperforming the Multi-Layer Perceptron ($7.127\\,\\mathrm{K}$) by nearly an order of magnitude, and outperforming Gradient Boosting ($10.915\\,\\mathrm{K}$), Random Forest ($12.505\\,\\mathrm{K}$), and Ridge regression ($12.569\\,\\mathrm{K}$) by factors of $14.8\\times$ to $17.0\\times$. This wide margin underscores the advantage of embedding physical heat-transfer structure when extrapolating to unseen motor ratings and load-cooling combinations.\n\nFigure 2b illustrates the univariate \\emph{ceteris paribus} sensitivity curves for all nine active inputs. In complete agreement with the analytical partial-derivative audit, every active variable exhibits strictly monotonic behavior across the evaluated domain: $T_{\\mathrm{w}}$ rises monotonically with $I$, $R_{\\mathrm{amb}}$, $P_{\\mathrm{other}}$, $T_{\\mathrm{amb}}$, $\\alpha_{\\mathrm{r}}$, and $v_{\\mathrm{rated}}$, and falls monotonically with $G_{\\mathrm{base}}$, $G_{\\mathrm{forced}}$, and $v_{\\mathrm{air}}$, with smooth curvature and no spurious interior extrema.",
-      "section_5_validity_domain_and_implementation": "For industrial soft-sensor deployment, a strict distinction must be maintained between the historical validated operating guard and the broader contextual physical continuity envelope. Empirical accuracy guarantees (RMSE $= 0.738\\,\\mathrm{K}$ on sealed OOD extrapolation and $1.806\\,\\mathrm{K}$ on selection) apply strictly within the observed historical operating bounds, where runtime input-range guards should flag or hold out-of-range measurements. Beyond those historical bounds, analytic continuity has been verified across $100\\%$ of the contextual physical envelope detailed in Table 6 (spanning $I \\in [5.0, 200.0]\\,\\mathrm{A}$, $R_{\\mathrm{amb}} \\in [0.02, 1.0]\\,\\mathrm{ohm}$, $P_{\\mathrm{other}} \\in [10.0, 600.0]\\,\\mathrm{W}$, $G_{\\mathrm{base}} \\in [5.0, 50.0]\\,\\mathrm{W/K}$, $G_{\\mathrm{forced}} \\in [5.0, 50.0]\\,\\mathrm{W/K}$, $v_{\\mathrm{air}} \\in [0.043, 15.0]\\,\\mathrm{m/s}$, $v_{\\mathrm{rated}} \\in [1.0, 12.0]\\,\\mathrm{m/s}$, $\\alpha_{\\mathrm{r}} \\in [0.003, 0.0045]\\,\\mathrm{1/K}$, and $T_{\\mathrm{amb}} \\in [243.15, 333.15]\\,\\mathrm{K}$), confirming the complete absence of poles, division-by-zero singularities, or numerical blow-ups.\n\nIn field operation, transmitter drift propagates predictably through the algebraic structure. Ambient temperature sensor drift shifts $T_{\\mathrm{w}}$ directly on a $1:1$ basis ($\\partial T_{\\mathrm{w}} / \\partial T_{\\mathrm{amb}} = 1$). Current transducer bias enters quadratically through $I^{2} R_{\\mathrm{amb}}$ and is further amplified by the electro-thermal feedback term, making periodic calibration of current transformers and anemometers ($v_{\\mathrm{air}}$) essential to prevent silent thermal-margin erosion. Because $G_{\\mathrm{base}} > 0$ remains strictly positive, the denominator remains well-bounded even under severe fan degradation ($v_{\\mathrm{air}} \\to 0$).\n\nBecause the model passes all validation gates with a \\textbf{VALIDATED} verdict, deterministic code emission is authorized. Implementation teams deploying the soft sensor into PLC, DCS, or edge-computing environments must validate their compiled 64-bit or 32-bit floating-point routines against the deterministic verification vectors in Table 7 to guarantee bit-level numerical equivalence prior to commissioning.",
+      "document_subtitle": "Validated Soft-Sensor Thermal Model for Steady-State Electric Motor Winding Temperature Under Forced Convection",
+      "executive_abstract": "This technical monograph documents the formulation, parameter calibration, statistical validation, and deployment envelope of a steady-state thermal soft sensor for industrial electric motor windings under forced-air convection, developed under the SASUD (Sistemas Avanzados de Sudameira) Formuladora framework. The selected model is a calibrated literature-prior structure achieving pure dimensional closure with three dimensionless parameters ($\\beta_{1}$, $\\beta_{2}$, $\\beta_{3}$) and zero reference anchors. It predicts steady-state winding temperature $T_{\\mathrm{w}}$ in $\\mathrm{K}$ from nine measured operating and design variables: ambient temperature $T_{\\mathrm{amb}}$, RMS phase current $I$, ambient-reference winding resistance $R_{\\mathrm{amb}}$, auxiliary iron and mechanical losses $P_{\\mathrm{other}}$, natural basal thermal conductance $G_{\\mathrm{base}}$, nominal forced-air conductance $G_{\\mathrm{forced}}$, measured cooling air velocity $v_{\\mathrm{air}}$, rated cooling air velocity $v_{\\mathrm{rated}}$, and the resistance temperature coefficient $\\alpha_{\\mathrm{r}}$.\n\nAcross the model selection dataset, the calibrated structure achieves $R^{2} = 0.9983$ with a root-mean-square error of $1.308\\,\\mathrm{K}$, and maintains $R^{2} = 0.9948$ on internal interpolation. Under the primary external validation split (sealed out-of-distribution extrapolation), the model reaches $R^{2} = 0.99977$, $\\mathrm{RMSE} = 0.517\\,\\mathrm{K}$, $\\mathrm{MAE} = 0.355\\,\\mathrm{K}$, and a mean residual bias of $-0.182\\,\\mathrm{K}$ (indicating a slight systematic overestimation of $T_{\\mathrm{w}}$ under the convention $e = y_{\\mathrm{measured}} - y_{\\mathrm{predicted}}$). In the same extrapolation regime, standard black-box benchmarks degrade by more than an order of magnitude, yielding RMSE values of $7.127\\,\\mathrm{K}$ (MLP), $10.915\\,\\mathrm{K}$ (GBM), $12.505\\,\\mathrm{K}$ (Random Forest), and $12.569\\,\\mathrm{K}$ (Ridge). Consistent with the physical heat-balance structure, $T_{\\mathrm{w}}$ is strictly increasing with $I$, $R_{\\mathrm{amb}}$, $P_{\\mathrm{other}}$, $v_{\\mathrm{rated}}$, $\\alpha_{\\mathrm{r}}$, and $T_{\\mathrm{amb}}$, and strictly decreasing with $G_{\\mathrm{base}}$, $G_{\\mathrm{forced}}$, and $v_{\\mathrm{air}}$.\n\nBased on its external extrapolation accuracy and pole-free continuity across the nominal historical operating box ($+0\\%$), the model achieves a \\textbf{VALIDATED} verdict. However, analytical domain auditing reveals that global continuity is not unconditionally healthy across the wider contextual physical envelope ($0\\%$ verified expansion): a denominator pole crossing—representing physical thermal runaway where Joule-heating temperature feedback balances total cooling conductance—occurs at the $25\\%$ expansion ring (witnessed at $I = 126.47\\,\\mathrm{A}$, $R_{\\mathrm{amb}} = 0.46353\\,\\mathrm{ohm}$, $G_{\\mathrm{base}} = 19.036\\,\\mathrm{W/K}$, $G_{\\mathrm{forced}} = 8.601\\,\\mathrm{W/K}$, $v_{\\mathrm{air}} = 4.5127\\,\\mathrm{m/s}$, $v_{\\mathrm{rated}} = 6.0448\\,\\mathrm{m/s}$, $\\alpha_{\\mathrm{r}} = 0.00367\\,\\mathrm{1/K}$, $P_{\\mathrm{other}} = 312.61\\,\\mathrm{W}$, and $T_{\\mathrm{amb}} = 303.21\\,\\mathrm{K}$). Consequently, industrial soft-sensor deployment requires strict runtime input holding within the validated historical operating guard and an explicit denominator positivity guard.",
+      "section_1_introduction_and_phenomenology": "Reliable thermal monitoring of stator windings is a primary safeguard against insulation degradation, premature bearing failure, and catastrophic burnout in industrial electric motors. Direct embedded temperature sensing (such as stator-slot RTDs or thermocouples) is frequently unavailable on legacy frames, vulnerable to sensor drift, or economically impractical across large motor fleets of varied frame ratings. A physics-grounded soft sensor that infers steady-state winding temperature $T_{\\mathrm{w}}$ from readily available electrical, ambient, and ventilation measurements provides continuous thermal supervision without intrusive hardware modifications.\n\nAt steady state, the winding temperature rise above ambient air temperature $T_{\\mathrm{amb}}$ is governed by the balance between internal heat generation and heat rejection to the surrounding cooling medium. Internal heat generation comprises two main contributions: copper Joule losses proportional to $I^{2} R_{\\mathrm{amb}}$ and auxiliary core (iron) and mechanical losses $P_{\\mathrm{other}}$. Crucially, copper electrical resistivity increases linearly with temperature through the temperature coefficient $\\alpha_{\\mathrm{r}}$. This creates a positive electro-thermal feedback loop: higher winding temperature raises electrical resistance, which further increases Joule dissipation at a given RMS current $I$.\n\nHeat rejection occurs through parallel pathways combining natural basal conductance $G_{\\mathrm{base}}$ (free convection and casing radiation) and forced-air convection driven by the cooling fan. The forced-convection conductance scales with the nominal design conductance $G_{\\mathrm{forced}}$ modulated by a power-law function of the dimensionless air velocity ratio $v_{\\mathrm{air}} / v_{\\mathrm{rated}}$. When cooling airflow is sufficient, total thermal conductance exceeds the destabilizing Joule feedback rate and the motor settles to a stable equilibrium temperature $T_{\\mathrm{w}}$. Under severe overload or degraded ventilation, however, the electro-thermal feedback rate approaches the total thermal conductance, leading to steep temperature escalation and potential thermal runaway.",
+      "section_2_mathematical_derivation_and_terms": "Equations (1), (2), and (3) above present the calibrated literature-prior thermal balance in SI units, its dimensionless structural grouping, and its engineering deployment form. Rather than an unconstrained symbolic regression fit, the structure enforces pure dimensional closure directly from steady-state lumped-parameter heat transfer with temperature-dependent ohmic heating, leaving only three dimensionless parameters ($\\beta_{1}$, $\\beta_{2}$, and $\\beta_{3}$) to be calibrated from empirical data.\n\nThe additive baseline $T_{\\mathrm{amb}}$ establishes the zero-loss thermal equilibrium in $\\mathrm{K}$, ensuring exact thermodynamic consistency when both electrical current $I$ and auxiliary losses $P_{\\mathrm{other}}$ vanish. The numerator represents the effective steady-state thermal power in $\\mathrm{W}$ entering the winding node: it combines the ambient-referenced ohmic loss $I^{2} R_{\\mathrm{amb}}$ with the calibrated fraction $\\beta_{1} P_{\\mathrm{other}}$. The fitted estimate $\\beta_{1} = 0.8788$ (relative standard error $1.037\\%$) indicates that approximately $87.9\\%$ of the recorded auxiliary iron and mechanical losses thermally couple into the winding temperature rise, with the remainder dissipated directly through the frame or shaft.\n\nThe denominator carries units of thermal conductance ($\\mathrm{W/K}$) and governs the net heat-rejection margin. Its first two terms sum the natural basal conductance $G_{\\mathrm{base}}$ and the velocity-modulated forced-convection conductance $\\beta_{2} G_{\\mathrm{forced}} (v_{\\mathrm{air}} / v_{\\mathrm{rated}})^{\\beta_{3}}$. Because $v_{\\mathrm{air}}$ and $v_{\\mathrm{rated}}$ share the velocity dimension $\\mathrm{m/s}$ and enter exclusively as a dimensionless ratio, the velocity group exhibits exact power-law homogeneity (scaling exponent $0.0$ with zero drift). The calibrated conductance multiplier $\\beta_{2} = 0.9693$ (relative standard error $0.256\\%$) refines the nominal forced-convection rating, while the exponent $\\beta_{3} = 0.6249$ (relative standard error $1.563\\%$) falls squarely within the classical turbulent-to-mixed forced-convection Nusselt-Reynolds scaling range. In contrast, the conductance pair $G_{\\mathrm{base}}$ and $G_{\\mathrm{forced}}$ ($\\mathrm{W/K}$) enters additively alongside the subtracted electro-thermal feedback term, yielding non-homogeneous scaling (median scaling exponent $-0.0936$, drift $0.0239$).\n\nThe third denominator term, $-I^{2} R_{\\mathrm{amb}} \\alpha_{\\mathrm{r}}$, captures the positive resistance-temperature feedback of copper or aluminum windings. Because this term reduces the net effective conductance, it introduces a physically meaningful singularity boundary whenever $I^{2} R_{\\mathrm{amb}} \\alpha_{\\mathrm{r}}$ approaches $G_{\\mathrm{base}} + \\beta_{2} G_{\\mathrm{forced}} (v_{\\mathrm{air}} / v_{\\mathrm{rated}})^{\\beta_{3}}$. Across the validated positive-denominator operating domain, the partial derivatives confirm strict monotonicity for every active input: $T_{\\mathrm{w}}$ is strictly increasing with $I$, $R_{\\mathrm{amb}}$, $P_{\\mathrm{other}}$, $v_{\\mathrm{rated}}$, $\\alpha_{\\mathrm{r}}$, and $T_{\\mathrm{amb}}$, and strictly decreasing with $G_{\\mathrm{base}}$, $G_{\\mathrm{forced}}$, and $v_{\\mathrm{air}}$, with zero sign mismatches against physical expectations.",
+      "section_3_sensitivity_collinearity_and_alternatives": "Parameter identifiability of the selected three-parameter model is high, with relative standard errors of $0.256\\%$ for $\\beta_{2}$, $1.037\\%$ for $\\beta_{1}$, and $1.563\\%$ for $\\beta_{3}$. The maximum active variance inflation factor across the model terms is $\\mathrm{VIF} = 12.15$. This moderate collinearity arises naturally from the coupled electro-thermal structure, where current $I$ and resistance $R_{\\mathrm{amb}}$ appear jointly in both the numerator ohmic-heating term and the denominator feedback term, and where $G_{\\mathrm{base}}$ and $G_{\\mathrm{forced}}$ act additively in the denominator. Despite this structural coupling, the tight parameter standard errors and exceptional out-of-distribution generalization confirm that all three parameters are stably identified without overfitting.\n\nThree rival candidate structures from the model tournament were evaluated against the selected formulation (Table 4). Rival 1, a more parsimonious one-parameter simplification, achieved a close selection fit ($R^{2} = 0.99791$, $\\mathrm{RMSE} = 1.451\\,\\mathrm{K}$) with the same maximum $\\mathrm{VIF} = 12.15$, but was rejected due to a physical envelope breakdown in addition to its higher selection error compared to the selected model ($\\mathrm{RMSE} = 1.308\\,\\mathrm{K}$). Rival 2 ($2$ parameters, $R^{2} = 0.98222$, $\\mathrm{RMSE} = 4.228\\,\\mathrm{K}$, $\\mathrm{VIF} = 1.52$) and Rival 3 ($2$ parameters, $R^{2} = 0.98217$, $\\mathrm{RMSE} = 4.234\\,\\mathrm{K}$, $\\mathrm{VIF} = 1.51$) exhibited substantially lower collinearity but suffered more than a threefold increase in selection RMSE; Rival 2 was additionally disqualified for containing a dead active variable, while Rival 3 was rejected for its higher selection RMSE. The selected three-parameter formulation therefore represents the optimal balance of physical fidelity, parameter precision, and predictive accuracy.",
+      "section_4_statistical_validation_and_figures_walkthrough": "Figure 1a presents the out-of-sample parity plot comparing predicted and measured steady-state winding temperatures $T_{\\mathrm{w}}$ on the sealed out-of-distribution extrapolation split. The predictions align tightly along the $1:1$ identity line across the entire extrapolated temperature range, confirming the external coefficient of determination $R^{2} = 0.99977$ and $\\mathrm{RMSE} = 0.517\\,\\mathrm{K}$. Because the model preserves exact dimensional closure and the analytical electro-thermal feedback structure, it extrapolates into higher thermal stress regimes without the saturation or boundary-clipping artifacts typical of empirical interpolators.\n\nFigure 1b displays the distribution of external validation residuals defined as $e = T_{\\mathrm{w,measured}} - T_{\\mathrm{w,predicted}}$. The residual histogram is tightly concentrated around zero with a mean absolute error of $0.355\\,\\mathrm{K}$ and a slight negative mean bias of $-0.182\\,\\mathrm{K}$, indicating a minor tendency toward conservative overestimation of winding temperature. No heavy tails, bimodal clusters, or systematic structural drift are observed across the sealed extrapolation split, supporting the reliability of the calibrated constants.\n\nFigure 2a and Table 5 benchmark the selected physical equation against four black-box machine learning baselines trained on identical calibration rows and evaluated on the same sealed out-of-distribution split. Whereas the calibrated thermal model achieves $\\mathrm{RMSE} = 0.517\\,\\mathrm{K}$, the Multi-Layer Perceptron reaches $7.127\\,\\mathrm{K}$, Gradient Boosting reaches $10.915\\,\\mathrm{K}$, Random Forest reaches $12.505\\,\\mathrm{K}$, and Ridge regression reaches $12.569\\,\\mathrm{K}$. This fourteen- to twenty-four-fold error reduction demonstrates that capturing the rational electro-thermal denominator and power-law forced-convection scaling is essential for extrapolation across industrial motor frames and load regimes.\n\nFigure 2b illustrates the univariate \\emph{ceteris paribus} sensitivity curves of $T_{\\mathrm{w}}$ across all nine active inputs held at nominal reference conditions. Every active variable exhibits a strictly monotonic response across the validated operating domain: $T_{\\mathrm{w}}$ rises monotonically with $I$, $R_{\\mathrm{amb}}$, $P_{\\mathrm{other}}$, $v_{\\mathrm{rated}}$, $\\alpha_{\\mathrm{r}}$, and $T_{\\mathrm{amb}}$—displaying pronounced upward curvature with $I$ due to both $I^{2}$ ohmic heating and denominator feedback—and declines monotonically with $G_{\\mathrm{base}}$, $G_{\\mathrm{forced}}$, and $v_{\\mathrm{air}}$. No non-monotonic reversals or spurious oscillations appear anywhere within the nominal operating box.",
+      "section_5_validity_domain_and_implementation": "For industrial soft-sensor deployment, a strict distinction must be maintained between the validated historical operating guard and the wider contextual physical envelope summarized in Table 6. Empirical accuracy claims ($\\mathrm{RMSE} = 1.308\\,\\mathrm{K}$ in selection and $0.517\\,\\mathrm{K}$ in sealed extrapolation) apply strictly within the validated historical domain: $I \\in [19.93, 106.43]\\,\\mathrm{A}$, $R_{\\mathrm{amb}} \\in [0.1030, 0.3411]\\,\\mathrm{ohm}$, $P_{\\mathrm{other}} \\in [34.87, 282.52]\\,\\mathrm{W}$, $G_{\\mathrm{base}} \\in [13.47, 29.88]\\,\\mathrm{W/K}$, $G_{\\mathrm{forced}} \\in [9.00, 23.91]\\,\\mathrm{W/K}$, $v_{\\mathrm{air}} \\in [0.432, 6.067]\\,\\mathrm{m/s}$, $v_{\\mathrm{rated}} \\in [2.016, 5.069]\\,\\mathrm{m/s}$, $\\alpha_{\\mathrm{r}} \\in [0.00376, 0.00409]\\,\\mathrm{1/K}$, and $T_{\\mathrm{amb}} \\in [277.54, 316.24]\\,\\mathrm{K}$. Although the nominal historical box ($+0\\%$) is completely pole-free, analytical continuity auditing across the contextual physical envelope (Table 6) yields $0\\%$ verified expansion because a denominator pole crossing occurs at the $25\\%$ ring, witnessed at $I = 126.47\\,\\mathrm{A}$, $R_{\\mathrm{amb}} = 0.46353\\,\\mathrm{ohm}$, $P_{\\mathrm{other}} = 312.61\\,\\mathrm{W}$, $G_{\\mathrm{base}} = 19.036\\,\\mathrm{W/K}$, $G_{\\mathrm{forced}} = 8.601\\,\\mathrm{W/K}$, $v_{\\mathrm{air}} = 4.5127\\,\\mathrm{m/s}$, $v_{\\mathrm{rated}} = 6.0448\\,\\mathrm{m/s}$, $\\alpha_{\\mathrm{r}} = 0.00367\\,\\mathrm{1/K}$, and $T_{\\mathrm{amb}} = 303.21\\,\\mathrm{K}$. This pole reflects genuine physical thermal runaway rather than a numerical artifact; nevertheless, production firmware must enforce runtime input holding at the historical guard bounds, verify $v_{\\mathrm{air}} > 0$ and $v_{\\mathrm{rated}} > 0$, and assert a strict positive lower floor on the net conductance denominator before division, raising a thermal-runaway alarm if the margin approaches zero.\n\nIn field operation, transmitter drift propagates asymmetrically through the rational structure. Additive drift in $T_{\\mathrm{amb}}$ passes $1:1$ into $T_{\\mathrm{w}}$, whereas upward drift in current transducers ($I$) or resistance estimates ($R_{\\mathrm{amb}}$) is amplified nonlinearly because it simultaneously increases the numerator heating power and reduces the denominator conductance margin. Similarly, anemometer fouling that under-reports $v_{\\mathrm{air}}$ produces a conservative overestimation of $T_{\\mathrm{w}}$, whereas sensor bias that over-reports $v_{\\mathrm{air}}$ can mask an incipient overheating event. Periodic calibration of current transformers and airflow sensors is therefore essential to preserve soft-sensor fidelity.\n\nTo ensure bit-exact numerical portability across PLC, edge-controller, and historian targets, Table 7 provides deterministic 64-bit IEEE-754 double-precision and 32-bit single-precision verification vectors. Commissioning engineers should execute these test vectors against the compiled runtime routine and confirm agreement within floating-point tolerance prior to enabling live soft-sensor monitoring.",
       "parameter_meanings_localized": [
         {
           "name": "beta_1",
-          "meaning": "Effective auxiliary core and mechanical loss weighting factor"
+          "meaning": "Effective fraction of auxiliary iron and mechanical losses heating the stator winding"
         },
         {
           "name": "beta_2",
-          "meaning": "Natural basal thermal conductance calibration factor"
+          "meaning": "Calibration factor for nominal forced-air thermal conductance"
         },
         {
           "name": "beta_3",
-          "meaning": "Nominal forced-air thermal conductance calibration factor"
-        },
-        {
-          "name": "beta_4",
-          "meaning": "Forced convection cooling air velocity exponent"
-        },
-        {
-          "name": "beta_5",
-          "meaning": "First-order electro-thermal resistance feedback perturbation coefficient"
+          "meaning": "Forced-convection Reynolds and velocity power-law exponent"
         }
       ]
     }
@@ -914,7 +980,7 @@
   "verification_vectors": {
     "is_stateful": false,
     "float32_safe": true,
-    "max_f32_rel_error": 1.1e-07,
+    "max_f32_rel_error": 1e-07,
     "vectors": [
       {
         "label": "P10",
@@ -929,9 +995,9 @@
           "in_v_air": 3.6845776,
           "in_v_rated": 4.9247985
         },
-        "expected_f64_plant": 301.0736121543076,
-        "expected_f32_plant": 301.0736083984375,
-        "rel_diff_f32_vs_f64": 1.2474922987298573e-08
+        "expected_f64_plant": 301.70618028328954,
+        "expected_f32_plant": 301.7061767578125,
+        "rel_diff_f32_vs_f64": 1.1685133654392598e-08
       },
       {
         "label": "P50",
@@ -946,9 +1012,9 @@
           "in_v_air": 1.4011417,
           "in_v_rated": 2.5833302
         },
-        "expected_f64_plant": 327.946863878356,
-        "expected_f32_plant": 327.94683837890625,
-        "rel_diff_f32_vs_f64": 7.77548211518374e-08
+        "expected_f64_plant": 328.2729209739184,
+        "expected_f32_plant": 328.2729187011719,
+        "rel_diff_f32_vs_f64": 6.923344561388105e-09
       },
       {
         "label": "P90",
@@ -963,9 +1029,9 @@
           "in_v_air": 5.4243495,
           "in_v_rated": 5.0691035
         },
-        "expected_f64_plant": 374.77637747758007,
-        "expected_f32_plant": 374.7763671875,
-        "rel_diff_f32_vs_f64": 2.7456586615904314e-08
+        "expected_f64_plant": 374.8198705110224,
+        "expected_f32_plant": 374.8198547363281,
+        "rel_diff_f32_vs_f64": 4.208606717203089e-08
       }
     ],
     "dynamic_check_sequence": []
@@ -1027,5 +1093,5 @@
       "pdf_path": "Formuladora_Monografia_electric_motor_thermal_en.pdf"
     }
   },
-  "dossier_sha256": "640dfd35b024595149033adcc2898828258f4a9758f701750197f7284852bad7"
+  "dossier_sha256": "1cb9719fc86883cdbe0ae4a69a69df39e347677e7accbd2b68d79b6f58f9d6e0"
 }

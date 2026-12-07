@@ -13,7 +13,7 @@
 - **[Monografía en Español (`Formuladora_Monografia_centrifugal_pump_power_es.pdf`)](./Formuladora_Monografia_centrifugal_pump_power_es.pdf)**
 - **[Monografia em Português do Brasil (`Formuladora_Monografia_centrifugal_pump_power_pt_BR.pdf`)](./Formuladora_Monografia_centrifugal_pump_power_pt_BR.pdf)**
 - **[Technical Monograph in English (`Formuladora_Monografia_centrifugal_pump_power_en.pdf`)](./Formuladora_Monografia_centrifugal_pump_power_en.pdf)**
-- **Expediente Auditable (`JSON` + `SHA-256`):** [`formuladora_dossier.json`](./formuladora_dossier.json) (`a38be65f55904b8c62b2f0f9...`)
+- **Expediente Auditable (`JSON` + `SHA-256`):** [`formuladora_dossier.json`](./formuladora_dossier.json) (`a2845ed0f81b8e0b3fa7a52e...`)
 
 ## Síntesis Física y Contraste Simétrico (`sealed_ood_extrapolation`)
 
@@ -21,12 +21,12 @@
 - **Parámetros Calibrados:** `5` | **Variables Activas:** `D, Q, delta_p, mu, n, rho`
 - **Ecuación Operativa (Unidades de Ingeniería):**
   ```text
-  P_el [W] = 4.69413*D**5*n**3*rho*((-0.0383217 + Q/(D**3*n))**2 + 0.00357312) + 560.791*D**3*mu*n**2 + 0.80444*Q*delta_p
+  P_el [W] = 4.69414*D**5*n**3*rho*((-0.0383217 + Q/(D**3*n))**2 + 0.00357312) + 560.791*D**3*mu*n**2 + 0.80444*Q*delta_p
   ```
 
 | Estimador (Mismas Filas de Entrenamiento) | $R^2$ Externo | RMSE | MAE | Sesgo Medio |
 | :--- | :---: | :---: | :---: | :---: |
-| **Ecuación Seleccionada (5 parám.)** | **`0.9959`** | **`13478.30`** | **`4119.10`** | `2850.50` |
+| **Ecuación Seleccionada (5 parám.)** | **`0.9959`** | **`13478.30`** | **`4119.09`** | `2850.50` |
 | Gradient Boosting (`GBM`) | `0.6663` | `121350.99` | `30542.11` | `29184.75` |
 | Random Forest (`RF`) | `0.6577` | `122907.91` | `32360.39` | `31133.88` |
 | Red Neuronal (`MLP`) | `0.9739` | `33933.76` | `11008.38` | `9314.89` |

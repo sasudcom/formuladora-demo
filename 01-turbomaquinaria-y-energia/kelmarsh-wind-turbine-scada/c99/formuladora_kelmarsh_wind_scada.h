@@ -1,7 +1,7 @@
 /* ============================================================================ */
 /* SASUD — Sistemas Avanzados de Sudameira | Servicio: Formuladora              */
 /* Cabecera ISO C99 Autocontenida: formuladora_kelmarsh_wind_scada.h           */
-/* Caso: kelmarsh_wind_scada | SHA-256 Expediente: 31d7b694c6f85a494d6f43dc... */
+/* Caso: kelmarsh_wind_scada | SHA-256 Expediente: ccc113ab043311e77d404a92... */
 /* ============================================================================ */
 #ifndef SASUD_FORMULADORA_KELMARSH_WIND_SCADA_H
 #define SASUD_FORMULADORA_KELMARSH_WIND_SCADA_H
@@ -62,11 +62,11 @@ static inline double formuladora_kelmarsh_wind_scada_step(formuladora_kelmarsh_w
     state->initialized = true;
 
     bool domain_fault = false;
-    double g_ex_1 = (((-((4.1336163202509475 * si_v_wind_raw)))) / 6.1655);
-    if (!isfinite(g_ex_1) || fabs(g_ex_1) > 80.0) { domain_fault = true; g_ex_1 = 0.0; }
-    double g_den_2 = (si_T_amb_raw * (1.0 + (244.864621896756 * exp(g_ex_1))));
-    if (!isfinite(g_den_2) || fabs(g_den_2) <= 1e-15) { domain_fault = true; g_den_2 = 1.0; }
-    const double y_si_out = ((659883673.2081804) / g_den_2);
+    const double t_ssa_0 = ((si_v_wind_raw) / 6.1655);
+    if (!isfinite(t_ssa_0)) { domain_fault = true; }
+    double g_den_1 = (38.01339025 * (0.31414893662522925 + (t_ssa_0 * (((si_T_amb_raw) / 283.75) - 0.6126119587564235))));
+    if (!isfinite(g_den_1) || fabs(g_den_1) <= 1e-15) { domain_fault = true; g_den_1 = 1.0; }
+    const double y_si_out = (((-(((574426.3201266294 * (si_v_wind_raw * si_v_wind_raw)) * (0.40076814952462025 - t_ssa_0))))) / g_den_1);
     if (!isfinite(y_si_out)) { domain_fault = true; }
     if (domain_fault) {
         if (quality_code != NULL) { *quality_code = (int)FORMULADORA_KELMARSH_WIND_SCADA_QUALITY_DOMAIN_GUARD_HOLD; }

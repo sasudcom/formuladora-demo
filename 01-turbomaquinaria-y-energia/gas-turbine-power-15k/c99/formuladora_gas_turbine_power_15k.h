@@ -1,7 +1,7 @@
 /* ============================================================================ */
 /* SASUD — Sistemas Avanzados de Sudameira | Servicio: Formuladora              */
 /* Cabecera ISO C99 Autocontenida: formuladora_gas_turbine_power_15k.h         */
-/* Caso: gas_turbine_power_15k | SHA-256 Expediente: b3a95deab4ea7b79b1d75d4c... */
+/* Caso: gas_turbine_power_15k | SHA-256 Expediente: d4d12c733413997be08933a2... */
 /* ============================================================================ */
 #ifndef SASUD_FORMULADORA_GAS_TURBINE_POWER_15K_H
 #define SASUD_FORMULADORA_GAS_TURBINE_POWER_15K_H
@@ -64,15 +64,9 @@ static inline double formuladora_gas_turbine_power_15k_step(formuladora_gas_turb
     state->initialized = true;
 
     bool domain_fault = false;
-    double g_sq_1 = si_TIT_raw;
-    if (!isfinite(g_sq_1) || g_sq_1 < (-1e-12)) { domain_fault = true; g_sq_1 = 0.0; } else if (g_sq_1 < 0.0) { g_sq_1 = 0.0; }
-    double g_den_2 = si_AT_raw;
-    if (!isfinite(g_den_2) || fabs(g_den_2) <= 1e-15) { domain_fault = true; g_den_2 = 1.0; }
-    double g_sq_3 = si_AP_raw;
-    if (!isfinite(g_sq_3) || g_sq_3 < (-1e-12)) { domain_fault = true; g_sq_3 = 0.0; } else if (g_sq_3 < 0.0) { g_sq_3 = 0.0; }
-    double g_den_4 = sqrt(g_sq_3);
-    if (!isfinite(g_den_4) || fabs(g_den_4) <= 1e-15) { domain_fault = true; g_den_4 = 1.0; }
-    const double y_si_out = (((((0.5431361480251776 * si_CDP_raw) * ((si_TIT_raw * si_TIT_raw) * sqrt(g_sq_1))) * (1.0 + ((708.4333831519718) / g_den_2)))) / g_den_4);
+    double g_den_1 = (si_AT_raw * ((0.0008091109282283889 * si_AT_raw) - 1.0));
+    if (!isfinite(g_den_1) || fabs(g_den_1) <= 1e-15) { domain_fault = true; g_den_1 = 1.0; }
+    const double y_si_out = (((((64.8629246869771 * si_CDP_raw) * si_TIT_raw) * ((0.003472576836099604 * si_AP_raw) - si_TIT_raw))) / g_den_1);
     if (!isfinite(y_si_out)) { domain_fault = true; }
     if (domain_fault) {
         if (quality_code != NULL) { *quality_code = (int)FORMULADORA_GAS_TURBINE_POWER_15K_QUALITY_DOMAIN_GUARD_HOLD; }

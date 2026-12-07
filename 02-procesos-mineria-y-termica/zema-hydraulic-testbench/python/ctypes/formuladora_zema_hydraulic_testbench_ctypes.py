@@ -1,14 +1,14 @@
 """
 SASUD — Sistemas Avanzados de Sudameira | Servicio: Formuladora
 Envoltura Python ctypes de alto rendimiento: formuladora_zema_hydraulic_testbench_ctypes.py
-Caso: zema_hydraulic_testbench | SHA-256 Expediente: 7aae53bd0a8130122868e2d9aa2e3fcbdf74c7cdfae07fa2bf6156e526d686f4
+Caso: zema_hydraulic_testbench | SHA-256 Expediente: 75cc9e58d6bcb861f9babe615e5a9f5669c1f13aed6079af53f70a22e60509fb
 """
 from __future__ import annotations
 import ctypes
 from pathlib import Path
 import sys
 
-DOSSIER_SHA256 = '7aae53bd0a8130122868e2d9aa2e3fcbdf74c7cdfae07fa2bf6156e526d686f4'
+DOSSIER_SHA256 = '75cc9e58d6bcb861f9babe615e5a9f5669c1f13aed6079af53f70a22e60509fb'
 
 def load_native_lib(lib_path: str | Path | None = None) -> ctypes.CDLL:
     if lib_path is None:
@@ -24,13 +24,13 @@ def load_native_lib(lib_path: str | Path | None = None) -> ctypes.CDLL:
     lib.formuladora_zema_hydraulic_testbench_eval_c.restype = ctypes.c_double
     return lib
 
-def eval_scalar(lib: ctypes.CDLL, in_P_pump: float, in_Q_cool: float) -> tuple[float, int]:
+def eval_scalar(lib: ctypes.CDLL, in_P_pump: float, in_T_oil: float) -> tuple[float, int]:
     q = ctypes.c_int(0)
-    y = float(lib.formuladora_zema_hydraulic_testbench_eval_c(float(in_P_pump), float(in_Q_cool), ctypes.byref(q)))
+    y = float(lib.formuladora_zema_hydraulic_testbench_eval_c(float(in_P_pump), float(in_T_oil), ctypes.byref(q)))
     return y, int(q.value)
 
-def eval_batch(lib: ctypes.CDLL, in_P_pump, in_Q_cool) -> tuple[list[float], list[int]]:
-    cols = [list(c) for c in (in_P_pump, in_Q_cool)]
+def eval_batch(lib: ctypes.CDLL, in_P_pump, in_T_oil) -> tuple[list[float], list[int]]:
+    cols = [list(c) for c in (in_P_pump, in_T_oil)]
     n = len(cols[0])
     if any(len(c) != n for c in cols):
         raise ValueError(f'Todas las columnas en eval_batch deben tener igual longitud; recibido: {[len(c) for c in cols]}')

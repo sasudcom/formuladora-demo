@@ -1,7 +1,7 @@
 (* ============================================================================ *)
 (* SASUD — Sistemas Avanzados de Sudameira | Servicio: Formuladora              *)
 (* Bloque Funcional Determinista IEC 61131-3: FB_FM_GasTurbineCoKinetics        *)
-(* Caso: gas_turbine_co_kinetics | SHA-256 Expediente: b88c2575ca5c1c048592a2ca... *)
+(* Caso: gas_turbine_co_kinetics | SHA-256 Expediente: ca2959ab3eaf1943593cd09f... *)
 (* Códigos de calidad (iQualityCode):                                           *)
 (*   0 = OK                  1 = NAN_OR_INF_HOLD     2 = OUT_OF_RANGE_HOLD      *)
 (*   3 = DOMAIN_GUARD_HOLD   4 = DT_MISMATCH_HOLD                               *)
@@ -67,9 +67,9 @@ ELSE
     (* 5. Evaluación SSA con guardas de dominio matemático *)
     g_den_1 := si_TIT_raw;
     IF (g_den_1 <> g_den_1) OR (ABS(g_den_1) <= 1.0E-15) THEN xDomainFault := TRUE; g_den_1 := 1.0; END_IF;
-    g_ex_2 := ((si_AH_raw + ((60139.7770038617) / g_den_1)) - 0.8226600000000001);
+    g_ex_2 := ((60357.26724402808) / g_den_1);
     IF (g_ex_2 <> g_ex_2) OR (ABS(g_ex_2) > 80.0) THEN xDomainFault := TRUE; g_ex_2 := 0.0; END_IF;
-    y_si_out := (1.0070613101304819E-25 * EXP(g_ex_2));
+    y_si_out := ((4.776179177275866E-26 * (1.0 + si_AH_raw)) * EXP(g_ex_2));
     IF (NOT xDomainFault) AND (y_si_out = y_si_out) AND (ABS(y_si_out) < 1.0E300) THEN
         rOutCandidate := (y_si_out - 0.0) / 1.0E-06;
         IF (rOutCandidate = rOutCandidate) AND (ABS(rOutCandidate) < 1.0E300) AND (rOutCandidate >= 0.0) AND (rOutCandidate <= 264.61606245) THEN

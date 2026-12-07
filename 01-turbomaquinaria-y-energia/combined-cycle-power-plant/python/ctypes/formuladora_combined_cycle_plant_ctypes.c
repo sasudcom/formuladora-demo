@@ -1,5 +1,5 @@
 /* SASUD — Sistemas Avanzados de Sudameira | Servicio: Formuladora */
-/* Puente C99 para Python ctypes / FFI: formuladora_combined_cycle_plant_ctypes.c | SHA-256: 3fb81f776221713fa23ba218 */
+/* Puente C99 para Python ctypes / FFI: formuladora_combined_cycle_plant_ctypes.c | SHA-256: deba3fcec88a9625eee071f4 */
 #if defined(__has_include) && __has_include("../../c99/formuladora_combined_cycle_plant.h")
 #include "../../c99/formuladora_combined_cycle_plant.h"
 #else

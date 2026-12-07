@@ -13,20 +13,20 @@
 - **[Monografía en Español (`Formuladora_Monografia_transient_thermal_inertia_es.pdf`)](./Formuladora_Monografia_transient_thermal_inertia_es.pdf)**
 - **[Monografia em Português do Brasil (`Formuladora_Monografia_transient_thermal_inertia_pt_BR.pdf`)](./Formuladora_Monografia_transient_thermal_inertia_pt_BR.pdf)**
 - **[Technical Monograph in English (`Formuladora_Monografia_transient_thermal_inertia_en.pdf`)](./Formuladora_Monografia_transient_thermal_inertia_en.pdf)**
-- **Expediente Auditable (`JSON` + `SHA-256`):** [`formuladora_dossier.json`](./formuladora_dossier.json) (`dae8c65804392de60cbf54cd...`)
+- **Expediente Auditable (`JSON` + `SHA-256`):** [`formuladora_dossier.json`](./formuladora_dossier.json) (`0867f18cabab5f20a4140721...`)
 
 ## Síntesis Física y Contraste Simétrico (`sealed_ood_extrapolation`)
 
 - **Dictamen:** `VALIDADO`
-- **Parámetros Calibrados:** `2` | **Variables Activas:** `x1, x2, x2_lpf, x3`
+- **Parámetros Calibrados:** `1` | **Variables Activas:** `x1, x2, x2_lpf, x3`
 - **Ecuación Operativa (Unidades de Ingeniería):**
   ```text
-  y [K] = x1 + x2_lpf*(0.00012474*x1*x3/x2 + 0.997874)/x3
+  y [K] = x1*exp(-0.00132212*x2/(x1*x3)) + x2_lpf/x3
   ```
 
 | Estimador (Mismas Filas de Entrenamiento) | $R^2$ Externo | RMSE | MAE | Sesgo Medio |
 | :--- | :---: | :---: | :---: | :---: |
-| **Ecuación Seleccionada (2 parám.)** | **`1.0000`** | **`0.1757`** | **`0.1468`** | `0.05024` |
+| **Ecuación Seleccionada (1 parám.)** | **`1.0000`** | **`0.1874`** | **`0.1557`** | `0.1077` |
 | Gradient Boosting (`GBM`) | `0.2261` | `22.5850` | `17.6167` | `17.6167` |
 | Random Forest (`RF`) | `0.2019` | `22.9347` | `18.1473` | `18.1473` |
 | Red Neuronal (`MLP`) | `0.9186` | `7.3263` | `6.1161` | `2.8350` |

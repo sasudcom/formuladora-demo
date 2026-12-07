@@ -1,7 +1,7 @@
 """
 SASUD — Sistemas Avanzados de Sudameira | Servicio: Formuladora
 Módulo Python Determinista Autocontenido: formuladora_chemical_reactor_cstr.py
-Caso: chemical_reactor_cstr | SHA-256 Expediente: fd001d852146d408f2fa77eac223d7e2afa6e080b656d47239f830357354e9ff
+Caso: chemical_reactor_cstr | SHA-256 Expediente: 480ca7524bcc7036600797c1e44af86f94f0c007872a98af0dbeb0c7f241eb68
 
 Códigos de calidad (`quality_code`):
   0 = OK
@@ -17,7 +17,7 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 import math
 
-DOSSIER_SHA256 = 'fd001d852146d408f2fa77eac223d7e2afa6e080b656d47239f830357354e9ff'
+DOSSIER_SHA256 = '480ca7524bcc7036600797c1e44af86f94f0c007872a98af0dbeb0c7f241eb68'
 NOMINAL_DT_S = 1.0
 SAFE_DEFAULT_OUT = 0.24330000000000002
 IS_STATEFUL = False
@@ -69,16 +69,19 @@ def step(state: FormuladoraState, in_C_A0: float, in_F_feed: float, in_T_react: 
     g_den_1 = si_T_react_raw
     if (not math.isfinite(g_den_1)) or abs(g_den_1) <= 1e-15:
         domain_fault = True; g_den_1 = 1.0
-    g_ex_2 = (((37015.95344143902 * (0.0028175363462188663 - ((1.0) / g_den_1)))) / 8.314462618)
+    g_ex_2 = (((-4451.991161980241)) / g_den_1)
     if (not math.isfinite(g_ex_2)) or abs(g_ex_2) > 80.0:
         domain_fault = True; g_ex_2 = 0.0
     t_ssa_0 = (si_V_liq_raw * math.exp(g_ex_2))
     if not math.isfinite(t_ssa_0):
         domain_fault = True
-    g_den_3 = (si_F_feed_raw + (0.01506076183627673 * t_ssa_0))
+    g_den_3 = si_F_feed_raw
     if (not math.isfinite(g_den_3)) or abs(g_den_3) <= 1e-15:
         domain_fault = True; g_den_3 = 1.0
-    y_si_out = (((((0.014156353006648983 * t_ssa_0) * si_C_A0_raw) * si_F_feed_raw)) / g_den_3)
+    g_den_4 = (1.0 + (((4221.657048265968 * t_ssa_0)) / g_den_3))
+    if (not math.isfinite(g_den_4)) or abs(g_den_4) <= 1e-15:
+        domain_fault = True; g_den_4 = 1.0
+    y_si_out = ((((3968.14421072074 * t_ssa_0) * si_C_A0_raw)) / g_den_4)
     if not math.isfinite(y_si_out):
         domain_fault = True
     if domain_fault:

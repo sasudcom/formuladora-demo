@@ -13,7 +13,7 @@
 - **[Monografía en Español (`Formuladora_Monografia_fem_wind_foundation_mrc_es.pdf`)](./Formuladora_Monografia_fem_wind_foundation_mrc_es.pdf)**
 - **[Monografia em Português do Brasil (`Formuladora_Monografia_fem_wind_foundation_mrc_pt_BR.pdf`)](./Formuladora_Monografia_fem_wind_foundation_mrc_pt_BR.pdf)**
 - **[Technical Monograph in English (`Formuladora_Monografia_fem_wind_foundation_mrc_en.pdf`)](./Formuladora_Monografia_fem_wind_foundation_mrc_en.pdf)**
-- **Expediente Auditable (`JSON` + `SHA-256`):** [`formuladora_dossier.json`](./formuladora_dossier.json) (`36c15e39fe6201a0d24c7fd7...`)
+- **Expediente Auditable (`JSON` + `SHA-256`):** [`formuladora_dossier.json`](./formuladora_dossier.json) (`d79d6a20c00b2e6d1a9969a3...`)
 
 ## Síntesis Física y Contraste Simétrico (`sealed_ood_extrapolation`)
 
@@ -21,12 +21,12 @@
 - **Parámetros Calibrados:** `6` | **Variables Activas:** `Dbot, Esoil, H1, N, ecc`
 - **Ecuación Operativa (Unidades de Ingeniería):**
   ```text
-  Mr_c [MN*m/m] = 1.34749*(1 + 2.09762/(Dbot*H1))*(2.61889e-7*Dbot**4*(0.05*Dbot + 0.00767031*ecc)**4 + 0.064554*ecc*(-0.00259451*Esoil + 2.09684e-8*N**2 + 0.0005*N))
+  Mr_c [MN*m/m] = 3.75321e-7*Dbot**4*(0.05*Dbot + 0.0108803*ecc)**4 + 0.0921548*ecc*(-0.00266613*Esoil + 2.50462e-8*N**2 + 0.0005*N) - 0.142072*(2.62911e-7*Dbot**4*(0.05*Dbot + 0.0108803*ecc)**4 + 0.064554*ecc*(-0.00266613*Esoil + 2.50462e-8*N**2 + 0.0005*N))*((2.62911e-7*Dbot**4*(0.05*Dbot + 0.0108803*ecc)**4 + 0.064554*ecc*(-0.00266613*Esoil + 2.50462e-8*N**2 + 0.0005*N))*log(0.05*Dbot) + log(0.833333*H1))
   ```
 
 | Estimador (Mismas Filas de Entrenamiento) | $R^2$ Externo | RMSE | MAE | Sesgo Medio |
 | :--- | :---: | :---: | :---: | :---: |
-| **Ecuación Seleccionada (6 parám.)** | **`0.9767`** | **`0.4269`** | **`0.2641`** | `0.07885` |
+| **Ecuación Seleccionada (6 parám.)** | **`0.9874`** | **`0.3144`** | **`0.2028`** | `0.04663` |
 | Gradient Boosting (`GBM`) | `0.8073` | `1.2286` | `0.9641` | `0.931` |
 | Random Forest (`RF`) | `0.7418` | `1.4220` | `1.1293` | `1.1252` |
 | Red Neuronal (`MLP`) | `0.9118` | `0.8311` | `0.6249` | `0.3464` |

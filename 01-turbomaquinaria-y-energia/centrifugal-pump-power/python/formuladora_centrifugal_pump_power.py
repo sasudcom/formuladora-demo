@@ -1,7 +1,7 @@
 """
 SASUD — Sistemas Avanzados de Sudameira | Servicio: Formuladora
 Módulo Python Determinista Autocontenido: formuladora_centrifugal_pump_power.py
-Caso: centrifugal_pump_power | SHA-256 Expediente: a38be65f55904b8c62b2f0f91aee8b103419a6896c3caebe53e1951cdd795baa
+Caso: centrifugal_pump_power | SHA-256 Expediente: a2845ed0f81b8e0b3fa7a52e602db61cd17d3842814dc2c63f08f54422f8db87
 
 Códigos de calidad (`quality_code`):
   0 = OK
@@ -17,7 +17,7 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 import math
 
-DOSSIER_SHA256 = 'a38be65f55904b8c62b2f0f91aee8b103419a6896c3caebe53e1951cdd795baa'
+DOSSIER_SHA256 = 'a2845ed0f81b8e0b3fa7a52e602db61cd17d3842814dc2c63f08f54422f8db87'
 NOMINAL_DT_S = 1.0
 SAFE_DEFAULT_OUT = 16724.667415888507
 IS_STATEFUL = False
@@ -73,8 +73,8 @@ def step(state: FormuladoraState, in_D: float, in_Q: float, in_delta_p: float, i
     g_den_1 = (t_ssa_0 * si_n_raw)
     if (not math.isfinite(g_den_1)) or abs(g_den_1) <= 1e-15:
         domain_fault = True; g_den_1 = 1.0
-    g_pw_2 = (0.038321670332246066 - ((si_Q_raw) / g_den_1))
-    y_si_out = ((((0.8044398896978341 * si_Q_raw) * si_delta_p_raw) + (((560.7910000601842 * t_ssa_0) * si_mu_raw) * (si_n_raw * si_n_raw))) + ((((4.694134927185168 * si_rho_raw) * (si_D_raw * si_D_raw * si_D_raw * si_D_raw * si_D_raw)) * (si_n_raw * si_n_raw * si_n_raw)) * (0.0035731192877010536 + (g_pw_2 * g_pw_2))))
+    g_pw_2 = (0.03832166886932885 - ((si_Q_raw) / g_den_1))
+    y_si_out = ((((0.8044398582491697 * si_Q_raw) * si_delta_p_raw) + (((560.7910088628884 * t_ssa_0) * si_mu_raw) * (si_n_raw * si_n_raw))) + ((((4.694135029108293 * si_rho_raw) * (si_D_raw * si_D_raw * si_D_raw * si_D_raw * si_D_raw)) * (si_n_raw * si_n_raw * si_n_raw)) * (0.003573119405017348 + (g_pw_2 * g_pw_2))))
     if not math.isfinite(y_si_out):
         domain_fault = True
     if domain_fault:

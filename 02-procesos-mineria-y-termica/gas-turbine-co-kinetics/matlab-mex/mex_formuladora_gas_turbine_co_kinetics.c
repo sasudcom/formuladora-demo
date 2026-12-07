@@ -1,7 +1,7 @@
 /* ============================================================================ */
 /* SASUD — Sistemas Avanzados de Sudameira | Servicio: Formuladora              */
 /* Pasarela MATLAB / Simulink MEX (ISO C99): mex_formuladora_gas_turbine_co_kinetics.c */
-/* Caso: gas_turbine_co_kinetics | SHA-256 Expediente: b88c2575ca5c1c048592a2ca... */
+/* Caso: gas_turbine_co_kinetics | SHA-256 Expediente: ca2959ab3eaf1943593cd09f... */
 /* Compilacion en MATLAB:  mex mex_formuladora_gas_turbine_co_kinetics.c */
 /* Uso: [y, q] = mex_formuladora_gas_turbine_co_kinetics(in_AH, in_TIT);  % opcional: (..., dt_s, reset) */
 /* ============================================================================ */

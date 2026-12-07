@@ -1,6 +1,6 @@
 Attribute VB_Name = "ModFrm_ConcreteStrengthUci165"
 ' SASUD — Sistemas Avanzados de Sudameira | Servicio: Formuladora
-' Modulo VBA Determinista (ModFrm_ConcreteStrengthUci165) | UDF: Formuladora_ConcreteStrengthUci165 | Caso: concrete_strength_uci165 | SHA-256: fcc860b1bd638c4b32d957db
+' Modulo VBA Determinista (ModFrm_ConcreteStrengthUci165) | UDF: Formuladora_ConcreteStrengthUci165 | Caso: concrete_strength_uci165 | SHA-256: 07636db6bfcdbf6e5728422d
 Option Explicit
 
 Private Function FrmTanh40(ByVal z As Double) As Double
@@ -41,8 +41,8 @@ Public Function Formuladora_ConcreteStrengthUci165(ByVal in_Age As Double, ByVal
     si_Fly_Ash_raw = (in_Fly_Ash * 1.0) + 0
     si_Slag_raw = (in_Slag * 1.0) + 0
     si_Water_raw = (in_Water * 1.0) + 0
-    t_ssa_0 = ((si_Cement_raw + (0.7457829281367889 * si_Slag_raw)) + (0.5767530705981381 * si_Fly_Ash_raw))
-    y_si_out = ((244417937.5556346 * ((((t_ssa_0) / ((t_ssa_0 + si_Water_raw)))) ^ (3.463700380918267))) * FrmExpClip((-((0.4487741942271961 * Sqr(((2419200.0) / (si_Age_raw))))))))
+    t_ssa_0 = ((si_Cement_raw + (0.576753060641148 * si_Fly_Ash_raw)) + (0.7457829282053078 * si_Slag_raw))
+    y_si_out = ((244417947.31569383 * ((((t_ssa_0) / ((t_ssa_0 + si_Water_raw)))) ^ (3.463700502537962))) * FrmExpClip((-((0.4487741833779071 * Sqr(((2419200.0) / (si_Age_raw))))))))
     out_plant = (y_si_out - 0) / 1000000.0
     If (out_plant < 0) Or (out_plant > 82750000.0) Then GoTo DomainFault
     Formuladora_ConcreteStrengthUci165 = out_plant

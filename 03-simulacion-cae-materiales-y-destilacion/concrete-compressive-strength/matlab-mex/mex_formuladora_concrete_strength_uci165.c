@@ -1,7 +1,7 @@
 /* ============================================================================ */
 /* SASUD — Sistemas Avanzados de Sudameira | Servicio: Formuladora              */
 /* Pasarela MATLAB / Simulink MEX (ISO C99): mex_formuladora_concrete_strength_uci165.c */
-/* Caso: concrete_strength_uci165 | SHA-256 Expediente: fcc860b1bd638c4b32d957db... */
+/* Caso: concrete_strength_uci165 | SHA-256 Expediente: 07636db6bfcdbf6e5728422d... */
 /* Compilacion en MATLAB:  mex mex_formuladora_concrete_strength_uci165.c */
 /* Uso: [y, q] = mex_formuladora_concrete_strength_uci165(in_Age, in_Cement, in_Fly_Ash, in_Slag, in_Water);  % opcional: (..., dt_s, reset) */
 /* ============================================================================ */

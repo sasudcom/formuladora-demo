@@ -1,14 +1,14 @@
 """
 SASUD — Sistemas Avanzados de Sudameira | Servicio: Formuladora
 Envoltura Python ctypes de alto rendimiento: formuladora_electric_motor_thermal_ctypes.py
-Caso: electric_motor_thermal | SHA-256 Expediente: 640dfd35b024595149033adcc2898828258f4a9758f701750197f7284852bad7
+Caso: electric_motor_thermal | SHA-256 Expediente: 1cb9719fc86883cdbe0ae4a69a69df39e347677e7accbd2b68d79b6f58f9d6e0
 """
 from __future__ import annotations
 import ctypes
 from pathlib import Path
 import sys
 
-DOSSIER_SHA256 = '640dfd35b024595149033adcc2898828258f4a9758f701750197f7284852bad7'
+DOSSIER_SHA256 = '1cb9719fc86883cdbe0ae4a69a69df39e347677e7accbd2b68d79b6f58f9d6e0'
 
 def load_native_lib(lib_path: str | Path | None = None) -> ctypes.CDLL:
     if lib_path is None:

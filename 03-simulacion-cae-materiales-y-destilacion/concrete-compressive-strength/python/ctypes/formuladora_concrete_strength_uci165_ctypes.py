@@ -1,14 +1,14 @@
 """
 SASUD — Sistemas Avanzados de Sudameira | Servicio: Formuladora
 Envoltura Python ctypes de alto rendimiento: formuladora_concrete_strength_uci165_ctypes.py
-Caso: concrete_strength_uci165 | SHA-256 Expediente: fcc860b1bd638c4b32d957db0d05580d706b2a990dee7a9d18a39915d05c816e
+Caso: concrete_strength_uci165 | SHA-256 Expediente: 07636db6bfcdbf6e5728422d0b12c61060bd2a9594513885c34adc5106893c03
 """
 from __future__ import annotations
 import ctypes
 from pathlib import Path
 import sys
 
-DOSSIER_SHA256 = 'fcc860b1bd638c4b32d957db0d05580d706b2a990dee7a9d18a39915d05c816e'
+DOSSIER_SHA256 = '07636db6bfcdbf6e5728422d0b12c61060bd2a9594513885c34adc5106893c03'
 
 def load_native_lib(lib_path: str | Path | None = None) -> ctypes.CDLL:
     if lib_path is None:

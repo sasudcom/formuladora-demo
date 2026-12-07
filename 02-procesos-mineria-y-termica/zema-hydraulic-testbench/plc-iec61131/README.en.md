@@ -7,7 +7,7 @@
 **SASUD — Sistemas Avanzados de Sudameira | Service: Formuladora**  
 - **Case:** `zema_hydraulic_testbench` — ZeMA Physical Hydraulic Test Rig — Full-Cycle Power & Internal Leakage / Thermal Fault Extrapolation
 - **Function Block:** `FB_FM_ZemaHydraulicTestbench` (`FB_FM_ZemaHydraulicTestbench.st`)
-- **Dossier SHA-256 Fingerprint:** `7aae53bd0a8130122868e2d9aa2e3fcbdf74c7cdfae07fa2bf6156e526d686f4`
+- **Dossier SHA-256 Fingerprint:** `75cc9e58d6bcb861f9babe615e5a9f5669c1f13aed6079af53f70a22e60509fb`
 
 ---
 
@@ -19,7 +19,7 @@
 | ST Port | Source Tag | Unit | Validated Range | Description |
 | :--- | :--- | :---: | :--- | :--- |
 | `in_P_pump` | `P_pump` | `bar` | `[140.978, 192.021]` | Primary hydraulic pump discharge pressure (PS1) |
-| `in_Q_cool` | `Q_cool` | `L/min` | `[8.9998, 10.2288]` | Secondary cooling-filtration volumetric flow rate (FS2) |
+| `in_T_oil` | `T_oil` | `degC` | `[34.9052, 56.019]` | Hydraulic oil tank temperature (TS1) |
 | **`out_P_elec`** | `P_elec` | `W` | *(output)* | Active electrical power of main pump drive motor (EPS1) |
 
 ## 3. Importing into CODESYS 3.5 / TwinCAT 3
@@ -34,7 +34,7 @@ VAR
 END_VAR
 
 fbModel(
-    in_P_pump := 155.875, in_Q_cool := 10.1502,
+    in_P_pump := 155.875, in_T_oil := 36.222,
     rDtScan_s := 1,
     xReset := FALSE
 );
@@ -50,8 +50,8 @@ fbModel(
 | `3` | `DOMAIN_GUARD_HOLD` | Internal FPU domain guard triggered or output outside sanity envelope (`[0, 6944.41] W`); holds last valid output. |
 
 ## 5. Deterministic Verification Vectors (Commissioning)
-| Quantile | Engineering Inputs (`in_P_pump` [bar], `in_Q_cool` [L/min]) | 64-bit `LREAL` Output (`W`) | 32-bit `REAL` Output (`W`) |
+| Quantile | Engineering Inputs (`in_P_pump` [bar], `in_T_oil` [degC]) | 64-bit `LREAL` Output (`W`) | 32-bit `REAL` Output (`W`) |
 | :--- | :--- | ---: | ---: |
-| **P10** | `in_P_pump=149.21097`, `in_Q_cool=9.71975` | `2339.38024` | `2339.38` |
-| **P50** | `in_P_pump=156.2591`, `in_Q_cool=10.17257` | `2483.85246` | `2483.852` |
-| **P90** | `in_P_pump=191.4866`, `in_Q_cool=10.16547` | `2950.73574` | `2950.735` |
+| **P10** | `in_P_pump=149.21097`, `in_T_oil=44.5547` | `2338.53822` | `2338.538` |
+| **P50** | `in_P_pump=156.2591`, `in_T_oil=36.2562` | `2480.46368` | `2480.463` |
+| **P90** | `in_P_pump=191.4866`, `in_T_oil=35.3358` | `2953.24728` | `2953.247` |

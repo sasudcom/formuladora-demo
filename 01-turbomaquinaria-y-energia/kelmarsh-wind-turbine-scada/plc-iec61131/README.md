@@ -7,7 +7,7 @@
 **SASUD — Sistemas Avanzados de Sudameira | Servicio: Formuladora**  
 - **Caso:** `kelmarsh_wind_scada` — Aerogenerador Senvion MM92 (Parque Eólico Kelmarsh) — Curva Meteorológica IEC 61400-12-1 entre Turbinas
 - **Bloque Funcional:** `FB_Formuladora_KelmarshWindScada` (`FB_Formuladora_KelmarshWindScada.st`)
-- **Huella SHA-256 del Expediente:** `31d7b694c6f85a494d6f43dc5facd6dcf11e5ad6c270f1fcbadf708dfa29a05a`
+- **Huella SHA-256 del Expediente:** `ccc113ab043311e77d404a92410eb43750772e9bc42d42bfe32f31aef757cbad`
 
 ---
 
@@ -52,6 +52,6 @@ fbModel(
 ## 5. Vectores de Verificación Determinista (Comisionamiento)
 | Cuantil | Entradas de Ingeniería (`in_T_amb` [degC], `in_v_wind` [m/s]) | Salida 64-bit `LREAL` (`kW`) | Salida 32-bit `REAL` (`kW`) |
 | :--- | :--- | ---: | ---: |
-| **P10** | `in_T_amb=24.26111`, `in_v_wind=4.10895` | `133.83392` | `133.8339` |
-| **P50** | `in_T_amb=15.04`, `in_v_wind=6.06016` | `439.402647` | `439.4025` |
-| **P90** | `in_T_amb=13.5675`, `in_v_wind=8.63083` | `1314.07396` | `1314.074` |
+| **P10** | `in_T_amb=24.26111`, `in_v_wind=4.10895` | `112.144922` | `112.1449` |
+| **P50** | `in_T_amb=15.04`, `in_v_wind=6.06016` | `454.838531` | `454.8385` |
+| **P90** | `in_T_amb=13.5675`, `in_v_wind=8.63083` | `1291.07362` | `1291.074` |

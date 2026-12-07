@@ -1,6 +1,6 @@
 Attribute VB_Name = "ModFrm_CombinedCyclePlant"
 ' SASUD — Sistemas Avanzados de Sudameira | Servicio: Formuladora
-' Modulo VBA Determinista (ModFrm_CombinedCyclePlant) | UDF: Formuladora_CombinedCyclePlant | Caso: combined_cycle_plant | SHA-256: 3fb81f776221713fa23ba218
+' Modulo VBA Determinista (ModFrm_CombinedCyclePlant) | UDF: Formuladora_CombinedCyclePlant | Caso: combined_cycle_plant | SHA-256: deba3fcec88a9625eee071f4
 Option Explicit
 
 Private Function FrmTanh40(ByVal z As Double) As Double
@@ -31,6 +31,8 @@ Public Function Formuladora_CombinedCyclePlant(ByVal in_AP As Double, ByVal in_A
     Dim si_AT_raw As Double
     Dim si_RH_raw As Double
     Dim si_V_raw As Double
+    Dim t_ssa_0 As Double
+    Dim t_ssa_1 As Double
     Dim y_si_out As Double
     Dim out_plant As Double
 
@@ -42,7 +44,9 @@ Public Function Formuladora_CombinedCyclePlant(ByVal in_AP As Double, ByVal in_A
     si_AT_raw = (in_AT * 1.0) + 273.15
     si_RH_raw = (in_RH * 0.01) + 0
     si_V_raw = (in_V * 1333.22387415) + 0
-    y_si_out = ((((((368174037156.4601) / (si_AT_raw)) + (4050.702392765829 * ((si_AT_raw) ^ 2))) - 1126369573.7102566) - (13418464.859216968 * si_RH_raw)) - (((21600529.779082198 * si_V_raw)) / (si_AP_raw)))
+    t_ssa_0 = ((si_V_raw) / (65221.311923418005))
+    t_ssa_1 = ((si_AP_raw) / (101344.0))
+    y_si_out = (-((((2757249532.446358 * t_ssa_1) * ((((1.0 + (0.004451263053334224 * si_RH_raw)) + ((((0.005032775261013302 * t_ssa_0) * 10270606336.0)) / (((si_AP_raw) ^ 2)))) - ((200.81275728849522) / (si_AT_raw))) - (0.0016643840887087624 * si_AT_raw))) * FrmExpClip((((-(Log(t_ssa_1)))) / ((0.15835622241564534 + t_ssa_0)))))))
     out_plant = (y_si_out - 0) / 1000000.0
     If (out_plant < 0) Or (out_plant > 873.26) Then GoTo DomainFault
     Formuladora_CombinedCyclePlant = out_plant

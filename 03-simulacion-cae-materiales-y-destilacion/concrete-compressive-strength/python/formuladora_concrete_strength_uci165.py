@@ -1,7 +1,7 @@
 """
 SASUD — Sistemas Avanzados de Sudameira | Servicio: Formuladora
 Módulo Python Determinista Autocontenido: formuladora_concrete_strength_uci165.py
-Caso: concrete_strength_uci165 | SHA-256 Expediente: fcc860b1bd638c4b32d957db0d05580d706b2a990dee7a9d18a39915d05c816e
+Caso: concrete_strength_uci165 | SHA-256 Expediente: 07636db6bfcdbf6e5728422d0b12c61060bd2a9594513885c34adc5106893c03
 
 Códigos de calidad (`quality_code`):
   0 = OK
@@ -17,7 +17,7 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 import math
 
-DOSSIER_SHA256 = 'fcc860b1bd638c4b32d957db0d05580d706b2a990dee7a9d18a39915d05c816e'
+DOSSIER_SHA256 = '07636db6bfcdbf6e5728422d0b12c61060bd2a9594513885c34adc5106893c03'
 NOMINAL_DT_S = 1.0
 SAFE_DEFAULT_OUT = 32.96
 IS_STATEFUL = False
@@ -63,7 +63,7 @@ def step(state: FormuladoraState, in_Age: float, in_Cement: float, in_Fly_Ash: f
     si_Water_raw = in_Water
     state.initialized = True
     domain_fault = False
-    t_ssa_0 = ((si_Cement_raw + (0.7457829281367889 * si_Slag_raw)) + (0.5767530705981381 * si_Fly_Ash_raw))
+    t_ssa_0 = ((si_Cement_raw + (0.576753060641148 * si_Fly_Ash_raw)) + (0.7457829282053078 * si_Slag_raw))
     if not math.isfinite(t_ssa_0):
         domain_fault = True
     g_den_1 = (t_ssa_0 + si_Water_raw)
@@ -72,7 +72,7 @@ def step(state: FormuladoraState, in_Age: float, in_Cement: float, in_Fly_Ash: f
     g_rpb_2 = ((t_ssa_0) / g_den_1)
     if (not math.isfinite(g_rpb_2)) or g_rpb_2 <= 1.0e-18:
         domain_fault = True; g_rpb_2 = 1.0
-    if abs((3.463700380918267) * math.log(g_rpb_2)) > 80.0:
+    if abs((3.463700502537962) * math.log(g_rpb_2)) > 80.0:
         domain_fault = True; g_rpb_2 = 1.0
     g_den_3 = si_Age_raw
     if (not math.isfinite(g_den_3)) or abs(g_den_3) <= 1e-15:
@@ -82,10 +82,10 @@ def step(state: FormuladoraState, in_Age: float, in_Cement: float, in_Fly_Ash: f
         domain_fault = True; g_sq_4 = 0.0
     elif g_sq_4 < 0.0:
         g_sq_4 = 0.0
-    g_ex_5 = (-((0.4487741942271961 * math.sqrt(g_sq_4))))
+    g_ex_5 = (-((0.4487741833779071 * math.sqrt(g_sq_4))))
     if (not math.isfinite(g_ex_5)) or abs(g_ex_5) > 80.0:
         domain_fault = True; g_ex_5 = 0.0
-    y_si_out = ((244417937.5556346 * math.pow(g_rpb_2, 3.463700380918267)) * math.exp(g_ex_5))
+    y_si_out = ((244417947.31569383 * math.pow(g_rpb_2, 3.463700502537962)) * math.exp(g_ex_5))
     if not math.isfinite(y_si_out):
         domain_fault = True
     if domain_fault:

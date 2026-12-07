@@ -7,7 +7,7 @@
 **SASUD — Sistemas Avanzados de Sudameira | Service: Formuladora**  
 - **Case:** `stodola_steam_turbine` — Thermal Turbomachinery — Choked Elliptic Compressible Steam Flow (Stodola Law)
 - **Function Block:** `FB_FM_StodolaSteamTurbine` (`FB_FM_StodolaSteamTurbine.st`)
-- **Dossier SHA-256 Fingerprint:** `c709965a4edf19608252e96f1de297091c58d3e5b1d75cd7ce6257ea57203aef`
+- **Dossier SHA-256 Fingerprint:** `4be902b4468c200802a88bdb610b11fec580952d475dc2cd0e0c107a5e02c6dc`
 
 ---
 

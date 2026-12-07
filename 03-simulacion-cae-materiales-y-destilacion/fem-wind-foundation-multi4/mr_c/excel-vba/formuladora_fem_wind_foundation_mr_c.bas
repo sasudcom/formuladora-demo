@@ -1,6 +1,6 @@
 Attribute VB_Name = "ModFrm_FemWindFoundationMrC"
 ' SASUD — Sistemas Avanzados de Sudameira | Servicio: Formuladora
-' Modulo VBA Determinista (ModFrm_FemWindFoundationMrC) | UDF: Formuladora_FemWindFoundationMrC | Caso: fem_wind_foundation_mr_c | SHA-256: bdf6f77e79789a5ca07e8545
+' Modulo VBA Determinista (ModFrm_FemWindFoundationMrC) | UDF: Formuladora_FemWindFoundationMrC | Caso: fem_wind_foundation_mr_c | SHA-256: a6d27baa1d1579e139e0e903
 Option Explicit
 
 Private Function FrmTanh40(ByVal z As Double) As Double
@@ -33,6 +33,10 @@ Public Function Formuladora_FemWindFoundationMrC(ByVal in_Dbot As Double, ByVal 
     Dim si_N_raw As Double
     Dim si_ecc_raw As Double
     Dim t_ssa_0 As Double
+    Dim t_ssa_1 As Double
+    Dim t_ssa_2 As Double
+    Dim t_ssa_3 As Double
+    Dim t_ssa_4 As Double
     Dim y_si_out As Double
     Dim out_plant As Double
 
@@ -41,8 +45,12 @@ Public Function Formuladora_FemWindFoundationMrC(ByVal in_Dbot As Double, ByVal 
     si_H1_raw = (in_H1 * 1.0) + 0
     si_N_raw = (in_N * 1000.0) + 0
     si_ecc_raw = (in_ecc * 1.0) + 0
-    t_ssa_0 = ((si_ecc_raw) / (15.49095))
-    y_si_out = ((1347492.9720624618 * (1.0 + ((2.0976267565188422) / ((si_Dbot_raw * si_H1_raw))))) * ((t_ssa_0 * ((((si_N_raw) / (2000000.0)) + (((0.0838738328507737 * ((si_N_raw) ^ 2))) / (4000000000000.0))) - (2.594505634987336e-09 * si_Esoil_raw))) + ((((0.04190215537708785 * ((si_Dbot_raw) ^ 4)) * ((((0.11881984982121932 * t_ssa_0) + ((si_Dbot_raw) / (20.0)))) ^ 4))) / (160000.0))))
+    t_ssa_0 = ((si_Dbot_raw) / (20.0))
+    t_ssa_1 = ((si_ecc_raw) / (15.49095))
+    t_ssa_2 = (((((si_Dbot_raw) ^ 4) * (((t_ssa_0 + (0.1685456674398669 * t_ssa_1))) ^ 4))) / (160000.0))
+    t_ssa_3 = (t_ssa_1 * ((((si_N_raw) / (2000000.0)) + (((0.10018521561894422 * ((si_N_raw) ^ 2))) / (4000000000000.0))) - (((0.18765971815816077 * si_Esoil_raw)) / (70386850.0))))
+    t_ssa_4 = (t_ssa_3 + (0.04206567266386643 * t_ssa_2))
+    y_si_out = (((1427564.0971400049 * t_ssa_3) + (60051.44401697947 * t_ssa_2)) - ((142071.95046135387 * t_ssa_4) * ((t_ssa_4 * Log(t_ssa_0)) + Log(((si_H1_raw) / (1.2))))))
     out_plant = (y_si_out - 0) / 1000000.0
     If (out_plant < -1032343.2268) Or (out_plant > 7048034.742799999) Then GoTo DomainFault
     Formuladora_FemWindFoundationMrC = out_plant

@@ -1,7 +1,7 @@
 {
   "organization": "SASUD — Sistemas Avanzados de Sudameira",
   "service": "Formuladora",
-  "generated_utc": "2026-12-06T15:05:04.240280+00:00",
+  "generated_utc": "2026-12-07T15:05:19.196612+00:00",
   "case_id": "transient_thermal_inertia",
   "title": "Sistemas Térmicos — Acumulación Térmica Transitoria con Inercia Dinámica",
   "application_mode": "soft_sensor",
@@ -43,8 +43,8 @@
     "verdict_code": "VALIDADO",
     "loss_mode": "mse",
     "primary_external_split": "sealed_ood_extrapolation",
-    "sel_r2": 0.99963,
-    "sel_r2_linear": 0.99963,
+    "sel_r2": 0.99961,
+    "sel_r2_linear": 0.99961,
     "id_r2": 0.99996,
     "ood_r2": 0.99995,
     "future_r2": null,
@@ -63,14 +63,14 @@
     "decision_rule_en": "\\textbf{VALIDATED} if $R^2_{\\mathrm{sel}} \\ge 0.70$, $R^2_{\\mathrm{ext}} \\ge 0.80$ and analytic continuity holds on the nominal box ($+0\\%$); \\textbf{VALIDATED FOR INTERPOLATION ONLY} if $R^2_{\\mathrm{interp}} \\ge 0.85$ (linear $R^2_{\\mathrm{interp}} \\ge 0.80$, continuous nominal box, out-of-range hold enforced) with $R^2_{\\mathrm{extrap}} < 0.80$; \\textbf{BOUNDED TREND CORRELATION} if $R^2_{\\mathrm{sel}} \\ge 0.45$ and $0.35 \\le R^2_{\\mathrm{ext}} < 0.80$ (with linear $R^2_{\\mathrm{ext}} \\ge 0$ across all external splits) beating trivial references (or if a nominal-box singularity is detected); \\textbf{NOT VALIDATED} otherwise (including any model with $R^2 < 0$ lacking validated interpolation $\\ge 0.85$)."
   },
   "selected_formula": {
-    "expression_si": "x1 + x2_lpf*(beta_1 + beta_2*x1*x3/x2)/x3",
-    "formula_si": "y = x1 + x2_lpf*(beta_1 + beta_2*x1*x3/x2)/x3",
-    "formula_plant_units": "y [K] = x1 + x2_lpf*(0.00012474*x1*x3/x2 + 0.997874)/x3",
+    "expression_si": "x1*exp(beta_1*x2/(x1*x3)) + x2_lpf/x3",
+    "formula_si": "y = x1*exp(beta_1*x2/(x1*x3)) + x2_lpf/x3",
+    "formula_plant_units": "y [K] = x1*exp(-0.00132212*x2/(x1*x3)) + x2_lpf/x3",
     "equations_latex": {
-      "eq1_symbolic_si_latex": "T_{\\mathrm{y}} = T_{\\mathrm{x1}} + \\frac{P_{\\mathrm{x2lpf}} \\cdot \\left(\\beta_{1} + \\frac{\\beta_{2} \\cdot T_{\\mathrm{x1}} \\cdot G_{\\mathrm{x3}}}{P_{\\mathrm{x2}}}\\right)}{G_{\\mathrm{x3}}}",
-      "eq2_numeric_si_latex": "T_{\\mathrm{y}} = T_{\\mathrm{x1}} + \\frac{P_{\\mathrm{x2lpf}} \\cdot \\left(\\frac{0.00012474 \\cdot T_{\\mathrm{x1}} \\cdot G_{\\mathrm{x3}}}{P_{\\mathrm{x2}}} + 0.997874\\right)}{G_{\\mathrm{x3}}}",
-      "eq3_plant_units_latex": "T_{\\mathrm{y}} = T_{\\mathrm{x1}} + \\frac{P_{\\mathrm{x2lpf}} \\cdot \\left(\\frac{0.00012474 \\cdot T_{\\mathrm{x1}} \\cdot G_{\\mathrm{x3}}}{P_{\\mathrm{x2}}} + 0.997874\\right)}{G_{\\mathrm{x3}}}",
-      "plain_plant_units_str": "y [K] = x1 + x2_lpf*(0.00012474*x1*x3/x2 + 0.997874)/x3"
+      "eq1_symbolic_si_latex": "T_{\\mathrm{y}} = T_{\\mathrm{x1}} \\cdot e^{\\frac{\\beta_{1} \\cdot P_{\\mathrm{x2}}}{T_{\\mathrm{x1}} \\cdot G_{\\mathrm{x3}}}} + \\frac{P_{\\mathrm{x2lpf}}}{G_{\\mathrm{x3}}}",
+      "eq2_numeric_si_latex": "T_{\\mathrm{y}} = T_{\\mathrm{x1}} \\cdot e^{- \\frac{0.00132212 \\cdot P_{\\mathrm{x2}}}{T_{\\mathrm{x1}} \\cdot G_{\\mathrm{x3}}}} + \\frac{P_{\\mathrm{x2lpf}}}{G_{\\mathrm{x3}}}",
+      "eq3_plant_units_latex": "T_{\\mathrm{y}} = T_{\\mathrm{x1}} \\cdot e^{- \\frac{0.00132212 \\cdot P_{\\mathrm{x2}}}{T_{\\mathrm{x1}} \\cdot G_{\\mathrm{x3}}}} + \\frac{P_{\\mathrm{x2lpf}}}{G_{\\mathrm{x3}}}",
+      "plain_plant_units_str": "y [K] = x1*exp(-0.00132212*x2/(x1*x3)) + x2_lpf/x3"
     },
     "used_features": [
       "x1",
@@ -78,46 +78,27 @@
       "x2_lpf",
       "x3"
     ],
-    "n_parameters": 2,
+    "n_parameters": 1,
     "n_reference_anchors": 0,
     "parameters_si": {
-      "beta_1": 0.9978744589385777,
-      "beta_2": 0.00012474022968003988
+      "beta_1": -0.0013221198637112476
     },
     "parameter_uncertainties": {
-      "n_fitted_parameters": 2,
+      "n_fitted_parameters": 1,
       "n_reference_anchors": 0,
-      "jacobian_condition_number": 1.8434,
-      "effective_sample_size": 750.0,
-      "residual_lag1_autocorr": 0.0,
-      "max_relative_std_error_pct": 13.017,
+      "jacobian_condition_number": 1.0,
+      "effective_sample_size": 643.9,
+      "residual_lag1_autocorr": 0.0761,
+      "max_relative_std_error_pct": 23.515,
       "well_conditioned": true,
       "parameters": [
         {
           "name": "beta_1",
-          "estimate_si": 0.9978744589385777,
-          "std_error_si": 0.0003821538330876113,
-          "rel_std_error_pct": 0.038,
-          "ci95_low_si": 0.9971242372636268,
-          "ci95_high_si": 0.9986246806135287,
-          "dimension": [
-            0.0,
-            0.0,
-            0.0,
-            0.0,
-            0.0,
-            0.0,
-            0.0
-          ],
-          "meaning": "Parámetro adimensional calibrado (coeficiente)"
-        },
-        {
-          "name": "beta_2",
-          "estimate_si": 0.00012474022968003988,
-          "std_error_si": 1.6237128649335726e-05,
-          "rel_std_error_pct": 13.017,
-          "ci95_low_si": 9.286446448548882e-05,
-          "ci95_high_si": 0.00015661599487459094,
+          "estimate_si": -0.0013221198637112476,
+          "std_error_si": 0.000310893191415647,
+          "rel_std_error_pct": 23.515,
+          "ci95_low_si": -0.0019326084503652526,
+          "ci95_high_si": -0.0007116312770572424,
           "dimension": [
             0.0,
             0.0,
@@ -132,10 +113,10 @@
       ],
       "reference_anchors": []
     },
-    "sel_r2": 0.99963,
-    "sel_rmse_unit": 0.362309,
-    "sel_mae_unit": 0.285172,
-    "sel_bias_unit": -0.005592
+    "sel_r2": 0.99961,
+    "sel_rmse_unit": 0.371134,
+    "sel_mae_unit": 0.292261,
+    "sel_bias_unit": 0.050847
   },
   "domain_and_sensitivity": {
     "domain_audit": {
@@ -186,11 +167,11 @@
           "sign_code": "strictly_increasing",
           "positive_fraction": 1.0,
           "negative_fraction": 0.0,
-          "median_partial_si": 1.0001237874669706,
-          "p05_partial_si": 1.0000607228899023,
-          "p95_partial_si": 1.0009579225518916,
+          "median_partial_si": 0.9999999907980673,
+          "p05_partial_si": 0.9999999318588482,
+          "p95_partial_si": 0.9999999998505997,
           "characteristic_span_si": 8.978240862246764,
-          "characteristic_effect_si": 8.979352255940954,
+          "characteristic_effect_si": 8.978240779629596,
           "vif": 1.07,
           "expected_open_loop_sign": "positive",
           "sign_inverted_vs_preflight": false,
@@ -202,11 +183,11 @@
           "sign_code": "strictly_decreasing",
           "positive_fraction": 0.0,
           "negative_fraction": 1.0,
-          "median_partial_si": -7.87845103078165e-06,
-          "p05_partial_si": -0.00035580237309492015,
-          "p95_partial_si": -1.2158277696898775e-06,
+          "median_partial_si": -6.610964929004347e-06,
+          "p05_partial_si": -6.697330340764064e-06,
+          "p95_partial_si": -6.530501290759719e-06,
           "characteristic_span_si": 15735.907350759127,
-          "characteristic_effect_si": -0.12397457548787279,
+          "characteristic_effect_si": -0.1040295316219303,
           "vif": 1.99,
           "expected_open_loop_sign": "any",
           "sign_inverted_vs_preflight": false,
@@ -218,11 +199,11 @@
           "sign_code": "strictly_increasing",
           "positive_fraction": 1.0,
           "negative_fraction": 0.0,
-          "median_partial_si": 0.00500234176871479,
-          "p05_partial_si": 0.0049408989910884075,
-          "p95_partial_si": 0.005074275977649185,
+          "median_partial_si": 0.0050016008939718255,
+          "p05_partial_si": 0.004940214507402705,
+          "p95_partial_si": 0.005066556619747701,
           "characteristic_span_si": 13158.293919336536,
-          "characteristic_effect_si": 65.822283277723,
+          "characteristic_effect_si": 65.81253463009766,
           "vif": 2.08,
           "expected_open_loop_sign": "positive",
           "sign_inverted_vs_preflight": false,
@@ -234,11 +215,11 @@
           "sign_code": "strictly_decreasing",
           "positive_fraction": 0.0,
           "negative_fraction": 1.0,
-          "median_partial_si": -0.17443236471182938,
-          "p05_partial_si": -0.35656992314305586,
-          "p95_partial_si": -0.05872627510091033,
+          "median_partial_si": -0.17447563364023533,
+          "p05_partial_si": -0.3568433031393092,
+          "p95_partial_si": -0.058823185113557094,
           "characteristic_span_si": 5.97015929161023,
-          "characteristic_effect_si": -1.0413890029418726,
+          "characteristic_effect_si": -1.0416473253368335,
           "vif": 1.0,
           "expected_open_loop_sign": "negative",
           "sign_inverted_vs_preflight": false,
@@ -253,6 +234,39 @@
       "dead_active_features": [],
       "spurious_tail_turnaround_flags": []
     },
+    "dimensional_purity_and_scaling": {
+      "structural_tier": "pure_dimensional_closure",
+      "n_sample_anchors": 0,
+      "parameters_si_units": [
+        {
+          "name": "beta_1",
+          "si_unit": "1",
+          "si_dimension": "1 (adimensional)",
+          "has_fractional_si_exponents": false,
+          "nnz_si_axes": 0,
+          "dim_l1_norm": 0.0
+        }
+      ],
+      "dimensional_sponge_flags": [],
+      "unpaired_same_dim_anchors": [],
+      "shared_dimension_scaling": {
+        "m^2*kg*s^-3": {
+          "available_features": [
+            "x2",
+            "x2_lpf"
+          ],
+          "used_features_in_group": [
+            "x2",
+            "x2_lpf"
+          ],
+          "median_scaling_exponent": 0.1107,
+          "p05_scaling_exponent": 0.04,
+          "p95_scaling_exponent": 0.2036,
+          "two_scale_exponent_drift": 0.03474,
+          "is_power_homogeneous": false
+        }
+      }
+    },
     "measurement_tolerance_propagation": [
       {
         "feature": "x1",
@@ -263,8 +277,8 @@
         "span_plant": 8.978076452338428,
         "perturbation_plant": 0.08978076452338428,
         "perturbation_span_pct": 1.0,
-        "median_output_shift_unit": 0.08979171781996342,
-        "p95_output_shift_unit": 0.08987147923445633
+        "median_output_shift_unit": 0.08978076369700716,
+        "p95_output_shift_unit": 0.08978076451015227
       },
       {
         "feature": "x2",
@@ -275,8 +289,8 @@
         "span_plant": 15792.881364059882,
         "perturbation_plant": 157.92881364059883,
         "perturbation_span_pct": 1.0,
-        "median_output_shift_unit": 0.001232957180889116,
-        "p95_output_shift_unit": 0.06163112837201223
+        "median_output_shift_unit": 0.0010441374627845335,
+        "p95_output_shift_unit": 0.001057679978883641
       },
       {
         "feature": "x2_lpf",
@@ -287,8 +301,8 @@
         "span_plant": 12961.316693135373,
         "perturbation_plant": 129.61316693135373,
         "perturbation_span_pct": 1.0,
-        "median_output_shift_unit": 0.6486217334038145,
-        "p95_output_shift_unit": 0.6576769682490934
+        "median_output_shift_unit": 0.6482906240248383,
+        "p95_output_shift_unit": 0.6566504973248826
       },
       {
         "feature": "x3",
@@ -299,42 +313,42 @@
         "span_plant": 5.926733344361935,
         "perturbation_plant": 0.05926733344361935,
         "perturbation_span_pct": 1.0,
-        "median_output_shift_unit": 0.010714017537523546,
-        "p95_output_shift_unit": 0.020903927770305586
+        "median_output_shift_unit": 0.010729072277186447,
+        "p95_output_shift_unit": 0.020916428218777126
       }
     ]
   },
   "alternatives": [
     {
       "rank": 1,
-      "expression_si": "(beta_3*x2_lpf/x3 + x1)*sqrt(exp(beta_1/(beta_2 + x2/x2_lpf)))",
-      "n_parameters": 3,
-      "sel_r2": 0.99964,
-      "sel_rmse_unit": 0.355678
+      "expression_si": "kappa_4*(kappa_3*x1*x3/ref_x3 + ref_x3*(kappa_1*x2_lpf + kappa_2*x1)/x3)",
+      "n_parameters": 4,
+      "sel_r2": 0.99962,
+      "sel_rmse_unit": 0.368178
     },
     {
       "rank": 2,
-      "expression_si": "beta_2*(beta_1*x2_lpf/x3 + x1)",
+      "expression_si": "kappa_1*(beta_1*x2_lpf/ref_x2_lpf + x1/ref_x1)",
       "n_parameters": 2,
-      "sel_r2": 0.99961,
-      "sel_rmse_unit": 0.36905
+      "sel_r2": 0.99942,
+      "sel_rmse_unit": 0.450818
     },
     {
       "rank": 3,
-      "expression_si": "x1 + x2_lpf*exp(beta_1*x2*(x1*x3/x2 - x2/x2_lpf)**2/(x1*x3))/x3",
-      "n_parameters": 1,
-      "sel_r2": 0.99961,
-      "sel_rmse_unit": 0.37121
+      "expression_si": "kappa_2*(kappa_1*x2_lpf + 1)",
+      "n_parameters": 2,
+      "sel_r2": 0.97301,
+      "sel_rmse_unit": 3.084228
     }
   ],
   "benchmarks": {
     "selection": {
       "n_rows": 150,
       "selected_equation": {
-        "r2": 0.99963,
-        "rmse": 0.362309,
-        "mae": 0.285172,
-        "bias": -0.005592
+        "r2": 0.99961,
+        "rmse": 0.371134,
+        "mae": 0.292261,
+        "bias": 0.050847
       },
       "gbm_all_features": {
         "r2": 0.99499,
@@ -385,9 +399,9 @@
         "n_rows": 240,
         "selected_equation": {
           "r2": 0.99996,
-          "rmse": 0.140836,
-          "mae": 0.107475,
-          "bias": 0.011744
+          "rmse": 0.141258,
+          "mae": 0.116732,
+          "bias": 0.094985
         },
         "gbm_all_features": {
           "r2": 0.95952,
@@ -437,9 +451,9 @@
         "n_rows": 260,
         "selected_equation": {
           "r2": 0.99995,
-          "rmse": 0.175745,
-          "mae": 0.146763,
-          "bias": 0.050239
+          "rmse": 0.187388,
+          "mae": 0.155671,
+          "bias": 0.107653
         },
         "gbm_all_features": {
           "r2": 0.2261,
@@ -489,59 +503,47 @@
   },
   "monograph_prose_by_lang": {
     "es": {
-      "document_subtitle": "Monografía técnica de sensor virtual validado para estimación térmica transitoria con inercia dinámica mediante regresión simbólica evolutiva",
-      "executive_abstract": "La presente monografía técnica, elaborada por SASUD (Sistemas Avanzados de Sudameira — servicio Formuladora), documenta el desarrollo, análisis y validación externa de una ley algebraico-dinámica destinada a operar como sensor virtual de temperatura $T_{\\mathrm{y}}$ en sistemas térmicos con capacitancia no modelada. A partir de telemetría anónima de series temporales, el motor de regresión simbólica evolutiva identificó una estructura compacta de dos parámetros calibrados ($\\beta_{1}$ y $\\beta_{2}$) que acopla la temperatura base $T_{\\mathrm{x1}}$, la potencia instantánea $P_{\\mathrm{x2}}$, la conductancia térmica $G_{\\mathrm{x3}}$ y un estado inercial causal de primer orden $P_{\\mathrm{x2lpf}}$ con constante de tiempo $\\tau = 84{,}00\\,\\mathrm{s}$. El modelo alcanza un veredicto \\textbf{VALIDADO}, registrando un coeficiente de determinación $R^2_{\\mathrm{sel}} = 0{,}99963$ ($\\mathrm{RMSE} = 0{,}362309\\,\\mathrm{K}$) en selección y $R^2_{\\mathrm{ext}} = 0{,}99995$ ($\\mathrm{RMSE} = 0{,}175745\\,\\mathrm{K}$, $\\mathrm{MAE} = 0{,}146763\\,\\mathrm{K}$ y sesgo medio $+0{,}050239\\,\\mathrm{K}$) en el corte sellado de extrapolación fuera de distribución. En dicho régimen externo, la fórmula simbólica supera ampliamente a referencias de aprendizaje automático como Ridge ($0{,}349141\\,\\mathrm{K}$), MLP ($7{,}32632\\,\\mathrm{K}$), GBM ($22{,}585045\\,\\mathrm{K}$) y Random Forest ($22{,}934663\\,\\mathrm{K}$). Asimismo, la respuesta direccional es estrictamente creciente respecto de $T_{\\mathrm{x1}}$ y $P_{\\mathrm{x2lpf}}$, y estrictamente decreciente respecto de $P_{\\mathrm{x2}}$ y $G_{\\mathrm{x3}}$, manteniendo continuidad analítica libre de polos hasta una expansión relativa de $+200\\%$ del rango operativo nominal.",
-      "section_1_introduction_and_phenomenology": "En procesos térmicos industriales monitorizados mediante telemetría de series temporales, la estimación precisa de una temperatura objetivo $T_{\\mathrm{y}}$ suele verse comprometida por la presencia de acumulación de energía e inercia térmica no modelada explícitamente. Cuando se aplican variaciones rápidas en la potencia de excitación $P_{\\mathrm{x2}}$ o en la conductancia de disipación $G_{\\mathrm{x3}}$, la respuesta térmica real no sigue de manera instantánea el equilibrio estacionario respecto de la temperatura de referencia $T_{\\mathrm{x1}}$, sino que exhibe un retardo dinámico gobernado por la capacitancia térmica del sistema. En este contexto de aplicación como sensor virtual, el objetivo de ingeniería consiste en reconstruir $T_{\\mathrm{y}}$ en unidades de kelvin ($\\mathrm{K}$) a partir de canales medidos y estados causales filtrados, evitando la degradación severa que sufren los modelos puramente empíricos de caja negra cuando el proceso incursiona en regímenes de extrapolación. Para capturar esta fenomenología transitoria sin imponer suposiciones rígidas previas, se empleó regresión simbólica evolutiva con acoplamiento de un estado inercial causal de retención de orden cero (ZOH) de primer orden, $P_{\\mathrm{x2lpf}}$, con constante de tiempo $\\tau = 84{,}00\\,\\mathrm{s}$, logrando representar simultáneamente el salto térmico estacionario y la dinámica de acumulación transitoria.",
-      "section_2_mathematical_derivation_and_terms": "La estructura funcional presentada en las ecuaciones (1), (2) y (3) fue descubierta mediante regresión simbólica evolutiva dimensional y calibrada sobre los registros de entrenamiento, sin partir de una derivación analítica cerrada desde primeros principios. Desde el punto de vista físico-matemático, la expresión descompone la temperatura estimada $T_{\\mathrm{y}}$ en dos contribuciones aditivas bien diferenciadas. El primer término corresponde directamente a la temperatura de referencia $T_{\\mathrm{x1}}$, fijando la línea base térmica del sistema en kelvin. El segundo término modela el incremento térmico transitorio impulsado por el cociente entre la potencia inercial filtrada $P_{\\mathrm{x2lpf}}$ y la conductancia térmica $G_{\\mathrm{x3}}$, cuya relación posee dimensiones exactas de temperatura ($\\mathrm{W} / (\\mathrm{W/K}) = \\mathrm{K}$). Dentro de este bloque transitorio, el factor adimensional principal $\\beta_{1} = 0{,}997874$ (con error estándar relativo de apenas $0{,}038\\%$) escala la transferencia térmica dominante casi en relación unitaria, mientras que el segundo término adimensional ponderado por $\\beta_{2} = 0{,}000125$ (error estándar relativo de $13{,}017\\%$) introduce una corrección no lineal proporcional a $T_{\\mathrm{x1}} G_{\\mathrm{x3}} / P_{\\mathrm{x2}}$. Al analizar las derivadas parciales ceteris paribus en todo el dominio evaluado, $T_{\\mathrm{y}}$ resulta estrictamente creciente frente a aumentos de $T_{\\mathrm{x1}}$ y del estado inercial $P_{\\mathrm{x2lpf}}$, y estrictamente decreciente ante incrementos de la conductancia $G_{\\mathrm{x3}}$ (mayor disipación térmica) y de la potencia instantánea $P_{\\mathrm{x2}}$ cuando $P_{\\mathrm{x2lpf}}$ se mantiene fijo en la corrección secundaria, sin registrarse discrepancias de signo en la verificación previa.",
-      "section_3_sensitivity_collinearity_and_alternatives": "El diagnóstico de condicionamiento numérico confirma una arquitectura estadísticamente bien planteada: el factor de inflación de la varianza máximo entre las variables activas alcanza $\\mathrm{VIF}_{\\max} = 2{,}08$, lo que descarta problemas severos de multicolinealidad entre $T_{\\mathrm{x1}}$, $P_{\\mathrm{x2}}$, $G_{\\mathrm{x3}}$ y el estado filtrado $P_{\\mathrm{x2lpf}}$. Esta baja redundancia explica la elevada precisión de estimación del coeficiente dominante $\\beta_{1}$ ($0{,}038\\%$ de error estándar relativo), en tanto que la mayor incertidumbre relativa de $\\beta_{2}$ ($13{,}017\\%$) refleja su carácter de ajuste fino de segundo orden sobre el equilibrio térmico principal. En la evaluación comparativa frente a las fórmulas rivales generadas en el frente de Pareto simbólico, el candidato de rango 1 (con 3 parámetros) obtuvo un ajuste marginalmente menor en selección ($\\mathrm{RMSE} = 0{,}355678\\,\\mathrm{K}$ y $R^2_{\\mathrm{sel}} = 0{,}99964$) respecto de la ecuación seleccionada de 2 parámetros ($\\mathrm{RMSE} = 0{,}362309\\,\\mathrm{K}$ y $R^2_{\\mathrm{sel}} = 0{,}99963$); sin embargo, esa reducción mínima de error no justifica la incorporación de un parámetro adicional, por lo que se priorizó la parsimonia estructural y la estabilidad en extrapolación. Por su parte, las alternativas de rango 2 (2 parámetros, $\\mathrm{RMSE} = 0{,}36905\\,\\mathrm{K}$, $R^2_{\\mathrm{sel}} = 0{,}99961$) y de rango 3 (1 parámetro, $\\mathrm{RMSE} = 0{,}37121\\,\\mathrm{K}$, $R^2_{\\mathrm{sel}} = 0{,}99961$) exhibieron errores de selección superiores, consolidando a la ley elegida como el compromiso óptimo entre exactitud, compacidad y robustez.",
-      "section_4_statistical_validation_and_figures_walkthrough": "La Figura 1a presenta el diagrama de paridad fuera de muestra en el corte sellado de extrapolación fuera de distribución, donde los valores predichos de $T_{\\mathrm{y}}$ se alinean con notable fidelidad sobre la identidad respecto de las mediciones reales, respaldando un $R^2_{\\mathrm{ext}} = 0{,}99995$ (y $R^2_{\\mathrm{id}} = 0{,}99996$ en interpolación) sin curvaturas sistemáticas ni deriva en los extremos del rango térmico. En la Figura 1b, el histograma de residuos —definidos como $e = y_{\\mathrm{medido}} - y_{\\mathrm{predicho}}$— muestra una distribución estrecha y centrada muy cerca del cero, con un $\\mathrm{RMSE} = 0{,}175745\\,\\mathrm{K}$, un $\\mathrm{MAE} = 0{,}146763\\,\\mathrm{K}$ y un sesgo medio leve de $+0{,}050239\\,\\mathrm{K}$, lo que indica una ligera subestimación promedio sin colas anómalas. La Figura 2a y la Tabla 5 contrastan el desempeño en extrapolación contra modelos de referencia entrenados sobre idénticas filas: mientras el sensor virtual simbólico logra $0{,}175745\\,\\mathrm{K}$ de RMSE externo, la regresión lineal regularizada Ridge duplica prácticamente el error ($0{,}349141\\,\\mathrm{K}$), la red neuronal MLP se degrada a $7{,}32632\\,\\mathrm{K}$ y los ensambles basados en árboles colapsan severamente fuera de la caja de entrenamiento, registrando $22{,}585045\\,\\mathrm{K}$ para GBM y $22{,}934663\\,\\mathrm{K}$ para Random Forest. Finalmente, la Figura 2b ilustra el análisis de sensibilidad univariada ceteris paribus, confirmando visualmente respuestas estrictamente monótonas y suaves para todas las entradas activas: $T_{\\mathrm{y}}$ crece de manera estrictamente monótona con $T_{\\mathrm{x1}}$ y $P_{\\mathrm{x2lpf}}$, y decrece de manera estrictamente monótona al aumentar $P_{\\mathrm{x2}}$ o $G_{\\mathrm{x3}}$, sin oscilaciones espurias ni extremos interiores.",
-      "section_5_validity_domain_and_implementation": "Para el despliegue seguro de este sensor virtual en planta, es indispensable distinguir entre el dominio operativo histórico validado —donde rigen las métricas empíricas reportadas y deben configurarse guardas de retención o alertas de fuera de rango— y la envolvente de continuidad analítica evaluada. En el presente estudio, la verificación de continuidad matemática en modo de expansión relativa confirmó la ausencia total de polos, singularidades o divergencias numéricas tanto en la caja nominal ($+0\\%$) como hasta una expansión de $+200\\%$ del rango operativo, sin fallos interiores ni variables con polos en el origen detectados dentro de dicha región. No obstante, dada la presencia de $G_{\\mathrm{x3}}$ y $P_{\\mathrm{x2}}$ en denominadores de la expresión, la implementación en código de producción debe incluir protecciones deterministas que impidan divisiones por cero o valores no físicos próximos a cero en ambos canales, además de inicializar adecuadamente el filtro causal ZOH de primer orden ($\\tau = 84{,}00\\,\\mathrm{s}$) para $P_{\\mathrm{x2lpf}}$. En cuanto a la propagación de deriva instrumental, cualquier sesgo aditivo en $T_{\\mathrm{x1}}$ se transfiere casi directamente uno a uno sobre $T_{\\mathrm{y}}$, mientras que derivas en $P_{\\mathrm{x2lpf}}$ o $G_{\\mathrm{x3}}$ se amplifican proporcionalmente al gradiente térmico $P_{\\mathrm{x2lpf}} / G_{\\mathrm{x3}}$; por ello se recomienda auditar periódicamente la calibración de estos sensores y ejecutar la verificación numérica determinista contra los vectores de prueba de la Tabla 7 antes de cada puesta en marcha.",
+      "document_subtitle": "Monografía Técnica de Ingeniería — Sensor Virtual Validado para Acumulación Térmica Transitoria con Inercia Dinámica",
+      "executive_abstract": "La presente monografía documenta el descubrimiento simbólico dimensional, la calibración y la validación externa de una ley analítica cerrada de tipo sensor virtual para estimar la temperatura de salida $T_{\\mathrm{y}}$ (en $\\mathrm{K}$) a partir de telemetría temporal anónima con capacitancia térmica no modelada explícitamente. La estructura seleccionada, obtenida mediante regresión simbólica evolutiva con cierre dimensional puro y un único parámetro adimensional calibrado $\\beta_{1}$, alcanzó el veredicto \\textbf{VALIDADO} bajo los criterios de SASUD (Sistemas Avanzados de Sudameira). En la partición de selección registró $R^2 = 0{,}99961$ y un error cuadrático medio $\\mathrm{RMSE} = 0{,}371134\\,\\mathrm{K}$. En la partición externa sellada de extrapolación fuera de distribución (\\texttt{sealed\\_ood\\_extrapolation}) alcanzó $R^2 = 0{,}99995$, $\\mathrm{RMSE} = 0{,}187388\\,\\mathrm{K}$, error absoluto medio $\\mathrm{MAE} = 0{,}155671\\,\\mathrm{K}$ y un sesgo medio de $+0{,}107653\\,\\mathrm{K}$ (ligera subestimación promedio), superando ampliamente a los modelos de referencia de caja negra (GBM, Random Forest, MLP) y a la regresión Ridge entrenados sobre los mismos registros. El modelo presenta continuidad analítica verificada sin polos ni singularidades en la caja operativa nominal y en una expansión relativa del $+200\\%$, baja colinealidad ($\\mathrm{VIF}_{\\max} = 2{,}08$) y respuestas monótonas bien definidas: $T_{\\mathrm{y}}$ es estrictamente creciente respecto de $T_{\\mathrm{x1}}$ y del estado inercial filtrado $P_{\\mathrm{x2lpf}}$, y estrictamente decreciente respecto de la potencia instantánea $P_{\\mathrm{x2}}$ (por el signo negativo de $\\beta_{1}$) y de la conductancia térmica $G_{\\mathrm{x3}}$.",
+      "section_1_introduction_and_phenomenology": "En sistemas térmicos industriales instrumentados mediante telemetría de series temporales, la presencia de capacitancia térmica no modelada introduce desfases dinámicos y acumulación transitoria de energía que degradan la precisión de los balances estacionarios convencionales. El objetivo de este estudio de SASUD (Sistemas Avanzados de Sudameira) consiste en formular un sensor virtual analítico capaz de reconstruir la temperatura objetivo $T_{\\mathrm{y}}$ (medida en $\\mathrm{K}$) a partir de tres canales primarios anónimos —la temperatura $T_{\\mathrm{x1}}$ (en $\\mathrm{K}$), la potencia térmica $P_{\\mathrm{x2}}$ (en $\\mathrm{W}$) y la conductancia térmica $G_{\\mathrm{x3}}$ (en $\\mathrm{W/K}$)— complementados por una variable de estado inercial causal $P_{\\mathrm{x2lpf}}$ (en $\\mathrm{W}$), construida mediante un filtro pasabajos de primer orden con retención de orden cero (ZOH) aplicado sobre $P_{\\mathrm{x2}}$ con una constante de tiempo $\\tau = 84{,}00\\,\\mathrm{s}$. Desde el punto de vista fenomenológico, la incorporación de $P_{\\mathrm{x2lpf}}$ captura la memoria térmica acumulada del sistema, separando la contribución de la energía filtrada por la inercia del cuerpo térmico de las perturbaciones instantáneas de potencia $P_{\\mathrm{x2}}$. Esta representación habilita la identificación de una relación algebraica compacta y dimensionalmente consistente sin requerir la resolución en línea de ecuaciones diferenciales parciales, facilitando su despliegue determinista en entornos de supervisión y control.",
+      "section_2_mathematical_derivation_and_terms": "La ley analítica presentada en las Ecuaciones (1), (2) y (3) fue identificada mediante regresión simbólica evolutiva bajo restricción estricta de cierre dimensional puro, sin anclas de referencia empíricas y con un único parámetro libre adimensional $\\beta_{1} = -0{,}00132212$ (error estándar relativo de $23{,}515\\%$). La expresión descompone la temperatura estimada $T_{\\mathrm{y}}$ en dos contribuciones aditivas homogéneas en $\\mathrm{K}$. El segundo sumando corresponde al cociente entre el estado inercial de potencia $P_{\\mathrm{x2lpf}}$ y la conductancia $G_{\\mathrm{x3}}$, el cual representa el incremento térmico cuasiestacionario asociado a la potencia térmica filtrada disipada a través de la conductancia efectiva del sistema; este término impone un crecimiento estrictamente monótono de $T_{\\mathrm{y}}$ al aumentar $P_{\\mathrm{x2lpf}}$ y un decrecimiento estricto al aumentar $G_{\\mathrm{x3}}$. El primer sumando modula la temperatura base $T_{\\mathrm{x1}}$ mediante un factor exponencial cuyo argumento adimensional combina $\\beta_{1}$ con el grupo $P_{\\mathrm{x2}} / (T_{\\mathrm{x1}} G_{\\mathrm{x3}})$. Dado que $\\beta_{1}$ es negativo, el factor exponencial atenúa ligeramente $T_{\\mathrm{x1}}$ ante incrementos de la potencia instantánea $P_{\\mathrm{x2}}$, lo que explica que la derivada parcial respecto de $P_{\\mathrm{x2}}$ sea estrictamente decreciente en todo el dominio operativo mientras $T_{\\mathrm{x1}}$ y $P_{\\mathrm{x2lpf}}$ se mantienen fijos. Asimismo, el análisis de escalado compartido en la dimensión de potencia ($\\mathrm{m^2 \\cdot kg \\cdot s^{-3}}$) sobre $P_{\\mathrm{x2}}$ y $P_{\\mathrm{x2lpf}}$ confirma que la respuesta global no es homogénea de potencia, con un exponente de escalado mediano de $0{,}1107$ (rango entre percentil 5 de $0{,}04$ y percentil 95 de $0{,}2036$, con una deriva de dos escalas de $0{,}03474$), reflejando el acoplamiento no lineal entre la base térmica modulada y el término inercial.",
+      "section_3_sensitivity_collinearity_and_alternatives": "El análisis de colinealidad entre las variables activas arroja un factor de inflación de varianza máximo $\\mathrm{VIF}_{\\max} = 2{,}08$, lo que confirma una excelente independencia numérica entre los predictores y descarta problemas de multicolinealidad severa. En cuanto a la sensibilidad direccional verificada en el dominio operativo, el modelo exhibe monotonicidad estricta en sus cuatro entradas: $T_{\\mathrm{y}}$ crece estrictamente con $T_{\\mathrm{x1}}$ y $P_{\\mathrm{x2lpf}}$, y decrece estrictamente con $P_{\\mathrm{x2}}$ y $G_{\\mathrm{x3}}$, sin discrepancias de signo respecto de las verificaciones previas. Al contrastar la ecuación seleccionada ($\\mathrm{RMSE}_{\\mathrm{sel}} = 0{,}371134\\,\\mathrm{K}$, $R^2_{\\mathrm{sel}} = 0{,}99961$, 1 parámetro, 0 anclas) frente a las alternativas rivales del frente evolutivo, se observa que el rival de rango 1 alcanzó un error ligeramente menor en selección ($\\mathrm{RMSE}_{\\mathrm{sel}} = 0{,}368178\\,\\mathrm{K}$, $R^2_{\\mathrm{sel}} = 0{,}99962$, $\\mathrm{VIF}_{\\max} = 1{,}06$), pero a costa de cuadruplicar el número de parámetros (4 parámetros y 1 ancla de referencia), siendo descartado por baja identificabilidad paramétrica. Por su parte, los rivales de rango 2 ($\\mathrm{RMSE}_{\\mathrm{sel}} = 0{,}450818\\,\\mathrm{K}$, 2 parámetros y 2 anclas) y rango 3 ($\\mathrm{RMSE}_{\\mathrm{sel}} = 3{,}084228\\,\\mathrm{K}$, 2 parámetros y 0 anclas) presentaron mayor error cuadrático medio en selección. En consecuencia, la fórmula elegida ofrece el mejor compromiso entre parsimonia estructural, identificabilidad y capacidad de extrapolación.",
+      "section_4_statistical_validation_and_figures_walkthrough": "La Figura 1a presenta el diagrama de paridad fuera de muestra correspondiente a la partición sellada de extrapolación (\\texttt{sealed\\_ood\\_extrapolation}), donde las predicciones del modelo se alinean de manera prácticamente colineal con la diagonal de identidad, respaldando un coeficiente de determinación $R^2 = 0{,}99995$ y un $\\mathrm{RMSE} = 0{,}187388\\,\\mathrm{K}$ (consistente con el $R^2 = 0{,}99996$ observado en interpolación interna). La Figura 1b muestra el histograma de residuos definidos como $e = T_{\\mathrm{y,med}} - T_{\\mathrm{y,pred}}$; la distribución permanece estrechamente concentrada en torno a cero con un $\\mathrm{MAE} = 0{,}155671\\,\\mathrm{K}$ y un sesgo positivo leve de $+0{,}107653\\,\\mathrm{K}$, indicativo de una subestimación media inferior a once centésimas de kelvin sin colas anómalas. La Figura 2a y la Tabla 5 comparan el desempeño de extrapolación frente a cuatro modelos de referencia entrenados exactamente sobre los mismos registros: la ley simbólica ($0{,}187388\\,\\mathrm{K}$) reduce el error a casi la mitad frente a Ridge ($0{,}349141\\,\\mathrm{K}$) y supera por más de un orden de magnitud a MLP ($7{,}32632\\,\\mathrm{K}$), GBM ($22{,}585045\\,\\mathrm{K}$) y Random Forest ($22{,}934663\\,\\mathrm{K}$), evidenciando la superioridad de la estructura dimensional cerrada fuera del dominio de entrenamiento. Finalmente, la Figura 2b ilustra los barridos univariados ceteris paribus, confirmando visualmente respuestas estrictamente monótonas y suaves en todas las entradas activas: crecientes para $T_{\\mathrm{x1}}$ y $P_{\\mathrm{x2lpf}}$, y decrecientes para $P_{\\mathrm{x2}}$ y $G_{\\mathrm{x3}}$.",
+      "section_5_validity_domain_and_implementation": "Para su despliegue operativo como sensor virtual, es indispensable distinguir entre el rango operativo histórico validado —donde rigen las guardas de retención de entrada y se garantiza empíricamente el $\\mathrm{RMSE}$ reportado— y la envolvente de continuidad analítica verificada. El análisis de dominio confirma que el modelo es sano en todo el interior de la caja nominal y en una expansión relativa del $+200\\%$ de su amplitud, sin polos en el origen ni puntos de ruptura analítica detectados, siempre que se respeten las guardas físicas de positividad estricta en los denominadores ($T_{\\mathrm{x1}} > 0$ y $G_{\\mathrm{x3}} > 0$). Respecto de la propagación de deriva de medición, un sesgo aditivo en $T_{\\mathrm{x1}}$ se transfiere casi unitariamente hacia $T_{\\mathrm{y}}$, mientras que una deriva en $G_{\\mathrm{x3}}$ afecta de manera inversamente proporcional al término inercial $P_{\\mathrm{x2lpf}} / G_{\\mathrm{x3}}$; asimismo, la correcta inicialización y actualización determinista del filtro ZOH de primer orden ($\\tau = 84{,}00\\,\\mathrm{s}$) resulta crítica para evitar transitorios artificiales en $P_{\\mathrm{x2lpf}}$ tras reinicios de telemetría. Antes de habilitar el cómputo en producción, la implementación del código emitido debe someterse a verificación numérica determinista contra los vectores de prueba de la Tabla 7, asegurando concordancia a nivel de precisión de punto flotante y la activación de alarmas de fuera de rango cuando las señales excedan los límites históricos validados.",
       "parameter_meanings_localized": [
         {
           "name": "beta_1",
-          "meaning": "Factor adimensional dominante de ganancia térmica transitoria"
-        },
-        {
-          "name": "beta_2",
-          "meaning": "Coeficiente adimensional de corrección térmica no lineal secundaria"
+          "meaning": "Coeficiente adimensional de atenuación exponencial por potencia térmica instantánea"
         }
       ]
     },
     "pt-BR": {
-      "document_subtitle": "Modelagem Simbólica de Sensor Virtual para Acumulação Térmica Transitoria com Inércia Dinâmica — Status: VALIDADO em Extrapolação Externa Selada",
-      "executive_abstract": "Esta monografia técnica apresenta a formulação, a verificação matemática e a validação estatística de um sensor virtual para estimação da temperatura $T_{\\mathrm{y}}$ (em $\\mathrm{K}$) em um sistema térmico sujeito a acumulação transitoria com inércia dinâmica não modelada a partir de telemetria temporal anônima. A expressão fechada foi obtida por regressão simbólica evolutiva dimensional com 2 parâmetros calibrados ($\\beta_{1}$ e $\\beta_{2}$) e 0 âncoras de referência, incorporando um estado inercial causal de primeira ordem $P_{\\mathrm{x2lpf}}$ (constante de tempo $\\tau = 84{,}00\\ \\mathrm{s}$) sobre o canal de potência $P_{\\mathrm{x2}}$. Sob o protocolo de avaliação da SASUD (Sistemas Avançados de Sudameira — serviço Formuladora), o modelo recebeu o veredicto \\textbf{VALIDADO}, alcançando coeficiente de determinação $R^2_{\\mathrm{sel}} = 0{,}99963$ e $\\mathrm{RMSE} = 0{,}362309\\ \\mathrm{K}$ na seleção, bem como $R^2_{\\mathrm{ext}} = 0{,}99995$, $\\mathrm{RMSE} = 0{,}175745\\ \\mathrm{K}$, $\\mathrm{MAE} = 0{,}146763\\ \\mathrm{K}$ e viés médio de $+0{,}050239\\ \\mathrm{K}$ (leve subestimação média, dada a convenção de resíduo $e = y_{\\mathrm{medido}} - y_{\\mathrm{predito}}$) na partição externa selada de extrapolação fora de distribuição. A formulação supera expressivamente modelos de caixa-preta avaliados nos mesmos dados, incluindo Ridge ($0{,}349141\\ \\mathrm{K}$), MLP ($7{,}32632\\ \\mathrm{K}$), GBM ($22{,}585045\\ \\mathrm{K}$) e Random Forest ($22{,}934663\\ \\mathrm{K}$). A análise de sensibilidade ceteris paribus confirma respostas estritamente crescentes de $T_{\\mathrm{y}}$ em relação a $T_{\\mathrm{x1}}$ e $P_{\\mathrm{x2lpf}}$, e estritamente decrescentes em relação a $P_{\\mathrm{x2}}$ e $G_{\\mathrm{x3}}$, com baixa multicolinearidade ($\\mathrm{VIF}_{\\max} = 2{,}08$) e continuidade analítica livre de singularidades verificada até $+200\\%$ de expansão relativa da caixa operacional nominal, habilitando a emissão determinística de código para operação em tempo real.",
-      "section_1_introduction_and_phenomenology": "Em processos industriais monitorados por telemetria temporal anônima, a estimação precisa da temperatura interna $T_{\\mathrm{y}}$ frequentemente enfrenta o desafio da capacitância térmica não modelada. Quando variações rápidas de potência térmica $P_{\\mathrm{x2}}$ (em $\\mathrm{W}$) incidem sobre um sistema com massa térmica significativa, a resposta de temperatura não acompanha instantaneamente a excitação de entrada, exibindo atraso de fase e amortecimento característicos de acumulação transitoria. A desconsideração dessa inércia dinâmica em sensores virtuais puramente estáticos introduz erros sistemáticos severos durante rampas de carga e regimes transientes. No presente caso de estudo, os canais disponíveis compreendem uma temperatura de referência $T_{\\mathrm{x1}}$ (em $\\mathrm{K}$), um canal de potência instantânea $P_{\\mathrm{x2}}$ (em $\\mathrm{W}$) e uma condutância térmica $G_{\\mathrm{x3}}$ (em $\\mathrm{W/K}$). Para capturar a memória térmica do processo de forma estritamente causal e compatível com implementação embarcada, introduziu-se o estado inercial filtrado $P_{\\mathrm{x2lpf}}$ (em $\\mathrm{W}$), definido como um filtro passa-baixas de primeira ordem com retenção de ordem zero (ZOH) aplicado a $P_{\\mathrm{x2}}$ com constante de tempo $\\tau = 84{,}00\\ \\mathrm{s}$. Em vez de postular uma derivação analítica a partir de primeiros princípios com geometria e propriedades materiais desconhecidas, empregou-se regressão simbólica evolutiva para descobrir uma estrutura algébrica compacta, dimensionalmente consistente e fisicamente interpretável capaz de operar como sensor virtual robusto sob extrapolação.",
-      "section_2_mathematical_derivation_and_terms": "A estrutura algébrica selecionada nas Equações (1) a (3), descoberta por regressão simbólica evolutiva com dois parâmetros calibrados, combina um termo de base térmica aditivo com uma parcela de elevação de temperatura governada pelo estado inercial filtrado. O primeiro componente corresponde diretamente à temperatura de referência $T_{\\mathrm{x1}}$, que estabelece o patamar térmico basal do sistema em $\\mathrm{K}$. Sobre esse patamar soma-se o incremento térmico proporcional à razão entre a potência inercial filtrada $P_{\\mathrm{x2lpf}}$ e a condutância térmica $G_{\\mathrm{x3}}$, cuja dimensão resultante é $\\mathrm{W} / (\\mathrm{W/K}) = \\mathrm{K}$, garantindo homogeneidade dimensional rigorosa. Dentro do fator adimensional que modula essa elevação térmica atuam os dois coeficientes ajustados: o parâmetro principal $\\beta_{1} = 0{,}997874$ (com erro padrão relativo de apenas $0{,}038\\%$) representa o ganho adimensional dominante próximo à unidade, refletindo o balanço energético transiente quase ideal entre o fluxo térmico filtrado e a condutância de dissipação; já o termo corretivo proporcional a $\\beta_{2} = 0{,}00012474$ (erro padrão relativo de $13{,}017\\%$) multiplica o grupo adimensional formado pelo produto $T_{\\mathrm{x1}} G_{\\mathrm{x3}}$ dividido por $P_{\\mathrm{x2}}$, capturando um acoplamento não linear de segunda ordem entre o nível térmico basal, a condutância e a potência instantânea. Em termos de direcionalidade ceteris paribus verificada analiticamente, a temperatura estimada $T_{\\mathrm{y}}$ é estritamente crescente com $T_{\\mathrm{x1}}$ e com o estado inercial $P_{\\mathrm{x2lpf}}$, enquanto apresenta comportamento estritamente decrescente com a condutância $G_{\\mathrm{x3}}$ (maior capacidade de dissipação reduz o salto térmico) e estritamente decrescente com a potência instantânea $P_{\\mathrm{x2}}$ quando $P_{\\mathrm{x2lpf}}$ é mantido constante, uma vez que $P_{\\mathrm{x2}}$ figura no denominador do termo corretivo de $\\beta_{2}$.",
-      "section_3_sensitivity_collinearity_and_alternatives": "A inspeção de condicionamento estatístico confirma que a formulação selecionada é bem condicionada, exibindo fator de inflação de variância máximo $\\mathrm{VIF}_{\\max} = 2{,}08$ entre os termos ativos, valor muito inferior aos limiares críticos de multicolinearidade severa. Esse baixo acoplamento linear explica a precisão elevada na estimação do ganho dominante $\\beta_{1}$ ($0{,}038\\%$ de erro padrão relativo), enquanto a incerteza relativa maior em $\\beta_{2}$ ($13{,}017\\%$) decorre naturalmente de sua natureza de correção fina de quarta ordem de grandeza. Na análise de candidatas rivais geradas ao longo da fronteira de Pareto da busca simbólica, a rival de posto 1, com 3 parâmetros, obteve $R^2_{\\mathrm{sel}} = 0{,}99964$ e $\\mathrm{RMSE} = 0{,}355678\\ \\mathrm{K}$, marginalmente inferior ao erro de seleção da equação escolhida ($0{,}362309\\ \\mathrm{K}$). Contudo, a redução de apenas $0{,}0066\\ \\mathrm{K}$ no $\\mathrm{RMSE}$ de seleção não justifica a adição de um grau de liberdade extra, favorecendo a estrutura de 2 parâmetros pelo critério de parcimônia e menor risco de sobreajuste em extrapolação. Por outro lado, as rivais de posto 2 (2 parâmetros, $R^2_{\\mathrm{sel}} = 0{,}99961$, $\\mathrm{RMSE} = 0{,}36905\\ \\mathrm{K}$) e de posto 3 (1 parâmetro, $R^2_{\\mathrm{sel}} = 0{,}99961$, $\\mathrm{RMSE} = 0{,}37121\\ \\mathrm{K}$) apresentaram erros de seleção superiores aos da fórmula selecionada, consolidando o modelo adotado como o melhor compromisso entre exatidão, parcimônia e estabilidade estrutural.",
-      "section_4_statistical_validation_and_figures_walkthrough": "A Figura 1a apresenta o gráfico de paridade fora da amostra na partição externa selada de extrapolação fora de distribuição, no qual os valores estimados de $T_{\\mathrm{y}}$ alinham-se de maneira estreita sobre a bissetriz ideal em toda a extensão térmica avaliada, refletindo $R^2_{\\mathrm{ext}} = 0{,}99995$ (e $R^2_{\\mathrm{id}} = 0{,}99996$ na interpolação em distribuição) com $\\mathrm{RMSE} = 0{,}175745\\ \\mathrm{K}$ e $\\mathrm{MAE} = 0{,}146763\\ \\mathrm{K}$. A Figura 1b exibe o histograma de resíduos definidos por $e = y_{\\mathrm{medido}} - y_{\\mathrm{predito}}$, revelando uma distribuição concentrada em torno de zero com viés médio reduzido de $+0{,}050239\\ \\mathrm{K}$, o que indica uma subestimação média residual de cinco centésimos de kelvin sem caudas anômalas que comprometam a confiabilidade do sensor virtual. A Figura 2a e a Tabela 5 contrastam o desempenho de extrapolação da fórmula simbólica frente a algoritmos de aprendizado de máquina treinados nas mesmas observações: enquanto modelos baseados em árvores como Gradient Boosting Machine ($\\mathrm{RMSE} = 22{,}585045\\ \\mathrm{K}$) e Random Forest ($22{,}934663\\ \\mathrm{K}$) sofrem saturação severa fora do envelope de treinamento e a rede neural MLP atinge $7{,}32632\\ \\mathrm{K}$, a regressão linear Ridge alcança $0{,}349141\\ \\mathrm{K}$ — ainda praticamente o dobro do erro da equação simbólica validada ($0{,}175745\\ \\mathrm{K}$). Por fim, a Figura 2b ilustra as curvas de sensibilidade univariada ceteris paribus em torno do ponto operacional nominal, confirmando visualmente a monotonicidade estrita de todas as quatro variáveis ativas: resposta estritamente crescente com $T_{\\mathrm{x1}}$ e $P_{\\mathrm{x2lpf}}$ e resposta estritamente decrescente com $P_{\\mathrm{x2}}$ e $G_{\\mathrm{x3}}$, sem oscilações espúrias ou inversões de sinal.",
-      "section_5_validity_domain_and_implementation": "Para implantação segura como sensor virtual em regime contínuo, deve-se distinguir rigorosamente a faixa operacional histórica validada — na qual se sustentam empiricamente as métricas de erro reportadas ($\\mathrm{RMSE} = 0{,}175745\\ \\mathrm{K}$ em extrapolação selada) — da envoltória de continuidade analítica verificada matematicamente. Sob o modo de verificação por expansão relativa da caixa nominal, a equação demonstrou continuidade analítica saudável, sem polos internos nem divergências, até $+200\\%$ de expansão relativa em torno do domínio nominal, sem registro de falhas internas ou testemunhas de ruptura. Apesar dessa robustez algébrica, a presença de $P_{\\mathrm{x2}}$ e $G_{\\mathrm{x3}}$ em denominadores exige que a implementação em campo mantenha guardas de entrada estritos impedindo a aproximação de zero ou valores negativos nesses canais, bem como sinalização de fora de faixa sempre que a telemetria exceder os limites históricos validados. Do ponto de vista de deriva instrumental, erros sistemáticos em $T_{\\mathrm{x1}}$ propagam-se de forma aproximadamente unitária para $T_{\\mathrm{y}}$, enquanto derivas de calibração em $G_{\\mathrm{x3}}$ ou no canal de potência $P_{\\mathrm{x2}}$ (que alimenta o estado recursivo $P_{\\mathrm{x2lpf}}$ com $\\tau = 84{,}00\\ \\mathrm{s}$) modulam diretamente o termo de elevação térmica, recomendando-se rotinas periódicas de verificação metrológica desses transdutores. A avaliação determinística em aritmética de precisão simples e dupla documentada na Tabela 7 confirma estabilidade numérica adequada para execução embarcada em CLPs ou sistemas supervisórios, com emissão de código autorizada sob o veredicto VALIDADO.",
+      "document_subtitle": "Modelagem por Regressão Simbólica Dimensional para Sensor Virtual de Temperatura em Regime Transitório com Inércia Térmica",
+      "executive_abstract": "Esta monografia técnica, elaborada pela SASUD (Sistemas Avançados de Sudameira — serviço Formuladora), documenta a identificação, a verificação dimensional e a validação estatística de uma equação fechada obtida por regressão simbólica evolutiva com fechamento dimensional puro para um sensor virtual de temperatura ($T_{\\mathrm{y}}$, em $\\mathrm{K}$) em sistemas térmicos com acumulação transitória e inércia dinâmica não modelada explicitamente nos canais brutos. A formulação selecionada emprega um único parâmetro adimensional calibrado ($\\beta_{1} = -0{,}001322$, com erro padrão relativo de $23{,}515\\%$) e combina a temperatura de referência ($T_{\\mathrm{x1}}$), a potência instantânea ($P_{\\mathrm{x2}}$), a condutância térmica ($G_{\\mathrm{x3}}$) e o estado inercial causal de primeira ordem filtrado por retenção de ordem zero ($P_{\\mathrm{x2lpf}}$, constante de tempo $\\tau = 84{,}00\\,\\mathrm{s}$). O modelo obteve veredito \\textbf{VALIDADO}, alcançando $R^{2} = 0{,}99961$ e $\\mathrm{RMSE} = 0{,}371134\\,\\mathrm{K}$ na partição de seleção, $R^{2} = 0{,}99996$ em interpolação e $R^{2} = 0{,}99995$ com $\\mathrm{RMSE} = 0{,}187388\\,\\mathrm{K}$ na partição externa selada de extrapolação fora da distribuição. Esse desempenho supera expressivamente referências de aprendizado de máquina treinadas nas mesmas observações, incluindo Regressão Ridge ($0{,}349141\\,\\mathrm{K}$), MLP ($7{,}32632\\,\\mathrm{K}$), GBM ($22{,}585045\\,\\mathrm{K}$) e Random Forest ($22{,}934663\\,\\mathrm{K}$). A análise de monotonicidade parcial confirma que $T_{\\mathrm{y}}$ é estritamente crescente em relação a $T_{\\mathrm{x1}}$ e $P_{\\mathrm{x2lpf}}$, e estritamente decrescente em relação a $P_{\\mathrm{x2}}$ e $G_{\\mathrm{x3}}$. A continuidade analítica livre de polos foi verificada em toda a caixa nominal expandida em $+200\\%$ de amplitude relativa, viabilizando a emissão de código determinístico para operação em malha aberta como sensor virtual sob guardas de domínio.",
+      "section_1_introduction_and_phenomenology": "Em processos industriais de transferência de calor monitorados por telemetria em séries temporais, a presença de capacitância térmica não instrumentada diretamente introduz defasagem dinâmica entre a excitação de potência aplicada e a resposta térmica observada. Quando se busca sintetizar um sensor virtual robusto para estimar a temperatura alvo $T_{\\mathrm{y}}$ a partir de canais anônimos de temperatura ($T_{\\mathrm{x1}}$, em $\\mathrm{K}$), potência térmica ($P_{\\mathrm{x2}}$, em $\\mathrm{W}$) e condutância térmica ($G_{\\mathrm{x3}}$, em $\\mathrm{W/K}$), relações puramente estáticas falham em capturar o armazenamento transitório de energia. Para suprir essa lacuna fenomenológica sem violar a causalidade exigida em tempo real, o fluxo de engenharia incorpora um estado inercial causal de primeira ordem discretizado por retenção de ordem zero (ZOH), denotado por $P_{\\mathrm{x2lpf}}$ (em $\\mathrm{W}$), com constante de tempo característica de $84{,}00\\,\\mathrm{s}$. A combinação de variáveis instantâneas com o estado filtrado permite separar a contribuição térmica acumulada da resposta rápida associada à excitação instantânea e à dissipação governada por $G_{\\mathrm{x3}}$. Sob a diretriz de fechamento dimensional puro, toda estrutura candidata é restringida à consistência física rigorosa no Sistema Internacional, assegurando que a estimativa resultante preserve a dimensão de temperatura ($\\mathrm{K}$) e generalização física fora da envoltória de treinamento.",
+      "section_2_mathematical_derivation_and_terms": "A estrutura simbólica selecionada, apresentada nas Equações (1), (2) e (3) acima, não foi derivada analiticamente a partir de primeiros princípios, mas descoberta por regressão simbólica evolutiva sob restrição estrita de fechamento dimensional puro. A equação organiza a previsão de $T_{\\mathrm{y}}$ em dois termos aditivos fisicamente homogêneos com dimensão de temperatura ($\\mathrm{K}$), utilizando apenas um parâmetro adimensional calibrado ($\\beta_{1}$) e nenhuma âncora de referência fixa. O primeiro termo modula a temperatura de entrada $T_{\\mathrm{x1}}$ por um fator exponencial cujo argumento é o grupo adimensional $\\beta_{1} P_{\\mathrm{x2}} / (T_{\\mathrm{x1}} G_{\\mathrm{x3}})$. Como o produto $T_{\\mathrm{x1}} G_{\\mathrm{x3}}$ possui dimensão de potência ($\\mathrm{W}$), a razão em relação a $P_{\\mathrm{x2}}$ é estritamente adimensional, garantindo a validade matemática da função exponencial. Dado que o coeficiente calibrado assume valor negativo ($\\beta_{1} = -0{,}001322$), o argumento exponencial torna-se mais negativo à medida que $P_{\\mathrm{x2}}$ cresce, o que explica o comportamento estritamente decrescente de $T_{\\mathrm{y}}$ em relação a $P_{\\mathrm{x2}}$ mantidas as demais variáveis constantes. O segundo termo expressa o incremento térmico inercial dado pela razão $P_{\\mathrm{x2lpf}} / G_{\\mathrm{x3}}$, cuja unidade resultante é diretamente $\\mathrm{K}$, refletindo o equilíbrio entre a potência acumulada filtrada e a condutância de dissipação térmica. Em conformidade com a análise de derivadas parciais, a temperatura estimada $T_{\\mathrm{y}}$ responde de forma estritamente crescente a $T_{\\mathrm{x1}}$ e $P_{\\mathrm{x2lpf}}$, e estritamente decrescente a $P_{\\mathrm{x2}}$ e $G_{\\mathrm{x3}}$, sem registro de discrepâncias de sinal na verificação preliminar. Ademais, a avaliação de escalonamento no grupo dimensional compartilhado de potência ($\\mathrm{m}^{2}\\cdot\\mathrm{kg}\\cdot\\mathrm{s}^{-3}$, abrangendo $P_{\\mathrm{x2}}$ e $P_{\\mathrm{x2lpf}}$) indica um expoente mediano de $0{,}1107$ (intervalo entre o percentil $5$ de $0{,}04$ e o percentil $95$ de $0{,}2036$, com deriva de duas escalas de $0{,}03474$), confirmando que a estrutura não é homogênea em potência devido à coexistência do termo exponencial e da parcela linear inercial.",
+      "section_3_sensitivity_collinearity_and_alternatives": "A estabilidade numérica e a identificabilidade estrutural da equação selecionada foram avaliadas frente a critérios de colinearidade, parcimônia e incerteza paramétrica. O fator de inflação da variância máximo entre as variáveis ativas é $\\mathrm{VIF}_{\\max} = 2{,}08$, valor baixo que descarta multicolinearidade severa entre os canais instantâneos e o estado filtrado $P_{\\mathrm{x2lpf}}$. O único parâmetro livre, $\\beta_{1}$, apresenta erro padrão relativo de $23{,}515\\%$, um nível aceitável considerando sua pequena magnitude absoluta e seu papel corretivo secundário no expoente frente à dominância do termo inercial. Na comparação com as formulações rivais sintetizadas na Tabela 4, a seleção priorizou rigorosamente a identificabilidade paramétrica e a parcimônia. O candidato rival de classificação 1 obteve um erro ligeiramente inferior na partição de seleção ($\\mathrm{RMSE} = 0{,}368178\\,\\mathrm{K}$ e $R^{2} = 0{,}99962$, com $\\mathrm{VIF}_{\\max} = 1{,}06$) em comparação à fórmula escolhida ($\\mathrm{RMSE} = 0{,}371134\\,\\mathrm{K}$ e $R^{2} = 0{,}99961$); contudo, esse rival exigia quatro parâmetros livres e uma âncora de referência, sendo descartado por baixa identificabilidade paramétrica. Os rivais de classificação 2 ($2$ parâmetros, $2$ âncoras, $\\mathrm{RMSE} = 0{,}450818\\,\\mathrm{K}$, $R^{2} = 0{,}99942$, $\\mathrm{VIF}_{\\max} = 1{,}06$) e classificação 3 ($2$ parâmetros, $0$ âncoras, $\\mathrm{RMSE} = 3{,}084228\\,\\mathrm{K}$, $R^{2} = 0{,}97301$, $\\mathrm{VIF}_{\\max} = 1{,}0$) apresentaram erros substancialmente maiores na seleção, consolidando a superioridade estrutural da solução uniparamétrica adotada.",
+      "section_4_statistical_validation_and_figures_walkthrough": "Na Figura 1a, o gráfico de paridade fora da amostra demonstra aderência quase exata entre os valores medidos e previstos de $T_{\\mathrm{y}}$ ao longo de toda a faixa da partição externa selada de extrapolação fora da distribuição. O alinhamento estreito sobre a diagonal identidade traduz-se em $R^{2} = 0{,}99995$, $\\mathrm{RMSE} = 0{,}187388\\,\\mathrm{K}$ e $\\mathrm{MAE} = 0{,}155671\\,\\mathrm{K}$, confirmando que a estrutura física capturada generaliza sem degradação mesmo além dos limites históricos de ajuste, em consonância com o desempenho de interpolação ($R^{2} = 0{,}99996$). Na Figura 1b, o histograma dos resíduos — definidos como $e = y_{\\mathrm{medido}} - y_{\\mathrm{previsto}}$, de modo que valores positivos indicam subestimação e valores negativos indicam superestimação — exibe distribuição concentrada e compacta em torno de zero, com viés médio reduzido de $+0{,}107653\\,\\mathrm{K}$, refletindo uma leve tendência média de subestimação sem caudas pesadas ou anomalias sistemáticas. Na Figura 2a e na Tabela 5, o confronto direto de $\\mathrm{RMSE}$ na mesma partição externa selada evidencia a vantagem decisiva da formulação simbólica dimensional ($0{,}187388\\,\\mathrm{K}$) sobre modelos de caixa-preta e lineares treinados nas mesmas linhas: a Regressão Ridge alcançou $0{,}349141\\,\\mathrm{K}$, enquanto o MLP ($7{,}32632\\,\\mathrm{K}$), o GBM ($22{,}585045\\,\\mathrm{K}$) e o Random Forest ($22{,}934663\\,\\mathrm{K}$) sofreram degradação severa por incapacidade de extrapolar fora do suporte de treinamento. Por fim, a Figura 2b ilustra as curvas de sensibilidade univariada \\emph{ceteris paribus}, confirmando que todas as quatro variáveis ativas exibem comportamento estritamente monótono e suave: $T_{\\mathrm{y}}$ cresce de forma estritamente monótona com $T_{\\mathrm{x1}}$ e $P_{\\mathrm{x2lpf}}$, e decresce de forma estritamente monótona com $P_{\\mathrm{x2}}$ e $G_{\\mathrm{x3}}$, sem oscilações espúrias ou extremos interiores.",
+      "section_5_validity_domain_and_implementation": "Para a implantação operacional em modo de sensor virtual, deve-se distinguir rigorosamente a faixa operacional histórica validada — na qual vigoram os indicadores empíricos de precisão ($\\mathrm{RMSE} = 0{,}187388\\,\\mathrm{K}$ em extrapolação selada) e devem atuar as guardas de entrada e alarmes de qualidade — da envoltória de continuidade analítica avaliada. Na verificação de domínio em modo de amplitude relativa, a equação apresentou saúde estrutural plena, sem falhas interiores nem polos na origem, permanecendo analiticamente contínua e livre de singularidades em uma expansão de $+200\\%$ sobre a caixa nominal. Ainda assim, a implantação em campo requer guardas determinísticas estritas para impedir que $T_{\\mathrm{x1}}$ ou $G_{\\mathrm{x3}}$ se aproximem de zero ou assumam valores não positivos, uma vez que ambos figuram em denominadores da formulação. Do ponto de vista de instrumentação, a sensibilidade à deriva dos sensores exige atenção especial à calibração de $G_{\\mathrm{x3}}$ e à inicialização correta do filtro causal ZOH de primeira ordem ($\\tau = 84{,}00\\,\\mathrm{s}$) que gera $P_{\\mathrm{x2lpf}}$, evitando transitórios artificiais na partida do sensor virtual. Em conformidade com o veredito \\textbf{VALIDADO} e a permissão de emissão de código, a implementação embarcada deve reproduzir a avaliação determinística verificada em precisão simples e dupla conforme a Tabela 7, garantindo equivalência numérica e rastreabilidade integral em produção.",
       "parameter_meanings_localized": [
         {
           "name": "beta_1",
-          "meaning": "Ganho adimensional principal do incremento térmico inercial filtrado"
-        },
-        {
-          "name": "beta_2",
-          "meaning": "Coeficiente adimensional de correção não linear de acoplamento térmico"
+          "meaning": "Coeficiente adimensional calibrado de atenuação exponencial térmica"
         }
       ]
     },
     "en": {
-      "document_subtitle": "Validated Symbolic Soft Sensor for Transient Thermal Accumulation with Dynamic Inertia",
-      "executive_abstract": "This technical monograph, prepared by SASUD (Sistemas Avanzados de Sudameira), documents the formulation, statistical verification, and deployment envelope of a two-parameter soft sensor for predicting the target temperature $T_{\\mathrm{y}}$ (in $\\mathrm{K}$) from anonymous time-series telemetry subject to unmodeled thermal capacitance. Discovered through evolutionary dimensional symbolic regression rather than closed-form first-principles derivation, the selected algebraic law couples an ambient or reference temperature channel $T_{\\mathrm{x1}}$, an instantaneous thermal power channel $P_{\\mathrm{x2}}$, a causal first-order zero-order-hold (ZOH) inertial state $P_{\\mathrm{x2lpf}}$ of $P_{\\mathrm{x2}}$ with time constant $\\tau = 84.00\\ \\mathrm{s}$, and a thermal conductance channel $G_{\\mathrm{x3}}$. The candidate model achieves a formal \\textbf{VALIDATED} verdict, attaining a selection coefficient of determination $R^2_{\\mathrm{sel}} = 0.99963$ ($\\mathrm{RMSE} = 0.362309\\ \\mathrm{K}$) and generalizing to the sealed out-of-distribution (OOD) extrapolation split with $R^2_{\\mathrm{ext}} = 0.99995$, $\\mathrm{RMSE} = 0.175745\\ \\mathrm{K}$, $\\mathrm{MAE} = 0.146763\\ \\mathrm{K}$, and a mean residual bias of $+0.050239\\ \\mathrm{K}$ (indicating slight underestimation). On the same sealed OOD split, the symbolic law outperforms Ridge regression ($0.349141\\ \\mathrm{K}$), Multilayer Perceptron ($7.32632\\ \\mathrm{K}$), Gradient Boosting ($22.585045\\ \\mathrm{K}$), and Random Forest ($22.934663\\ \\mathrm{K}$). Ceteris paribus partial-derivative analysis confirms that $T_{\\mathrm{y}}$ is strictly increasing with $T_{\\mathrm{x1}}$ and $P_{\\mathrm{x2lpf}}$, and strictly decreasing with $P_{\\mathrm{x2}}$ and $G_{\\mathrm{x3}}$, with low predictor collinearity (maximum active $\\mathrm{VIF} = 2.08$) and pole-free analytic continuity verified across a $+200\\%$ relative span expansion of the nominal operating box.",
-      "section_1_introduction_and_phenomenology": "Industrial thermal assets operating under variable load profiles routinely exhibit transient heat accumulation governed by unmeasured or lumped thermal capacitance. When direct temperature instrumentation at a critical thermal node is unavailable, delayed, or economically prohibitive, a real-time soft sensor must reconstruct the target temperature $T_{\\mathrm{y}}$ from auxiliary telemetry channels. In the present case, the telemetry stream consists of anonymous physical channels providing a baseline temperature $T_{\\mathrm{x1}}$ ($\\mathrm{K}$), an instantaneous power input $P_{\\mathrm{x2}}$ ($\\mathrm{W}$), and an effective thermal conductance $G_{\\mathrm{x3}}$ ($\\mathrm{W/K}$). Static steady-state regressions between instantaneous power and temperature fail during load ramps because thermal mass introduces phase lag and amplitude attenuation between power excitation and temperature response. To capture this unmodeled thermal capacitance causally without resorting to opaque black-box recurrent networks, the feature engineering pipeline augments the instantaneous telemetry with $P_{\\mathrm{x2lpf}}$ ($\\mathrm{W}$), a causal first-order zero-order-hold (ZOH) low-pass inertial state of $P_{\\mathrm{x2}}$ parameterized by a time constant of $\\tau = 84.00\\ \\mathrm{s}$. This inertial state represents the thermally filtered power driving the lumped capacitance, enabling a compact, dimensionally consistent symbolic expression to track both steady-state offsets and transient thermal excursions.",
-      "section_2_mathematical_derivation_and_terms": "The selected soft-sensor formulation was identified via evolutionary symbolic regression over dimensionally structured candidate operators rather than derived analytically from first-principles conservation equations. As typeset in Equations (1) through (3) above, the predicted temperature $T_{\\mathrm{y}}$ decomposes into a baseline additive temperature term and a nonlinear thermal-rise contribution scaled by the filtered inertial power state. The leading additive term, $T_{\\mathrm{x1}}$, establishes the direct reference temperature floor in $\\mathrm{K}$, ensuring that under zero filtered power excitation the predicted temperature tracks the baseline channel with unit sensitivity. The second structural component is a ratio of the causal inertial power state $P_{\\mathrm{x2lpf}}$ to the thermal conductance $G_{\\mathrm{x3}}$, which naturally carries units of $\\mathrm{K}$ and reflects the lumped-capacitance thermal resistance relationship. Within this thermal-rise factor, the primary dimensionless coefficient $\\beta_{1} \\approx 0.997874$ (estimated with a tight relative standard error of $0.038\\%$) scales the dominant linear thermal-rise response, indicating near-unity coupling between the filtered power-to-conductance ratio and the observed temperature elevation. A secondary dimensionless correction term, governed by $\\beta_{2} \\approx 0.00012474$ (relative standard error $13.017\\%$), modulates this thermal rise proportionally to the dimensionless group formed by the product of $T_{\\mathrm{x1}}$ and $G_{\\mathrm{x3}}$ divided by the instantaneous power $P_{\\mathrm{x2}}$. Because both calibrated parameters are positive and all active physical inputs remain strictly positive inside the operating domain, the partial derivatives exhibit globally consistent signs: $T_{\\mathrm{y}}$ increases strictly with $T_{\\mathrm{x1}}$ and $P_{\\mathrm{x2lpf}}$, while decreasing strictly with both $G_{\\mathrm{x3}}$ (due to enhanced heat dissipation in the denominator) and $P_{\\mathrm{x2}}$ (which enters solely in the denominator of the $\\beta_{2}$ correction term ceteris paribus when $P_{\\mathrm{x2lpf}}$ is held constant).",
-      "section_3_sensitivity_collinearity_and_alternatives": "Structural identifiability and numerical conditioning of the selected two-parameter law were evaluated through variance inflation factors, parameter uncertainty bounds, and Pareto comparisons against rival symbolic expressions. Across the active predictor set, the maximum Variance Inflation Factor is $\\mathrm{VIF} = 2.08$, well below standard collinearity thresholds, confirming that $T_{\\mathrm{x1}}$, $P_{\\mathrm{x2}}$, $P_{\\mathrm{x2lpf}}$, and $G_{\\mathrm{x3}}$ contribute distinct, non-redundant information to the regression. Parameter $\\beta_{1}$ is exceptionally well-conditioned ($0.038\\%$ relative standard error), whereas $\\beta_{2}$ carries a moderate relative standard error of $13.017\\%$ consistent with its role as a small second-order correction term. No preflight sign mismatches were detected between the model partial derivatives and physical expectations. On the Pareto frontier of rival symbolic candidates, the Rank 1 three-parameter alternative achieved a marginally lower selection RMSE of $0.355678\\ \\mathrm{K}$ ($R^2_{\\mathrm{sel}} = 0.99964$) compared to $0.362309\\ \\mathrm{K}$ ($R^2_{\\mathrm{sel}} = 0.99963$) for the selected two-parameter equation. However, the selected formulation was preferred over the Rank 1 rival on grounds of parsimony and extrapolation robustness, as adding a third free parameter yields only a $0.006631\\ \\mathrm{K}$ reduction in selection RMSE while increasing structural complexity. Conversely, the Rank 2 two-parameter rival ($\\mathrm{RMSE} = 0.36905\\ \\mathrm{K}$, $R^2_{\\mathrm{sel}} = 0.99961$) and the Rank 3 single-parameter rival ($\\mathrm{RMSE} = 0.37121\\ \\mathrm{K}$, $R^2_{\\mathrm{sel}} = 0.99961$) both exhibit higher selection error than the chosen expression, confirming that the selected two-parameter law occupies the optimal complexity-accuracy knee.",
-      "section_4_statistical_validation_and_figures_walkthrough": "Figure 1a presents the out-of-sample parity plot comparing measured $T_{\\mathrm{y}}$ against predicted $T_{\\mathrm{y}}$ on the sealed out-of-distribution (OOD) extrapolation split. The predictions collapse tightly onto the $45^\\circ$ identity line across the full extrapolated temperature range, yielding $R^2_{\\mathrm{ext}} = 0.99995$ (matching the in-distribution holdout performance of $R^2_{\\mathrm{id}} = 0.99996$), with an external $\\mathrm{RMSE} = 0.175745\\ \\mathrm{K}$ and $\\mathrm{MAE} = 0.146763\\ \\mathrm{K}$. This confirms that the symbolic structure preserves its physical scaling well beyond the training envelope without drift or saturation. Figure 1b displays the distribution of prediction residuals on the sealed OOD split, defined as $e = y_{\\mathrm{measured}} - y_{\\mathrm{predicted}}$. The histogram is sharply concentrated around zero with a mean residual bias of $+0.050239\\ \\mathrm{K}$, indicating a negligible systematic underestimation ($e > 0$) that remains nearly an order of magnitude smaller than typical industrial thermocouple tolerances. Figure 2a and Table 5 benchmark the selected symbolic equation against four standard machine-learning baselines trained on identical rows and evaluated on the sealed OOD extrapolation split. Tree-based ensembles suffer severe extrapolation breakdown due to piecewise-constant leaf saturation, with Gradient Boosting recording an external RMSE of $22.585045\\ \\mathrm{K}$ and Random Forest reaching $22.934663\\ \\mathrm{K}$. The Multilayer Perceptron degrades substantially to $7.32632\\ \\mathrm{K}$, while linear Ridge regression performs better at $0.349141\\ \\mathrm{K}$ yet still exhibits nearly double the error of the selected symbolic law ($0.175745\\ \\mathrm{K}$). Figure 2b illustrates the univariate ceteris paribus sensitivity sweeps across each active input variable while holding the remaining inputs at their nominal operating points. All four active channels display globally monotonic responses across the evaluated domain: $T_{\\mathrm{y}}$ responds with a strictly increasing trend to $T_{\\mathrm{x1}}$ and $P_{\\mathrm{x2lpf}}$, and with a strictly decreasing trend to $P_{\\mathrm{x2}}$ and $G_{\\mathrm{x3}}$, providing smooth, predictable gradients suitable for downstream control and monitoring logic.",
-      "section_5_validity_domain_and_implementation": "Because the candidate equation satisfied all quantitative accuracy gates ($R^2_{\\mathrm{sel}} \\ge 0.70$, $R^2_{\\mathrm{ext}} \\ge 0.80$) and passed analytic continuity checks, it achieves the \\textbf{VALIDATED} verdict with runtime code emission authorized. For industrial soft-sensor deployment, a strict operational distinction must be maintained between the validated historical operating guard and the extended analytic continuity envelope. Empirical accuracy guarantees ($\\mathrm{RMSE} \\approx 0.18\\ \\mathrm{K}$ to $0.36\\ \\mathrm{K}$) apply strictly within the validated historical operating domain where runtime input clamping or out-of-range holding should be enforced. Beyond that empirical box, numerical verification confirms that the algebraic expression remains healthy and free of interior poles, division-by-zero singularities, or numerical blow-ups across a $+200\\%$ relative span expansion of the nominal operating box, with no breakdown witnesses detected. In field operation, transmitter drift propagation should be monitored asymmetrically: an additive bias on $T_{\\mathrm{x1}}$ propagates directly one-to-one into $T_{\\mathrm{y}}$, whereas multiplicative calibration drift in $P_{\\mathrm{x2}}$ (and consequently $P_{\\mathrm{x2lpf}}$) or $G_{\\mathrm{x3}}$ scales the thermal-rise term proportionally; furthermore, runtime guards must prevent $P_{\\mathrm{x2}}$ or $G_{\\mathrm{x3}}$ from approaching zero to preserve numerical stability. Finally, before promoting the compiled soft-sensor routine into a PLC, DCS, or edge historian, engineers must execute the deterministic 64-bit and 32-bit floating-point verification vectors tabulated in Table 7 to confirm bit-exact or within-tolerance numerical equivalence between the reference specification and the target execution environment, alongside proper initialization of the causal $\\tau = 84.00\\ \\mathrm{s}$ ZOH filter state $P_{\\mathrm{x2lpf}}$.",
+      "document_subtitle": "Dimensional Symbolic Regression Monograph for Transient Thermal Accumulation Soft Sensing with Causal Inertial State Filtering",
+      "executive_abstract": "This technical monograph documents the discovery, dimensional verification, and out-of-distribution validation of a compact soft-sensor equation for predicting the target temperature $T_{\\mathrm{y}}$ (in $\\mathrm{K}$) from anonymous time-series telemetry exhibiting unmodeled thermal capacitance. Generated via evolutionary dimensional symbolic regression under pure dimensional closure, the selected single-parameter formulation achieves a \\textbf{VALIDATED} status under the SASUD (Sistemas Avanzados de Sudameira) Formuladora verification protocol.\n\nAcross the selection partition, the model attains $R^2_{\\mathrm{sel}} = 0.99961$ with a root-mean-square error of $0.371134\\,\\mathrm{K}$. On the primary sealed out-of-distribution extrapolation split, predictive fidelity improves to $R^2_{\\mathrm{ext}} = 0.99995$, $\\mathrm{RMSE} = 0.187388\\,\\mathrm{K}$, $\\mathrm{MAE} = 0.155671\\,\\mathrm{K}$, and a mean residual bias of $+0.107653\\,\\mathrm{K}$ (indicating a slight average underestimation under the convention $e = y_{\\mathrm{measured}} - y_{\\mathrm{predicted}}$). In-distribution interpolation similarly achieves $R^2_{\\mathrm{id}} = 0.99996$. These out-of-distribution errors outperform all black-box and linear benchmarks trained on identical data, reducing external RMSE by two orders of magnitude relative to gradient boosting ($22.585045\\,\\mathrm{K}$) and random forests ($22.934663\\,\\mathrm{K}$), and outperforming both multilayer perceptrons ($7.32632\\,\\mathrm{K}$) and Ridge regression ($0.349141\\,\\mathrm{K}$).\n\nStructurally, the equation combines a baseline temperature channel $T_{\\mathrm{x1}}$ modulated by a dimensionless exponential factor involving the instantaneous power channel $P_{\\mathrm{x2}}$ and thermal conductance channel $G_{\\mathrm{x3}}$, summed with an inertial thermal-rise term driven by the causal first-order zero-order-hold filtered power state $P_{\\mathrm{x2lpf}}$ (time constant $\\tau = 84.00\\,\\mathrm{s}$) divided by $G_{\\mathrm{x3}}$. Partial derivative analysis confirms strict monotonicity across all four active inputs: $T_{\\mathrm{y}}$ is strictly increasing with $T_{\\mathrm{x1}}$ and $P_{\\mathrm{x2lpf}}$, and strictly decreasing with $P_{\\mathrm{x2}}$ and $G_{\\mathrm{x3}}$. The formulation exhibits low collinearity ($\\mathrm{VIF}_{\\max} = 2.08$) and remains analytically continuous and pole-free across a $+200\\%$ relative-span expansion of the nominal operating box, supporting deterministic real-time soft-sensor deployment.",
+      "section_1_introduction_and_phenomenology": "Thermal processes subject to rapid power fluctuations frequently exhibit significant dynamic lag due to unmodeled thermal capacitance in structural masses, fluid volumes, or sensor wells. When telemetry is restricted to instantaneous boundary measurements—namely a reference temperature channel $T_{\\mathrm{x1}}$ ($\\mathrm{K}$), an instantaneous thermal power channel $P_{\\mathrm{x2}}$ ($\\mathrm{W}$), and a thermal conductance channel $G_{\\mathrm{x3}}$ ($\\mathrm{W/K}$)—static algebraic regressions systematically fail during transients because energy accumulation decouples instantaneous power input from instantaneous temperature response.\n\nTo capture this transient thermal inertia without introducing non-causal lookahead or opaque recurrent neural architectures, the telemetry stream is augmented with a causal first-order zero-order-hold (ZOH) inertial state of the power channel, denoted $P_{\\mathrm{x2lpf}}$ ($\\mathrm{W}$), characterized by a time constant of $\\tau = 84.00\\,\\mathrm{s}$. Physically, $P_{\\mathrm{x2lpf}}$ acts as a lumped-capacitance proxy for the thermal energy stored in the system, smoothing high-frequency power excursions while preserving exact SI power dimensions ($\\mathrm{W}$). The objective of this soft-sensor study is to identify a dimensionally closed, parsimonious closed-form mapping from $(T_{\\mathrm{x1}}, P_{\\mathrm{x2}}, G_{\\mathrm{x3}}, P_{\\mathrm{x2lpf}})$ to the target temperature $T_{\\mathrm{y}}$ ($\\mathrm{K}$) that extrapolates reliably beyond the historical calibration envelope.",
+      "section_2_mathematical_derivation_and_terms": "The selected soft-sensor formulation presented in Equations (1)–(3) above was discovered through evolutionary dimensional symbolic regression enforcing pure dimensional closure, rather than derived analytically from first principles. It relies on a single calibrated dimensionless parameter $\\beta_{1} = -0.00132212$ (relative standard error $23.515\\%$) and zero reference anchors, ensuring that every additive and transcendental component is strictly consistent in SI units.\n\nThe structure decomposes the predicted temperature $T_{\\mathrm{y}}$ into two additive contributions expressed in $\\mathrm{K}$. The first contribution scales the baseline temperature $T_{\\mathrm{x1}}$ by an exponential factor whose argument is the dimensionless ratio $\\beta_{1} P_{\\mathrm{x2}} / (T_{\\mathrm{x1}} G_{\\mathrm{x3}})$. Because $P_{\\mathrm{x2}} / G_{\\mathrm{x3}}$ carries units of temperature ($\\mathrm{K}$), dividing by $T_{\\mathrm{x1}}$ yields a strictly dimensionless thermal loading group. Since $\\beta_{1} < 0$, increasing instantaneous power $P_{\\mathrm{x2}}$ while holding the inertial state $P_{\\mathrm{x2lpf}}$, $T_{\\mathrm{x1}}$, and $G_{\\mathrm{x3}}$ constant slightly attenuates the baseline temperature term, producing a strictly decreasing ceteris paribus response with respect to $P_{\\mathrm{x2}}$. Physically, this captures the subtle phase-lead or instantaneous compensation required when the causal filter $P_{\\mathrm{x2lpf}}$ carries the dominant thermal-rise burden.\n\nThe second contribution is the direct steady-state-like ratio $P_{\\mathrm{x2lpf}} / G_{\\mathrm{x3}}$, which naturally carries units of $\\mathrm{K}$ and requires no fitted proportionality constant. This term governs the primary transient accumulation: as the filtered power state $P_{\\mathrm{x2lpf}}$ rises, $T_{\\mathrm{y}}$ increases strictly monotonically; conversely, as the thermal conductance $G_{\\mathrm{x3}}$ increases, heat dissipation improves and $T_{\\mathrm{y}}$ decreases strictly monotonically. Across the shared power dimension ($\\mathrm{m^2\\,kg\\,s^{-3}}$) occupied by $P_{\\mathrm{x2}}$ and $P_{\\mathrm{x2lpf}}$, scaling analysis yields a median scaling exponent of $0.1107$ (5th to 95th percentile range $0.04$ to $0.2036$, two-scale exponent drift $0.03474$), confirming that the combined response is not power-homogeneous due to the additive offset of $T_{\\mathrm{x1}}$ and the nonlinear exponential modulation.",
+      "section_3_sensitivity_collinearity_and_alternatives": "Variance inflation diagnostics confirm that the four active channels exhibit low multicollinearity, with a maximum active variance inflation factor of $\\mathrm{VIF}_{\\max} = 2.08$. This low collinearity indicates that the instantaneous power $P_{\\mathrm{x2}}$ and its causal inertial state $P_{\\mathrm{x2lpf}}$ provide statistically distinct dynamic information during transients rather than redundant steady-state signals. The single dimensionless coefficient $\\beta_{1}$ carries a relative standard error of $23.515\\%$, which is acceptable given its small magnitude ($-1.322 \\times 10^{-3}$) and secondary corrective role relative to the parameter-free $P_{\\mathrm{x2lpf}} / G_{\\mathrm{x3}}$ term.\n\nAnalytical partial derivatives evaluated across the operating domain confirm strict monotonicity for every input channel with zero preflight sign mismatches: $T_{\\mathrm{y}}$ is strictly increasing with $T_{\\mathrm{x1}}$ and $P_{\\mathrm{x2lpf}}$, and strictly decreasing with $P_{\\mathrm{x2}}$ and $G_{\\mathrm{x3}}$.\n\nComparison against the top three Pareto-front rivals in Table 4 illustrates the trade-off between empirical fit and structural parsimony. The Rank 1 rival achieved a marginally lower selection RMSE of $0.368178\\,\\mathrm{K}$ ($R^2_{\\mathrm{sel}} = 0.99962$, $\\mathrm{VIF}_{\\max} = 1.06$) compared to the selected model's $0.371134\\,\\mathrm{K}$ ($R^2_{\\mathrm{sel}} = 0.99961$). However, Rank 1 required $4$ fitted parameters and $1$ reference anchor, and was rejected due to low parameter identifiability. The Rank 2 rival ($2$ parameters, $2$ reference anchors, $\\mathrm{VIF}_{\\max} = 1.06$) was rejected for higher selection RMSE ($0.450818\\,\\mathrm{K}$, $R^2_{\\mathrm{sel}} = 0.99942$). Similarly, the Rank 3 rival ($2$ parameters, $0$ reference anchors, $\\mathrm{VIF}_{\\max} = 1.0$) exhibited substantially higher selection RMSE ($3.084228\\,\\mathrm{K}$, $R^2_{\\mathrm{sel}} = 0.97301$). Selecting the single-parameter, anchor-free formulation therefore preserves near-optimal selection accuracy while maximizing structural identifiability and out-of-distribution generalization.",
+      "section_4_statistical_validation_and_figures_walkthrough": "Figure 1a presents the out-of-sample parity plot on the sealed out-of-distribution extrapolation split, demonstrating tight alignment of predicted $T_{\\mathrm{y}}$ against measured telemetry along the identity diagonal across the entire extrapolated range. The model achieves $R^2_{\\mathrm{ext}} = 0.99995$ and $\\mathrm{RMSE} = 0.187388\\,\\mathrm{K}$ (with $\\mathrm{MAE} = 0.155671\\,\\mathrm{K}$), confirming that the dimensional closure and causal inertial state generalize cleanly beyond the training envelope without curvature drift or high-range divergence.\n\nFigure 1b displays the distribution of external residuals, defined strictly as $e = y_{\\mathrm{measured}} - y_{\\mathrm{predicted}}$. The histogram is tightly concentrated around zero with a small positive mean bias of $+0.107653\\,\\mathrm{K}$, reflecting a minor systematic underestimation of roughly one-tenth of a kelvin on the extrapolated split. No heavy-tailed outlier clusters or bimodal regime-shift artifacts are observed, corroborating the stability of the single-parameter exponential correction.\n\nFigure 2a and Table 5 benchmark the selected symbolic model against four standard machine-learning baselines trained on identical rows and evaluated on the same sealed out-of-distribution split. Tree-based ensembles fail to extrapolate outside the calibration box, yielding external RMSEs of $22.585045\\,\\mathrm{K}$ for Gradient Boosting (GBM) and $22.934663\\,\\mathrm{K}$ for Random Forest (RF). The Multilayer Perceptron (MLP) also degrades markedly under extrapolation ($\\mathrm{RMSE} = 7.32632\\,\\mathrm{K}$). While Ridge regression performs substantially better than the nonlinear black-box baselines ($\\mathrm{RMSE} = 0.349141\\,\\mathrm{K}$), the selected dimensional equation cuts the Ridge error nearly in half ($0.187388\\,\\mathrm{K}$) while maintaining a transparent, physically interpretable form.\n\nFigure 2b illustrates the univariate ceteris paribus sensitivity profiles across the active channels. Consistent with the analytical partial-derivative audit, all four channels exhibit strictly monotonic responses across the evaluated operating range: $T_{\\mathrm{y}}$ rises strictly with $T_{\\mathrm{x1}}$ and $P_{\\mathrm{x2lpf}}$, and declines strictly with $P_{\\mathrm{x2}}$ and $G_{\\mathrm{x3}}$. The absence of spurious interior extrema or oscillatory artifacts confirms that the soft sensor behaves smoothly and predictably under isolated channel perturbations.",
+      "section_5_validity_domain_and_implementation": "For operational deployment as a real-time soft sensor, a strict distinction must be maintained between the validated historical operating guard and the extended analytic continuity envelope. Empirical accuracy guarantees ($\\mathrm{RMSE} = 0.187388\\,\\mathrm{K}$ on the sealed out-of-distribution split and $R^2_{\\mathrm{id}} = 0.99996$ in interpolation) apply strictly within the validated historical operating bounds, where runtime input holding and range-checking guards should be enforced. Independently, symbolic domain auditing verified that the equation is healthy ($\\mathrm{domain\\_healthy} = \\mathrm{true}$), free of interior failures, and analytically continuous without poles or numerical blow-ups across a $+200\\%$ relative-span expansion of the nominal operating box. Because both $T_{\\mathrm{x1}}$ and $G_{\\mathrm{x3}}$ appear in denominators, runtime firmware must nevertheless enforce strict positive lower-bound guards on $T_{\\mathrm{x1}} > 0\\,\\mathrm{K}$ and $G_{\\mathrm{x3}} > 0\\,\\mathrm{W/K}$ to prevent division by zero during sensor faults or startup initialization.\n\nTransmitter drift propagation follows directly from the model's partial derivatives. An additive zero-drift in $T_{\\mathrm{x1}}$ propagates approximately one-to-one into $T_{\\mathrm{y}}$ because the exponential multiplier remains close to unity. Drift in the power transmitter $P_{\\mathrm{x2}}$ enters both instantaneously (attenuated by the small negative coefficient $\\beta_{1}$) and, more importantly, through the causal first-order ZOH filter $P_{\\mathrm{x2lpf}}$, where steady-state bias is scaled by $1 / G_{\\mathrm{x3}}$. Calibration drift in the conductance channel $G_{\\mathrm{x3}}$ inversely scales the $P_{\\mathrm{x2lpf}} / G_{\\mathrm{x3}}$ term, making $G_{\\mathrm{x3}}$ accuracy particularly critical during high-power transients. In embedded implementation, the causal ZOH filter for $P_{\\mathrm{x2lpf}}$ ($\\tau = 84.00\\,\\mathrm{s}$) must be initialized cleanly at system startup (for example, to the initial measured $P_{\\mathrm{x2}}$) to avoid artificial startup transients.\n\nCode emission is authorized under the \\textbf{VALIDATED} verdict. Before commissioning the soft sensor on target PLC, DCS, or edge-compute hardware, engineers must execute the deterministic 64-bit (IEEE-754 double precision) and 32-bit (single precision) verification vectors tabulated in Table 7 to confirm bit-level numerical fidelity and guard-rail behavior across nominal and boundary operating points.",
       "parameter_meanings_localized": [
         {
           "name": "beta_1",
-          "meaning": "Primary dimensionless thermal-rise gain scaling the filtered power-to-conductance ratio"
-        },
-        {
-          "name": "beta_2",
-          "meaning": "Secondary dimensionless correction coefficient modulating thermal rise by baseline temperature and conductance"
+          "meaning": "Dimensionless calibrated coefficient modulating the exponential thermal loading ratio"
         }
       ]
     }
@@ -549,7 +551,7 @@
   "verification_vectors": {
     "is_stateful": true,
     "float32_safe": true,
-    "max_f32_rel_error": 1e-07,
+    "max_f32_rel_error": 1.5e-07,
     "vectors": [
       {
         "label": "P10",
@@ -558,9 +560,9 @@
           "in_x2": 769.80715,
           "in_x3": 198.95479
         },
-        "expected_f64_plant": 302.5433154645535,
-        "expected_f32_plant": 302.5433044433594,
-        "rel_diff_f32_vs_f64": 3.6428483243367527e-08
+        "expected_f64_plant": 302.5091711015673,
+        "expected_f32_plant": 302.5091857910156,
+        "rel_diff_f32_vs_f64": 4.8558687597990055e-08
       },
       {
         "label": "P50",
@@ -569,9 +571,9 @@
           "in_x2": 14694.587,
           "in_x3": 200.5837
         },
-        "expected_f64_plant": 367.45439577870036,
-        "expected_f32_plant": 367.45440673828125,
-        "rel_diff_f32_vs_f64": 2.9825689981439e-08
+        "expected_f64_plant": 367.4765568214971,
+        "expected_f32_plant": 367.4765625,
+        "rel_diff_f32_vs_f64": 1.5452694240874665e-08
       },
       {
         "label": "P90",
@@ -580,9 +582,9 @@
           "in_x2": 11519.462,
           "in_x3": 200.18789
         },
-        "expected_f64_plant": 355.14380383639434,
-        "expected_f32_plant": 355.143798828125,
-        "rel_diff_f32_vs_f64": 1.4102088468043751e-08
+        "expected_f64_plant": 355.1529116385714,
+        "expected_f32_plant": 355.15289306640625,
+        "rel_diff_f32_vs_f64": 5.229343352123931e-08
       }
     ],
     "dynamic_check_sequence": [
@@ -590,31 +592,31 @@
         "step_idx": 0,
         "reset": true,
         "inputs_label": "P10",
-        "expected_f64_plant": 302.5433154645535
+        "expected_f64_plant": 302.5091711015673
       },
       {
         "step_idx": 1,
         "reset": false,
         "inputs_label": "P90",
-        "expected_f64_plant": 304.62389889173926
+        "expected_f64_plant": 304.55811483694094
       },
       {
         "step_idx": 2,
         "reset": false,
         "inputs_label": "P90",
-        "expected_f64_plant": 307.543287603006
+        "expected_f64_plant": 307.48183131648153
       },
       {
         "step_idx": 3,
         "reset": false,
         "inputs_label": "P90",
-        "expected_f64_plant": 310.29397388981624
+        "expected_f64_plant": 310.23659528325186
       },
       {
         "step_idx": 4,
         "reset": false,
         "inputs_label": "P90",
-        "expected_f64_plant": 312.8857065423561
+        "expected_f64_plant": 312.8321699792664
       }
     ]
   },
@@ -672,5 +674,5 @@
       "pdf_path": "Formuladora_Monografia_transient_thermal_inertia_en.pdf"
     }
   },
-  "dossier_sha256": "dae8c65804392de60cbf54cdf0a8234b43030d5bb69b3fe56bdaeb421726ddf2"
+  "dossier_sha256": "0867f18cabab5f20a4140721498aaca5d5a9bcc957272774ba8bc2cd2e642ca2"
 }

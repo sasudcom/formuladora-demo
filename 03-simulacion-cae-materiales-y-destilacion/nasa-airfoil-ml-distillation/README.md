@@ -13,7 +13,7 @@
 - **[Monografía en Español (`Formuladora_Monografia_nasa_airfoil_ml_distilled_es.pdf`)](./Formuladora_Monografia_nasa_airfoil_ml_distilled_es.pdf)**
 - **[Monografia em Português do Brasil (`Formuladora_Monografia_nasa_airfoil_ml_distilled_pt_BR.pdf`)](./Formuladora_Monografia_nasa_airfoil_ml_distilled_pt_BR.pdf)**
 - **[Technical Monograph in English (`Formuladora_Monografia_nasa_airfoil_ml_distilled_en.pdf`)](./Formuladora_Monografia_nasa_airfoil_ml_distilled_en.pdf)**
-- **Expediente Auditable (`JSON` + `SHA-256`):** [`formuladora_dossier.json`](./formuladora_dossier.json) (`ad193d5037a0699cb7a12c12...`)
+- **Expediente Auditable (`JSON` + `SHA-256`):** [`formuladora_dossier.json`](./formuladora_dossier.json) (`291d57c13225b3bbb84c0674...`)
 
 ## Síntesis Física y Contraste Simétrico (`sealed_ood_extrapolation`)
 
@@ -21,12 +21,12 @@
 - **Parámetros Calibrados:** `4` | **Variables Activas:** `U_inf, alpha, c, delta_star, f`
 - **Ecuación Operativa (Unidades de Ingeniería):**
   ```text
-  SSPL [dB] = -0.121267*alpha*(-0.0372757*alpha - log(c*f/U_inf))**2 - 0.125068*c/delta_star + sqrt(c/delta_star) + (0.0174533*alpha - 11.5144)**2 - log(c*f/U_inf)**2
+  SSPL [dB] = -0.113015*U_inf/(delta_star*f) - 0.124101*alpha*(-0.0429697*alpha - log(c*f/U_inf))**2 + (0.0174533*alpha - 11.6103)**2 - log(c*f/U_inf)**2
   ```
 
 | Estimador (Mismas Filas de Entrenamiento) | $R^2$ Externo | RMSE | MAE | Sesgo Medio |
 | :--- | :---: | :---: | :---: | :---: |
-| **Ecuación Seleccionada (4 parám.)** | **`0.7948`** | **`2.7721`** | **`1.8586`** | `0.08854` |
+| **Ecuación Seleccionada (4 parám.)** | **`0.7188`** | **`3.2453`** | **`2.4813`** | `-1.9051` |
 | Gradient Boosting (`GBM`) | `0.8650` | `2.2487` | `1.7691` | `-1.3338` |
 | Random Forest (`RF`) | `0.8322` | `2.5068` | `1.9369` | `-1.5597` |
 | Red Neuronal (`MLP`) | `0.5780` | `3.9754` | `3.2832` | `-3.2036` |

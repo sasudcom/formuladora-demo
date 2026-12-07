@@ -1,7 +1,7 @@
 {
   "organization": "SASUD — Sistemas Avanzados de Sudameira",
   "service": "Formuladora",
-  "generated_utc": "2026-12-06T15:35:35.710156+00:00",
+  "generated_utc": "2026-12-07T15:37:26.322101+00:00",
   "case_id": "gas_turbine_nox",
   "title": "Turbina de Gas Industrial — Monitoreo Predictivo de Emisiones de NOx en Escape",
   "application_mode": "soft_sensor",
@@ -42,82 +42,62 @@
     "verdict_code": "NO_VALIDADO",
     "loss_mode": "mse",
     "primary_external_split": "test_future",
-    "sel_r2": 0.56826,
-    "sel_r2_linear": 0.56826,
+    "sel_r2": 0.51373,
+    "sel_r2_linear": 0.51373,
     "id_r2": null,
     "ood_r2": null,
-    "future_r2": -0.25703,
-    "primary_external_r2": -0.25703,
+    "future_r2": -0.3456,
+    "primary_external_r2": -0.3456,
     "id_r2_linear": null,
     "ood_r2_linear": null,
-    "future_r2_linear": -0.25703,
-    "primary_external_r2_linear": -0.25703,
+    "future_r2_linear": -0.3456,
+    "primary_external_r2_linear": -0.3456,
     "linear_scale_gate_blocked": true,
     "beats_trivial_baselines": false,
     "domain_gate_downgraded": false,
-    "domain_gate_reason": "R² lineal negativo en validación externa (-0.2570 < 0)",
+    "domain_gate_reason": "R² lineal negativo en validación externa (-0.3456 < 0)",
     "allow_code_emission": false,
     "decision_rule_es": "\\textbf{VALIDADO} si $R^2_{\\mathrm{sel}} \\ge 0.70$, $R^2_{\\mathrm{ext}} \\ge 0.80$ y continuidad analítica verificada en caja nominal ($+0\\%$); \\textbf{VALIDADO SOLO EN INTERPOLACIÓN} si $R^2_{\\mathrm{interp}} \\ge 0.85$ ($R^2_{\\mathrm{interp}} \\ge 0.80$ lineal, caja nominal continua y retención fuera de rango) con $R^2_{\\mathrm{extrap}} < 0.80$; \\textbf{CORRELACIÓN TENDENCIAL ACOTADA} si $R^2_{\\mathrm{sel}} \\ge 0.45$ y $0.35 \\le R^2_{\\mathrm{ext}} < 0.80$ ($R^2_{\\mathrm{ext}} \\ge 0$ en todos los cortes externos) superando referencias triviales (o ante singularidad detectada en caja nominal); \\textbf{NO VALIDADO} en caso contrario (incluyendo todo modelo con $R^2 < 0$ sin interpolación validada $\\ge 0.85$).",
     "decision_rule_pt_br": "\\textbf{VALIDADO} se $R^2_{\\mathrm{sel}} \\ge 0.70$, $R^2_{\\mathrm{ext}} \\ge 0.80$ e continuidade analítica verificada na caixa nominal ($+0\\%$); \\textbf{VALIDADO APENAS EM INTERPOLAÇÃO} se $R^2_{\\mathrm{interp}} \\ge 0.85$ ($R^2_{\\mathrm{interp}} \\ge 0.80$ linear, caixa nominal contínua e retenção fora de faixa) com $R^2_{\\mathrm{extrap}} < 0.80$; \\textbf{CORRELAÇÃO TENDENCIAL LIMITADA} se $R^2_{\\mathrm{sel}} \\ge 0.45$ e $0.35 \\le R^2_{\\mathrm{ext}} < 0.80$ ($R^2_{\\mathrm{ext}} \\ge 0$ em todos os cortes externos) superando referências triviais (ou diante de singularidade na caixa nominal); \\textbf{NÃO VALIDADO} caso contrário (incluindo qualquer modelo com $R^2 < 0$ sem interpolação validada $\\ge 0.85$).",
     "decision_rule_en": "\\textbf{VALIDATED} if $R^2_{\\mathrm{sel}} \\ge 0.70$, $R^2_{\\mathrm{ext}} \\ge 0.80$ and analytic continuity holds on the nominal box ($+0\\%$); \\textbf{VALIDATED FOR INTERPOLATION ONLY} if $R^2_{\\mathrm{interp}} \\ge 0.85$ (linear $R^2_{\\mathrm{interp}} \\ge 0.80$, continuous nominal box, out-of-range hold enforced) with $R^2_{\\mathrm{extrap}} < 0.80$; \\textbf{BOUNDED TREND CORRELATION} if $R^2_{\\mathrm{sel}} \\ge 0.45$ and $0.35 \\le R^2_{\\mathrm{ext}} < 0.80$ (with linear $R^2_{\\mathrm{ext}} \\ge 0$ across all external splits) beating trivial references (or if a nominal-box singularity is detected); \\textbf{NOT VALIDATED} otherwise (including any model with $R^2 < 0$ lacking validated interpolation $\\ge 0.85$)."
   },
   "selected_formula": {
-    "expression_si": "kappa_1*exp(ref_CDP*ref_GTEP**2*log((AT_lpf/ref_AT_lpf)**beta_1*sqrt(CDP/ref_CDP)*(AT**4/ref_AT**4 + AT_lpf**2/ref_AT_lpf**2)/(AT**4*AT_lpf**4/(ref_AT**4*ref_AT_lpf**4) + TEY/ref_TEY))/(CDP*GTEP**2))",
-    "formula_si": "NOX = kappa_1*exp(ref_CDP*ref_GTEP**2*log((AT_lpf/ref_AT_lpf)**beta_1*sqrt(CDP/ref_CDP)*(AT**4/ref_AT**4 + AT_lpf**2/ref_AT_lpf**2)/(AT**4*AT_lpf**4/(ref_AT**4*ref_AT_lpf**4) + TEY/ref_TEY))/(CDP*GTEP**2))",
-    "formula_plant_units": "NOX [mg/m3] = 67.1476*exp(7565.01*log(0.288375*sqrt(CDP)*(1.38811e-10*(AT + 273.15)**4 + 1.17414e-5*(AT_lpf + 273.15)**2)/((0.00342657*AT_lpf + 0.935968)**3.77956*(0.00747496*TEY + 1.91365e-20*(AT + 273.15)**4*(AT_lpf + 273.15)**4)))/(CDP*GTEP**2))",
+    "expression_si": "kappa_1*(TEY/ref_TEY + (-TEY/ref_TEY + ref_AT_lpf**4*(AT**4/ref_AT**4 + AT_lpf**2/ref_AT_lpf**2)/(AT_lpf**4*(AT**4*AT_lpf**4/(ref_AT**4*ref_AT_lpf**4) + TEY/ref_TEY)))*(TEY/ref_TEY + beta_1 + 2*ref_AT_lpf**4*(AT**4/ref_AT**4 + AT_lpf**2/ref_AT_lpf**2)/(AT_lpf**4*(AT**4*AT_lpf**4/(ref_AT**4*ref_AT_lpf**4) + TEY/ref_TEY))))",
+    "formula_si": "NOX = kappa_1*(TEY/ref_TEY + (-TEY/ref_TEY + ref_AT_lpf**4*(AT**4/ref_AT**4 + AT_lpf**2/ref_AT_lpf**2)/(AT_lpf**4*(AT**4*AT_lpf**4/(ref_AT**4*ref_AT_lpf**4) + TEY/ref_TEY)))*(TEY/ref_TEY + beta_1 + 2*ref_AT_lpf**4*(AT**4/ref_AT**4 + AT_lpf**2/ref_AT_lpf**2)/(AT_lpf**4*(AT**4*AT_lpf**4/(ref_AT**4*ref_AT_lpf**4) + TEY/ref_TEY))))",
+    "formula_plant_units": "NOX [mg/m3] = 0.497591*TEY + 66.5678*(-0.00747496*TEY + 7.25373e+9*(1.38811e-10*(AT + 273.15)**4 + 1.17414e-5*(AT_lpf + 273.15)**2)/((AT_lpf + 273.15)**4*(0.00747496*TEY + 1.91365e-20*(AT + 273.15)**4*(AT_lpf + 273.15)**4)))*(0.00747496*TEY - 2.20997 + 1.45075e+10*(1.38811e-10*(AT + 273.15)**4 + 1.17414e-5*(AT_lpf + 273.15)**2)/((AT_lpf + 273.15)**4*(0.00747496*TEY + 1.91365e-20*(AT + 273.15)**4*(AT_lpf + 273.15)**4)))",
     "equations_latex": {
-      "eq1_symbolic_si_latex": "C_{\\mathrm{nox}} = \\kappa_{1} \\cdot e^{\\frac{p_{\\mathrm{cdp}}^{\\mathrm{ref}} \\cdot \\left(p_{\\mathrm{gtep}}^{\\mathrm{ref}}\\right)^{2} \\cdot \\log{\\left(\\frac{\\left(\\frac{T_{\\mathrm{atlpf}}}{T_{\\mathrm{atlpf}}^{\\mathrm{ref}}}\\right)^{\\beta_{1}} \\cdot \\sqrt{\\frac{p_{\\mathrm{cdp}}}{p_{\\mathrm{cdp}}^{\\mathrm{ref}}}} \\cdot \\left(\\frac{T_{\\mathrm{at}}^{4}}{\\left(T_{\\mathrm{at}}^{\\mathrm{ref}}\\right)^{4}} + \\frac{T_{\\mathrm{atlpf}}^{2}}{\\left(T_{\\mathrm{atlpf}}^{\\mathrm{ref}}\\right)^{2}}\\right)}{\\frac{T_{\\mathrm{at}}^{4} \\cdot T_{\\mathrm{atlpf}}^{4}}{\\left(T_{\\mathrm{at}}^{\\mathrm{ref}}\\right)^{4} \\cdot \\left(T_{\\mathrm{atlpf}}^{\\mathrm{ref}}\\right)^{4}} + \\frac{E_{\\mathrm{tey}}}{E_{\\mathrm{tey}}^{\\mathrm{ref}}}} \\right)}}{p_{\\mathrm{cdp}} \\cdot p_{\\mathrm{gtep}}^{2}}}",
-      "eq2_numeric_si_latex": "C_{\\mathrm{nox}} = 6.71476 \\cdot 10^{-5} \\cdot e^{\\frac{7.56501 \\cdot 10^{12} \\cdot \\log{\\left(\\frac{1.89279 \\cdot 10^{6} \\cdot \\sqrt{p_{\\mathrm{cdp}}} \\cdot \\left(1.38811 \\cdot 10^{-10} \\cdot T_{\\mathrm{at}}^{4} + 1.17414 \\cdot 10^{-5} \\cdot T_{\\mathrm{atlpf}}^{2}\\right)}{T_{\\mathrm{atlpf}}^{3.77956} \\cdot \\left(1.91365 \\cdot 10^{-20} \\cdot T_{\\mathrm{at}}^{4} \\cdot T_{\\mathrm{atlpf}}^{4} + 2.07638 \\cdot 10^{-12} \\cdot E_{\\mathrm{tey}}\\right)} \\right)}}{p_{\\mathrm{cdp}} \\cdot p_{\\mathrm{gtep}}^{2}}}",
-      "eq3_plant_units_latex": "C_{\\mathrm{nox}} = 67.1476 \\cdot e^{\\frac{7565.01 \\cdot \\log{\\left(\\frac{0.288375 \\cdot \\sqrt{p_{\\mathrm{cdp}}} \\cdot \\left(1.38811 \\cdot 10^{-10} \\cdot \\left(T_{\\mathrm{at}} + 273.15\\right)^{4} + 1.17414 \\cdot 10^{-5} \\cdot \\left(T_{\\mathrm{atlpf}} + 273.15\\right)^{2}\\right)}{\\left(0.00342657 \\cdot T_{\\mathrm{atlpf}} + 0.935968\\right)^{3.77956} \\cdot \\left(0.00747496 \\cdot E_{\\mathrm{tey}} + 1.91365 \\cdot 10^{-20} \\cdot \\left(T_{\\mathrm{at}} + 273.15\\right)^{4} \\cdot \\left(T_{\\mathrm{atlpf}} + 273.15\\right)^{4}\\right)} \\right)}}{p_{\\mathrm{cdp}} \\cdot p_{\\mathrm{gtep}}^{2}}}",
-      "plain_plant_units_str": "NOX [mg/m3] = 67.1476*exp(7565.01*log(0.288375*sqrt(CDP)*(1.38811e-10*(AT + 273.15)**4 + 1.17414e-5*(AT_lpf + 273.15)**2)/((0.00342657*AT_lpf + 0.935968)**3.77956*(0.00747496*TEY + 1.91365e-20*(AT + 273.15)**4*(AT_lpf + 273.15)**4)))/(CDP*GTEP**2))"
+      "eq1_symbolic_si_latex": "\\begin{aligned} C_{\\mathrm{nox}} &= \\kappa_{1} \\cdot \\left(\\frac{E_{\\mathrm{tey}}}{E_{\\mathrm{tey}}^{\\mathrm{ref}}} - \\left(\\frac{E_{\\mathrm{tey}}}{E_{\\mathrm{tey}}^{\\mathrm{ref}}} - \\Psi_{2}\\right) \\cdot \\left(\\frac{E_{\\mathrm{tey}}}{E_{\\mathrm{tey}}^{\\mathrm{ref}}} + 2 \\cdot \\Psi_{2} + \\beta_{1}\\right)\\right) \\\\ \\Psi_{1} &= \\frac{T_{\\mathrm{at}}^{4}}{\\left(T_{\\mathrm{at}}^{\\mathrm{ref}}\\right)^{4}} \\\\ \\Psi_{2} &= \\frac{\\left(T_{\\mathrm{atlpf}}^{\\mathrm{ref}}\\right)^{4} \\cdot \\left(\\frac{T_{\\mathrm{atlpf}}^{2}}{\\left(T_{\\mathrm{atlpf}}^{\\mathrm{ref}}\\right)^{2}} + \\Psi_{1}\\right)}{T_{\\mathrm{atlpf}}^{4} \\cdot \\left(\\frac{T_{\\mathrm{atlpf}}^{4} \\cdot \\Psi_{1}}{\\left(T_{\\mathrm{atlpf}}^{\\mathrm{ref}}\\right)^{4}} + \\frac{E_{\\mathrm{tey}}}{E_{\\mathrm{tey}}^{\\mathrm{ref}}}\\right)} \\end{aligned}",
+      "eq2_numeric_si_latex": "\\begin{aligned} C_{\\mathrm{nox}} &= 1.3822 \\cdot 10^{-16} \\cdot E_{\\mathrm{tey}} - 6.65678 \\cdot 10^{-5} \\cdot \\left(2.07638 \\cdot 10^{-12} \\cdot E_{\\mathrm{tey}} - \\Psi_{1} \\cdot \\left(1.0069 \\cdot T_{\\mathrm{at}}^{4} + 85169.0 \\cdot T_{\\mathrm{atlpf}}^{2}\\right)\\right) \\cdot \\left(2.07638 \\cdot 10^{-12} \\cdot E_{\\mathrm{tey}} + \\Psi_{1} \\cdot \\left(2.0138 \\cdot T_{\\mathrm{at}}^{4} + 170338.0 \\cdot T_{\\mathrm{atlpf}}^{2}\\right) - 2.20997\\right) \\\\ \\Psi_{1} &= \\frac{1}{T_{\\mathrm{atlpf}}^{4} \\cdot \\left(1.91365 \\cdot 10^{-20} \\cdot T_{\\mathrm{at}}^{4} \\cdot T_{\\mathrm{atlpf}}^{4} + 2.07638 \\cdot 10^{-12} \\cdot E_{\\mathrm{tey}}\\right)} \\end{aligned}",
+      "eq3_plant_units_latex": "\\begin{aligned} C_{\\mathrm{nox}} &= 0.497591 \\cdot E_{\\mathrm{tey}} - 66.5678 \\cdot \\left(0.00747496 \\cdot E_{\\mathrm{tey}} - \\Psi_{4} \\cdot \\left(1.0069 \\cdot \\Psi_{1} + 85169.0 \\cdot \\Psi_{2}\\right)\\right) \\cdot \\left(0.00747496 \\cdot E_{\\mathrm{tey}} + \\Psi_{4} \\cdot \\left(2.0138 \\cdot \\Psi_{1} + 170338.0 \\cdot \\Psi_{2}\\right) - 2.20997\\right) \\\\ \\Psi_{1} &= \\left(T_{\\mathrm{at}} + 273.15\\right)^{4} \\\\ \\Psi_{2} &= \\left(T_{\\mathrm{atlpf}} + 273.15\\right)^{2} \\\\ \\Psi_{3} &= \\left(T_{\\mathrm{atlpf}} + 273.15\\right)^{4} \\\\ \\Psi_{4} &= \\frac{1}{\\Psi_{3} \\cdot \\left(0.00747496 \\cdot E_{\\mathrm{tey}} + 1.91365 \\cdot 10^{-20} \\cdot \\Psi_{1} \\cdot \\Psi_{3}\\right)} \\end{aligned}",
+      "plain_plant_units_str": "NOX [mg/m3] = 0.497591*TEY + 66.5678*(-0.00747496*TEY + 7.25373e+9*(1.38811e-10*(AT + 273.15)**4 + 1.17414e-5*(AT_lpf + 273.15)**2)/((AT_lpf + 273.15)**4*(0.00747496*TEY + 1.91365e-20*(AT + 273.15)**4*(AT_lpf + 273.15)**4)))*(0.00747496*TEY - 2.20997 + 1.45075e+10*(1.38811e-10*(AT + 273.15)**4 + 1.17414e-5*(AT_lpf + 273.15)**2)/((AT_lpf + 273.15)**4*(0.00747496*TEY + 1.91365e-20*(AT + 273.15)**4*(AT_lpf + 273.15)**4)))"
     },
     "used_features": [
       "AT",
       "AT_lpf",
-      "CDP",
-      "GTEP",
       "TEY"
     ],
     "n_parameters": 2,
-    "n_reference_anchors": 5,
+    "n_reference_anchors": 3,
     "parameters_si": {
-      "beta_1": -3.779560132208464,
-      "kappa_1": 6.714763856401841e-05
+      "kappa_1": 6.656779276071035e-05,
+      "beta_1": -2.209973600317751
     },
     "parameter_uncertainties": {
       "n_fitted_parameters": 2,
-      "n_reference_anchors": 5,
-      "jacobian_condition_number": 1.4004,
-      "effective_sample_size": 2678.3,
-      "residual_lag1_autocorr": 0.7846,
-      "max_relative_std_error_pct": 2.15,
+      "n_reference_anchors": 3,
+      "jacobian_condition_number": 1.224,
+      "effective_sample_size": 2552.9,
+      "residual_lag1_autocorr": 0.7937,
+      "max_relative_std_error_pct": 0.658,
       "well_conditioned": true,
       "parameters": [
         {
-          "name": "beta_1",
-          "estimate_si": -3.779560132208464,
-          "std_error_si": 0.08125866403514029,
-          "rel_std_error_pct": 2.15,
-          "ci95_low_si": -3.9388962549096846,
-          "ci95_high_si": -3.6202240095072438,
-          "dimension": [
-            0.0,
-            0.0,
-            0.0,
-            0.0,
-            0.0,
-            0.0,
-            0.0
-          ],
-          "meaning": "Parámetro adimensional calibrado (exponente)"
-        },
-        {
           "name": "kappa_1",
-          "estimate_si": 6.714763856401841e-05,
-          "std_error_si": 1.3499501543111198e-07,
-          "rel_std_error_pct": 0.201,
-          "ci95_low_si": 6.688293346951325e-05,
-          "ci95_high_si": 6.741234365852357e-05,
+          "estimate_si": 6.656779276071035e-05,
+          "std_error_si": 1.3522693770932223e-07,
+          "rel_std_error_pct": 0.203,
+          "ci95_low_si": 6.630262702175275e-05,
+          "ci95_high_si": 6.683295849966795e-05,
           "dimension": [
             -3.0,
             1.0,
@@ -127,7 +107,25 @@
             0.0,
             0.0
           ],
-          "meaning": "Escala nominal objetivo [L^-3 * M]"
+          "meaning": "Factor de escala calibrado [L^-3 * M]"
+        },
+        {
+          "name": "beta_1",
+          "estimate_si": -2.209973600317751,
+          "std_error_si": 0.014547896153763578,
+          "rel_std_error_pct": 0.658,
+          "ci95_low_si": -2.238500487779947,
+          "ci95_high_si": -2.181446712855555,
+          "dimension": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "meaning": "Parámetro adimensional de acoplamiento secundario"
         }
       ],
       "reference_anchors": [
@@ -164,38 +162,6 @@
           "meaning": "Mediana muestral de referencia en entrenamiento para AT_lpf [Theta]"
         },
         {
-          "name": "ref_CDP",
-          "value_si": 1202500.0,
-          "dimension": [
-            -1.0,
-            1.0,
-            -2.0,
-            0.0,
-            0.0,
-            0.0,
-            0.0
-          ],
-          "source_col": "CDP",
-          "role": "sample_centering_anchor",
-          "meaning": "Mediana muestral de referencia en entrenamiento para CDP [L^-1 * M * T^-2]"
-        },
-        {
-          "name": "ref_GTEP",
-          "value_si": 2508.2000000000003,
-          "dimension": [
-            -1.0,
-            1.0,
-            -2.0,
-            0.0,
-            0.0,
-            0.0,
-            0.0
-          ],
-          "source_col": "GTEP",
-          "role": "sample_centering_anchor",
-          "meaning": "Mediana muestral de referencia en entrenamiento para GTEP [L^-1 * M * T^-2]"
-        },
-        {
           "name": "ref_TEY",
           "value_si": 481608000000.0,
           "dimension": [
@@ -213,10 +179,10 @@
         }
       ]
     },
-    "sel_r2": 0.56826,
-    "sel_rmse_unit": 7.915965,
-    "sel_mae_unit": 5.781995,
-    "sel_bias_unit": 1.200812
+    "sel_r2": 0.51373,
+    "sel_rmse_unit": 8.401033,
+    "sel_mae_unit": 6.248994,
+    "sel_bias_unit": 1.421964
   },
   "domain_and_sensitivity": {
     "domain_audit": {
@@ -247,32 +213,6 @@
           "eval_max_si": 323.15,
           "source": "contextual_physical",
           "rationale": "Envolvente climática estacional equivalente a la temperatura ambiente filtrada en operación continua."
-        },
-        "CDP": {
-          "unit": "bar",
-          "obs_min_unit": 9.8754,
-          "obs_max_unit": 15.081,
-          "eval_min_unit": 5.0,
-          "eval_max_unit": 25.0,
-          "obs_min_si": 987540.0,
-          "obs_max_si": 1508100.0,
-          "eval_min_si": 500000.0,
-          "eval_max_si": 2500000.0,
-          "source": "contextual_physical",
-          "rationale": "Presión de descarga del compresor en servicio continuo desde baja carga hasta plena carga."
-        },
-        "GTEP": {
-          "unit": "mbar",
-          "obs_min_unit": 17.878,
-          "obs_max_unit": 37.402,
-          "eval_min_unit": 5.0,
-          "eval_max_unit": 60.0,
-          "obs_min_si": 1787.8,
-          "obs_max_si": 3740.2,
-          "eval_min_si": 500.0,
-          "eval_max_si": 6000.0,
-          "source": "contextual_physical",
-          "rationale": "Contrapresión de escape plausible desde carga parcial hasta máxima carga con recuperador de calor."
         },
         "TEY": {
           "unit": "MWh",
@@ -355,78 +295,46 @@
       "partials_by_feature": {
         "AT": {
           "sign_code": "non_monotonic",
-          "positive_fraction": 0.464,
-          "negative_fraction": 0.5359,
-          "median_partial_si": -5.658427144349846e-09,
-          "p05_partial_si": -1.0661883764166592e-07,
-          "p95_partial_si": 7.346375598832635e-08,
+          "positive_fraction": 0.4813,
+          "negative_fraction": 0.5185,
+          "median_partial_si": -7.352580724569568e-10,
+          "p05_partial_si": -6.381309918500627e-08,
+          "p95_partial_si": 1.097609988634779e-07,
           "characteristic_span_si": 27.26073600000001,
-          "characteristic_effect_si": -1.5425288855735508e-07,
-          "vif": 10.02,
+          "characteristic_effect_si": -2.0043676205117975e-08,
+          "vif": 8.45,
+          "expected_open_loop_sign": "negative",
+          "sign_inverted_vs_preflight": false,
+          "suspected_closed_loop_inversion": false,
+          "is_dead_active_variable": false,
+          "spurious_tail_turnaround": false
+        },
+        "AT_lpf": {
+          "sign_code": "strictly_decreasing",
+          "positive_fraction": 0.0175,
+          "negative_fraction": 0.9825,
+          "median_partial_si": -9.087996738492931e-07,
+          "p05_partial_si": -2.4483638340129757e-06,
+          "p95_partial_si": -1.2623819529203156e-07,
+          "characteristic_span_si": 23.433828184388062,
+          "characteristic_effect_si": -2.1296655411012244e-05,
+          "vif": 9.04,
           "expected_open_loop_sign": "negative",
           "sign_inverted_vs_preflight": false,
           "suspected_closed_loop_inversion": false,
           "is_dead_active_variable": false,
           "spurious_tail_turnaround": true
         },
-        "AT_lpf": {
-          "sign_code": "strictly_decreasing",
-          "positive_fraction": 0.0,
-          "negative_fraction": 1.0,
-          "median_partial_si": -1.0798930665159467e-06,
-          "p05_partial_si": -2.5488391481003723e-06,
-          "p95_partial_si": -5.387574816830147e-07,
-          "characteristic_span_si": 23.433828184388062,
-          "characteristic_effect_si": -2.5306028578246643e-05,
-          "vif": 9.09,
-          "expected_open_loop_sign": "negative",
-          "sign_inverted_vs_preflight": false,
-          "suspected_closed_loop_inversion": false,
-          "is_dead_active_variable": false,
-          "spurious_tail_turnaround": false
-        },
-        "CDP": {
-          "sign_code": "strictly_increasing",
-          "positive_fraction": 1.0,
-          "negative_fraction": 0.0,
-          "median_partial_si": 2.779152000504643e-11,
-          "p05_partial_si": 9.505191958337428e-12,
-          "p95_partial_si": 6.12849798214853e-11,
-          "characteristic_span_si": 390071.9999999999,
-          "characteristic_effect_si": 1.0840693791408467e-05,
-          "vif": 185.04,
-          "expected_open_loop_sign": "positive",
-          "sign_inverted_vs_preflight": false,
-          "suspected_closed_loop_inversion": false,
-          "is_dead_active_variable": false,
-          "spurious_tail_turnaround": false
-        },
-        "GTEP": {
-          "sign_code": "non_monotonic",
-          "positive_fraction": 0.4908,
-          "negative_fraction": 0.509,
-          "median_partial_si": -1.7907929782253213e-10,
-          "p05_partial_si": -1.725388994783757e-08,
-          "p95_partial_si": 8.017263196910688e-09,
-          "characteristic_span_si": 1465.296,
-          "characteristic_effect_si": -2.6240417878216503e-07,
-          "vif": 102.62,
-          "expected_open_loop_sign": "any",
-          "sign_inverted_vs_preflight": false,
-          "suspected_closed_loop_inversion": false,
-          "is_dead_active_variable": false,
-          "spurious_tail_turnaround": false
-        },
         "TEY": {
           "sign_code": "non_monotonic",
           "positive_fraction": 0.0,
           "negative_fraction": 0.0,
-          "median_partial_si": -6.661572171515775e-17,
-          "p05_partial_si": -1.8408360048958203e-16,
-          "p95_partial_si": -3.4913051679098636e-17,
+          "median_partial_si": -3.025830303043306e-17,
+          "p05_partial_si": -1.5974598310491764e-16,
+          "p95_partial_si": 3.92218071967801e-17,
           "characteristic_span_si": 205100640000.0,
-          "characteristic_effect_si": -1.3662927157840752e-05,
-          "vif": 89.78,
+          "characteristic_effect_si": -6.20599731685576e-06,
+          "vif": 1.21,
           "expected_open_loop_sign": "non_monotonic",
           "sign_inverted_vs_preflight": false,
           "suspected_closed_loop_inversion": false,
@@ -434,19 +342,83 @@
           "spurious_tail_turnaround": false
         }
       },
-      "max_active_vif": 185.04,
+      "max_active_vif": 9.04,
       "closed_loop_inversion_flags": [],
       "preflight_sign_mismatches": [],
       "dead_active_features": [],
       "spurious_tail_turnaround_flags": [
         {
-          "feature": "AT",
+          "feature": "AT_lpf",
           "expected_open_loop_sign": "negative",
-          "observed_partial_sign": "non_monotonic",
-          "positive_fraction": 0.464,
-          "negative_fraction": 0.5359
+          "observed_partial_sign": "strictly_decreasing",
+          "positive_fraction": 0.0175,
+          "negative_fraction": 0.9825
         }
       ]
+    },
+    "dimensional_purity_and_scaling": {
+      "structural_tier": "anchored_semiempirical",
+      "n_sample_anchors": 3,
+      "parameters_si_units": [
+        {
+          "name": "kappa_1",
+          "si_unit": "m^-3*kg",
+          "si_dimension": "L^-3 * M",
+          "has_fractional_si_exponents": false,
+          "nnz_si_axes": 2,
+          "dim_l1_norm": 4.0
+        },
+        {
+          "name": "beta_1",
+          "si_unit": "1",
+          "si_dimension": "1 (adimensional)",
+          "has_fractional_si_exponents": false,
+          "nnz_si_axes": 0,
+          "dim_l1_norm": 0.0
+        }
+      ],
+      "dimensional_sponge_flags": [],
+      "unpaired_same_dim_anchors": [
+        {
+          "anchor": "ref_AT_lpf",
+          "si_unit": "K",
+          "available_same_dim_features": [
+            "AT",
+            "TIT",
+            "TAT",
+            "AT_lpf"
+          ]
+        },
+        {
+          "anchor": "ref_AT",
+          "si_unit": "K",
+          "available_same_dim_features": [
+            "AT",
+            "TIT",
+            "TAT",
+            "AT_lpf"
+          ]
+        }
+      ],
+      "shared_dimension_scaling": {
+        "K": {
+          "available_features": [
+            "AT",
+            "TIT",
+            "TAT",
+            "AT_lpf"
+          ],
+          "used_features_in_group": [
+            "AT",
+            "AT_lpf"
+          ],
+          "median_scaling_exponent": 0.1657,
+          "p05_scaling_exponent": -4.5189,
+          "p95_scaling_exponent": 2.3066,
+          "two_scale_exponent_drift": 1.14487,
+          "is_power_homogeneous": false
+        }
+      }
     },
     "measurement_tolerance_propagation": [
       {
@@ -458,8 +430,8 @@
         "span_plant": 26.65744000000001,
         "perturbation_plant": 0.2665744000000001,
         "perturbation_span_pct": 1.0,
-        "median_output_shift_unit": 0.008937323241989693,
-        "p95_output_shift_unit": 0.029176804190785492
+        "median_output_shift_unit": 0.00780079439332258,
+        "p95_output_shift_unit": 0.02765748041071663
       },
       {
         "feature": "AT_lpf",
@@ -470,32 +442,8 @@
         "span_plant": 22.723683158578012,
         "perturbation_plant": 0.22723683158578012,
         "perturbation_span_pct": 1.0,
-        "median_output_shift_unit": 0.2512797123833092,
-        "p95_output_shift_unit": 0.6001883322319754
-      },
-      {
-        "feature": "CDP",
-        "unit": "bar",
-        "p02_plant": 10.315,
-        "p50_plant": 12.001,
-        "p98_plant": 14.214,
-        "span_plant": 3.899,
-        "perturbation_plant": 0.03899,
-        "perturbation_span_pct": 1.0,
-        "median_output_shift_unit": 0.10864511553990598,
-        "p95_output_shift_unit": 0.24186775863601112
-      },
-      {
-        "feature": "GTEP",
-        "unit": "mbar",
-        "p02_plant": 18.942,
-        "p50_plant": 24.989,
-        "p98_plant": 33.5582,
-        "span_plant": 14.616200000000001,
-        "perturbation_plant": 0.14616200000000001,
-        "perturbation_span_pct": 1.0,
-        "median_output_shift_unit": 0.06215538473822559,
-        "p95_output_shift_unit": 0.2684876440669636
+        "median_output_shift_unit": 0.2110384325052948,
+        "p95_output_shift_unit": 0.5690661099381965
       },
       {
         "feature": "TEY",
@@ -506,42 +454,42 @@
         "span_plant": 56.872,
         "perturbation_plant": 0.56872,
         "perturbation_span_pct": 1.0,
-        "median_output_shift_unit": 0.14167316475006494,
-        "p95_output_shift_unit": 0.39502799123771054
+        "median_output_shift_unit": 0.08916219871862723,
+        "p95_output_shift_unit": 0.32670856685516
       }
     ]
   },
   "alternatives": [
     {
       "rank": 1,
-      "expression_si": "kappa_1*exp(ref_GTEP**4*log(AP*(AT_lpf/ref_AT_lpf)**beta_1*sqrt(TEY/ref_TEY)*(AT**4/ref_AT**4 + AT_lpf**2/ref_AT_lpf**2)/(ref_AP*(AT**4*AT_lpf**4/(ref_AT**4*ref_AT_lpf**4) + TEY/ref_TEY)))/GTEP**4)",
-      "n_parameters": 2,
-      "sel_r2": 0.58875,
-      "sel_rmse_unit": 7.72586
+      "expression_si": "kappa_1*(AH*beta_1*ref_AT_lpf**4*ref_TEY**2*(beta_2 + ref_AT_lpf**8*(AT**4/ref_AT**4 + AT_lpf**2/ref_AT_lpf**2)**2/(AT_lpf**8*(AT**4*AT_lpf**4/(ref_AT**4*ref_AT_lpf**4) + TEY/ref_TEY)**2))*(AT**4/ref_AT**4 + AT_lpf**2/ref_AT_lpf**2)/(AT_lpf**4*TEY**2*(AT**4*AT_lpf**4/(ref_AT**4*ref_AT_lpf**4) + TEY/ref_TEY)) + 1)",
+      "n_parameters": 3,
+      "sel_r2": 0.54588,
+      "sel_rmse_unit": 8.118518
     },
     {
       "rank": 2,
-      "expression_si": "kappa_1*exp(ref_GTEP**2*log(ref_AT_lpf**4*sqrt(CDP/ref_CDP)*(AT**4/ref_AT**4 + AT_lpf**2/ref_AT_lpf**2)/(AT_lpf**4*(AT**4*AT_lpf**4/(ref_AT**4*ref_AT_lpf**4) + TEY/ref_TEY)))/(GTEP**2*(GTEP/ref_GTEP + beta_1)**2))",
-      "n_parameters": 2,
-      "sel_r2": 0.57809,
-      "sel_rmse_unit": 7.825359
+      "expression_si": "kappa_1*ref_AT_lpf**4*(AT**4/ref_AT**4 + AT_lpf**2/ref_AT_lpf**2)*(TIT/ref_TIT + (-TIT/ref_TIT + ref_AT_lpf**4*(AT**4/ref_AT**4 + AT_lpf**2/ref_AT_lpf**2)/(AT_lpf**4*(AT**4*AT_lpf**4/(ref_AT**4*ref_AT_lpf**4) + TEY/ref_TEY)))**2)/(AT_lpf**4*(AT**4*AT_lpf**4/(ref_AT**4*ref_AT_lpf**4) + TEY/ref_TEY))",
+      "n_parameters": 1,
+      "sel_r2": 0.44992,
+      "sel_rmse_unit": 8.935226
     },
     {
       "rank": 3,
-      "expression_si": "kappa_1*exp(ref_CDP**2*ref_GTEP**2*log((AT_lpf/ref_AT_lpf)**beta_1*sqrt(CDP/ref_CDP)*(AT**4/ref_AT**4 + AT_lpf**2/ref_AT_lpf**2)/(AT**4*AT_lpf**4/(ref_AT**4*ref_AT_lpf**4) + TEY/ref_TEY))/(CDP**2*GTEP**2))",
-      "n_parameters": 2,
-      "sel_r2": 0.57469,
-      "sel_rmse_unit": 7.856771
+      "expression_si": "kappa_1*(AT/ref_AT)**beta_2*exp(-AH*beta_1)",
+      "n_parameters": 3,
+      "sel_r2": 0.32748,
+      "sel_rmse_unit": 9.879783
     }
   ],
   "benchmarks": {
     "selection": {
       "n_rows": 7152,
       "selected_equation": {
-        "r2": 0.56826,
-        "rmse": 7.915965,
-        "mae": 5.781995,
-        "bias": 1.200812
+        "r2": 0.51373,
+        "rmse": 8.401033,
+        "mae": 6.248994,
+        "bias": 1.421964
       },
       "gbm_all_features": {
         "r2": 0.36986,
@@ -550,10 +498,10 @@
         "bias": 1.79436
       },
       "gbm_formula_features": {
-        "r2": 0.3959,
-        "rmse": 9.363682,
-        "mae": 7.094406,
-        "bias": 1.645773
+        "r2": 0.39317,
+        "rmse": 9.384854,
+        "mae": 7.101331,
+        "bias": 1.670037
       },
       "rf_all_features": {
         "r2": 0.61457,
@@ -562,10 +510,10 @@
         "bias": 1.847789
       },
       "rf_formula_features": {
-        "r2": 0.59031,
-        "rmse": 7.711164,
-        "mae": 5.504805,
-        "bias": 1.274833
+        "r2": 0.60216,
+        "rmse": 7.598846,
+        "mae": 5.434765,
+        "bias": 1.265267
       },
       "ridge_linear": {
         "r2": 0.25444,
@@ -592,10 +540,10 @@
         "bias": -0.111297
       },
       "selected_equation_recalibrated_168": {
-        "r2": 0.36161,
-        "rmse": 9.625824,
-        "mae": 7.125987,
-        "bias": 2.161649,
+        "r2": 0.32951,
+        "rmse": 9.864826,
+        "mae": 7.390196,
+        "bias": 2.315669,
         "period_steps": 168,
         "assay_protocol": "single_point_grab_sample_causal"
       },
@@ -613,10 +561,10 @@
       "test_future": {
         "n_rows": 14542,
         "selected_equation": {
-          "r2": -0.25703,
-          "rmse": 11.858293,
-          "mae": 10.51934,
-          "bias": -9.708725
+          "r2": -0.3456,
+          "rmse": 12.268942,
+          "mae": 11.056,
+          "bias": -10.11534
         },
         "gbm_all_features": {
           "r2": -0.28219,
@@ -625,10 +573,10 @@
           "bias": -9.215098
         },
         "gbm_formula_features": {
-          "r2": -0.27146,
-          "rmse": 11.926168,
-          "mae": 10.63809,
-          "bias": -9.141852
+          "r2": -0.26446,
+          "rmse": 11.893299,
+          "mae": 10.645454,
+          "bias": -9.234536
         },
         "rf_all_features": {
           "r2": -0.25252,
@@ -637,10 +585,10 @@
           "bias": -9.65582
         },
         "rf_formula_features": {
-          "r2": -0.35892,
-          "rmse": 12.329513,
-          "mae": 10.657183,
-          "bias": -9.907397
+          "r2": -0.43394,
+          "rmse": 12.665286,
+          "mae": 10.844558,
+          "bias": -10.112906
         },
         "ridge_linear": {
           "r2": 0.12327,
@@ -667,10 +615,10 @@
           "bias": -0.143879
         },
         "selected_equation_recalibrated_168": {
-          "r2": 0.4148,
-          "rmse": 8.090996,
-          "mae": 5.336204,
-          "bias": -0.546159,
+          "r2": 0.27797,
+          "rmse": 8.987281,
+          "mae": 5.780205,
+          "bias": -0.727829,
           "period_steps": 168,
           "assay_protocol": "single_point_grab_sample_causal"
         },
@@ -688,59 +636,59 @@
   },
   "monograph_prose_by_lang": {
     "es": {
-      "document_subtitle": "Evaluación de Sensor Virtual Candidato (NO VALIDADO en Validación Externa Temporal)",
-      "executive_abstract": "El presente estudio técnico de SASUD (Sistemas Avanzados de Sudameira) evalúa una ecuación simbólica candidata obtenida mediante regresión simbólica dimensional para la estimación predictiva de la concentración de óxidos de nitrógeno en escape ($C_{\\mathrm{nox}}$, en $\\mathrm{mg/m^3}$) de una turbina de gas industrial en ciclo combinado, sin emplear mediciones de monóxido de carbono. \\textbf{Veredicto de validación: NO VALIDADO.} Aunque la estructura candidata alcanza un coeficiente de determinación $R^2_{\\mathrm{sel}} = 0.5683$ y un error cuadrático medio $\\mathrm{RMSE}_{\\mathrm{sel}} = 7.9160\\,\\mathrm{mg/m^3}$ en el conjunto de selección con únicamente dos parámetros calibrados ($\\beta_{1}$ y $\\kappa_{1}$) y cinco anclas de referencia, falla de forma concluyente en la validación externa futura, registrando $R^2_{\\mathrm{ext}} = -0.2570$, $\\mathrm{RMSE}_{\\mathrm{ext}} = 11.8583\\,\\mathrm{mg/m^3}$, $\\mathrm{MAE}_{\\mathrm{ext}} = 10.5193\\,\\mathrm{mg/m^3}$ y un sesgo sistemático de $-9.7087\\,\\mathrm{mg/m^3}$ (sobreestimación persistente). Este desempeño negativo evidencia una deriva de régimen temporal y la influencia de variables rectoras no medidas o no incluidas en el sensor virtual (como la composición del combustible, el envejecimiento de quemadores o ajustes de control de combustión). Si bien la expresión verifica continuidad analítica libre de polos en el $100\\%$ de la envolvente física contextual evaluada, presenta respuestas estrictamente decrecientes respecto de $T_{\\mathrm{atlpf}}$, estrictamente crecientes respecto de $p_{\\mathrm{cdp}}$, y comportamiento no monótono frente a $T_{\\mathrm{at}}$, $p_{\\mathrm{gtep}}$ y $E_{\\mathrm{tey}}$, bajo una multicolinealidad severa ($\\mathrm{VIF}_{\\mathrm{máx}} = 185.04$). En consecuencia, se desaconseja terminantemente su despliegue autónomo en planta y se bloqueó de forma preventiva la emisión de código ejecutable.",
-      "section_1_introduction_and_phenomenology": "El monitoreo continuo de emisiones de óxidos de nitrógeno ($C_{\\mathrm{nox}}$) en turbinas de gas industriales integradas a centrales de ciclo combinado constituye un requisito ambiental y operativo crítico. Los sistemas predictivos de monitoreo de emisiones (PEMS) operan como sensores virtuales que estiman $C_{\\mathrm{nox}}$ en $\\mathrm{mg/m^3}$ a partir de variables de proceso estándar del ciclo termodinámico y condiciones ambientales, reduciendo la dependencia de analizadores extractivos de alto mantenimiento. En el caso de estudio analizado, correspondiente a registros horarios de operación continua entre 2011 y 2015, el conjunto de señales disponibles comprende la temperatura ambiente ($T_{\\mathrm{at}}$), la presión atmosférica ($p_{\\mathrm{ap}}$), la humedad relativa ambiente ($\\phi_{\\mathrm{ah}}$), la presión diferencial en el filtro de admisión ($p_{\\mathrm{afdp}}$), la contrapresión de escape ($p_{\\mathrm{gtep}}$), la temperatura de entrada a la turbina ($T_{\\mathrm{tit}}$), la temperatura de escape ($T_{\\mathrm{tat}}$), la presión de descarga del compresor ($p_{\\mathrm{cdp}}$), la energía eléctrica horaria neta ($E_{\\mathrm{tey}}$) y el estado térmico inercial filtrado de la temperatura ambiente ($T_{\\mathrm{atlpf}}$, filtro causal de primer orden con retención de orden cero y constante de tiempo $\\tau = 65520.00\\,\\mathrm{s}$). Desde el punto de vista fenomenológico, la formación de $C_{\\mathrm{nox}}$ térmico en cámaras de combustión de turbinas de gas está gobernada por el mecanismo de Zeldovich, altamente sensible a la temperatura de llama adiabática, al tiempo de residencia en la zona primaria y a la relación aire-combustible local. En operación real a lo largo de varios años, factores no instrumentados en este conjunto de datos —tales como variaciones estacionales en el poder calorífico del gas natural, degradación mecánica de inyectores, recalibraciones del sistema de control de combustión seca de bajas emisiones (DLN) y ensuciamiento del compresor— introducen derivas no estacionarias entre las variables termodinámicas globales y la concentración real de $C_{\\mathrm{nox}}$ en chimenea. El objetivo de este informe es documentar con rigor la estructura simbólica candidata descubierta mediante regresión simbólica dimensional, evaluar su comportamiento físico-matemático y fundamentar técnicamente su rechazo operativo ante la pérdida de capacidad predictiva fuera de muestra.",
-      "section_2_mathematical_derivation_and_terms": "La formulación candidata presentada en las Ecuaciones (1), (2) y (3) no fue deducida analíticamente desde primeros principios, sino descubierta mediante regresión simbólica dimensional restringida a invariancia de unidades en el Sistema Internacional. La estructura emplea únicamente dos parámetros calibrados —el factor de escala nominal $\\kappa_{1} = 6.7148 \\times 10^{-5}\\,\\mathrm{kg/m^3}$ (error estándar relativo del $0.201\\%$) y el exponente adimensional $\\beta_{1} = -3.7796$ (error estándar relativo del $2.15\\%$)— junto con cinco anclas de referencia correspondientes a las variables activas $T_{\\mathrm{at}}$, $T_{\\mathrm{atlpf}}$, $p_{\\mathrm{cdp}}$, $p_{\\mathrm{gtep}}$ y $E_{\\mathrm{tey}}$. Las restantes variables instrumentadas ($p_{\\mathrm{ap}}$, $\\phi_{\\mathrm{ah}}$, $p_{\\mathrm{afdp}}$, $T_{\\mathrm{tit}}$ y $T_{\\mathrm{tat}}$) quedaron excluidas por el algoritmo de búsqueda simbólica. Estructuralmente, la Ecuación (1) adopta una ley exponencial escalada por $\\kappa_{1}$ cuyo argumento combina un factor de modulación inversamente proporcional al producto normalizado de la presión de descarga del compresor y el cuadrado de la contrapresión de escape, multiplicado por el logaritmo natural de una razón adimensional. En el numerador de dicho argumento logarítmico intervienen la potencia negativa de la temperatura ambiente filtrada $(T_{\\mathrm{atlpf}}/T_{\\mathrm{atlpf,ref}})^{\\beta_{1}}$, la raíz cuadrada de la presión de descarga normalizada y la suma de potencias térmicas de $T_{\\mathrm{at}}$ y $T_{\\mathrm{atlpf}}$; en el denominador compiten un término de acoplamiento térmico de octavo orden y la generación eléctrica normalizada $E_{\\mathrm{tey}}$. Al examinar la dirección de las derivadas parciales \\emph{ceteris paribus} dentro del dominio evaluado, el modelo exhibe un comportamiento estrictamente decreciente respecto de la temperatura inercial $T_{\\mathrm{atlpf}}$ y estrictamente creciente respecto de la presión de descarga del compresor $p_{\\mathrm{cdp}}$, reflejando que mayores relaciones de compresión elevan la temperatura y presión de entrada a la cámara de combustión favoreciendo la cinética de formación de $C_{\\mathrm{nox}}$. Por el contrario, las respuestas parciales respecto de $T_{\\mathrm{at}}$, $p_{\\mathrm{gtep}}$ y $E_{\\mathrm{tey}}$ son no monótonas, presentando cambios de pendiente atribuibles a la competencia algebraica entre los términos del numerador, el denominador y el factor prelogarítmico. Aunque la expresión es dimensionalmente consistente y carece de singularidades en todo el dominio físico contextual, su acoplamiento no lineal rígido no logra absorber los desplazamientos de nivel base ocurridos en el período futuro.",
-      "section_3_sensitivity_collinearity_and_alternatives": "El análisis de condicionamiento estadístico sobre las cinco variables activas revela una multicolinealidad extremadamente severa, con un factor de inflación de la varianza máximo $\\mathrm{VIF}_{\\mathrm{máx}} = 185.04$. Este fenómeno es inherente a la física de una turbina de gas acoplada a red eléctrica: la presión de descarga del compresor $p_{\\mathrm{cdp}}$, la contrapresión de escape $p_{\\mathrm{gtep}}$ y la potencia eléctrica generada $E_{\\mathrm{tey}}$ co-varían estrechamente a lo largo de la curva de carga, mientras que la temperatura ambiente instantánea $T_{\\mathrm{at}}$ y su estado filtrado $T_{\\mathrm{atlpf}}$ comparten la misma tendencia estacional. En presencia de tal colinealidad, las derivadas parciales \\emph{ceteris paribus} deben interpretarse con cautela, ya que en operación real resulta físicamente inviable variar $p_{\\mathrm{cdp}}$ o $E_{\\mathrm{tey}}$ de manera aislada sin arrastrar al resto del ciclo termodinámico. Respecto a las fórmulas rivales generadas durante la búsqueda simbólica, las tres alternativas mejor posicionadas en el frente de Pareto cuentan igualmente con dos parámetros calibrados y obtuvieron un ajuste ligeramente superior en el conjunto de selección: el rival de rango 1 alcanzó $R^2_{\\mathrm{sel}} = 0.5888$ ($\\mathrm{RMSE}_{\\mathrm{sel}} = 7.7259\\,\\mathrm{mg/m^3}$), el de rango 2 obtuvo $R^2_{\\mathrm{sel}} = 0.5781$ ($\\mathrm{RMSE}_{\\mathrm{sel}} = 7.8254\\,\\mathrm{mg/m^3}$) y el de rango 3 registró $R^2_{\\mathrm{sel}} = 0.5747$ ($\\mathrm{RMSE}_{\\mathrm{sel}} = 7.8568\\,\\mathrm{mg/m^3}$), frente a los $7.9160\\,\\mathrm{mg/m^3}$ ($R^2_{\\mathrm{sel}} = 0.5683$) de la estructura seleccionada. La selección privilegió la fórmula analizada por su estabilidad algebraica y continuidad analítica verificada en la envolvente física contextual completa; sin embargo, la estrecha brecha de error entre todas las candidatas simbólicas confirma que la limitación principal no radica en la forma funcional específica, sino en la insuficiencia de las variables de entrada para explicar la varianza residual y la deriva temporal de $C_{\\mathrm{nox}}$.",
-      "section_4_statistical_validation_and_figures_walkthrough": "La Figura 1a presenta el diagrama de paridad fuera de muestra correspondiente al corte de validación externa temporal. Los puntos se desplazan de forma sistemática por debajo de la recta de identidad $1:1$, evidenciando que la ecuación candidata predice concentraciones de $C_{\\mathrm{nox}}$ sistemáticamente superiores a las mediciones reales en el período futuro. Esta desalineación severa explica el coeficiente de determinación negativo ($R^2_{\\mathrm{ext}} = -0.2570$) y el error cuadrático medio elevado ($\\mathrm{RMSE}_{\\mathrm{ext}} = 11.8583\\,\\mathrm{mg/m^3}$), indicando que el modelo rinde peor que un estimador constante igual a la media del período evaluado. En la Figura 1b, el histograma de residuos definidos como $e = C_{\\mathrm{nox,med}} - C_{\\mathrm{nox,pred}}$ confirma visualmente la asimetría y el desplazamiento del centro de masa hacia valores negativos, con un sesgo medio de $-9.7087\\,\\mathrm{mg/m^3}$ y un error absoluto medio $\\mathrm{MAE}_{\\mathrm{ext}} = 10.5193\\,\\mathrm{mg/m^3}$. Dado que un residuo negativo denota sobreestimación, casi la totalidad de la distribución de errores refleja un corrimiento de nivel base que la estructura estacionaria no puede corregir sin recalibración periódica o variables exógenas adicionales. La Figura 2a y la Tabla 5 comparan el desempeño externo del sensor virtual candidato frente a cuatro modelos de referencia de aprendizaje automático entrenados sobre exactamente las mismas filas. La regresión Ridge lineal logra el menor error externo ($\\mathrm{RMSE}_{\\mathrm{ext}} = 9.9034\\,\\mathrm{mg/m^3}$), superando a todos los enfoques no lineales; Random Forest obtiene $11.8370\\,\\mathrm{mg/m^3}$, prácticamente empatado con la fórmula simbólica ($11.8583\\,\\mathrm{mg/m^3}$), mientras que Gradient Boosting Machine (GBM) registra $11.9764\\,\\mathrm{mg/m^3}$ y el perceptrón multicapa (MLP) degrada hasta $13.8625\\,\\mathrm{mg/m^3}$. El hecho de que incluso modelos de caja negra de alta capacidad presenten errores externos elevados y sean superados por una regresión lineal regularizada ratifica que el problema dominante es un cambio de régimen no estacionario entre el historial de entrenamiento y el futuro, donde la mayor complejidad no lineal amplifica la sensibilidad a la deriva. Finalmente, la Figura 2b ilustra el análisis de sensibilidad univariado \\emph{ceteris paribus} alrededor del punto de referencia operativo. Se constata claramente que la respuesta del modelo no es globalmente monótona para todas las entradas: $C_{\\mathrm{nox}}$ responde de manera estrictamente decreciente ante incrementos de $T_{\\mathrm{atlpf}}$ y estrictamente creciente ante aumentos de $p_{\\mathrm{cdp}}$, mientras que las curvas asociadas a $T_{\\mathrm{at}}$, $p_{\\mathrm{gtep}}$ y $E_{\\mathrm{tey}}$ exhiben curvatura no monótona con variación de pendiente dentro del rango operativo evaluado.",
-      "section_5_validity_domain_and_implementation": "La Tabla 6 documenta exclusivamente los rangos históricos observados y la envolvente física contextual sobre la cual se verificó la continuidad analítica de la estructura candidata ($T_{\\mathrm{at}}$ y $T_{\\mathrm{atlpf}}$ entre $-20.0\\,^\\circ\\mathrm{C}$ y $50.0\\,^\\circ\\mathrm{C}$; $p_{\\mathrm{cdp}}$ entre $5.0\\,\\mathrm{bar}$ y $25.0\\,\\mathrm{bar}$; $p_{\\mathrm{gtep}}$ entre $5.0\\,\\mathrm{mbar}$ y $60.0\\,\\mathrm{mbar}$; $E_{\\mathrm{tey}}$ entre $40.0\\,\\mathrm{MWh}$ y $220.0\\,\\mathrm{MWh}$). Aunque la ecuación se encuentra libre de polos, singularidades y divergencias en el $100\\%$ de dicha envolvente física contextual, la salud algebraica del dominio no sustituye la validez empírica: cualquier uso cuantitativo queda invalidado por el fracaso en la prueba externa temporal ($R^2_{\\mathrm{ext}} = -0.2570 < 0$). En estricto cumplimiento de las reglas de gobierno técnico de SASUD, se deja constancia explícita de que la emisión de módulos ejecutables (\\texttt{.st}, \\texttt{.h}, \\texttt{.py}) y la generación de vectores de verificación fueron bloqueadas preventivamente al no superarse el criterio de validación externa. Esta fórmula candidata no debe implementarse en sistemas SCADA, PLC ni plataformas de reporte ambiental; para avanzar hacia un sensor virtual operativo será necesario incorporar señales adicionales vinculadas a la combustión (como relación combustible-aire, estado de etapas de quemadores o calidad del gas) y evaluar esquemas de adaptación temporal continua.",
+      "document_subtitle": "Evaluación de regresión simbólica dimensional para sensor virtual de emisiones de NOx — Candidato NO VALIDADO en régimen futuro",
+      "executive_abstract": "El presente estudio técnico de SASUD (Sistemas Avanzados de Sudameira) documenta el descubrimiento y la auditoría de una expresión semiempírica anclada, obtenida mediante regresión simbólica dimensional, orientada a estimar la concentración horaria de óxidos de nitrógeno ($C_{\\mathrm{nox}}$, en $\\mathrm{mg/m^3}$) en el escape de una turbina de gas industrial de ciclo combinado sin emplear mediciones de monóxido de carbono. La fórmula candidata seleccionada incorpora únicamente dos parámetros calibrados ($\\kappa_{1}$ y $\\beta_{1}$) y tres magnitudes de entrada normalizadas mediante anclas de referencia: la temperatura del aire ambiente ($T_{\\mathrm{at}}$), su estado inercial filtrado de primer orden ($T_{\\mathrm{atlpf}}$, con constante de tiempo $\\tau = 65520\\,\\mathrm{s}$) y la energía eléctrica horaria neta entregada ($E_{\\mathrm{tey}}$).\n\nBajo el protocolo de auditoría de SASUD, la estructura candidata obtuvo un veredicto de \\textbf{NO VALIDADO}. Aunque en el conjunto de selección alcanzó un coeficiente de determinación $R^2_{\\mathrm{sel}} = 0.51373$ ($\\mathrm{RMSE} = 8.401\\,\\mathrm{mg/m^3}$) y verificó continuidad analítica libre de polos en el $100\\%$ de la envolvente física contextual definida en la Tabla 6, su desempeño se degradó severamente en la validación externa futura (\\texttt{test\\_future}), registrando $R^2_{\\mathrm{ext}} = -0.3456$, $\\mathrm{RMSE} = 12.269\\,\\mathrm{mg/m^3}$, $\\mathrm{MAE} = 11.056\\,\\mathrm{mg/m^3}$ y un sesgo sistemático de $-10.115\\,\\mathrm{mg/m^3}$ (sobreestimación sostenida). Este comportamiento revela una deriva operativa interanual y la influencia de variables de combustión no capturadas por el subconjunto reducido. En consecuencia, se desaconseja categóricamente su despliegue autónomo como sensor virtual operativo y se ha bloqueado preventivamente la emisión de código ejecutable.",
+      "section_1_introduction_and_phenomenology": "En centrales termoeléctricas de ciclo combinado, el monitoreo continuo de emisiones de óxidos de nitrógeno ($C_{\\mathrm{nox}}$) mediante analizadores extractivos en chimenea exige mantenimiento intensivo y calibraciones periódicas. Como alternativa complementaria, los sistemas predictivos de monitoreo de emisiones (PEMS) buscan inferir $C_{\\mathrm{nox}}$ a partir de variables termodinámicas y operativas ya disponibles en el sistema de control distribuido de la planta. El conjunto de datos evaluado corresponde a registros horarios de una turbina de gas industrial durante el período 2011--2015, integrando condiciones ambientales —temperatura del aire en admisión ($T_{\\mathrm{at}}$), presión atmosférica ($p_{\\mathrm{ap}}$) y humedad relativa ($\\phi_{\\mathrm{ah}}$)— junto con variables internas de ciclo: presión diferencial en filtro ($p_{\\mathrm{afdp}}$), contrapresión de escape ($p_{\\mathrm{gtep}}$), temperatura de entrada a turbina ($T_{\\mathrm{tit}}$), temperatura de escape ($T_{\\mathrm{tat}}$), presión de descarga del compresor ($p_{\\mathrm{cdp}}$) y energía eléctrica horaria neta ($E_{\\mathrm{tey}}$).\n\nDesde el punto de vista fenomenológico, la formación de $C_{\\mathrm{nox}}$ térmico en cámaras de combustión de turbinas de gas está gobernada por el mecanismo de Zeldovich, altamente sensible a la temperatura local de llama, al tiempo de residencia y a la relación aire-combustible, así como al régimen de carga de la máquina y a la densidad del aire admitido. La temperatura ambiente $T_{\\mathrm{at}}$ modifica directamente el flujo másico de aire aspirado por el compresor y la temperatura de descarga, mientras que la energía entregada $E_{\\mathrm{tey}}$ refleja el nivel de carga térmica y mecánica. Adicionalmente, la inclusión de un estado inercial causal de primer orden de la temperatura ambiente ($T_{\\mathrm{atlpf}}$, con constante de tiempo de $65520\\,\\mathrm{s}$, equivalente a $18.2\\,\\mathrm{h}$) permite capturar la inercia térmica estacional y diurna del entorno operativo. Sin embargo, al excluir el monóxido de carbono y carecer de mediciones directas de composición de combustible, posición de álabes guía de entrada o estado de envejecimiento y mantenimiento de quemadores entre campañas anuales, el problema presenta fuentes latentes de variabilidad que condicionan la capacidad de extrapolación temporal de cualquier sensor virtual.",
+      "section_2_mathematical_derivation_and_terms": "La expresión seleccionada —presentada en las Ecuaciones (1), (2) y (3)— no fue deducida analíticamente desde primeros principios de cinética química, sino descubierta mediante regresión simbólica dimensional bajo una arquitectura semiempírica anclada. Su estructura adimensionaliza cada magnitud activa respecto a un punto de referencia fijo en unidades del Sistema Internacional, garantizando consistencia dimensional exacta con la variable objetivo $C_{\\mathrm{nox}}$ ($\\mathrm{mg/m^3}$) a través del único factor de escala calibrado $\\kappa_{1}$, cuya dimensión física es $[\\mathrm{M}\\,\\mathrm{L}^{-3}]$. El segundo parámetro libre, $\\beta_{1} \\approx -2.210$, es adimensional y actúa como término de desplazamiento y acoplamiento secundario dentro del bloque multiplicativo principal.\n\nEl núcleo de la formulación combina la relación normalizada de carga eléctrica ($E_{\\mathrm{tey}}$ respecto a su ancla) con un cociente racional no lineal dependiente de las temperaturas absolutas normalizadas $T_{\\mathrm{at}}$ y $T_{\\mathrm{atlpf}}$. En el numerador de dicho cociente intervienen potencias de orden cuatro de $T_{\\mathrm{at}}$ y de orden dos de $T_{\\mathrm{atlpf}}$, mientras que el denominador acopla el producto de ambas temperaturas elevadas a la cuarta potencia con la carga normalizada $E_{\\mathrm{tey}}$. Debido a que las temperaturas absolutas y la carga eléctrica son estrictamente positivas en todo el dominio operativo, el denominador permanece acotado lejos de cero, evitando singularidades algebraicas.\n\nEl análisis de escalamiento en la dimensión compartida de temperatura ($\\mathrm{K}$) confirma que la fórmula no es homogénea en potencias: el exponente mediano de escalamiento es $0.1657$, con una deriva de $1.14487$ entre escalas (percentil 5 en $-4.5189$ y percentil 95 en $2.3066$), lo que evidencia una respuesta no lineal dependiente del régimen térmico. Respecto a la direccionalidad \\emph{ceteris paribus}, la derivada parcial respecto a $T_{\\mathrm{atlpf}}$ es estrictamente decreciente en toda la envolvente evaluada, mientras que las respuestas respecto a $T_{\\mathrm{at}}$ y $E_{\\mathrm{tey}}$ resultan no monótonas debido a la competencia entre los términos directos de carga y el cociente racional acoplado. Ambos parámetros exhiben errores estándar relativos reducidos ($0.203\\%$ para $\\kappa_{1}$ y $0.658\\%$ para $\\beta_{1}$), lo que indica buena identificabilidad local en el conjunto de selección, aunque insuficiente para absorber derivas temporales fuera de muestra.",
+      "section_3_sensitivity_collinearity_and_alternatives": "La selección de la estructura final frente a las alternativas generadas en la frontera de Pareto respondió a criterios combinados de continuidad en la envolvente física contextual, parsimonia y error en selección. El rival de rango 1 alcanzó un ajuste ligeramente superior en el conjunto de selección ($R^2_{\\mathrm{sel}} = 0.54588$, $\\mathrm{RMSE} = 8.119\\,\\mathrm{mg/m^3}$ frente a $8.401\\,\\mathrm{mg/m^3}$ del modelo seleccionado), pero fue descartado por presentar una ruptura analítica dentro de la envolvente física contextual, además de requerir tres parámetros calibrados y exhibir una colinealidad severa ($\\mathrm{VIF}_{\\max} = 14.61$). Por su parte, los rivales de rango 2 (un parámetro, cuatro anclas, $R^2_{\\mathrm{sel}} = 0.44992$, $\\mathrm{RMSE} = 8.935\\,\\mathrm{mg/m^3}$, $\\mathrm{VIF}_{\\max} = 9.16$) y rango 3 (tres parámetros, una ancla, $R^2_{\\mathrm{sel}} = 0.32748$, $\\mathrm{RMSE} = 9.880\\,\\mathrm{mg/m^3}$, $\\mathrm{VIF}_{\\max} = 1.43$) fueron relegados por presentar mayor error cuadrático medio en selección.\n\nEn el modelo finalmente retenido, el factor máximo de inflación de la varianza entre variables activas se sitúa en $\\mathrm{VIF}_{\\max} = 9.04$. Esta colinealidad moderada-alta es esperable desde el punto de vista físico, ya que $T_{\\mathrm{atlpf}}$ constituye una versión filtrada causalmente de $T_{\\mathrm{at}}$ y ambas comparten la tendencia estacional de temperatura ambiente. Si bien la estructura seleccionada evita los polos en la envolvente física contextual y mantiene incertidumbre paramétrica acotada, la exclusión de variables internas del ciclo térmico —como $T_{\\mathrm{tit}}$, $T_{\\mathrm{tat}}$ y $p_{\\mathrm{cdp}}$— limita su capacidad para rastrear cambios en el ajuste de combustión o degradación de la turbina a lo largo del tiempo.",
+      "section_4_statistical_validation_and_figures_walkthrough": "La Figura 1a presenta el diagrama de paridad fuera de muestra correspondiente al corte temporal futuro (\\texttt{test\\_future}). La nube de puntos se desplaza sistemáticamente por encima de la diagonal de identidad, evidenciando una sobreestimación persistente de $C_{\\mathrm{nox}}$ en prácticamente todo el rango de concentraciones medidas. Esta desviación estructural explica el coeficiente de determinación negativo ($R^2_{\\mathrm{ext}} = -0.3456$) y confirma que la ecuación calibrada sobre los años iniciales no captura el desplazamiento del nivel base de emisiones observado en el período futuro.\n\nLa Figura 1b muestra el histograma de residuos, definidos como $e = C_{\\mathrm{nox,med}} - C_{\\mathrm{nox,pred}}$. La distribución exhibe un desplazamiento pronunciado hacia valores negativos, con un sesgo medio de $-10.115\\,\\mathrm{mg/m^3}$ y un error absoluto medio de $11.056\\,\\mathrm{mg/m^3}$. Dado que $e < 0$ corresponde a sobreestimación, el histograma corrobora que el modelo predice concentraciones de $C_{\\mathrm{nox}}$ sistemáticamente mayores a las registradas en chimenea durante la etapa de prueba futura, descartando que el error provenga únicamente de ruido aleatorio simétrico.\n\nLa Figura 2a y la Tabla 5 comparan el error cuadrático medio en \\texttt{test\\_future} frente a modelos de caja negra y regresión lineal regularizada entrenados sobre exactamente las mismas filas. La fórmula simbólica seleccionada registra un $\\mathrm{RMSE} = 12.269\\,\\mathrm{mg/m^3}$, resultado inferior únicamente al perceptrón multicapa (MLP, $13.863\\,\\mathrm{mg/m^3}$), pero superado por la regresión Ridge ($9.903\\,\\mathrm{mg/m^3}$), Random Forest ($11.837\\,\\mathrm{mg/m^3}$) y Gradient Boosting ($11.976\\,\\mathrm{mg/m^3}$). El hecho de que incluso los algoritmos de aprendizaje automático no lineales presenten errores elevados cercanos a $10$--$12\\,\\mathrm{mg/m^3}$ refuerza la hipótesis de una deriva operativa no observada entre el período de entrenamiento y el período futuro.\n\nFinalmente, la Figura 2b ilustra las curvas de sensibilidad univariada \\emph{ceteris paribus} dentro de la envolvente física contextual. Las respuestas no son globalmente monótonas: únicamente el estado térmico filtrado $T_{\\mathrm{atlpf}}$ exhibe un comportamiento estrictamente decreciente sobre $C_{\\mathrm{nox}}$, mientras que tanto la temperatura ambiente instantánea $T_{\\mathrm{at}}$ como la energía eléctrica horaria $E_{\\mathrm{tey}}$ presentan curvatura no monótona con variación de pendiente a lo largo de sus respectivos rangos operativos. Aunque estas curvas son suaves y libres de discontinuidades, su validez empírica queda invalidada por el fallo en la prueba temporal externa.",
+      "section_5_validity_domain_and_implementation": "La Tabla 6 documenta exclusivamente los rangos históricos observados y la envolvente física contextual sobre la cual se auditó la continuidad analítica y la sensibilidad de la estructura candidata: $T_{\\mathrm{at}}$ y $T_{\\mathrm{atlpf}}$ entre $-20.0\\,^\\circ\\mathrm{C}$ y $50.0\\,^\\circ\\mathrm{C}$ (frente a rangos históricos de $0.29$--$34.93\\,^\\circ\\mathrm{C}$ y $2.86$--$30.67\\,^\\circ\\mathrm{C}$, respectivamente) y $E_{\\mathrm{tey}}$ entre $40.0\\,\\mathrm{MWh}$ y $220.0\\,\\mathrm{MWh}$ (frente a $100.17$--$174.61\\,\\mathrm{MWh}$ históricos). Si bien la expresión resultó libre de singularidades y divergencias en el $100\\%$ de dicha envolvente física contextual, la salud algebraica del dominio no sustituye la precisión predictiva; toda interpretación empírica de la correlación permanece restringida al período histórico de calibración.\n\nDebido a que el modelo obtuvo el veredicto de \\textbf{NO VALIDADO} al registrar $R^2_{\\mathrm{ext}} = -0.3456 < 0$ en el corte temporal futuro, se deja constancia explícita de que la emisión de módulos ejecutables (\\texttt{.st}, \\texttt{.h}, \\texttt{.py}) y la generación de vectores de verificación (Tabla 7) fueron \\textbf{BLOQUEADAS} preventivamente por el protocolo de seguridad de SASUD. No debe implementarse esta ecuación en lazos de control, sistemas SCADA ni reportes regulatorios de emisiones. Para avanzar hacia un sensor virtual operativo viable en esta turbina de gas, se recomienda incorporar variables directas de la cámara de combustión y del estado de mantenimiento de quemadores, o bien implementar esquemas de recalibración adaptativa periódica respaldados por mediciones de referencia en chimenea.",
       "parameter_meanings_localized": [
         {
-          "name": "beta_1",
-          "meaning": "Exponente adimensional calibrado de sensibilidad a la temperatura ambiente filtrada"
+          "name": "kappa_1",
+          "meaning": "Factor de escala calibrado con dimensiones de concentración másica"
         },
         {
-          "name": "kappa_1",
-          "meaning": "Factor de escala nominal de concentración de óxidos de nitrógeno"
+          "name": "beta_1",
+          "meaning": "Parámetro adimensional de acoplamiento secundario en el bloque multiplicativo"
         }
       ]
     },
     "pt-BR": {
-      "document_subtitle": "Modelagem Simbólica Dimensional de Sensor Virtual de Emissões de NOx em Turbina a Gás Industrial — Modelo Candidato NÃO VALIDADO em Extrapolação Temporal Futura",
-      "executive_abstract": "Esta monografia técnica, elaborada pela SASUD (Sistemas Avançados de Sudameira), documenta o desenvolvimento e a auditoria estatística de uma formulação simbólica dimensional candidata para atuar como sensor virtual (soft sensor) da concentração de óxidos de nitrogênio na exaustão ($C_{\\mathrm{nox}}$, em $\\mathrm{mg/m^3}$) de uma turbina a gás industrial em ciclo combinado, sem empregar medições de monóxido de carbono. O veredito formal de auditoria é \\textbf{NÃO VALIDADO}: embora a equação candidata obtida por regressão simbólica dimensional apresente $R^2_{\\mathrm{sel}} = 0{,}5683$ e $\\mathrm{RMSE}_{\\mathrm{sel}} = 7{,}916\\ \\mathrm{mg/m^3}$ no conjunto de seleção, seu desempenho degrada-se severamente no corte externo temporal futuro ($R^2_{\\mathrm{ext}} = -0{,}2570$, $\\mathrm{RMSE}_{\\mathrm{ext}} = 11{,}858\\ \\mathrm{mg/m^3}$, $\\mathrm{MAE}_{\\mathrm{ext}} = 10{,}519\\ \\mathrm{mg/m^3}$), exibindo um viés sistemático de $-9{,}709\\ \\mathrm{mg/m^3}$ (superestimação consistente das emissões medidas).\n\nA expressão selecionada utiliza apenas dois parâmetros livres calibrados ($\\beta_1$ e $\\kappa_1$) e cinco âncoras de referência para combinar cinco variáveis ativas: a temperatura do ar ambiente ($T_{\\mathrm{at}}$), seu estado inercial filtrado de primeira ordem ($T_{\\mathrm{atlpf}}$, com constante de tempo $\\tau = 65520{,}00\\ \\mathrm{s}$), a pressão de descarga do compressor ($p_{\\mathrm{cdp}}$), a contrapressão de exaustão ($p_{\\mathrm{gtep}}$) e a energia elétrica horária gerada ($E_{\\mathrm{tey}}$). Em análise ceteris paribus sobre o domínio operacional, a resposta de $C_{\\mathrm{nox}}$ é estritamente crescente com $p_{\\mathrm{cdp}}$, estritamente decrescente com $T_{\\mathrm{atlpf}}$ e não monótona em relação a $T_{\\mathrm{at}}$, $p_{\\mathrm{gtep}}$ e $E_{\\mathrm{tey}}$. Embora $100\\%$ da envoltória física contextual (Tabela 6) tenha sido verificada livre de polos e singularidades, a reprovação na validação externa indica a presença de deriva temporal, mudanças de regime operacional ou variáveis governantes não medidas (como degradação de combustores, ajustes de malha de controle e variações na composição do combustível). Em consequência, desaconselha-se categoricamente a implantação autônoma deste modelo em ambiente industrial, tendo sido bloqueada preventivamente a emissão de módulos executáveis.",
-      "section_1_introduction_and_phenomenology": "O monitoramento contínuo de emissões de óxidos de nitrogênio ($C_{\\mathrm{nox}}$) em turbinas a gás industriais operando em usinas termelétricas de ciclo combinado constitui um requisito crítico para a conformidade ambiental e a otimização da combustão. O conjunto de dados de referência (Kaya et al., 2019, abrangendo operação horária entre 2011 e 2015) reúne variáveis termodinâmicas e operacionais da planta — temperatura do ar ambiente ($T_{\\mathrm{at}}$), pressão atmosférica ($p_{\\mathrm{ap}}$), umidade relativa ($\\phi_{\\mathrm{ah}}$), pressão diferencial no filtro de admissão ($p_{\\mathrm{afdp}}$), contrapressão de exaustão ($p_{\\mathrm{gtep}}$), temperatura de entrada da turbina ($T_{\\mathrm{tit}}$), temperatura após expansão ($T_{\\mathrm{tat}}$), pressão de descarga do compressor ($p_{\\mathrm{cdp}}$) e energia elétrica horária líquida ($E_{\\mathrm{tey}}$) — com o objetivo de estimar $C_{\\mathrm{nox}}$ em $\\mathrm{mg/m^3}$ por meio de um sistema preditivo de monitoramento de emissões (PEMS), excluindo explicitamente a concentração de monóxido de carbono como variável de entrada.\n\nDo ponto de vista fenomenológico, a formação de $\\mathrm{NO_x}$ em câmaras de combustão de turbinas a gás é dominada pelo mecanismo térmico de Zeldovich, cuja taxa de reação depende exponencialmente da temperatura de chama adiabática, do tempo de residência na zona primária e da razão ar-combustível local. A pressão de descarga do compressor ($p_{\\mathrm{cdp}}$) e a geração elétrica ($E_{\\mathrm{tey}}$) refletem diretamente o nível de carga térmica e a densidade do ar admitido na câmara de combustão, enquanto a temperatura ambiente ($T_{\\mathrm{at}}$) e seu estado térmico filtrado ($T_{\\mathrm{atlpf}}$) modulam a massa específica do ar de admissão e o balanço térmico sazonal do ciclo. Contudo, em horizontes plurianuais, fenômenos lentos não instrumentados no conjunto de dados — como incrustação do compressor, desgaste de bicos injetores, intervenções de manutenção programada e alterações na calibração do sistema de controle de combustão — introduzem deslocamentos estruturais na linha de base de $C_{\\mathrm{nox}}$ que desafiam modelos puramente estáticos.",
-      "section_2_mathematical_derivation_and_terms": "A formulação matemática apresentada nas Equações (1) a (3) não foi deduzida analiticamente a partir de primeiros princípios da cinética química, mas sim obtida por regressão simbólica dimensional com preservação estrita de homogeneidade física. A estrutura resultante adota uma forma exponencial escalada pela constante nominal $\\kappa_1$ ($6{,}7148 \\times 10^{-5}$ em unidades SI de massa por volume, com erro padrão relativo de $0{,}201\\%$), garantindo que a saída possua dimensão exata de concentração mássica ($\\mathrm{mg/m^3}$ após conversão de escala). Todas as cinco variáveis ativas ingressam na expressão de forma adimensionalizada em relação às suas respectivas âncoras de referência operacionais, assegurando invariância de escala e estabilidade numérica.\n\nO argumento da função exponencial é composto por um logaritmo natural ponderado inversamente pelo produto normalizado de $p_{\\mathrm{cdp}}$ e do quadrado de $p_{\\mathrm{gtep}}$. No interior do logaritmo, o numerador combina o termo de potência de $T_{\\mathrm{atlpf}}$ elevado ao expoente calibrado $\\beta_1 = -3{,}7796$ (erro padrão relativo de $2{,}15\\%$), a raiz quadrada da razão de $p_{\\mathrm{cdp}}$ e uma soma adimensional envolvendo a quarta potência de $T_{\\mathrm{at}}$ e o quadrado de $T_{\\mathrm{atlpf}}$. O denominador do argumento logarítmico soma o produto da quarta potência de $T_{\\mathrm{at}}$ pela quarta potência de $T_{\\mathrm{atlpf}}$ com a razão normalizada de $E_{\\mathrm{tey}}$.\n\nA interação não linear entre o fator multiplicativo externo ao logaritmo e os termos internos produz assinaturas direcionais bem definidas no domínio operacional, verificadas por diferenciação parcial ceteris paribus: a concentração predita $C_{\\mathrm{nox}}$ é estritamente crescente em função de $p_{\\mathrm{cdp}}$ e estritamente decrescente em função de $T_{\\mathrm{atlpf}}$, refletindo o expoente negativo $\\beta_1$ associado à inércia térmica ambiente. Por outro lado, as derivadas parciais em relação a $T_{\\mathrm{at}}$, $p_{\\mathrm{gtep}}$ e $E_{\\mathrm{tey}}$ exibem comportamento não monótono ao longo da caixa operacional, capturando compensações não lineares entre o carregamento termodinâmico da turbina e as condições de admissão e exaustão.",
-      "section_3_sensitivity_collinearity_and_alternatives": "A análise de condicionamento estatístico revela multicolinearidade severa entre as variáveis ativas selecionadas, com fator de inflação de variância máximo ($\\mathrm{VIF}_{\\max}$) igual a $185{,}04$. Esse grau elevado de colinearidade é esperado em uma turbina a gás acoplada a gerador elétrico, visto que $p_{\\mathrm{cdp}}$, $p_{\\mathrm{gtep}}$ e $E_{\\mathrm{tey}}$ variam de maneira fortemente acoplada ao longo da curva de carga da máquina, assim como $T_{\\mathrm{at}}$ e sua versão filtrada $T_{\\mathrm{atlpf}}$ compartilham a mesma dinâmica climática de baixa frequência. Embora a parametrização compacta com apenas dois parâmetros livres ($\\beta_1$ e $\\kappa_1$) mantenha erros padrão relativos reduzidos ($2{,}15\\%$ e $0{,}201\\%$, respectivamente), a forte correlação entre preditores limita a interpretabilidade isolada de variações fora da trajetória operacional típica.\n\nNa comparação com as estruturas simbólicas rivais geradas no mesmo processo de busca, observa-se que os três candidatos alternativos mais bem classificados no conjunto de seleção — todos igualmente parcimoniosos, com dois parâmetros calibrados — alcançaram erros ligeiramente inferiores na amostra de seleção: o rival de primeira posição obteve $R^2_{\\mathrm{sel}} = 0{,}5888$ ($\\mathrm{RMSE}_{\\mathrm{sel}} = 7{,}726\\ \\mathrm{mg/m^3}$), o segundo obteve $R^2_{\\mathrm{sel}} = 0{,}5781$ ($\\mathrm{RMSE}_{\\mathrm{sel}} = 7{,}825\\ \\mathrm{mg/m^3}$) e o terceiro obteve $R^2_{\\mathrm{sel}} = 0{,}5747$ ($\\mathrm{RMSE}_{\\mathrm{sel}} = 7{,}857\\ \\mathrm{mg/m^3}$), frente a $R^2_{\\mathrm{sel}} = 0{,}5683$ ($\\mathrm{RMSE}_{\\mathrm{sel}} = 7{,}916\\ \\mathrm{mg/m^3}$) da fórmula escolhida. A escolha da candidata auditada priorizou regularidade analítica e ausência de singularidades em toda a envoltória física contextual em detrimento de ganhos marginais na amostra de seleção; todavia, nenhuma das formulações puramente baseadas nessas entradas logrou superar o deslocamento estrutural presente no horizonte temporal futuro.",
-      "section_4_statistical_validation_and_figures_walkthrough": "A Figura 1a apresenta o gráfico de paridade fora da amostra no corte temporal futuro, confrontando os valores medidos e preditos de $C_{\\mathrm{nox}}$. A nuvem de pontos desloca-se sistematicamente abaixo da reta de identidade, evidenciando que a equação candidata superestima de modo persistente as emissões reais no período futuro. Esse desalinhamento explica o coeficiente de determinação negativo ($R^2_{\\mathrm{ext}} = -0{,}2570$), indicando que a variância do erro preditivo supera a própria variância dos dados medidos no corte externo.\n\nA Figura 1b exibe o histograma dos resíduos externos, definidos como $e = y_{\\mathrm{medido}} - y_{\\mathrm{predito}}$. A distribuição dos resíduos encontra-se fortemente deslocada para a região negativa, centrada em um viés médio de $-9{,}709\\ \\mathrm{mg/m^3}$, com erro absoluto médio ($\\mathrm{MAE}_{\\mathrm{ext}}$) de $10{,}519\\ \\mathrm{mg/m^3}$ e raiz do erro quadrático médio ($\\mathrm{RMSE}_{\\mathrm{ext}}$) de $11{,}858\\ \\mathrm{mg/m^3}$. A predominância de resíduos negativos confirma que a fonte primária de falha em extrapolação temporal é um deslocamento sistemático de nível (superestimação), compatível com deriva de processo ou mudanças de calibração da planta não observadas nos sensores disponíveis.\n\nA Figura 2a e a Tabela 5 comparam o $\\mathrm{RMSE}$ externo da expressão simbólica ($11{,}858\\ \\mathrm{mg/m^3}$) com modelos de referência de aprendizado de máquina treinados sobre exatamente as mesmas linhas de dados. A regressão linear regularizada Ridge obteve o menor erro externo ($9{,}903\\ \\mathrm{mg/m^3}$), seguida pelo Random Forest ($11{,}837\\ \\mathrm{mg/m^3}$), pela equação simbólica candidata ($11{,}858\\ \\mathrm{mg/m^3}$), pelo Gradient Boosting Machine ($11{,}976\\ \\mathrm{mg/m^3}$) e pelo Perceptron Multicamadas ($13{,}863\\ \\mathrm{mg/m^3}$). O fato de todos os modelos não lineares de alta capacidade também apresentarem erros elevados na faixa de $11{,}8$ a $13{,}9\\ \\mathrm{mg/m^3}$ corrobora que a limitação fundamental reside na não estacionariedade temporal dos dados e na ausência de variáveis explicativas do deslocamento de emissões, e não apenas na forma funcional adotada.\n\nA Figura 2b ilustra as curvas de sensibilidade univariada ceteris paribus para cada uma das cinco variáveis ativas, mantendo as demais fixas em seus valores de referência. Em estrita concordância com a análise de derivadas parciais, observa-se resposta estritamente crescente de $C_{\\mathrm{nox}}$ com o aumento de $p_{\\mathrm{cdp}}$ e resposta estritamente decrescente com o aumento de $T_{\\mathrm{atlpf}}$. Em contrapartida, as curvas associadas a $T_{\\mathrm{at}}$, $p_{\\mathrm{gtep}}$ e $E_{\\mathrm{tey}}$ exibem comportamento não monótono, apresentando curvatura e inversões de inclinação no interior da faixa avaliada.",
-      "section_5_validity_domain_and_implementation": "A Tabela 6 registra exclusivamente a faixa histórica observada, a envoltória física contextual avaliada e o comportamento de sensibilidade da equação candidata. A auditoria analítica confirmou que $100\\%$ da envoltória física contextual definida na Tabela 6 — abrangendo $T_{\\mathrm{at}}$ e $T_{\\mathrm{atlpf}}$ de $-20{,}0\\ ^\\circ\\mathrm{C}$ a $50{,}0\\ ^\\circ\\mathrm{C}$, $p_{\\mathrm{cdp}}$ de $5{,}0\\ \\mathrm{bar}$ a $25{,}0\\ \\mathrm{bar}$, $p_{\\mathrm{gtep}}$ de $5{,}0\\ \\mathrm{mbar}$ a $60{,}0\\ \\mathrm{mbar}$ e $E_{\\mathrm{tey}}$ de $40{,}0\\ \\mathrm{MWh}$ a $220{,}0\\ \\mathrm{MWh}$ — é livre de polos, divisões por zero ou divergências numéricas. Ressalta-se, porém, que a regularidade matemática nessa envoltória não implica validade empírica, uma vez que a acurácia estatística permanece restrita e já se mostrou insuficiente no próprio conjunto externo temporal.\n\nEm virtude do veredito formal de \\textbf{NÃO VALIDADO} (bloqueio acionado por $R^2$ linear negativo de $-0{,}2570$ na validação externa), declara-se explicitamente que a emissão de módulos executáveis em código-fonte (\\texttt{.st}, \\texttt{.h}, \\texttt{.py}) e os respectivos vetores numéricos de verificação (Tabela 7) foram \\textbf{bloqueados preventivamente} pelo protocolo de governança da SASUD. Não existem códigos anexos nem Tabela 7 neste dossiê, e o modelo não deve ser implantado em controladores lógicos programáveis, sistemas supervisórios ou sensores virtuais produtivos. Para viabilizar uma futura iteração validável, recomenda-se incorporar variáveis de estado da combustão ou de manutenção da turbina, bem como avaliar estratégias de recalibração periódica de viés acopladas a medições de referência.",
+      "document_subtitle": "Monografia Técnica de Regressão Simbólica Dimensional — Equação Candidata NÃO VALIDADA na Validação Externa Temporal",
+      "executive_abstract": "Esta monografia técnica, elaborada pela SASUD (Sistemas Avançados de Sudameira — serviço Formuladora), documenta a síntese, a análise dimensional e a auditoria estatística de uma equação semiempírica ancorada candidata para atuar como sensor virtual (soft sensor) da concentração de óxidos de nitrogênio na exaustão ($C_{\\mathrm{nox}}$, em $\\mathrm{mg/m^3}$) de uma turbina a gás industrial em usina de ciclo combinado, sem utilizar medições de monóxido de carbono. O veredito formal de auditoria é \\textbf{NÃO VALIDADO}: embora a equação candidata tenha alcançado $R^2_{\\mathrm{sel}} = 0{,}5137$ e $\\mathrm{RMSE}_{\\mathrm{sel}} = 8{,}40\\ \\mathrm{mg/m^3}$ no conjunto de seleção, seu desempenho degradou severamente na validação externa temporal futura (\\texttt{test\\_future}), registrando $R^2_{\\mathrm{ext}} = -0{,}3456$, $\\mathrm{RMSE}_{\\mathrm{ext}} = 12{,}27\\ \\mathrm{mg/m^3}$, $\\mathrm{MAE}_{\\mathrm{ext}} = 11{,}06\\ \\mathrm{mg/m^3}$ e viés médio de $-10{,}12\\ \\mathrm{mg/m^3}$ (superestimação sistemática). A fórmula selecionada emprega dois parâmetros ajustados ($\\kappa_1$ e $\\beta_1$) e três âncoras de referência sobre a temperatura ambiente ($T_{\\mathrm{at}}$), seu estado inercial causal filtrado ($T_{\\mathrm{atlpf}}$) e a energia elétrica horária líquida gerada ($E_{\\mathrm{tey}}$), apresentando resposta estritamente decrescente em $T_{\\mathrm{atlpf}}$ e comportamento não monótono em $T_{\\mathrm{at}}$ e $E_{\\mathrm{tey}}$. Apesar de a estrutura exibir continuidade analítica verificada em $100\\%$ da envoltória física contextual avaliada, a incapacidade de capturar deslocamentos de regime temporal e variáveis governantes não medidas na câmara de combustão inviabiliza sua operação autônoma. Consequentemente, a implantação em malha ou monitoramento regulatório autônomo é formalmente contraindicada, e a emissão de módulos executáveis foi bloqueada preventivamente.",
+      "section_1_introduction_and_phenomenology": "O monitoramento preditivo de emissões de óxidos de nitrogênio ($C_{\\mathrm{nox}}$) em turbinas a gás industriais de ciclo combinado constitui um desafio clássico de engenharia térmica e controle ambiental, tradicionalmente abordado por sistemas preditivos de monitoramento de emissões (PEMS). O conjunto de dados de referência abrange registros horários coletados entre 2011 e 2015 (Kaya et al., 2019), englobando grandezas atmosféricas e de processo: temperatura do ar ambiente na admissão do compressor ($T_{\\mathrm{at}}$), pressão atmosférica ($p_{\\mathrm{ap}}$), umidade relativa ($\\phi_{\\mathrm{ah}}$), pressão diferencial no filtro de ar ($p_{\\mathrm{afdp}}$), contrapressão de exaustão ($p_{\\mathrm{gtep}}$), temperatura de entrada na turbina ($T_{\\mathrm{tit}}$), temperatura de exaustão após expansão ($T_{\\mathrm{tat}}$), pressão de descarga do compressor ($p_{\\mathrm{cdp}}$) e energia elétrica horária líquida gerada ($E_{\\mathrm{tey}}$). Adicionalmente, incorporou-se um estado inercial causal de primeira ordem com retenção de ordem zero (ZOH) da temperatura ambiente, denotado por $T_{\\mathrm{atlpf}}$ com constante de tempo $\\tau = 65520{,}00\\ \\mathrm{s}$, visando capturar efeitos térmicos lentos e sazonais da massa metálica e do ciclo diurno.\n\nDo ponto de vista fenomenológico, a formação de $C_{\\mathrm{nox}}$ em câmaras de combustão de turbinas a gás é dominada pelo mecanismo térmico de Zeldovich, o qual apresenta dependência exponencial em relação à temperatura local de chama e sensibilidade direta ao tempo de residência, à razão ar-combustível e ao modo de operação dos queimadores de baixa emissão (por exemplo, pré-mistura pobre versus chama difusiva). Contudo, os sensores de planta disponíveis no benchmark registram apenas variáveis globais de entrada, descarga e carga elétrica, sem acesso direto à distribuição térmica na zona primária de combustão, à vazão mássica de combustível, à composição do gás natural ou às comutações de estágio dos queimadores. Essa observabilidade parcial impõe um teto físico à capacidade preditiva de qualquer sensor virtual puramente baseado em grandezas externas, especialmente sob derivas temporais plurianuais, manutenção de componentes ou alterações na estratégia de controle da turbina.",
+      "section_2_mathematical_derivation_and_terms": "A equação candidata foi obtida por regressão simbólica dimensional e enquadra-se no nível estrutural semiempírico ancorado, combinando duas constantes calibradas ($\\kappa_1$ e $\\beta_1$) com três âncoras de referência correspondentes às variáveis ativas $T_{\\mathrm{at}}$, $T_{\\mathrm{atlpf}}$ e $E_{\\mathrm{tey}}$. Diferentemente de leis analíticas deduzidas diretamente de primeiros princípios da cinética química, a estrutura apresentada nas Equações (1) a (3) resulta de uma busca simbólica restrita por coerência dimensional, na qual todas as variáveis de entrada ingressam sob a forma de razões adimensionais em relação aos seus respectivos valores de referência em unidades do Sistema Internacional (temperatura absoluta em kelvin e energia em joule). O fator multiplicativo externo $\\kappa_1 = 6{,}6568 \\times 10^{-5}\\ \\mathrm{kg/m^3}$ (erro padrão relativo de $0{,}203\\%$) concentra integralmente a dimensão física de concentração mássica ($\\mathrm{M\\cdot L^{-3}}$), enquanto o parâmetro adimensional $\\beta_1 = -2{,}2100$ (erro padrão relativo de $0{,}658\\%$) atua como termo de deslocamento e acoplamento secundário no interior do núcleo algébrico.\n\nAnalisando a arquitetura interna da expressão, verifica-se que o núcleo adimensional combina linearmente a carga elétrica normalizada ($E_{\\mathrm{tey}}$ sobre sua âncora) com um produto quadrático-racional envolvendo uma razão térmica composta. Essa razão térmica opõe a soma da quarta potência de $T_{\\mathrm{at}}$ normalizada com o quadrado de $T_{\\mathrm{atlpf}}$ normalizada, no numerador, a um denominador composto pela quarta potência de $T_{\\mathrm{atlpf}}$ normalizada multiplicada pela soma entre o produto das quartas potências térmicas e a carga elétrica normalizada. Como todas as temperaturas absolutas e a carga elétrica permanecem estritamente positivas na faixa operacional, o denominador jamais se anula, garantindo regularidade analítica. Em termos de direcionalidade parcial \\emph{ceteris paribus}, a equação exibe resposta estritamente decrescente em relação ao estado térmico inercial $T_{\\mathrm{atlpf}}$, ao passo que as derivadas parciais em relação à temperatura instantânea $T_{\\mathrm{at}}$ e à energia elétrica gerada $E_{\\mathrm{tey}}$ apresentam comportamento não monótono, refletindo interações não lineares entre o desvio térmico instantâneo em relação à tendência diurna e o nível de carga da máquina.\n\nA auditoria de invariância de escala sobre o grupo dimensional de temperatura absoluta ($\\mathrm{K}$), abrangendo as variáveis ativas $T_{\\mathrm{at}}$ e $T_{\\mathrm{atlpf}}$, confirmou que a fórmula não é homogênea em potência. O expoente de escala mediano calculado foi de $0{,}1657$, com percentis $p_{05} = -4{,}5189$ e $p_{95} = 2{,}3066$, e deriva entre escalas de $1{,}14487$. Essa heterogeneidade de escala decorre diretamente da superposição de potências distintas (segunda e quarta potências) e da adição da razão de carga elétrica $E_{\\mathrm{tey}}$ no denominador racional, reforçando o caráter puramente empírico-ancorado do acoplamento matemático descoberto.",
+      "section_3_sensitivity_collinearity_and_alternatives": "A análise de colinearidade entre as variáveis ativas da equação selecionada revelou um fator de inflação de variância máximo ($\\mathrm{VIF}_{\\max}$) igual a $9{,}04$. Esse valor moderadamente elevado é fisicamente esperado, pois $T_{\\mathrm{atlpf}}$ consiste no estado filtrado passa-baixa da própria temperatura ambiente $T_{\\mathrm{at}}$, mantendo forte correlação sazonal e diurna com a grandeza original. Apesar dessa colinearidade estrutural, os dois parâmetros calibrados apresentaram baixas incertezas relativas ($0{,}203\\%$ para $\\kappa_1$ e $0{,}658\\%$ para $\\beta_1$), indicando boa identificabilidade local no conjunto de seleção.\n\nNa comparação com as estruturas rivais geradas durante o processo de busca simbólica (Tabela 4), a seleção da fórmula candidata obedeceu a critérios combinados de integridade de domínio e precisão na seleção. O modelo rival de primeira colocação obteve desempenho ligeiramente superior no conjunto de seleção ($R^2_{\\mathrm{sel}} = 0{,}5459$ e $\\mathrm{RMSE}_{\\mathrm{sel}} = 8{,}12\\ \\mathrm{mg/m^3}$, frente a $8{,}40\\ \\mathrm{mg/m^3}$ da equação escolhida), utilizando três parâmetros e três âncoras; contudo, foi descartado por apresentar ruptura analítica dentro da envoltória física avaliada, além de exibir colinearidade substancialmente mais severa ($\\mathrm{VIF}_{\\max} = 14{,}61$). O segundo rival, mais parcimonioso em parâmetros ajustados (um parâmetro e quatro âncoras), foi preterido por apresentar maior erro de seleção ($\\mathrm{RMSE}_{\\mathrm{sel}} = 8{,}94\\ \\mathrm{mg/m^3}$, $R^2_{\\mathrm{sel}} = 0{,}4499$ e $\\mathrm{VIF}_{\\max} = 9{,}16$). Por fim, o terceiro rival, embora dotado de baixa colinearidade ($\\mathrm{VIF}_{\\max} = 1{,}43$) com três parâmetros e uma âncora, apresentou degradação acentuada no ajuste ($\\mathrm{RMSE}_{\\mathrm{sel}} = 9{,}88\\ \\mathrm{mg/m^3}$ e $R^2_{\\mathrm{sel}} = 0{,}3275$), sendo igualmente rejeitado.",
+      "section_4_statistical_validation_and_figures_walkthrough": "A Figura 1a apresenta o diagrama de paridade entre os valores medidos e preditos de $C_{\\mathrm{nox}}$ na partição externa temporal (\\texttt{test\\_future}). Observa-se uma dispersão pronunciada e um deslocamento sistemático da nuvem de pontos abaixo da reta de identidade, resultando em $R^2_{\\mathrm{ext}} = -0{,}3456$ e $\\mathrm{RMSE}_{\\mathrm{ext}} = 12{,}27\\ \\mathrm{mg/m^3}$. O coeficiente de determinação negativo indica que, no horizonte futuro, a equação candidata apresenta erro quadrático médio superior ao de um preditor constante igual à média amostral da partição de teste, caracterizando falha inequívoca de generalização temporal.\n\nA Figura 1b exibe o histograma dos resíduos externos, definidos como $e = y_{\\mathrm{medido}} - y_{\\mathrm{predito}}$. A distribuição dos erros encontra-se fortemente deslocada para valores negativos, refletindo um viés médio de $-10{,}12\\ \\mathrm{mg/m^3}$ e um erro absoluto médio ($\\mathrm{MAE}_{\\mathrm{ext}}$) de $11{,}06\\ \\mathrm{mg/m^3}$. Pela convenção adotada, o viés negativo expressivo evidencia que o modelo superestima sistematicamente a concentração real de $C_{\\mathrm{nox}}$ no período futuro, sinalizando uma mudança de patamar ou deriva de processo não explicada pelas variáveis $T_{\\mathrm{at}}$, $T_{\\mathrm{atlpf}}$ e $E_{\\mathrm{tey}}$.\n\nA Figura 2a e a Tabela 5 confrontam o desempenho externo da equação simbólica com modelos de referência treinados sobre as mesmas linhas de dados. Na partição \\texttt{test\\_future}, a regressão Ridge alcançou o menor erro ($\\mathrm{RMSE} = 9{,}90\\ \\mathrm{mg/m^3}$), seguida por Random Forest ($11{,}84\\ \\mathrm{mg/m^3}$) e Gradient Boosting Machine ($11{,}98\\ \\mathrm{mg/m^3}$), enquanto a equação simbólica registrou $12{,}27\\ \\mathrm{mg/m^3}$ e o perceptron multicamadas (MLP) atingiu $13{,}86\\ \\mathrm{mg/m^3}$. O fato de até mesmo modelos não lineares de alta capacidade apresentarem erros elevados em torno de $10$ a $14\\ \\mathrm{mg/m^3}$ corrobora a hipótese de que a dificuldade central reside na não estacionariedade temporal do processo e na ausência de variáveis internas da câmara de combustão.\n\nA Figura 2b ilustra as curvas de sensibilidade univariada \\emph{ceteris paribus} de $C_{\\mathrm{nox}}$ em função de cada variável ativa, mantendo as demais fixas em seus valores de referência. Em estrita concordância com a análise de monotonicidade parcial, a resposta em relação a $T_{\\mathrm{atlpf}}$ é estritamente decrescente em toda a faixa avaliada. Em contraste, as respostas univariadas em relação à temperatura instantânea $T_{\\mathrm{at}}$ e à energia elétrica horária $E_{\\mathrm{tey}}$ são não monótonas, exibindo curvatura e inversões de inclinação que traduzem a interação algébrica entre os termos térmicos e a carga elétrica na estrutura semiempírica.",
+      "section_5_validity_domain_and_implementation": "A verificação de integridade analítica foi conduzida sobre uma envoltória física contextual (Tabela 6), abrangendo $T_{\\mathrm{at}}$ e $T_{\\mathrm{atlpf}}$ de $-20{,}0$ a $50{,}0\\ ^\\circ\\mathrm{C}$ (frente às faixas históricas observadas de $0{,}29$ a $34{,}93\\ ^\\circ\\mathrm{C}$ e de $2{,}86$ a $30{,}67\\ ^\\circ\\mathrm{C}$, respectivamente) e $E_{\\mathrm{tey}}$ de $40{,}0$ a $220{,}0\\ \\mathrm{MWh}$ (frente à faixa histórica de $100{,}17$ a $174{,}61\\ \\mathrm{MWh}$). A equação candidata manteve-se livre de polos, singularidades ou divergências numéricas em $100\\%$ dessa envoltória física contextual. Ressalta-se, porém, que a continuidade matemática na envoltória física não implica validade empírica: qualquer interpretação quantitativa permanece restrita à faixa histórica observada e, mesmo nessa região, o modelo foi reprovado na extrapolação temporal.\n\nDiante do veredito \\textbf{NÃO VALIDADO} motivado pelo $R^2$ linear negativo na validação externa ($-0{,}3456 < 0$), a Tabela 6 registra exclusivamente a faixa histórica avaliada, a envoltória física contextual e a sensibilidade da equação candidata para fins de diagnóstico de engenharia. Declara-se explicitamente que a emissão de módulos executáveis (\\texttt{.st}, \\texttt{.h}, \\texttt{.py}) e os vetores de verificação (Tabela 7) foram \\textbf{bloqueados preventivamente} por reprovação na validação externa. Para futuras iterações visando um sensor virtual operacional, recomenda-se incorporar variáveis diretamente ligadas à estequiometria e ao regime de combustão (como vazão de combustível, razão de pré-mistura e histórico de manutenção), além de mecanismos periódicos de recalibração adaptativa capazes de absorver derivas sazonais e plurianuais.",
       "parameter_meanings_localized": [
         {
-          "name": "beta_1",
-          "meaning": "Expoente adimensional calibrado aplicado à temperatura ambiente filtrada"
+          "name": "kappa_1",
+          "meaning": "Fator de escala dimensional calibrado em concentração mássica"
         },
         {
-          "name": "kappa_1",
-          "meaning": "Fator de escala nominal da concentração de óxidos de nitrogênio"
+          "name": "beta_1",
+          "meaning": "Parâmetro adimensional de deslocamento e acoplamento secundário"
         }
       ]
     },
     "en": {
-      "document_subtitle": "Predictive Emissions Soft-Sensor Evaluation for Industrial Gas Turbine Exhaust NOx — NOT VALIDATED for External Generalization",
-      "executive_abstract": "This technical monograph, prepared by SASUD (Sistemas Avanzados de Sudameira), evaluates a candidate closed-form soft-sensor equation discovered via dimensional symbolic regression to estimate hourly exhaust Nitrogen Oxides concentration ($C_{\\mathrm{nox}}$, in $\\mathrm{mg/m^3}$) in an industrial combined-cycle gas turbine without relying on carbon monoxide measurements. The candidate correlation combines two calibrated parameters ($\\kappa_{1}$ and $\\beta_{1}$) and five reference anchors across five active process variables: ambient intake air temperature ($T_{\\mathrm{at}}$), its causal first-order inertial state ($T_{\\mathrm{atlpf}}$), compressor discharge pressure ($p_{\\mathrm{cdp}}$), exhaust backpressure ($p_{\\mathrm{gtep}}$), and hourly net electrical energy yield ($E_{\\mathrm{tey}}$).\n\nUnder the governing validation protocol, the candidate model is formally classified as \\textbf{NOT VALIDATED} and is \\textbf{not recommended for autonomous deployment}. While it captures moderate variance on the historical selection split ($R^2_{\\mathrm{sel}} = 0.5683$, $\\mathrm{RMSE} = 7.916\\ \\mathrm{mg/m^3}$), it fails external temporal generalization on the future test split ($R^2_{\\mathrm{ext}} = -0.2570$, $\\mathrm{RMSE} = 11.858\\ \\mathrm{mg/m^3}$, $\\mathrm{MAE} = 10.519\\ \\mathrm{mg/m^3}$), exhibiting a severe systematic overestimation bias of $-9.709\\ \\mathrm{mg/m^3}$. This degradation reflects unmeasured combustion-regime shifts, fuel-air staging changes, and long-term turbine aging across multi-year operation (2011--2015) that cannot be reconstructed from macroscopic ambient and load sensors alone.\n\nAlthough the expression is verified pole-free across 100\\% of the contextual physical operating envelope documented in Table 6, empirical accuracy is unsubstantiated in external future operation. Across the evaluated domain, ceteris paribus sensitivity is strictly increasing with $p_{\\mathrm{cdp}}$, strictly decreasing with $T_{\\mathrm{atlpf}}$, and non-monotonic with respect to $T_{\\mathrm{at}}$, $p_{\\mathrm{gtep}}$, and $E_{\\mathrm{tey}}$. Because external validation failed and linear-scale gating was triggered, automated emission of deployable control code and verification check vectors was preventively blocked.",
-      "section_1_introduction_and_phenomenology": "Continuous monitoring of exhaust Nitrogen Oxides ($C_{\\mathrm{nox}}$) in industrial combined-cycle gas turbines is a core requirement for environmental compliance and combustion diagnostics. Predictive Emissions Monitoring Systems (PEMS) serve as software-based soft sensors intended to estimate $C_{\\mathrm{nox}}$ from routinely logged thermodynamic and electrical plant instrumentation, offering a lower-maintenance alternative or backup to physical continuous emissions analyzers. The present study examines the multi-year hourly PEMS benchmark (2011--2015) from an industrial gas turbine, targeting $C_{\\mathrm{nox}}$ in $\\mathrm{mg/m^3}$ strictly without using carbon monoxide concentration as an input.\n\nFrom a combustion-physics standpoint, thermal $\\mathrm{NO}_x$ formation in gas turbine combustors is governed primarily by the Zeldovich mechanism, which depends exponentially on peak flame temperature, local oxygen availability, and hot-zone residence time. In practical combined-cycle operation, these microscopic flame conditions are indirectly coupled to macroscopic operating variables: compressor discharge pressure ($p_{\\mathrm{cdp}}$) and exhaust backpressure ($p_{\\mathrm{gtep}}$) reflect cycle pressure ratio and mass-flow loading; net electrical energy yield ($E_{\\mathrm{tey}}$) tracks overall power output; and ambient intake temperature ($T_{\\mathrm{at}}$) alters compressor inlet air density and specific humidity capacity. In addition, a causal first-order zero-order-hold inertial state of ambient temperature ($T_{\\mathrm{atlpf}}$, with time constant $\\tau = 65520.00\\ \\mathrm{s}$) is included to represent slow diurnal and seasonal thermal baselines.\n\nCrucially, however, macroscopic cycle instrumentation omits several primary determinants of combustor $\\mathrm{NO}_x$ chemistry, including dry low-$\\mathrm{NO}_x$ (DLN) burner staging transitions, fuel-gas composition variations, water or steam injection schedules, ambient humidity effects not retained in the active feature set, and progressive hardware degradation or maintenance retuning over multi-year service. When a soft sensor is trained on historical years and evaluated on a strictly future operating period, unmeasured shifts in combustion control laws or baseline emissions can induce large systematic offsets even when thermodynamic load variables remain within their historical ranges.",
-      "section_2_mathematical_derivation_and_terms": "The candidate soft-sensor correlation presented in Equations (1)--(3) above was discovered through dimensional symbolic regression rather than derived analytically from first-principles chemical kinetics. Its structure enforces dimensional homogeneity by normalizing every active physical variable against a fixed reference anchor ($T_{\\mathrm{at}}$, $T_{\\mathrm{atlpf}}$, $p_{\\mathrm{cdp}}$, $p_{\\mathrm{gtep}}$, and $E_{\\mathrm{tey}}$) before combining them into a dimensionless logarithmic argument, which is then exponentiated and scaled by the dimensional constitutive factor $\\kappa_{1}$ carrying the target units of mass concentration ($\\mathrm{mg/m^3}$ in engineering units, or $\\mathrm{kg/m^3}$ in SI).\n\nExamining the inner dimensionless ratio inside the logarithm, the numerator couples three physical factors: a power-law scaling of the filtered ambient temperature state raised to the negative calibrated exponent $\\beta_{1} = -3.7796$ (relative standard error $2.15\\%$), a square-root dependence on normalized compressor discharge pressure, and an additive thermal term combining the fourth power of normalized instantaneous ambient temperature with the squared normalized filtered ambient temperature. Because $\\beta_{1}$ is strongly negative, the filtered ambient temperature factor acts as an inverse scaling on predicted $C_{\\mathrm{nox}}$, driving a strictly decreasing ceteris paribus response with respect to $T_{\\mathrm{atlpf}}$.\n\nThe denominator of the logarithmic argument sums a coupled quartic thermal product of normalized $T_{\\mathrm{at}}$ and $T_{\\mathrm{atlpf}}$ with the normalized electrical energy yield $E_{\\mathrm{tey}}$. This competition between the numerator and denominator produces non-monotonic ceteris paribus curvature in $T_{\\mathrm{at}}$ and $E_{\\mathrm{tey}}$, as the relative weight of instantaneous ambient temperature and electrical load shifts across the operating envelope. Outside the logarithm, the entire logarithmic term is modulated by an inverse pressure-loading factor proportional to the reciprocal of normalized $p_{\\mathrm{cdp}}$ times the square of normalized $p_{\\mathrm{gtep}}$.\n\nWhen exponentiated and multiplied by $\\kappa_{1} = 6.7148 \\times 10^{-5}$ in SI units (relative standard error $0.201\\%$), the outer pressure-loading prefactor acts as a variable exponent on the inner dimensionless ratio. Across the evaluated physical domain, the combined effect of the inner square-root term and the outer modulation yields a strictly increasing ceteris paribus response with respect to $p_{\\mathrm{cdp}}$, whereas $p_{\\mathrm{gtep}}$ enters exclusively through the outer inverse-square exponent and therefore exhibits a non-monotonic response depending on whether the inner dimensionless ratio lies above or below unity. Notably, five candidate plant measurements—ambient pressure ($p_{\\mathrm{ap}}$), relative humidity ($\\phi_{\\mathrm{ah}}$), intake filter differential pressure ($p_{\\mathrm{afdp}}$), turbine inlet temperature ($T_{\\mathrm{tit}}$), and turbine exhaust temperature ($T_{\\mathrm{tat}}$)—were excluded by the symbolic search as non-active in the selected structure.",
-      "section_3_sensitivity_collinearity_and_alternatives": "A critical structural characteristic of the active input set is severe multicollinearity, with a maximum active Variance Inflation Factor (VIF) of $185.04$. This high collinearity arises from two physical couplings inherent to combined-cycle gas turbine operation: first, instantaneous ambient temperature ($T_{\\mathrm{at}}$) and its low-pass filtered inertial state ($T_{\\mathrm{atlpf}}$) co-move strongly on seasonal and multi-day timescales; second, compressor discharge pressure ($p_{\\mathrm{cdp}}$), exhaust backpressure ($p_{\\mathrm{gtep}}$), and hourly electrical energy yield ($E_{\\mathrm{tey}}$) are tightly linked along the turbine load curve. Under such collinearity, ceteris paribus partial derivatives—holding four correlated variables constant while perturbing one—must be interpreted with caution, as independent variation of $p_{\\mathrm{cdp}}$ or $p_{\\mathrm{gtep}}$ without concurrent changes in $E_{\\mathrm{tey}}$ rarely occurs in normal closed-loop plant operation.\n\nDespite this collinearity, the two calibrated parameters are tightly identified on the selection split ($2.15\\%$ relative standard error for $\\beta_{1}$ and $0.201\\%$ for $\\kappa_{1}$), and no preflight sign mismatches were flagged against the verification checks. Across the evaluated domain, partial monotonicity analysis confirms that predicted $C_{\\mathrm{nox}}$ is strictly increasing with $p_{\\mathrm{cdp}}$, strictly decreasing with $T_{\\mathrm{atlpf}}$, and non-monotonic with respect to $T_{\\mathrm{at}}$, $p_{\\mathrm{gtep}}$, and $E_{\\mathrm{tey}}$.\n\nDuring symbolic regression selection, three top-ranked rival expressions—each also using two calibrated parameters—achieved marginally higher selection-split accuracy than the selected candidate: Rank 1 reached $R^2_{\\mathrm{sel}} = 0.5888$ ($\\mathrm{RMSE} = 7.726\\ \\mathrm{mg/m^3}$), Rank 2 reached $R^2_{\\mathrm{sel}} = 0.5781$ ($\\mathrm{RMSE} = 7.825\\ \\mathrm{mg/m^3}$), and Rank 3 reached $R^2_{\\mathrm{sel}} = 0.5747$ ($\\mathrm{RMSE} = 7.857\\ \\mathrm{mg/m^3}$), compared to $R^2_{\\mathrm{sel}} = 0.5683$ ($\\mathrm{RMSE} = 7.916\\ \\mathrm{mg/m^3}$) for the selected formula. The selected structure was retained over these slightly tighter in-sample rivals based on structural parsimony, numerical conditioning, and verified pole-free analytic continuity across the entire contextual physical envelope. Nevertheless, the narrow spread among all symbolic candidates ($< 0.2\\ \\mathrm{mg/m^3}$ in selection RMSE) confirms that the dominant limitation is not symbolic functional form, but rather the inability of the available macro-sensor set to capture future-period emissions drift.",
-      "section_4_statistical_validation_and_figures_walkthrough": "Figure 1a displays the out-of-sample parity plot of measured versus predicted $C_{\\mathrm{nox}}$ on the primary external split (future test period). Rather than clustering symmetrically along the $1:1$ identity line, the predictions lie systematically above the measured concentrations across the operating range, producing a negative external coefficient of determination ($R^2_{\\mathrm{ext}} = -0.2570$) and an external RMSE of $11.858\\ \\mathrm{mg/m^3}$. A negative $R^2_{\\mathrm{ext}}$ indicates that the candidate performs worse than a trivial constant predictor equal to the future-split mean, directly triggering the linear-scale validation gate and resulting in the \\textbf{NOT VALIDATED} verdict.\n\nFigure 1b illustrates the distribution of external residuals, defined strictly as $e = y_{\\mathrm{measured}} - y_{\\mathrm{predicted}}$. The histogram is shifted markedly into the negative half-plane, with a mean bias of $-9.709\\ \\mathrm{mg/m^3}$ and a mean absolute error (MAE) of $10.519\\ \\mathrm{mg/m^3}$. Because $e < 0$ corresponds to overestimation, the residual distribution confirms that the model persistently overpredicts exhaust $C_{\\mathrm{nox}}$ during the future test period. The dominance of this systematic offset over random scatter points to an unmodeled baseline shift in combustor emissions—such as hardware maintenance, DLN retuning, or fuel-staging changes—between the historical training years and the future test horizon.\n\nFigure 2a and Table 5 benchmark the candidate symbolic equation against four standard machine-learning baselines trained on identical historical rows and evaluated on the same future test split. Linear Ridge regression achieves the lowest external error at $9.903\\ \\mathrm{mg/m^3}$, followed closely by Random Forest ($11.837\\ \\mathrm{mg/m^3}$), the selected symbolic candidate ($11.858\\ \\mathrm{mg/m^3}$), Gradient Boosting Machine ($11.976\\ \\mathrm{mg/m^3}$), and Multi-Layer Perceptron ($13.863\\ \\mathrm{mg/m^3}$). The fact that every nonlinear black-box baseline suffers comparable or worse degradation on the future split—and even regularized linear regression remains near $10\\ \\mathrm{mg/m^3}$ RMSE—demonstrates that the generalization failure is a data-level regime-shift problem rather than an artifact of symbolic regression.\n\nFigure 2b presents the univariate ceteris paribus sensitivity profiles of $C_{\\mathrm{nox}}$ across each active input variable while holding all other inputs fixed at their reference anchors. Consistent with the analytical partial-derivative audit, the response curves are not globally monotonic across all variables: predicted $C_{\\mathrm{nox}}$ rises strictly monotonically with compressor discharge pressure ($p_{\\mathrm{cdp}}$) and declines strictly monotonically with the filtered ambient temperature state ($T_{\\mathrm{atlpf}}$), whereas instantaneous ambient temperature ($T_{\\mathrm{at}}$), exhaust backpressure ($p_{\\mathrm{gtep}}$), and electrical energy yield ($E_{\\mathrm{tey}}$) exhibit non-monotonic curvature with interior extrema across the evaluated span.",
-      "section_5_validity_domain_and_implementation": "Analytic continuity of the candidate expression was audited across the contextual physical operating envelope summarized in Table 6, spanning $T_{\\mathrm{at}}$ and $T_{\\mathrm{atlpf}}$ from $-20.0$ to $50.0\\ ^\\circ\\mathrm{C}$, $p_{\\mathrm{cdp}}$ from $5.0$ to $25.0\\ \\mathrm{bar}$, $p_{\\mathrm{gtep}}$ from $5.0$ to $60.0\\ \\mathrm{mbar}$, and $E_{\\mathrm{tey}}$ from $40.0$ to $220.0\\ \\mathrm{MWh}$. The expression is mathematically healthy and verified free of poles, singularities, or numerical blow-ups across 100\\% of this contextual physical envelope, with no interior domain failures or origin-pole variables detected. However, analytic continuity only guarantees finite numerical evaluation; it does not imply physical accuracy, and Table 6 documents solely the historical input envelope and candidate sensitivity rather than a validated operating region.\n\nBecause this soft-sensor candidate failed external temporal validation ($R^2_{\\mathrm{ext}} = -0.2570 < 0$) and did not beat trivial baselines, it is formally classified as \\textbf{NOT VALIDATED} and must not be deployed for regulatory emissions reporting, automated alarm generation, or closed-loop combustion control. In strict compliance with SASUD engineering governance, automated generation of executable implementation modules (Structured Text \\texttt{.st}, C header \\texttt{.h}, and Python \\texttt{.py}) as well as verification check vectors (Table 7) was preventively \\textbf{BLOCKED}. No deployable code artifacts or verification vectors accompany this monograph.\n\nTo achieve a viable PEMS soft sensor for this gas turbine in future engineering iterations, the input feature set should be expanded to include direct combustion-regime indicators (such as DLN burner staging mode, fuel-gas mass flow and composition, and water/steam injection rates) alongside periodic online bias recalibration against reference stack-gas analyzer measurements to track multi-year hardware drift.",
+      "document_subtitle": "Candidate Symbolic Soft-Sensor Monograph — NOT VALIDATED on Future External Split",
+      "executive_abstract": "This technical monograph evaluates an anchored semiempirical symbolic regression candidate developed by SASUD (Sistemas Avanzados de Sudameira) for predictive emissions monitoring (PEMS) of exhaust nitrogen oxides ($C_{\\mathrm{nox}}$, in $\\mathrm{mg/m^3}$) in an industrial combined-cycle gas turbine without relying on carbon monoxide measurements. The candidate expression was generated via dimensional symbolic regression using two calibrated parameters ($\\kappa_{1}$ and $\\beta_{1}$) and three reference anchors, retaining only ambient intake temperature ($T_{\\mathrm{at}}$), its causal first-order low-pass filtered inertial state ($T_{\\mathrm{atlpf}}$, time constant $\\tau = 65520.00\\ \\mathrm{s}$), and hourly net electrical energy yield ($E_{\\mathrm{tey}}$).\n\nThe candidate equation DID NOT pass external validation and is classified as \\textbf{NOT VALIDATED}. While it achieved a selection coefficient of determination $R^2_{\\mathrm{sel}} = 0.51373$ ($\\mathrm{RMSE} = 8.401\\ \\mathrm{mg/m^3}$), its performance degraded sharply on the chronological future test split, yielding $R^2_{\\mathrm{ext}} = -0.3456$, $\\mathrm{RMSE} = 12.269\\ \\mathrm{mg/m^3}$, $\\mathrm{MAE} = 11.056\\ \\mathrm{mg/m^3}$, and a systematic bias of $-10.115\\ \\mathrm{mg/m^3}$ (indicating persistent overestimation relative to measured $C_{\\mathrm{nox}}$). This failure reflects severe temporal regime drift and unmeasured governing combustion variables—such as fuel-to-air equivalence ratio, combustor staging schedules, ambient humidity effects, and long-term hardware degradation—that are not captured by ambient temperature and electrical load alone.\n\nAlthough 100\\% of the contextual physical envelope (Table 6) was verified free of mathematical poles and blow-ups, the model exhibits a strictly decreasing partial response to $T_{\\mathrm{atlpf}}$ and non-monotonic responses to both $T_{\\mathrm{at}}$ and $E_{\\mathrm{tey}}$, alongside notable collinearity ($\\mathrm{VIF} = 9.04$). Autonomous deployment as a regulatory or operational soft sensor is strictly not recommended, and executable code generation has been preventively blocked.",
+      "section_1_introduction_and_phenomenology": "Predictive Emissions Monitoring Systems (PEMS) serve as software-based soft sensors for estimating exhaust pollutant concentrations in industrial gas turbines operating within combined-cycle power plants. Based on the multi-year hourly benchmark dataset (2011--2015), the objective of this study is to estimate exhaust nitrogen oxide concentration ($C_{\\mathrm{nox}}$, in $\\mathrm{mg/m^3}$) exclusively from standard plant instrumentation—specifically ambient air temperature ($T_{\\mathrm{at}}$), ambient atmospheric pressure ($p_{\\mathrm{ap}}$), ambient relative humidity ($\\phi_{\\mathrm{ah}}$), air intake filter differential pressure ($p_{\\mathrm{afdp}}$), gas turbine exhaust backpressure ($p_{\\mathrm{gtep}}$), turbine inlet combustion temperature ($T_{\\mathrm{tit}}$), turbine exhaust temperature ($T_{\\mathrm{tat}}$), compressor discharge pressure ($p_{\\mathrm{cdp}}$), and hourly net electrical energy yield ($E_{\\mathrm{tey}}$)—without incorporating carbon monoxide measurements.\n\nFrom a combustion phenomenology standpoint, thermal $\\mathrm{NO_x}$ formation in industrial gas turbines is governed by the Zeldovich mechanism, which is exponentially sensitive to peak flame zone temperature, residence time, and local oxygen availability. In dry low-$\\mathrm{NO_x}$ (DLN) combustors, emissions are further modulated by fuel-air premixing quality, ambient moisture content, and discrete burner staging transitions across load regimes. Because direct measurements of fuel composition, air-to-fuel ratio, combustor staging state, and long-term compressor or burner fouling are absent from the recorded sensor suite, any empirical soft sensor must rely on thermodynamic proxies such as electrical load ($E_{\\mathrm{tey}}$) and intake air state ($T_{\\mathrm{at}}$). Furthermore, to capture thermal inertia and diurnal or seasonal ambient conditioning effects, a causal first-order zero-order-hold (ZOH) inertial state of ambient temperature ($T_{\\mathrm{atlpf}}$, with $\\tau = 65520.00\\ \\mathrm{s}$) was included in the candidate feature pool.",
+      "section_2_mathematical_derivation_and_terms": "Equations (1), (2), and (3) were discovered through dimensional symbolic regression rather than derived analytically from first-principles chemical kinetics, and they belong to the anchored semiempirical structural tier. To ensure dimensional homogeneity in SI units, each active physical input—$T_{\\mathrm{at}}$, $T_{\\mathrm{atlpf}}$, and $E_{\\mathrm{tey}}$—is normalized by its respective reference anchor, forming dimensionless ratios that govern the internal nonlinear coupling.\n\nStructurally, the expression scales the dimensionless core by the single dimensional prefactor $\\kappa_{1} = 6.656779 \\times 10^{-5}$ (in SI units of $\\mathrm{kg/m^3}$, dimension $[L^{-3}M]$), which maps the dimensionless thermal-load interaction onto exhaust mass concentration $C_{\\mathrm{nox}}$. Inside the brackets, the normalized electrical energy yield ratio interacts with a rational temperature-load coupling term constructed from fourth-power and second-power ratios of $T_{\\mathrm{at}}$ and $T_{\\mathrm{atlpf}}$. The dimensionless parameter $\\beta_{1} = -2.209974$ acts as a secondary coupling offset that modulates the balance between the linear load term and the rational thermal-inertial ratio. Both parameters are tightly estimated on the selection set, with relative standard errors of $0.203\\%$ for $\\kappa_{1}$ and $0.658\\%$ for $\\beta_{1}$.\n\nAnalysis of the shared Kelvin dimension scaling across the active temperature group ($T_{\\mathrm{at}}$ and $T_{\\mathrm{atlpf}}$) confirms that the formulation is not power-homogeneous: the median scaling exponent is $0.1657$, spanning from $-4.5189$ (5th percentile) to $2.3066$ (95th percentile), with a two-scale exponent drift of $1.14487$. Consequently, the partial derivatives exhibit complex local curvature. Across the evaluated domain, $C_{\\mathrm{nox}}$ responds in a strictly decreasing manner to the filtered ambient temperature $T_{\\mathrm{atlpf}}$, whereas its partial responses to instantaneous ambient temperature $T_{\\mathrm{at}}$ and electrical energy yield $E_{\\mathrm{tey}}$ are non-monotonic, reflecting competing numerator and denominator sensitivities in the rational coupling term.",
+      "section_3_sensitivity_collinearity_and_alternatives": "Evaluating structural parsimony and numerical conditioning is essential when selecting among symbolic candidates. The selected model utilizes two calibrated parameters and three reference anchors, achieving a selection RMSE of $8.401\\ \\mathrm{mg/m^3}$ ($R^2_{\\mathrm{sel}} = 0.51373$). However, because the model simultaneously retains instantaneous ambient temperature ($T_{\\mathrm{at}}$) and its 18.2-hour low-pass filtered state ($T_{\\mathrm{atlpf}}$), the maximum active variance inflation factor reaches $\\mathrm{VIF} = 9.04$. This elevated collinearity indicates substantial shared variance between the two temperature signals, which can amplify sensitivity to seasonal or diurnal phase shifts during out-of-sample operation.\n\nTable 4 compares the selected expression against three competing symbolic rivals. The Rank 1 rival achieved a lower selection RMSE ($8.119\\ \\mathrm{mg/m^3}$, $R^2_{\\mathrm{sel}} = 0.54588$) using three parameters and three anchors, but it was rejected due to a physical envelope breakdown and substantially worse collinearity ($\\mathrm{VIF} = 14.61$). The Rank 2 rival (one parameter, four anchors, $\\mathrm{VIF} = 9.16$) and the Rank 3 rival (three parameters, one anchor, $\\mathrm{VIF} = 1.43$) were both rejected due to higher selection RMSE values of $8.935\\ \\mathrm{mg/m^3}$ ($R^2_{\\mathrm{sel}} = 0.44992$) and $9.880\\ \\mathrm{mg/m^3}$ ($R^2_{\\mathrm{sel}} = 0.32748$), respectively. Thus, the selected candidate represented the best compromise between selection accuracy, domain continuity, and parameter parsimony within the symbolic search, even though none of the low-dimensional ambient-and-load structures overcame the underlying temporal generalization barrier.",
+      "section_4_statistical_validation_and_figures_walkthrough": "Figure 1a presents the out-of-sample parity plot comparing measured versus predicted $C_{\\mathrm{nox}}$ on the chronological future test split. Rather than clustering tightly along the 1:1 identity line, the predictions exhibit a pronounced vertical offset above the diagonal, resulting in a negative external coefficient of determination ($R^2_{\\mathrm{ext}} = -0.3456$) and an external RMSE of $12.269\\ \\mathrm{mg/m^3}$ ($\\mathrm{MAE} = 11.056\\ \\mathrm{mg/m^3}$). This negative $R^2$ confirms that on future operational years, the candidate equation performs worse than a trivial constant mean predictor.\n\nFigure 1b illustrates the distribution of external residuals, defined as $e = y_{\\mathrm{measured}} - y_{\\mathrm{predicted}}$. The histogram is heavily shifted into negative territory, with a mean bias of $-10.115\\ \\mathrm{mg/m^3}$. Because $e < 0$ corresponds to overestimation, the residual distribution demonstrates that the symbolic model systematically overpredicts exhaust $C_{\\mathrm{nox}}$ concentrations during the future test period, likely due to unmodeled shifts in turbine operating baseline, combustor tuning, or fuel characteristics between the training years and the future evaluation window.\n\nFigure 2a and Table 5 benchmark the selected symbolic model against standard black-box and linear machine learning baselines trained on identical data rows. On the future external split, Ridge regression achieved the lowest error ($\\mathrm{RMSE} = 9.903\\ \\mathrm{mg/m^3}$), followed by Random Forest ($11.837\\ \\mathrm{mg/m^3}$) and Gradient Boosting ($11.976\\ \\mathrm{mg/m^3}$). The selected symbolic candidate ($12.269\\ \\mathrm{mg/m^3}$) underperformed all three of these baselines, outperforming only the Multilayer Perceptron ($13.863\\ \\mathrm{mg/m^3}$). The fact that even flexible tree ensembles struggle with high external RMSE confirms that the generalization deficit is driven primarily by unmeasured temporal regime shifts rather than symbolic functional capacity alone.\n\nFigure 2b depicts the univariate ceteris paribus sensitivity curves for the three active inputs across the operating range. Consistent with the analytical monotonicity audit, the curves are not globally monotonic: $C_{\\mathrm{nox}}$ decreases strictly monotonically as $T_{\\mathrm{atlpf}}$ increases, whereas both $T_{\\mathrm{at}}$ and $E_{\\mathrm{tey}}$ display non-monotonic curvature with interior extrema. These ceteris paribus profiles highlight the strong nonlinear interaction between instantaneous ambient temperature and its filtered inertial state, where holding one constant while varying the other produces divergent thermal-load responses.",
+      "section_5_validity_domain_and_implementation": "Table 6 documents the historical input envelope observed during calibration alongside the contextual physical envelope used for analytic continuity auditing. Observed operating ranges span $0.29$ to $34.93\\ ^\\circ\\mathrm{C}$ for $T_{\\mathrm{at}}$, $2.86$ to $30.67\\ ^\\circ\\mathrm{C}$ for $T_{\\mathrm{atlpf}}$, and $100.17$ to $174.61\\ \\mathrm{MWh}$ for $E_{\\mathrm{tey}}$. Analytic continuity was verified across 100\\% of the contextual physical envelope—spanning $-20.0$ to $50.0\\ ^\\circ\\mathrm{C}$ ($253.15$ to $323.15\\ \\mathrm{K}$) for both temperature variables and $40.0$ to $220.0\\ \\mathrm{MWh}$ for electrical energy yield—confirming the absence of mathematical poles, singularities, or numerical blow-ups. However, mathematical continuity across the contextual physical envelope does not imply empirical predictive validity outside—or even within—the historical domain.\n\nBecause this application is framed as an industrial soft sensor and the candidate received a \\textbf{NOT VALIDATED} verdict due to its negative external $R^2$ ($-0.3456 < 0$) and large systematic bias ($-10.115\\ \\mathrm{mg/m^3}$), the model must not be deployed for regulatory emissions reporting, closed-loop combustion control, or autonomous plant monitoring. In accordance with SASUD engineering governance protocols, executable code generation (\\texttt{.st}, \\texttt{.h}, and \\texttt{.py} soft-sensor modules) and numerical verification check vectors (Table 7) have been preventively blocked. Future engineering iterations should incorporate missing combustion-state covariates—such as fuel mass flow, combustor staging indicators, and periodic recalibration against stack gas analyzers—before reconsidering symbolic soft-sensor deployment.",
       "parameter_meanings_localized": [
         {
-          "name": "beta_1",
-          "meaning": "Calibrated dimensionless power-law exponent on filtered ambient intake temperature"
+          "name": "kappa_1",
+          "meaning": "Calibrated dimensional scaling prefactor mapping dimensionless core to mass concentration"
         },
         {
-          "name": "kappa_1",
-          "meaning": "Nominal constitutive scaling factor carrying exhaust NOx mass concentration units"
+          "name": "beta_1",
+          "meaning": "Dimensionless secondary coupling offset balancing electrical load and thermal ratios"
         }
       ]
     }
@@ -761,5 +709,5 @@
       "pdf_path": "Formuladora_Monografia_gas_turbine_nox_en.pdf"
     }
   },
-  "dossier_sha256": "9b7789df66cd6ca8bb5c1b78d6b6d96f2bdf7c8536fd11dc9412810223d36833"
+  "dossier_sha256": "694dd427a6d27d954ee7b0be8448515018e2a91e38ced12b3c46d4000b3bc1b3"
 }

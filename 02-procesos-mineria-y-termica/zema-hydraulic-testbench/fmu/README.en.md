@@ -7,7 +7,7 @@
 **SASUD — Sistemas Avanzados de Sudameira | Service: Formuladora**  
 - **Case:** `zema_hydraulic_testbench` — ZeMA Physical Hydraulic Test Rig — Full-Cycle Power & Internal Leakage / Thermal Fault Extrapolation
 - **Package:** `formuladora_zema_hydraulic_testbench.fmu` (FMI 2.0 Co-Simulation standard archive with C99 sources + compiled binaries)
-- **Dossier SHA-256 Fingerprint:** `7aae53bd0a8130122868e2d9aa2e3fcbdf74c7cdfae07fa2bf6156e526d686f4`
+- **Dossier SHA-256 Fingerprint:** `75cc9e58d6bcb861f9babe615e5a9f5669c1f13aed6079af53f70a22e60509fb`
 
 ---
 
@@ -19,7 +19,7 @@
 | FMI Variable | Source Tag | Unit | Validated Range | Description |
 | :--- | :--- | :---: | :--- | :--- |
 | `in_P_pump` | `P_pump` | `bar` | `[140.978, 192.021]` | Primary hydraulic pump discharge pressure (PS1) |
-| `in_Q_cool` | `Q_cool` | `L/min` | `[8.9998, 10.2288]` | Secondary cooling-filtration volumetric flow rate (FS2) |
+| `in_T_oil` | `T_oil` | `degC` | `[34.9052, 56.019]` | Hydraulic oil tank temperature (TS1) |
 | **`out_P_elec`** | `P_elec` | `W` | *(output)* | Active electrical power of main pump drive motor (EPS1) |
 
 ## 3. Quick Verification in Python (`FMPy`)
@@ -30,8 +30,8 @@ print(res[-1])
 ```
 
 ## 4. Deterministic Verification Vectors
-| Quantile | Inputs (`in_P_pump` [bar], `in_Q_cool` [L/min]) | `fmi2Real` Output (64-bit) (`W`) | 32-bit Output (`W`) |
+| Quantile | Inputs (`in_P_pump` [bar], `in_T_oil` [degC]) | `fmi2Real` Output (64-bit) (`W`) | 32-bit Output (`W`) |
 | :--- | :--- | ---: | ---: |
-| **P10** | `in_P_pump=149.21097`, `in_Q_cool=9.71975` | `2339.38024` | `2339.38` |
-| **P50** | `in_P_pump=156.2591`, `in_Q_cool=10.17257` | `2483.85246` | `2483.852` |
-| **P90** | `in_P_pump=191.4866`, `in_Q_cool=10.16547` | `2950.73574` | `2950.735` |
+| **P10** | `in_P_pump=149.21097`, `in_T_oil=44.5547` | `2338.53822` | `2338.538` |
+| **P50** | `in_P_pump=156.2591`, `in_T_oil=36.2562` | `2480.46368` | `2480.463` |
+| **P90** | `in_P_pump=191.4866`, `in_T_oil=35.3358` | `2953.24728` | `2953.247` |

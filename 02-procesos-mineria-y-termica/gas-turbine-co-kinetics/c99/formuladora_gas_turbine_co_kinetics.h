@@ -1,7 +1,7 @@
 /* ============================================================================ */
 /* SASUD — Sistemas Avanzados de Sudameira | Servicio: Formuladora              */
 /* Cabecera ISO C99 Autocontenida: formuladora_gas_turbine_co_kinetics.h       */
-/* Caso: gas_turbine_co_kinetics | SHA-256 Expediente: b88c2575ca5c1c048592a2ca... */
+/* Caso: gas_turbine_co_kinetics | SHA-256 Expediente: ca2959ab3eaf1943593cd09f... */
 /* ============================================================================ */
 #ifndef SASUD_FORMULADORA_GAS_TURBINE_CO_KINETICS_H
 #define SASUD_FORMULADORA_GAS_TURBINE_CO_KINETICS_H
@@ -64,9 +64,9 @@ static inline double formuladora_gas_turbine_co_kinetics_step(formuladora_gas_tu
     bool domain_fault = false;
     double g_den_1 = si_TIT_raw;
     if (!isfinite(g_den_1) || fabs(g_den_1) <= 1e-15) { domain_fault = true; g_den_1 = 1.0; }
-    double g_ex_2 = ((si_AH_raw + ((60139.7770038617) / g_den_1)) - 0.8226600000000001);
+    double g_ex_2 = ((60357.26724402808) / g_den_1);
     if (!isfinite(g_ex_2) || fabs(g_ex_2) > 80.0) { domain_fault = true; g_ex_2 = 0.0; }
-    const double y_si_out = (1.0070613101304819e-25 * exp(g_ex_2));
+    const double y_si_out = ((4.776179177275866e-26 * (1.0 + si_AH_raw)) * exp(g_ex_2));
     if (!isfinite(y_si_out)) { domain_fault = true; }
     if (domain_fault) {
         if (quality_code != NULL) { *quality_code = (int)FORMULADORA_GAS_TURBINE_CO_KINETICS_QUALITY_DOMAIN_GUARD_HOLD; }

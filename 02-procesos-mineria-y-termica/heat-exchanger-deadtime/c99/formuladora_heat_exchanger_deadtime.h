@@ -1,7 +1,7 @@
 /* ============================================================================ */
 /* SASUD — Sistemas Avanzados de Sudameira | Servicio: Formuladora              */
 /* Cabecera ISO C99 Autocontenida: formuladora_heat_exchanger_deadtime.h       */
-/* Caso: heat_exchanger_deadtime | SHA-256 Expediente: ec67aa6ccae437cc0ca85a7f... */
+/* Caso: heat_exchanger_deadtime | SHA-256 Expediente: 4e17782752405ba8b617e5de... */
 /* ============================================================================ */
 #ifndef SASUD_FORMULADORA_HEAT_EXCHANGER_DEADTIME_H
 #define SASUD_FORMULADORA_HEAT_EXCHANGER_DEADTIME_H
@@ -94,9 +94,17 @@ static inline double formuladora_heat_exchanger_deadtime_step(formuladora_heat_e
     }
 
     bool domain_fault = false;
-    double g_den_1 = ((2.0 * si_m_dot_hot) + (6.829107437004404 * si_m_dot_cold_raw));
-    if (!isfinite(g_den_1) || fabs(g_den_1) <= 1e-15) { domain_fault = true; g_den_1 = 1.0; }
-    const double y_si_out = (((-((((27005.63399165219 * si_m_dot_cold_raw) * si_m_dot_hot) * (si_T_cold_in_raw - si_T_hot_in))))) / g_den_1);
+    double g_rpb_1 = ((si_m_dot_cold_raw) / 6.749485);
+    if (!isfinite(g_rpb_1) || g_rpb_1 <= 1.0e-18) { domain_fault = true; g_rpb_1 = 1.0; }
+    if (fabs((0.6015863355488338) * log(g_rpb_1)) > 80.0) { domain_fault = true; g_rpb_1 = 1.0; }
+    double g_den_2 = si_m_dot_hot;
+    if (!isfinite(g_den_2) || fabs(g_den_2) <= 1e-15) { domain_fault = true; g_den_2 = 1.0; }
+    double g_rpb_3 = ((4.017725) / g_den_2);
+    if (!isfinite(g_rpb_3) || g_rpb_3 <= 1.0e-18) { domain_fault = true; g_rpb_3 = 1.0; }
+    if (fabs((0.5768235607179066) * log(g_rpb_3)) > 80.0) { domain_fault = true; g_rpb_3 = 1.0; }
+    double g_ex_4 = (-(((2.2896685764551665 * pow(g_rpb_1, 0.6015863355488338)) * pow(g_rpb_3, 0.5768235607179066))));
+    if (!isfinite(g_ex_4) || fabs(g_ex_4) > 80.0) { domain_fault = true; g_ex_4 = 0.0; }
+    const double y_si_out = (-((((3747.6878098016027 * si_m_dot_hot) * (1.0 - exp(g_ex_4))) * (si_T_cold_in_raw - si_T_hot_in))));
     if (!isfinite(y_si_out)) { domain_fault = true; }
     if (domain_fault) {
         *state = prev_state;

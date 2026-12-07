@@ -1,7 +1,7 @@
 (* ============================================================================ *)
 (* SASUD — Sistemas Avanzados de Sudameira | Servicio: Formuladora              *)
 (* Bloque Funcional Determinista IEC 61131-3: FB_FM_StodolaSteamTurbine         *)
-(* Caso: stodola_steam_turbine | SHA-256 Expediente: c709965a4edf19608252e96f... *)
+(* Caso: stodola_steam_turbine | SHA-256 Expediente: 4be902b4468c200802a88bdb... *)
 (* Códigos de calidad (iQualityCode):                                           *)
 (*   0 = OK                  1 = NAN_OR_INF_HOLD     2 = OUT_OF_RANGE_HOLD      *)
 (*   3 = DOMAIN_GUARD_HOLD   4 = DT_MISMATCH_HOLD                               *)
@@ -87,13 +87,13 @@ ELSE
     IF (g_sq_2 <> g_sq_2) OR (g_sq_2 < (-1.0E-12)) THEN xDomainFault := TRUE; g_sq_2 := 0.0; ELSIF g_sq_2 < 0.0 THEN g_sq_2 := 0.0; END_IF;
     g_sq_3 := si_x3_raw;
     IF (g_sq_3 <> g_sq_3) OR (g_sq_3 < (-1.0E-12)) THEN xDomainFault := TRUE; g_sq_3 := 0.0; ELSIF g_sq_3 < 0.0 THEN g_sq_3 := 0.0; END_IF;
-    g_den_4 := (t_ssa_0 - 0.9501245593975524);
+    g_den_4 := (t_ssa_0 - 0.9501245593975466);
     IF (g_den_4 <> g_den_4) OR (ABS(g_den_4) <= 1.0E-15) THEN xDomainFault := TRUE; g_den_4 := 1.0; END_IF;
     g_den_5 := (si_x2_raw * si_x2_raw);
     IF (g_den_5 <> g_den_5) OR (ABS(g_den_5) <= 1.0E-15) THEN xDomainFault := TRUE; g_den_5 := 1.0; END_IF;
-    g_den_6 := ((((si_x1_raw * si_x1_raw)) / g_den_5) - 0.2795450301059121);
+    g_den_6 := ((((si_x1_raw * si_x1_raw)) / g_den_5) - 0.27954503010590015);
     IF (g_den_6 <> g_den_6) OR (ABS(g_den_6) <= 1.0E-15) THEN xDomainFault := TRUE; g_den_6 := 1.0; END_IF;
-    y_si_out := (((si_x4_raw * SQRT(g_sq_2)) * SQRT(g_sq_3)) * (((((0.6810405703093608 * t_ssa_0) - 0.6569166186078269)) / g_den_4) - ((0.3088361791192245) / g_den_6)));
+    y_si_out := (((si_x4_raw * SQRT(g_sq_2)) * SQRT(g_sq_3)) * (((((0.6810405703093613 * t_ssa_0) - 0.6569166186078248)) / g_den_4) - ((0.3088361791192223) / g_den_6)));
     IF (NOT xDomainFault) AND (y_si_out = y_si_out) AND (ABS(y_si_out) < 1.0E300) THEN
         rOutCandidate := (y_si_out - 0.0) / 1.0;
         IF (rOutCandidate = rOutCandidate) AND (ABS(rOutCandidate) < 1.0E300) AND (rOutCandidate >= 0.0) AND (rOutCandidate <= 69.86079166515063) THEN

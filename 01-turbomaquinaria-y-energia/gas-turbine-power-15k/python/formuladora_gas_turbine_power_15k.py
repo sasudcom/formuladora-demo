@@ -1,7 +1,7 @@
 """
 SASUD — Sistemas Avanzados de Sudameira | Servicio: Formuladora
 Módulo Python Determinista Autocontenido: formuladora_gas_turbine_power_15k.py
-Caso: gas_turbine_power_15k | SHA-256 Expediente: b3a95deab4ea7b79b1d75d4c0e97dd90add06df0bbc85fee5734f13ae57a5de1
+Caso: gas_turbine_power_15k | SHA-256 Expediente: d4d12c733413997be08933a2baa3dc356e621194257ccd1a0124299494aadb82
 
 Códigos de calidad (`quality_code`):
   0 = OK
@@ -17,7 +17,7 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 import math
 
-DOSSIER_SHA256 = 'b3a95deab4ea7b79b1d75d4c0e97dd90add06df0bbc85fee5734f13ae57a5de1'
+DOSSIER_SHA256 = 'd4d12c733413997be08933a2baa3dc356e621194257ccd1a0124299494aadb82'
 NOMINAL_DT_S = 3600.0
 SAFE_DEFAULT_OUT = 133.77
 IS_STATEFUL = False
@@ -66,23 +66,10 @@ def step(state: FormuladoraState, in_AP: float, in_AT: float, in_CDP: float, in_
     si_TIT_raw = (in_TIT + 273.15)
     state.initialized = True
     domain_fault = False
-    g_sq_1 = si_TIT_raw
-    if (not math.isfinite(g_sq_1)) or g_sq_1 < (-1e-12):
-        domain_fault = True; g_sq_1 = 0.0
-    elif g_sq_1 < 0.0:
-        g_sq_1 = 0.0
-    g_den_2 = si_AT_raw
-    if (not math.isfinite(g_den_2)) or abs(g_den_2) <= 1e-15:
-        domain_fault = True; g_den_2 = 1.0
-    g_sq_3 = si_AP_raw
-    if (not math.isfinite(g_sq_3)) or g_sq_3 < (-1e-12):
-        domain_fault = True; g_sq_3 = 0.0
-    elif g_sq_3 < 0.0:
-        g_sq_3 = 0.0
-    g_den_4 = math.sqrt(g_sq_3)
-    if (not math.isfinite(g_den_4)) or abs(g_den_4) <= 1e-15:
-        domain_fault = True; g_den_4 = 1.0
-    y_si_out = (((((0.5431361480251776 * si_CDP_raw) * ((si_TIT_raw * si_TIT_raw) * math.sqrt(g_sq_1))) * (1.0 + ((708.4333831519718) / g_den_2)))) / g_den_4)
+    g_den_1 = (si_AT_raw * ((0.0008091109282283889 * si_AT_raw) - 1.0))
+    if (not math.isfinite(g_den_1)) or abs(g_den_1) <= 1e-15:
+        domain_fault = True; g_den_1 = 1.0
+    y_si_out = (((((64.8629246869771 * si_CDP_raw) * si_TIT_raw) * ((0.003472576836099604 * si_AP_raw) - si_TIT_raw))) / g_den_1)
     if not math.isfinite(y_si_out):
         domain_fault = True
     if domain_fault:

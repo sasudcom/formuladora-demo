@@ -1,7 +1,7 @@
 """
 SASUD — Sistemas Avanzados de Sudameira | Servicio: Formuladora
 Módulo Python Determinista Autocontenido: formuladora_nasa_airfoil_ml_distilled.py
-Caso: nasa_airfoil_ml_distilled | SHA-256 Expediente: ad193d5037a0699cb7a12c12492e54fe40e8f23f19ba7ffe8535aaba9bbc578f
+Caso: nasa_airfoil_ml_distilled | SHA-256 Expediente: 291d57c13225b3bbb84c06745c72d790e7b52a6c9c675e73b8716cc92aa2bcff
 
 Códigos de calidad (`quality_code`):
   0 = OK
@@ -17,7 +17,7 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 import math
 
-DOSSIER_SHA256 = 'ad193d5037a0699cb7a12c12492e54fe40e8f23f19ba7ffe8535aaba9bbc578f'
+DOSSIER_SHA256 = '291d57c13225b3bbb84c06745c72d790e7b52a6c9c675e73b8716cc92aa2bcff'
 NOMINAL_DT_S = 1.0
 SAFE_DEFAULT_OUT = 126.37366397344483
 IS_STATEFUL = False
@@ -55,7 +55,7 @@ def step(state: FormuladoraState, in_U_inf: float, in_alpha: float, in_c: float,
     in_f = float(in_f)
     if not math.isfinite(in_f):
         return state.last_valid_out, 1
-    input_out_of_range = ((in_U_inf < 31.304 or in_U_inf > 71.696) or (in_alpha < -0.222 or in_alpha > 22.422) or (in_c < 0.023368 or in_c > 0.230632) or (in_delta_star < 0.000200341 or in_delta_star > 0.05899140618) or (in_f < 2.0 or in_f > 20198.0))
+    input_out_of_range = ((in_U_inf < 31.304 or in_U_inf > 71.696) or (in_alpha < -0.222 or in_alpha > 22.422) or (in_c < 0.023368 or in_c > 0.230632) or (in_delta_star < 0.000200341 or in_delta_star > 0.05899140618) or (in_f < 100.0 or in_f > 20198.0))
     si_U_inf_raw = in_U_inf
     si_alpha_raw = (in_alpha * 0.017453292519943295)
     si_c_raw = in_c
@@ -63,29 +63,21 @@ def step(state: FormuladoraState, in_U_inf: float, in_alpha: float, in_c: float,
     si_f_raw = in_f
     state.initialized = True
     domain_fault = False
-    g_den_1 = si_delta_star_raw
+    g_den_1 = si_U_inf_raw
     if (not math.isfinite(g_den_1)) or abs(g_den_1) <= 1e-15:
         domain_fault = True; g_den_1 = 1.0
-    t_ssa_0 = ((si_c_raw) / g_den_1)
+    g_lg_2 = (((si_c_raw * si_f_raw)) / g_den_1)
+    if (not math.isfinite(g_lg_2)) or g_lg_2 <= 1e-18:
+        domain_fault = True; g_lg_2 = 1.0
+    t_ssa_0 = math.log(g_lg_2)
     if not math.isfinite(t_ssa_0):
         domain_fault = True
-    g_den_2 = si_U_inf_raw
-    if (not math.isfinite(g_den_2)) or abs(g_den_2) <= 1e-15:
-        domain_fault = True; g_den_2 = 1.0
-    g_lg_3 = (((si_c_raw * si_f_raw)) / g_den_2)
-    if (not math.isfinite(g_lg_3)) or g_lg_3 <= 1e-18:
-        domain_fault = True; g_lg_3 = 1.0
-    t_ssa_1 = math.log(g_lg_3)
-    if not math.isfinite(t_ssa_1):
-        domain_fault = True
-    g_sq_4 = t_ssa_0
-    if (not math.isfinite(g_sq_4)) or g_sq_4 < (-1e-12):
-        domain_fault = True; g_sq_4 = 0.0
-    elif g_sq_4 < 0.0:
-        g_sq_4 = 0.0
-    g_pw_5 = (si_alpha_raw - 11.514418101607061)
-    g_pw_6 = (t_ssa_1 + (2.135736953878609 * si_alpha_raw))
-    y_si_out = ((((math.sqrt(g_sq_4) + (g_pw_5 * g_pw_5)) - (t_ssa_1 * t_ssa_1)) - (0.12506807404424666 * t_ssa_0)) - ((6.948060763284881 * si_alpha_raw) * (g_pw_6 * g_pw_6)))
+    g_pw_3 = (si_alpha_raw - 11.610322731284363)
+    g_pw_4 = (t_ssa_0 + (2.4619819736522914 * si_alpha_raw))
+    g_den_5 = (si_delta_star_raw * si_f_raw)
+    if (not math.isfinite(g_den_5)) or abs(g_den_5) <= 1e-15:
+        domain_fault = True; g_den_5 = 1.0
+    y_si_out = ((((g_pw_3 * g_pw_3) - (t_ssa_0 * t_ssa_0)) - ((7.110481126151422 * si_alpha_raw) * (g_pw_4 * g_pw_4))) - (((0.11301500686631226 * si_U_inf_raw)) / g_den_5))
     if not math.isfinite(y_si_out):
         domain_fault = True
     if domain_fault:

@@ -1,7 +1,7 @@
 /* ============================================================================ */
 /* SASUD — Sistemas Avanzados de Sudameira | Servicio: Formuladora              */
 /* Pasarela MATLAB / Simulink MEX (ISO C99): mex_formuladora_nasa_airfoil_ml_distilled.c */
-/* Caso: nasa_airfoil_ml_distilled | SHA-256 Expediente: ad193d5037a0699cb7a12c12... */
+/* Caso: nasa_airfoil_ml_distilled | SHA-256 Expediente: 291d57c13225b3bbb84c0674... */
 /* Compilacion en MATLAB:  mex mex_formuladora_nasa_airfoil_ml_distilled.c */
 /* Uso: [y, q] = mex_formuladora_nasa_airfoil_ml_distilled(in_U_inf, in_alpha, in_c, in_delta_star, in_f);  % opcional: (..., dt_s, reset) */
 /* ============================================================================ */

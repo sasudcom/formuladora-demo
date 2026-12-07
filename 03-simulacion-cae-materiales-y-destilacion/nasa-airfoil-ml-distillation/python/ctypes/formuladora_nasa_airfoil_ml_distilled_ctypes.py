@@ -1,14 +1,14 @@
 """
 SASUD — Sistemas Avanzados de Sudameira | Servicio: Formuladora
 Envoltura Python ctypes de alto rendimiento: formuladora_nasa_airfoil_ml_distilled_ctypes.py
-Caso: nasa_airfoil_ml_distilled | SHA-256 Expediente: ad193d5037a0699cb7a12c12492e54fe40e8f23f19ba7ffe8535aaba9bbc578f
+Caso: nasa_airfoil_ml_distilled | SHA-256 Expediente: 291d57c13225b3bbb84c06745c72d790e7b52a6c9c675e73b8716cc92aa2bcff
 """
 from __future__ import annotations
 import ctypes
 from pathlib import Path
 import sys
 
-DOSSIER_SHA256 = 'ad193d5037a0699cb7a12c12492e54fe40e8f23f19ba7ffe8535aaba9bbc578f'
+DOSSIER_SHA256 = '291d57c13225b3bbb84c06745c72d790e7b52a6c9c675e73b8716cc92aa2bcff'
 
 def load_native_lib(lib_path: str | Path | None = None) -> ctypes.CDLL:
     if lib_path is None:

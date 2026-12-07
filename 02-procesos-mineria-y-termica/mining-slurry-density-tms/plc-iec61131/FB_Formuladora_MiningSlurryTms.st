@@ -1,7 +1,7 @@
 (* ============================================================================ *)
 (* SASUD — Sistemas Avanzados de Sudameira | Servicio: Formuladora              *)
 (* Bloque Funcional Determinista IEC 61131-3: FB_Formuladora_MiningSlurryTms    *)
-(* Caso: mining_slurry_tms | SHA-256 Expediente: 3734a8a38924f0383e94d952... *)
+(* Caso: mining_slurry_tms | SHA-256 Expediente: d2a2ac134fb80d413904bfc4... *)
 (* Códigos de calidad (iQualityCode):                                           *)
 (*   0 = OK                  1 = NAN_OR_INF_HOLD     2 = OUT_OF_RANGE_HOLD      *)
 (*   3 = DOMAIN_GUARD_HOLD   4 = DT_MISMATCH_HOLD                               *)
@@ -68,7 +68,7 @@ ELSE
     xInitialized := TRUE;
 
     (* 5. Evaluación SSA con guardas de dominio matemático *)
-    y_si_out := ((0.021961531806729117 * si_Q_pulp_raw) * ((2.955664011446686 * si_dP_exc_raw) - si_dP_fric_raw));
+    y_si_out := ((0.06491090917609064 * si_Q_pulp_raw) * (si_dP_exc_raw - (0.3383334484578687 * si_dP_fric_raw)));
     IF (NOT xDomainFault) AND (y_si_out = y_si_out) AND (ABS(y_si_out) < 1.0E300) THEN
         rOutCandidate := (y_si_out - 0.0) / 0.2777777777777778;
         IF (rOutCandidate = rOutCandidate) AND (ABS(rOutCandidate) < 1.0E300) AND (rOutCandidate >= 0.0) AND (rOutCandidate <= 6408.557999999999) THEN

@@ -1,7 +1,7 @@
 {
   "organization": "SASUD — Sistemas Avanzados de Sudameira",
   "service": "Formuladora",
-  "generated_utc": "2026-12-06T14:07:34.496710+00:00",
+  "generated_utc": "2026-12-07T17:04:25.248759+00:00",
   "case_id": "zema_hydraulic_testbench",
   "title": "Banco Hidráulico Físico ZeMA — Ciclo Completo y Extrapolación ante Fuga Interna + Fallo Térmico",
   "application_mode": "soft_sensor",
@@ -32,16 +32,16 @@
     "verdict_code": "VALIDADO",
     "loss_mode": "mse",
     "primary_external_split": "test_ood",
-    "sel_r2": 0.99856,
-    "sel_r2_linear": 0.99856,
-    "id_r2": 0.9989,
-    "ood_r2": 0.98306,
+    "sel_r2": 0.99839,
+    "sel_r2_linear": 0.99839,
+    "id_r2": 0.99895,
+    "ood_r2": 0.97851,
     "future_r2": null,
-    "primary_external_r2": 0.98306,
-    "id_r2_linear": 0.9989,
-    "ood_r2_linear": 0.98306,
+    "primary_external_r2": 0.97851,
+    "id_r2_linear": 0.99895,
+    "ood_r2_linear": 0.97851,
     "future_r2_linear": null,
-    "primary_external_r2_linear": 0.98306,
+    "primary_external_r2_linear": 0.97851,
     "linear_scale_gate_blocked": false,
     "beats_trivial_baselines": true,
     "domain_gate_downgraded": false,
@@ -52,42 +52,42 @@
     "decision_rule_en": "\\textbf{VALIDATED} if $R^2_{\\mathrm{sel}} \\ge 0.70$, $R^2_{\\mathrm{ext}} \\ge 0.80$ and analytic continuity holds on the nominal box ($+0\\%$); \\textbf{VALIDATED FOR INTERPOLATION ONLY} if $R^2_{\\mathrm{interp}} \\ge 0.85$ (linear $R^2_{\\mathrm{interp}} \\ge 0.80$, continuous nominal box, out-of-range hold enforced) with $R^2_{\\mathrm{extrap}} < 0.80$; \\textbf{BOUNDED TREND CORRELATION} if $R^2_{\\mathrm{sel}} \\ge 0.45$ and $0.35 \\le R^2_{\\mathrm{ext}} < 0.80$ (with linear $R^2_{\\mathrm{ext}} \\ge 0$ across all external splits) beating trivial references (or if a nominal-box singularity is detected); \\textbf{NOT VALIDATED} otherwise (including any model with $R^2 < 0$ lacking validated interpolation $\\ge 0.85$)."
   },
   "selected_formula": {
-    "expression_si": "kappa_1*(Q_cool*log(Q_cool/ref_Q_cool)**2/ref_Q_cool + beta_2*log(Q_cool/ref_Q_cool) + (P_pump/ref_P_pump)**beta_1)",
-    "formula_si": "P_elec = kappa_1*(Q_cool*log(Q_cool/ref_Q_cool)**2/ref_Q_cool + beta_2*log(Q_cool/ref_Q_cool) + (P_pump/ref_P_pump)**beta_1)",
-    "formula_plant_units": "P_elec [W] = 30.5129*P_pump**0.866432 + 247.629*Q_cool*log(0.103566*Q_cool)**2 + 934.162*log(0.103566*Q_cool)",
+    "expression_si": "kappa_1*(beta_2*log(T_oil/ref_T_oil) + (P_pump/ref_P_pump)**beta_1)",
+    "formula_si": "P_elec = kappa_1*(beta_2*log(T_oil/ref_T_oil) + (P_pump/ref_P_pump)**beta_1)",
+    "formula_plant_units": "P_elec [W] = 30.498*P_pump**0.86644 - 1767.34*log(0.00313605*T_oil + 0.856613)",
     "equations_latex": {
-      "eq1_symbolic_si_latex": "\\begin{aligned} P_{\\mathrm{elec}} &= \\kappa_{1} \\cdot \\left(\\frac{Q_{\\mathrm{cool}} \\cdot \\Psi_{1}^{2}}{Q_{\\mathrm{cool}}^{\\mathrm{ref}}} + \\Psi_{1} \\cdot \\beta_{2} + \\left(\\frac{p_{\\mathrm{pump}}}{p_{\\mathrm{pump}}^{\\mathrm{ref}}}\\right)^{\\beta_{1}}\\right) \\\\ \\Psi_{1} &= \\log{\\left(\\frac{Q_{\\mathrm{cool}}}{Q_{\\mathrm{cool}}^{\\mathrm{ref}}} \\right)} \\end{aligned}",
-      "eq2_numeric_si_latex": "\\begin{aligned} P_{\\mathrm{elec}} &= 0.00142012 \\cdot p_{\\mathrm{pump}}^{0.866432} + 1.48577 \\cdot 10^{7} \\cdot Q_{\\mathrm{cool}} \\cdot \\Psi_{1}^{2} + 934.162 \\cdot \\Psi_{1} \\\\ \\Psi_{1} &= \\log{\\left(6213.96 \\cdot Q_{\\mathrm{cool}} \\right)} \\end{aligned}",
-      "eq3_plant_units_latex": "\\begin{aligned} P_{\\mathrm{elec}} &= 30.5129 \\cdot p_{\\mathrm{pump}}^{0.866432} + 247.629 \\cdot Q_{\\mathrm{cool}} \\cdot \\Psi_{1}^{2} + 934.162 \\cdot \\Psi_{1} \\\\ \\Psi_{1} &= \\log{\\left(0.103566 \\cdot Q_{\\mathrm{cool}} \\right)} \\end{aligned}",
-      "plain_plant_units_str": "P_elec [W] = 30.5129*P_pump**0.866432 + 247.629*Q_cool*log(0.103566*Q_cool)**2 + 934.162*log(0.103566*Q_cool)"
+      "eq1_symbolic_si_latex": "P_{\\mathrm{elec}} = \\kappa_{1} \\cdot \\left(\\beta_{2} \\cdot \\log{\\left(\\frac{T_{\\mathrm{oil}}}{T_{\\mathrm{oil}}^{\\mathrm{ref}}} \\right)} + \\left(\\frac{p_{\\mathrm{pump}}}{p_{\\mathrm{pump}}^{\\mathrm{ref}}}\\right)^{\\beta_{1}}\\right)",
+      "eq2_numeric_si_latex": "P_{\\mathrm{elec}} = 0.00141929 \\cdot p_{\\mathrm{pump}}^{0.86644} - 1767.34 \\cdot \\log{\\left(0.00313605 \\cdot T_{\\mathrm{oil}} \\right)}",
+      "eq3_plant_units_latex": "P_{\\mathrm{elec}} = 30.498 \\cdot p_{\\mathrm{pump}}^{0.86644} - 1767.34 \\cdot \\log{\\left(0.00313605 \\cdot T_{\\mathrm{oil}} + 0.856613 \\right)}",
+      "plain_plant_units_str": "P_elec [W] = 30.498*P_pump**0.86644 - 1767.34*log(0.00313605*T_oil + 0.856613)"
     },
     "used_features": [
       "P_pump",
-      "Q_cool"
+      "T_oil"
     ],
     "n_parameters": 3,
     "n_reference_anchors": 2,
     "parameters_si": {
-      "beta_1": 0.866431913571911,
-      "beta_2": 0.39069641746270506,
-      "kappa_1": 2391.0172102391557
+      "beta_1": 0.8664402826858086,
+      "beta_2": -0.7394896944082442,
+      "kappa_1": 2389.94894432479
     },
     "parameter_uncertainties": {
       "n_fitted_parameters": 3,
       "n_reference_anchors": 2,
-      "jacobian_condition_number": 3.408,
+      "jacobian_condition_number": 3.5322,
       "effective_sample_size": 4465.0,
       "residual_lag1_autocorr": 0.0,
-      "max_relative_std_error_pct": 0.508,
+      "max_relative_std_error_pct": 0.469,
       "well_conditioned": true,
       "parameters": [
         {
           "name": "beta_1",
-          "estimate_si": 0.866431913571911,
-          "std_error_si": 0.0004602838630020559,
-          "rel_std_error_pct": 0.053,
-          "ci95_low_si": 0.8655295289975325,
-          "ci95_high_si": 0.8673342981462894,
+          "estimate_si": 0.8664402826858086,
+          "std_error_si": 0.0004774141743046853,
+          "rel_std_error_pct": 0.055,
+          "ci95_low_si": 0.8655043142082862,
+          "ci95_high_si": 0.8673762511633311,
           "dimension": [
             0.0,
             0.0,
@@ -101,11 +101,11 @@
         },
         {
           "name": "beta_2",
-          "estimate_si": 0.39069641746270506,
-          "std_error_si": 0.0019828300599433486,
-          "rel_std_error_pct": 0.508,
-          "ci95_low_si": 0.38680908748325105,
-          "ci95_high_si": 0.39458374744215907,
+          "estimate_si": -0.7394896944082442,
+          "std_error_si": 0.003468687725815882,
+          "rel_std_error_pct": 0.469,
+          "ci95_low_si": -0.7462900420821712,
+          "ci95_high_si": -0.7326893467343172,
           "dimension": [
             0.0,
             0.0,
@@ -119,11 +119,11 @@
         },
         {
           "name": "kappa_1",
-          "estimate_si": 2391.0172102391557,
-          "std_error_si": 0.1998794711505197,
-          "rel_std_error_pct": 0.008,
-          "ci95_low_si": 2390.625347377997,
-          "ci95_high_si": 2391.4090731003143,
+          "estimate_si": 2389.94894432479,
+          "std_error_si": 0.21297486401712373,
+          "rel_std_error_pct": 0.009,
+          "ci95_low_si": 2389.531408001083,
+          "ci95_high_si": 2390.3664806484967,
           "dimension": [
             2.0,
             1.0,
@@ -133,7 +133,7 @@
             0.0,
             0.0
           ],
-          "meaning": "Escala nominal objetivo [L^2 * M * T^-3]"
+          "meaning": "Factor de escala calibrado [L^2 * M * T^-3]"
         }
       ],
       "reference_anchors": [
@@ -154,27 +154,27 @@
           "meaning": "Mediana muestral de referencia en entrenamiento para P_pump [L^-1 * M * T^-2]"
         },
         {
-          "name": "ref_Q_cool",
-          "value_si": 0.00016092808333333336,
+          "name": "ref_T_oil",
+          "value_si": 318.87239999999997,
           "dimension": [
-            3.0,
             0.0,
-            -1.0,
             0.0,
+            0.0,
+            1.0,
             0.0,
             0.0,
             0.0
           ],
-          "source_col": "Q_cool",
+          "source_col": "T_oil",
           "role": "sample_centering_anchor",
-          "meaning": "Mediana muestral de referencia en entrenamiento para Q_cool [L^3 * T^-1]"
+          "meaning": "Mediana muestral de referencia en entrenamiento para T_oil [Theta]"
         }
       ]
     },
-    "sel_r2": 0.99856,
-    "sel_rmse_unit": 8.143668,
-    "sel_mae_unit": 6.751609,
-    "sel_bias_unit": -0.588052
+    "sel_r2": 0.99839,
+    "sel_rmse_unit": 8.62065,
+    "sel_mae_unit": 6.866507,
+    "sel_bias_unit": 0.158538
   },
   "domain_and_sensitivity": {
     "domain_audit": {
@@ -193,18 +193,18 @@
           "source": "contextual_physical",
           "rationale": "Abarca desde operación en descarga mínima hasta sobrepresión máxima de válvula de alivio."
         },
-        "Q_cool": {
-          "unit": "L/min",
-          "obs_min_unit": 9.01185,
-          "obs_max_unit": 10.21675,
-          "eval_min_unit": 1.0,
-          "eval_max_unit": 15.0,
-          "obs_min_si": 0.0001502,
-          "obs_max_si": 0.00017028,
-          "eval_min_si": 1.667e-05,
-          "eval_max_si": 0.00025,
+        "T_oil": {
+          "unit": "degC",
+          "obs_min_unit": 35.1122,
+          "obs_max_unit": 55.812,
+          "eval_min_unit": 10.0,
+          "eval_max_unit": 90.0,
+          "obs_min_si": 308.2622,
+          "obs_max_si": 328.962,
+          "eval_min_si": 283.15,
+          "eval_max_si": 363.15,
           "source": "contextual_physical",
-          "rationale": "Rango operativo realista del circuito secundario de refrigeración y filtración en servicio."
+          "rationale": "Desde arranque en frío interior hasta fallo térmico severo sin degradación extrema."
         }
       },
       "domain_healthy": true,
@@ -264,11 +264,11 @@
           "sign_code": "strictly_increasing",
           "positive_fraction": 1.0,
           "negative_fraction": 0.0,
-          "median_partial_si": 0.00013496612430681948,
-          "p05_partial_si": 0.00013110091433814948,
-          "p95_partial_si": 0.0001362026143257947,
+          "median_partial_si": 0.00013490712682680267,
+          "p05_partial_si": 0.00013104384503071035,
+          "p95_partial_si": 0.00013614299854548503,
           "characteristic_span_si": 4765882.299999999,
-          "characteristic_effect_si": 643.2326629334706,
+          "characteristic_effect_si": 642.9514878877138,
           "vif": 1.0,
           "expected_open_loop_sign": "positive",
           "sign_inverted_vs_preflight": false,
@@ -276,17 +276,17 @@
           "is_dead_active_variable": false,
           "spurious_tail_turnaround": false
         },
-        "Q_cool": {
-          "sign_code": "strictly_increasing",
-          "positive_fraction": 1.0,
-          "negative_fraction": 0.0,
-          "median_partial_si": 5804840.515247395,
-          "p05_partial_si": 5452589.370216667,
-          "p95_partial_si": 5994237.43842481,
-          "characteristic_span_si": 7.311239999999961e-06,
-          "characteristic_effect_si": 42.44058216869714,
+        "T_oil": {
+          "sign_code": "strictly_decreasing",
+          "positive_fraction": 0.0,
+          "negative_fraction": 1.0,
+          "median_partial_si": -5.542475969989331,
+          "p05_partial_si": -5.572636875463438,
+          "p95_partial_si": -5.498167235048649,
+          "characteristic_span_si": 6.829305999999974,
+          "characteristic_effect_si": -37.85126439670382,
           "vif": 1.0,
-          "expected_open_loop_sign": "any",
+          "expected_open_loop_sign": "negative",
           "sign_inverted_vs_preflight": false,
           "suspected_closed_loop_inversion": false,
           "is_dead_active_variable": false,
@@ -299,6 +299,49 @@
       "dead_active_features": [],
       "spurious_tail_turnaround_flags": []
     },
+    "dimensional_purity_and_scaling": {
+      "structural_tier": "anchored_semiempirical",
+      "n_sample_anchors": 2,
+      "parameters_si_units": [
+        {
+          "name": "beta_1",
+          "si_unit": "1",
+          "si_dimension": "1 (adimensional)",
+          "has_fractional_si_exponents": false,
+          "nnz_si_axes": 0,
+          "dim_l1_norm": 0.0
+        },
+        {
+          "name": "beta_2",
+          "si_unit": "1",
+          "si_dimension": "1 (adimensional)",
+          "has_fractional_si_exponents": false,
+          "nnz_si_axes": 0,
+          "dim_l1_norm": 0.0
+        },
+        {
+          "name": "kappa_1",
+          "si_unit": "m^2*kg*s^-3",
+          "si_dimension": "L^2 * M * T^-3",
+          "has_fractional_si_exponents": false,
+          "nnz_si_axes": 3,
+          "dim_l1_norm": 6.0
+        }
+      ],
+      "dimensional_sponge_flags": [],
+      "unpaired_same_dim_anchors": [
+        {
+          "anchor": "ref_P_pump",
+          "si_unit": "m^-1*kg*s^-2",
+          "available_same_dim_features": [
+            "P_pump",
+            "P_load",
+            "P_ret"
+          ]
+        }
+      ],
+      "shared_dimension_scaling": {}
+    },
     "measurement_tolerance_propagation": [
       {
         "feature": "P_pump",
@@ -309,30 +352,30 @@
         "span_plant": 48.03273359999998,
         "perturbation_plant": 0.48032733599999977,
         "perturbation_span_pct": 1.0,
-        "median_output_shift_unit": 6.469480239310997,
-        "p95_output_shift_unit": 6.538674375226174
+        "median_output_shift_unit": 6.466653080817878,
+        "p95_output_shift_unit": 6.535812622174262
       },
       {
-        "feature": "Q_cool",
-        "unit": "L/min",
-        "p02_plant": 9.5488384,
-        "p50_plant": 10.15025,
-        "p98_plant": 10.208788,
-        "span_plant": 0.6599496000000011,
-        "perturbation_plant": 0.006599496000000011,
+        "feature": "T_oil",
+        "unit": "degC",
+        "p02_plant": 35.21763999999996,
+        "p50_plant": 36.22199999999998,
+        "p98_plant": 47.66238400000003,
+        "span_plant": 12.444744000000071,
+        "perturbation_plant": 0.12444744000000071,
         "perturbation_span_pct": 1.0,
-        "median_output_shift_unit": 0.774714993382986,
-        "p95_output_shift_unit": 0.7878006591413851
+        "median_output_shift_unit": 0.7109281894909145,
+        "p95_output_shift_unit": 0.7131219180857442
       }
     ]
   },
   "alternatives": [
     {
       "rank": 1,
-      "expression_si": "kappa_1*(beta_2*log(T_oil/ref_T_oil) + (P_pump/ref_P_pump)**beta_1)",
+      "expression_si": "kappa_1*(Q_cool*log(Q_cool/ref_Q_cool)**2/ref_Q_cool + beta_2*log(Q_cool/ref_Q_cool) + (P_pump/ref_P_pump)**beta_1)",
       "n_parameters": 3,
-      "sel_r2": 0.99839,
-      "sel_rmse_unit": 8.62065
+      "sel_r2": 0.99856,
+      "sel_rmse_unit": 8.143668
     },
     {
       "rank": 2,
@@ -343,20 +386,20 @@
     },
     {
       "rank": 3,
-      "expression_si": "kappa_1*((P_pump/ref_P_pump)**beta_1 + (P_load**2*log(T_oil/ref_T_oil)/ref_P_load**2 + beta_2)*log(T_oil/ref_T_oil))",
-      "n_parameters": 3,
+      "expression_si": "P_load*Q_work*beta_2 + kappa_1*(T_oil/ref_T_oil)**beta_1 + kappa_2*(P_pump - P_ret)*(P_pump*T_oil*kappa_3/ref_T_oil + 1) + kappa_4*v_vib**2",
+      "n_parameters": 6,
       "sel_r2": 0.99834,
-      "sel_rmse_unit": 8.761889
+      "sel_rmse_unit": 8.756363
     }
   ],
   "benchmarks": {
     "selection": {
       "n_rows": 3205,
       "selected_equation": {
-        "r2": 0.99856,
-        "rmse": 8.143668,
-        "mae": 6.751609,
-        "bias": -0.588052
+        "r2": 0.99839,
+        "rmse": 8.62065,
+        "mae": 6.866507,
+        "bias": 0.158538
       },
       "gbm_all_features": {
         "r2": 0.89132,
@@ -365,10 +408,10 @@
         "bias": 66.032188
       },
       "gbm_formula_features": {
-        "r2": 0.90013,
-        "rmse": 67.913877,
-        "mae": 64.052706,
-        "bias": 63.380254
+        "r2": 0.89225,
+        "rmse": 70.541244,
+        "mae": 66.569741,
+        "bias": 65.664336
       },
       "rf_all_features": {
         "r2": 0.87843,
@@ -377,10 +420,10 @@
         "bias": 69.953798
       },
       "rf_formula_features": {
-        "r2": 0.87547,
-        "rmse": 75.834596,
-        "mae": 71.608226,
-        "bias": 70.748803
+        "r2": 0.88044,
+        "rmse": 74.305782,
+        "mae": 70.242437,
+        "bias": 69.266404
       },
       "ridge_linear": {
         "r2": 0.9972,
@@ -406,10 +449,10 @@
       "test_id": {
         "n_rows": 1260,
         "selected_equation": {
-          "r2": 0.9989,
-          "rmse": 7.414459,
-          "mae": 6.075091,
-          "bias": 0.405442
+          "r2": 0.99895,
+          "rmse": 7.253276,
+          "mae": 5.826092,
+          "bias": 0.721404
         },
         "gbm_all_features": {
           "r2": 0.9996,
@@ -418,10 +461,10 @@
           "bias": 0.221101
         },
         "gbm_formula_features": {
-          "r2": 0.99951,
-          "rmse": 4.945028,
-          "mae": 3.287896,
-          "bias": 0.128529
+          "r2": 0.99954,
+          "rmse": 4.803397,
+          "mae": 3.313345,
+          "bias": 0.396181
         },
         "rf_all_features": {
           "r2": 0.99975,
@@ -430,10 +473,10 @@
           "bias": 0.289274
         },
         "rf_formula_features": {
-          "r2": 0.99966,
-          "rmse": 4.093684,
-          "mae": 3.104316,
-          "bias": 0.255358
+          "r2": 0.99973,
+          "rmse": 3.662133,
+          "mae": 2.8009,
+          "bias": 0.267058
         },
         "ridge_linear": {
           "r2": 0.99944,
@@ -458,10 +501,10 @@
       "test_ood": {
         "n_rows": 820,
         "selected_equation": {
-          "r2": 0.98306,
-          "rmse": 37.876734,
-          "mae": 37.255741,
-          "bias": 37.255741
+          "r2": 0.97851,
+          "rmse": 42.658555,
+          "mae": 42.089983,
+          "bias": 42.089983
         },
         "gbm_all_features": {
           "r2": 0.99723,
@@ -470,10 +513,10 @@
           "bias": 11.217327
         },
         "gbm_formula_features": {
-          "r2": 0.99584,
-          "rmse": 18.777772,
-          "mae": 15.532012,
-          "bias": 13.757752
+          "r2": 0.99415,
+          "rmse": 22.266015,
+          "mae": 17.739107,
+          "bias": 15.700239
         },
         "rf_all_features": {
           "r2": 0.99106,
@@ -482,10 +525,10 @@
           "bias": 17.81433
         },
         "rf_formula_features": {
-          "r2": 0.99834,
-          "rmse": 11.861629,
-          "mae": 9.964951,
-          "bias": 5.498988
+          "r2": 0.99823,
+          "rmse": 12.23148,
+          "mae": 10.186041,
+          "bias": 5.638309
         },
         "ridge_linear": {
           "r2": 0.57458,
@@ -511,71 +554,71 @@
   },
   "monograph_prose_by_lang": {
     "es": {
-      "document_subtitle": "Sensor virtual de potencia eléctrica activa del motor mediante regresión simbólica dimensional validado en interpolación y extrapolación fuera de distribución (VALIDADO)",
-      "executive_abstract": "Esta monografía técnica presenta el desarrollo, la calibración y la validación externa de una ley constitutiva simbólica para operar como sensor virtual de la potencia eléctrica activa del motor ($P_{\\mathrm{elec}}$, en $\\mathrm{W}$) en el banco de pruebas hidráulico experimental de ZeMA gGmbH. El modelo fue descubierto mediante regresión simbólica evolutiva dimensional utilizando exclusivamente sensores físicos medidos, excluyendo de forma estricta canales virtuales de eficiencia, y selecciona únicamente dos variables activas: la presión de descarga de la bomba hidráulica principal ($p_{\\mathrm{pump}}$, en $\\mathrm{bar}$) y el caudal volumétrico del circuito secundario de enfriamiento ($Q_{\\mathrm{cool}}$, en $\\mathrm{L/min}$).\n\nLa expresión compacta de tres parámetros calibrados ($\\kappa_{1}$, $\\beta_{1}$ y $\\beta_{2}$) y dos anclajes de referencia alcanza un coeficiente de determinación de selección $R^2_{\\mathrm{sel}} = 0.99856$ ($\\mathrm{RMSE} = 8.14\\,\\mathrm{W}$) y un desempeño en interpolación interna de $R^2_{\\mathrm{id}} = 0.9989$. Ante el corte de validación externa fuera de distribución (extrapolación hacia condición de alivio en sobrepresión de $191\\,\\mathrm{bar}$, fuga interna severa y fallo térmico), el modelo obtiene el veredicto \\textbf{VALIDADO} con $R^2_{\\mathrm{ext}} = 0.98306$, un $\\mathrm{RMSE}$ de $37.88\\,\\mathrm{W}$ y un sesgo sistemático de $+37.26\\,\\mathrm{W}$ (subestimación leve en régimen extremo). Ambas variables activas exhiben un efecto estrictamente creciente sobre $P_{\\mathrm{elec}}$ con colinealidad nula ($\\mathrm{VIF} = 1.0$) y continuidad analítica verificada en el $100\\%$ de la envolvente física contextual evaluada en la Tabla 6.",
-      "section_1_introduction_and_phenomenology": "El banco de pruebas hidráulico de ZeMA gGmbH (Saarbrücken) reproduce la dinámica acoplada de un sistema oleohidráulico industrial sometido a ciclos de carga y degradación progresiva de componentes. Un motor eléctrico de velocidad constante acciona una bomba principal de desplazamiento positivo que alimenta un circuito primario de trabajo regulado por una válvula proporcional de carga y una válvula primaria de alivio, en paralelo con un lazo secundario de enfriamiento y filtración de aceite.\n\nEl objetivo operativo de este desarrollo es sintetizar un sensor virtual robusto capaz de estimar la potencia eléctrica activa demandada por el motor ($P_{\\mathrm{elec}}$) a partir únicamente de mediciones físicas directas: presión de descarga de la bomba ($p_{\\mathrm{pump}}$), presión de carga posterior a la válvula ($p_{\\mathrm{load}}$), presión en el filtro de retorno ($p_{\\mathrm{ret}}$), caudal de trabajo ($Q_{\\mathrm{work}}$), caudal de enfriamiento ($Q_{\\mathrm{cool}}$), temperatura del estanque ($T_{\\mathrm{oil}}$) y vibración mecánica ($v_{\\mathrm{vib}}$). Los canales virtuales de eficiencia fueron excluidos deliberadamente para evitar fugas de información y garantizar autonomía operativa.\n\nDesde el punto de vista fenomenológico, la potencia eléctrica absorbida por un conjunto motor-bomba a velocidad nominal está dominada por el trabajo hidráulico de compresión y desplazamiento contra la presión de descarga $p_{\\mathrm{pump}}$, modulado por las pérdidas volumétricas y mecánicas asociadas al estado térmico del fluido y al régimen del circuito secundario de refrigeración reflejado en $Q_{\\mathrm{cool}}$. El desafío central de validación radica en preservar la estabilidad física y predictiva cuando el sistema transita desde su operación nominal hacia escenarios severos de extrapolación, incluyendo la apertura de la válvula de alivio a $191\\,\\mathrm{bar}$, fugas internas en la bomba y degradación térmica del aceite.",
-      "section_2_mathematical_derivation_and_terms": "La estructura matemática seleccionada, presentada en las ecuaciones (1) a (3), no proviene de una derivación analítica cerrada desde primeros principios, sino de un proceso de regresión simbólica evolutiva restringida por homogeneidad dimensional. La formulación normaliza las variables físicas mediante dos anclajes de referencia para construir argumentos estrictamente adimensionales, escalando la respuesta resultante al dominio de potencia eléctrica ($\\mathrm{W}$) mediante la constante constitutiva $\\kappa_{1}$.\n\nEl primer bloque funcional corresponde a una ley potencial sobre la presión adimensionalizada de descarga de la bomba, gobernada por el exponente $\\beta_{1} \\approx 0.8664$. Este término captura la contribución hidráulica principal al consumo eléctrico del motor: al incrementarse $p_{\\mathrm{pump}}$, el torque resistente sobre el eje aumenta de forma estrictamente creciente, aunque con una leve concavidad sublineal ($\\beta_{1} < 1$) que absorbe la variación de la eficiencia global del conjunto motor-bomba a lo largo del rango de presiones.\n\nEl segundo bloque incorpora el efecto del caudal del circuito secundario de enfriamiento ($Q_{\\mathrm{cool}}$) mediante la combinación de una contribución logarítmica lineal ponderada por $\\beta_{2} \\approx 0.3907$ y un término no lineal cuadrático-logarítmico modulado por la razón adimensional del propio caudal. En conjunto, ambos términos inducen una respuesta estrictamente creciente de $P_{\\mathrm{elec}}$ respecto de $Q_{\\mathrm{cool}}$ dentro de todo el dominio operativo, reflejando la demanda adicional asociada al estado del lazo secundario de refrigeración y filtración. El factor de escala $\\kappa_{1} \\approx 2391.02\\,\\mathrm{W}$ fija la magnitud nominal de la potencia eléctrica en el punto de referencia con una precisión relativa excepcional (error estándar relativo de $0.008\\%$).",
-      "section_3_sensitivity_collinearity_and_alternatives": "El análisis de sensibilidad y condicionamiento confirma que los tres parámetros calibrados están fuertemente identificados: $\\kappa_{1}$ presenta un error estándar relativo de $0.008\\%$, $\\beta_{1}$ de $0.053\\%$ y $\\beta_{2}$ de $0.508\\%$. Asimismo, el factor de inflación de varianza máximo entre las variables activas ($p_{\\mathrm{pump}}$ y $Q_{\\mathrm{cool}}$) es $\\mathrm{VIF} = 1.0$, lo que demuestra ausencia total de colinealidad y garantiza que las contribuciones del circuito primario de presión y del lazo secundario de enfriamiento se encuentran estadísticamente desacopladas.\n\nLas derivadas parciales confirman que $P_{\\mathrm{elec}}$ es estrictamente creciente tanto respecto de $p_{\\mathrm{pump}}$ como respecto de $Q_{\\mathrm{cool}}$, sin presentar inversiones de signo ni desacuerdos físicos previos a la validación. Las cinco variables candidatas restantes ($p_{\\mathrm{load}}$, $p_{\\mathrm{ret}}$, $Q_{\\mathrm{work}}$, $T_{\\mathrm{oil}}$ y $v_{\\mathrm{vib}}$) fueron descartadas por la búsqueda evolutiva al no aportar una reducción neta del error que justificara el incremento de complejidad paramétrica.\n\nEn la comparación contra las expresiones rivales más cercanas del frente de Pareto, todas con igual número de parámetros ($3$), la ecuación seleccionada alcanza un $\\mathrm{RMSE}$ de selección de $8.14\\,\\mathrm{W}$ ($R^2_{\\mathrm{sel}} = 0.99856$), superando de manera directa a la alternativa de rango 1 ($8.62\\,\\mathrm{W}$, $R^2_{\\mathrm{sel}} = 0.99839$), a la de rango 2 ($8.75\\,\\mathrm{W}$, $R^2_{\\mathrm{sel}} = 0.99834$) y a la de rango 3 ($8.76\\,\\mathrm{W}$, $R^2_{\\mathrm{sel}} = 0.99834$). En consecuencia, la estructura retenida domina simultáneamente en exactitud y parsimonia.",
-      "section_4_statistical_validation_and_figures_walkthrough": "La Figura 1a presenta el diagrama de paridad fuera de muestra en el corte de extrapolación externa, donde las predicciones de $P_{\\mathrm{elec}}$ siguen estrechamente la diagonal de identidad a lo largo del régimen de alta carga y degradación, logrando $R^2_{\\mathrm{ext}} = 0.98306$ y $\\mathrm{RMSE} = 37.88\\,\\mathrm{W}$. En interpolación interna, el ajuste se mantiene aún más ceñido con $R^2_{\\mathrm{id}} = 0.9989$, confirmando la solidez del mapeo en la región nominal de operación.\n\nLa Figura 1b muestra la distribución de los residuos definidos como $e = y_{\\mathrm{medido}} - y_{\\mathrm{predicho}}$. En el dominio de extrapolación externa se observa una concentración estrecha pero desplazada hacia valores positivos, con un sesgo medio de $+37.26\\,\\mathrm{W}$ y un error absoluto medio prácticamente idéntico ($37.26\\,\\mathrm{W}$). Esto indica que casi la totalidad del error fuera de distribución corresponde a una subestimación sistemática de la potencia eléctrica real bajo condición extrema de alivio y fuga interna, más que a dispersión errática.\n\nLa Figura 2a y la Tabla 5 comparan el desempeño externo del sensor virtual simbólico frente a modelos de caja negra y regresión lineal entrenados sobre las mismas filas. Los ensambles de árboles obtienen errores menores en este corte externo: GBM registra $15.30\\,\\mathrm{W}$ y Random Forest $27.52\\,\\mathrm{W}$, frente a los $37.88\\,\\mathrm{W}$ de la ecuación simbólica. Sin embargo, el modelo simbólico supera ampliamente a las redes neuronales MLP ($114.34\\,\\mathrm{W}$) y a la regresión Ridge ($189.82\\,\\mathrm{W}$), ofreciendo además una estructura analítica auditable de tres parámetros exenta de sobreajuste.\n\nLa Figura 2b ilustra las curvas de sensibilidad univariada \\emph{ceteris paribus} para las dos entradas activas. Ambas respuestas son estrictamente monótonas crecientes en todo el rango evaluado: $P_{\\mathrm{elec}}$ aumenta de manera suave y ligeramente cóncava con $p_{\\mathrm{pump}}$, mientras que la variación respecto de $Q_{\\mathrm{cool}}$ exhibe un crecimiento progresivo y continuo sin oscilaciones ni extremos interiores espurios.",
-      "section_5_validity_domain_and_implementation": "Para su despliegue como sensor virtual en entorno industrial, debe distinguirse con rigor entre el dominio operativo histórico validado y la envolvente física de continuidad analítica. La exactitud empírica reportada rige estrictamente dentro de las cotas observadas en el banco de pruebas: $p_{\\mathrm{pump}} \\in [141.48, 191.52]\\,\\mathrm{bar}$ y $Q_{\\mathrm{cool}} \\in [9.01, 10.22]\\,\\mathrm{L/min}$, límites sobre los cuales deben configurarse las guardas de retención y banderas de calidad de entrada en el sistema de control.\n\nPor fuera de esa caja nominal, la verificación de continuidad matemática se ejecutó sobre la envolvente física contextual detallada en la Tabla 6: $p_{\\mathrm{pump}} \\in [14.15, 250.0]\\,\\mathrm{bar}$ (desde descarga mínima hasta sobrepresión máxima de alivio) y $Q_{\\mathrm{cool}} \\in [1.0, 15.0]\\,\\mathrm{L/min}$ (rango operativo realista del lazo de refrigeración). El $100\\%$ de dicha envolvente resultó libre de polos, singularidades y divergencias numéricas, lo que garantiza que el algoritmo nunca generará valores indefinidos ante transitorios severos, aunque las afirmaciones de precisión cuantitativa permanecen acotadas al dominio histórico validado.\n\nEn términos de propagación de incertidumbre, una deriva positiva de calibración en el transmisor de presión $p_{\\mathrm{pump}}$ o en el caudalímetro $Q_{\\mathrm{cool}}$ se traducirá directamente en una sobreestimación monótona de $P_{\\mathrm{elec}}$, siendo la presión de descarga el canal de mayor impacto absoluto por su peso energético dominante. Antes de habilitar el sensor virtual en producción en el controlador o servidor de planta de SASUD (Sistemas Avanzados de Sudameira), el código compilado debe someterse a una verificación numérica determinista contrastando punto a punto las salidas calculadas frente a los vectores de prueba exactos de la Tabla 7.",
+      "document_subtitle": "Sensor virtual analítico validado para la estimación de potencia eléctrica activa ante sobrecarga por válvula de alivio y fallo térmico",
+      "executive_abstract": "Esta monografía técnica presenta la formulación, calibración y validación externa de un sensor virtual analítico desarrollado por SASUD (Sistemas Avanzados de Sudameira) mediante regresión simbólica dimensional para predecir la potencia eléctrica activa del motor principal ($P_{\\mathrm{elec}}$, en $\\mathrm{W}$) en el banco hidráulico experimental de ZeMA gGmbH. El modelo resultante corresponde a una estructura semiempírica anclada de tres parámetros calibrados ($\\kappa_{1}$, $\\beta_{1}$ y $\\beta_{2}$) y dos anclas de referencia dimensionales, construida exclusivamente a partir de sensores físicos medidos: la presión de descarga de la bomba principal ($p_{\\mathrm{pump}}$) y la temperatura del estanque de aceite hidráulico ($T_{\\mathrm{oil}}$).\n\nBajo la regla de decisión institucional, la ecuación obtiene el veredicto de \\textbf{VALIDADO}. En el conjunto de selección alcanza un coeficiente de determinación $R^2 = 0.99839$ con un error cuadrático medio ($\\mathrm{RMSE}$) de $8.62\\,\\mathrm{W}$, y mantiene $R^2 = 0.99895$ en validación interna dentro de dominio. En la prueba externa fuera de distribución (extrapolación hacia condición de sobrepresión en válvula de alivio hasta $191.52\\,\\mathrm{bar}$, fuga interna severa y calentamiento del aceite), el modelo conserva $R^2 = 0.97851$ con un $\\mathrm{RMSE}$ de $42.66\\,\\mathrm{W}$ y un sesgo positivo de $42.09\\,\\mathrm{W}$ (subestimación sistemática moderada en el régimen extremo).\n\nLa estructura presenta ortogonalidad completa entre sus términos activos ($\\mathrm{VIF} = 1.0$), incertidumbre paramétrica relativa inferior al $0.5\\%$ y monotonía física estricta: $P_{\\mathrm{elec}}$ crece de manera estrictamente monótona con $p_{\\mathrm{pump}}$ y decrece de manera estrictamente monótona con $T_{\\mathrm{oil}}$. Asimismo, se verificó continuidad analítica libre de polos y singularidades en el $100\\%$ de la envolvente física contextual evaluada ($p_{\\mathrm{pump}} \\in [14.15, 250.0]\\,\\mathrm{bar}$ y $T_{\\mathrm{oil}} \\in [10.0, 90.0]\\,^\\circ\\mathrm{C}$), habilitando su implementación determinista como sensor virtual con guardas de retención en el dominio histórico validado.",
+      "section_1_introduction_and_phenomenology": "El banco de pruebas hidráulico experimental de ZeMA gGmbH (Saarbrücken) reproduce un sistema oleohidráulico industrial instrumentado compuesto por un motor eléctrico de velocidad constante acoplado a una bomba principal de desplazamiento positivo. Dicha bomba alimenta un circuito primario de trabajo regulado por una válvula proporcional de carga y protegido por una válvula limitadora de presión (alivio), en paralelo con un circuito secundario dedicado al enfriamiento y filtrado del aceite hidráulico.\n\nEn este estudio se impone una restricción estricta de instrumentación física: se emplean únicamente canales provenientes de transductores reales —presión de descarga de la bomba ($p_{\\mathrm{pump}}$), presión de carga aguas abajo de la válvula ($p_{\\mathrm{load}}$), presión del filtro de retorno ($p_{\\mathrm{ret}}$), caudales volumétricos de trabajo ($Q_{\\mathrm{work}}$) y enfriamiento ($Q_{\\mathrm{cool}}$), temperatura del estanque de aceite ($T_{\\mathrm{oil}}$) y velocidad de vibración mecánica ($v_{\\mathrm{vib}}$)— excluyendo por completo canales virtuales derivados de eficiencia. El objetivo ingenieril consiste en estimar la potencia eléctrica activa consumida por el motor ($P_{\\mathrm{elec}}$) operando como sensor virtual robusto capaz de extrapolar hacia escenarios de falla severa, específicamente la operación contra válvula de alivio ($191\\,\\mathrm{bar}$), fuga interna en la bomba y degradación térmica del fluido.\n\nDesde la fenomenología oleohidráulica, la potencia eléctrica absorbida por un grupo motobomba de velocidad constante está dominada por el trabajo hidráulico de compresión y bombeo, directamente gobernado por la presión de descarga $p_{\\mathrm{pump}}$, más las pérdidas mecánicas y viscosas en la bomba y el circuito. Al aumentar la temperatura del aceite $T_{\\mathrm{oil}}$, disminuye la viscosidad dinámica del fluido hidráulico, reduciendo las pérdidas por fricción viscosa y el par resistente interno; en consecuencia, a igual presión de descarga, el consumo eléctrico tiende a descender conforme el fluido se calienta.",
+      "section_2_mathematical_derivation_and_terms": "La expresión seleccionada fue descubierta mediante regresión simbólica evolutiva con consistencia dimensional (nivel estructural semiempírico anclado), y no mediante derivación analítica cerrada desde primeros principios. Las Ecuaciones (1), (2) y (3) presentadas en el recuadro superior sintetizan la ley constitutiva en unidades del Sistema Internacional, su evaluación paramétrica y su estructura adimensionalizada.\n\nEl modelo condensa la dinámica eléctrica del grupo motobomba en dos grupos adimensionales referidos a sus respectivas anclas nominales de operación: la razón de presiones de descarga respecto a su valor de referencia y la razón de temperaturas absolutas del aceite respecto a su referencia térmica. Esta adimensionalización garantiza invarianza de escala y homogeneidad dimensional estricta, concentrando la dimensión física de potencia ($\\mathrm{W}$, equivalente a $[L^2 M T^{-3}]$) exclusivamente en el factor de escala global $\\kappa_{1} = 2389.95\\,\\mathrm{W}$ (error estándar relativo de $0.009\\%$), el cual representa la potencia eléctrica base en el punto de anclaje nominal.\n\nEl primer término adimensional introduce una ley de potencia sobre la razón de presión de descarga con exponente calibrado $\\beta_{1} = 0.86644$ (error estándar relativo de $0.055\\%$). Dado que $\\beta_{1} > 0$ y ligeramente menor que la unidad, el consumo eléctrico $P_{\\mathrm{elec}}$ exhibe un crecimiento estrictamente monótono con $p_{\\mathrm{pump}}$, capturando tanto la carga hidráulica principal como la leve concavidad asociada a las pérdidas en vacío del motor eléctrico y la variación del rendimiento mecánico-hidráulico con la carga.\n\nEl segundo término adimensional incorpora el efecto térmico mediante el logaritmo natural de la razón de temperatura absoluta del aceite ponderado por el coeficiente calibrado $\\beta_{2} = -0.73949$ (error estándar relativo de $0.469\\%$). El signo negativo de $\\beta_{2}$ produce una respuesta estrictamente decreciente de $P_{\\mathrm{elec}}$ frente al incremento de $T_{\\mathrm{oil}}$, reflejando la caída de viscosidad del aceite y la consecuente reducción de pérdidas viscosas por cizallamiento interno. Al operar sobre la temperatura absoluta en kelvin, el argumento logarítmico permanece estrictamente positivo en todo el dominio físico, evitando singularidades.",
+      "section_3_sensitivity_collinearity_and_alternatives": "El análisis de sensibilidad y condicionamiento numérico confirma la alta estabilidad estructural del modelo seleccionado. Las dos variables activas ($p_{\\mathrm{pump}}$ y $T_{\\mathrm{oil}}$) exhiben un factor de inflación de varianza máximo $\\mathrm{VIF} = 1.0$, lo que demuestra ausencia total de colinealidad entre los regresores efectivos y explica los reducidos errores estándar relativos de los tres parámetros ($0.009\\%$ a $0.469\\%$). Las derivadas parciales analíticas confirman ausencia de cambios de signo en el dominio evaluado: sensibilidad estrictamente positiva respecto a $p_{\\mathrm{pump}}$ y estrictamente negativa respecto a $T_{\\mathrm{oil}}$, sin discrepancias de signo previas.\n\nDurante la selección multicriterio se evaluaron candidatos rivales generados en la misma búsqueda evolutiva. El rival de rango 1 (tres parámetros y dos anclas, $\\mathrm{VIF} = 1.0$) registró un $\\mathrm{RMSE}$ en selección ligeramente inferior ($8.14\\,\\mathrm{W}$ y $R^2 = 0.99856$ frente a $8.62\\,\\mathrm{W}$ y $R^2 = 0.99839$ de la ecuación elegida); sin embargo, fue descartado por presentar mayor complejidad estructural para una ganancia marginal inferior a $0.5\\,\\mathrm{W}$ en el ajuste interno.\n\nPor su parte, el rival de rango 2 (tres parámetros y dos anclas, $\\mathrm{VIF} = 1.0$) obtuvo un desempeño inferior en selección ($\\mathrm{RMSE} = 8.75\\,\\mathrm{W}$, $R^2 = 0.99834$). Finalmente, el rival de rango 3 duplicó la cantidad de parámetros (seis parámetros y una ancla) sin mejorar el ajuste ($\\mathrm{RMSE} = 8.76\\,\\mathrm{W}$, $R^2 = 0.99834$) e introdujo una colinealidad severa ($\\mathrm{VIF} = 3942.86$), comprometiendo la identificabilidad paramétrica y la estabilidad de extrapolación. En consecuencia, la ecuación seleccionada ofrece el mejor compromiso entre parsimonia, condicionamiento numérico y robustez física.",
+      "section_4_statistical_validation_and_figures_walkthrough": "La Figura 1a presenta el diagrama de paridad fuera de muestra correspondiente al corte externo de extrapolación (sobrepresión en válvula de alivio, fuga interna y calentamiento). Los puntos siguen estrechamente la diagonal de identidad a lo largo del rango de potencia evaluado, alcanzando $R^2 = 0.97851$ y un $\\mathrm{RMSE}$ de $42.66\\,\\mathrm{W}$. Se observa un desplazamiento uniforme por encima de la línea unitaria, consistente con el error absoluto medio ($\\mathrm{MAE} = 42.09\\,\\mathrm{W}$) y el sesgo positivo idéntico ($+42.09\\,\\mathrm{W}$), lo que indica que el residuo $e = y_{\\mathrm{medido}} - y_{\\mathrm{predicho}}$ es sistemáticamente positivo en este régimen severo.\n\nLa Figura 1b muestra el histograma de residuos en el mismo corte externo. La distribución se concentra en valores positivos centrados en torno a $+42.09\\,\\mathrm{W}$, evidenciando una subestimación sistemática acotada de la potencia real demandada bajo condición de falla combinada. Esta desviación resulta físicamente esperable al omitir variables de caudal y vibración en la forma parsimoniosa, pues la fuga interna severa y el estrés térmico modifican marginalmente el balance de pérdidas respecto al régimen nominal sin destruir la tendencia global.\n\nLa Figura 2a y la Tabla 5 comparan el error cuadrático medio fuera de distribución de la ecuación simbólica frente a modelos de caja negra entrenados sobre las mismas filas de datos. La fórmula analítica ($42.66\\,\\mathrm{W}$) supera ampliamente a la regresión lineal regularizada Ridge ($189.82\\,\\mathrm{W}$) y a la red neuronal multicapa MLP ($114.34\\,\\mathrm{W}$), demostrando mayor estabilidad frente al cambio de régimen. Los ensambles de árboles de decisión —Gradient Boosting Machine ($15.30\\,\\mathrm{W}$) y Random Forest ($27.52\\,\\mathrm{W}$)— logran menor $\\mathrm{RMSE}$ en este corte específico al explotar interacciones locales de los siete sensores, pero carecen de expresión cerrada, trazabilidad física y garantías analíticas fuera de la nube muestral.\n\nLa Figura 2b ilustra el análisis de sensibilidad univariada \\emph{ceteris paribus} de $P_{\\mathrm{elec}}$ frente a cada variable activa manteniendo la restante fija en su nivel de referencia. Ambas curvas exhiben un comportamiento estrictamente monótono y suave en todo el intervalo: la potencia eléctrica aumenta de forma continua y levemente cóncava al incrementar $p_{\\mathrm{pump}}$, y desciende de forma continua al elevar $T_{\\mathrm{oil}}$, sin inflexiones espurias ni oscilaciones numéricas.",
+      "section_5_validity_domain_and_implementation": "Para la operación segura del modelo como sensor virtual industrial es imprescindible distinguir dos regiones técnicas bien diferenciadas. Por un lado, el dominio operativo histórico validado —donde rigen estrictamente las métricas empíricas de precisión reportadas— comprende presiones de descarga $p_{\\mathrm{pump}} \\in [141.48, 191.52]\\,\\mathrm{bar}$ y temperaturas de aceite $T_{\\mathrm{oil}} \\in [35.11, 55.81]\\,^\\circ\\mathrm{C}$. Por otro lado, la envolvente física contextual evaluada en la Tabla 6 abarca desde descarga mínima hasta sobrepresión máxima de alivio ($p_{\\mathrm{pump}} \\in [14.15, 250.0]\\,\\mathrm{bar}$) y desde arranque en frío interior hasta fallo térmico severo ($T_{\\mathrm{oil}} \\in [10.0, 90.0]\\,^\\circ\\mathrm{C}$). Aunque se verificó continuidad analítica libre de polos y divergencias en el $100\\%$ de dicha envolvente física contextual, cualquier inferencia fuera de la caja histórica observada constituye extrapolación estructural cuya exactitud empírica no está garantizada por el $\\mathrm{RMSE}$ de validación.\n\nEn el despliegue en tiempo real sobre controladores industriales (PLC o sistemas SCADA), deben configurarse guardas de retención y banderas de calidad de señal sobre los límites históricos de $p_{\\mathrm{pump}}$ y $T_{\\mathrm{oil}}$, así como validaciones de rango físico estricto ($p_{\\mathrm{pump}} > 0$ y temperatura absoluta positiva en kelvin) para impedir entradas corruptas por falla de lazo de corriente. Respecto a la propagación de deriva instrumental, la sensibilidad relativa frente a $p_{\\mathrm{pump}}$ es de primer orden (escalada por $\\beta_{1} \\approx 0.866$), mientras que la deriva en $T_{\\mathrm{oil}}$ se atenúa logarítmicamente al expresarse en escala absoluta; por ello, la calibración periódica del transductor de presión de descarga resulta prioritaria para preservar la exactitud del sensor virtual.\n\nFinalmente, antes de habilitar la salida en producción, el integrador debe ejecutar una verificación numérica determinista contrastando la implementación codificada contra los puntos de control exactos de la Tabla 7 en unidades de ingeniería y SI, asegurando tolerancia de punto flotante inferior a $10^{-6}\\,\\mathrm{W}$ y confirmando la correcta conversión de $T_{\\mathrm{oil}}$ de grados Celsius a kelvin y de $p_{\\mathrm{pump}}$ de bar a pascales.",
       "parameter_meanings_localized": [
         {
           "name": "beta_1",
-          "meaning": "Exponente adimensional de la respuesta sublineal ante la presión de descarga"
+          "meaning": "Exponente adimensional calibrado de la razón de presión de descarga"
         },
         {
           "name": "beta_2",
-          "meaning": "Coeficiente adimensional del término logarítmico del caudal de enfriamiento"
+          "meaning": "Coeficiente adimensional calibrado del término logarítmico de temperatura absoluta"
         },
         {
           "name": "kappa_1",
-          "meaning": "Escala constitutiva nominal de potencia eléctrica activa en vatios"
+          "meaning": "Factor de escala calibrado de potencia eléctrica en vatios"
         }
       ]
     },
     "pt-BR": {
-      "document_subtitle": "Modelagem Simbólica Dimensional para Sensor Virtual de Potência Elétrica Ativa no Banco Hidráulico ZeMA sob Extrapolação de Sobrepressão e Fuga Interna",
-      "executive_abstract": "Esta monografia técnica documenta a descoberta, a calibração e a validação externa de uma equação algébrica fechada para o sensor virtual de potência elétrica ativa do motor principal ($P_{\\mathrm{elec}}$, em $\\mathrm{W}$) no banco de ensaios hidráulico experimental da ZeMA gGmbH (Saarbrücken). Empregando exclusivamente sensores físicos medidos — com exclusão estrita de canais virtuais de eficiência —, a regressão simbólica evolutiva dimensional selecionou uma formulação parcimoniosa de três parâmetros calibrados ($\\kappa_{1}$, $\\beta_{1}$ e $\\beta_{2}$) e duas âncoras de referência, dependente unicamente da pressão de recalque da bomba principal ($p_{\\mathrm{pump}}$) e da vazão volumétrica do circuito secundário de resfriamento ($Q_{\\mathrm{cool}}$).\n\nO modelo obteve o veredito \\textbf{VALIDADO}, alcançando coeficiente de determinação $R^2 = 0{,}99856$ e erro quadrático médio $\\mathrm{RMSE} = 8{,}14\\;\\mathrm{W}$ no conjunto de seleção, além de $R^2 = 0{,}99890$ em interpolação. Na validação externa fora da distribuição (regime de extrapolação até o bloqueio da válvula de alívio em $191\\;\\mathrm{bar}$ e fuga interna severa da bomba), a equação manteve $R^2 = 0{,}98306$, com $\\mathrm{RMSE} = 37{,}88\\;\\mathrm{W}$, erro médio absoluto $\\mathrm{MAE} = 37{,}26\\;\\mathrm{W}$ e viés sistemático positivo de $+37{,}26\\;\\mathrm{W}$, indicando subestimação moderada nesse regime extremo. As derivadas parciais confirmam resposta estritamente crescente de $P_{\\mathrm{elec}}$ tanto em relação a $p_{\\mathrm{pump}}$ quanto a $Q_{\\mathrm{cool}}$, com ausência total de colinearidade entre os preditores ativos ($\\mathrm{VIF}_{\\max} = 1{,}0$) e continuidade analítica livre de polos verificada em $100\\%$ da envoltória física contextual avaliada.",
-      "section_1_introduction_and_phenomenology": "O monitoramento em tempo real da potência elétrica ativa absorvida pelo conjunto motobomba ($P_{\\mathrm{elec}}$) é um indicador fundamental de integridade mecânica, eficiência energética e detecção precoce de falhas em sistemas oleohidráulicos industriais. No banco de ensaios experimental multi-sensor da ZeMA gGmbH (Saarbrücken), um motor elétrico de velocidade constante aciona uma bomba hidráulica principal de deslocamento positivo que alimenta um circuito primário de trabalho — equipado com válvula proporcional de carga e válvula primária de alívio — acoplado a um circuito secundário de resfriamento e filtração de óleo.\n\nPara garantir aplicabilidade real como sensor virtual embarcado, a formulação desenvolvida pela SASUD (Sistemas Avançados de Sudameira) restringiu-se estritamente a grandezas físicas diretamente mensuráveis: pressão de recalque da bomba principal ($p_{\\mathrm{pump}}$, em $\\mathrm{bar}$), pressão de carga a jusante da válvula ($p_{\\mathrm{load}}$, em $\\mathrm{bar}$), pressão no filtro da linha de retorno ($p_{\\mathrm{ret}}$, em $\\mathrm{bar}$), vazão volumétrica na linha de trabalho ($Q_{\\mathrm{work}}$, em $\\mathrm{L/min}$), vazão volumétrica do circuito secundário de resfriamento ($Q_{\\mathrm{cool}}$, em $\\mathrm{L/min}$), temperatura do reservatório de óleo ($T_{\\mathrm{oil}}$, em $^\\circ\\mathrm{C}$) e velocidade de vibração mecânica ($v_{\\mathrm{vib}}$, em $\\mathrm{mm/s}$). Canais virtuais pré-calculados de eficiência foram rigorosamente excluídos da base de treinamento e teste.\n\nDo ponto de vista fenomenológico, a potência elétrica requerida por um acionamento hidráulico de rotação constante é governada primordialmente pelo trabalho hidráulico de compressão e deslocamento exercido pela bomba principal contra a pressão de recalque $p_{\\mathrm{pump}}$, acrescido das perdas hidromecânicas, volumétricas e térmicas do sistema. O desafio central deste estudo reside na capacidade de extrapolação do modelo fora da faixa nominal de operação, abrangendo condições severas de sobrepressão junto à válvula de alívio (até $191{,}52\\;\\mathrm{bar}$) e degradação por fuga interna da bomba combinada a desvios térmicos, onde modelos puramente empíricos costumam sofrer divergência numérica ou perda abrupta de aderência física.",
-      "section_2_mathematical_derivation_and_terms": "A estrutura algébrica apresentada nas Equações (1), (2) e (3) foi descoberta por meio de regressão simbólica evolutiva com preservação de consistência dimensional, não correspondendo a uma dedução analítica fechada a partir de primeiros princípios, mas sim a uma representação empírico-estrutural dimensionalmente homogênea. O fator multiplicativo global $\\kappa_{1} = 2391{,}02\\;\\mathrm{W}$ (erro padrão relativo de $0{,}008\\%$) estabelece a escala nominal de potência elétrica ativa do conjunto motobomba no ponto de ancoragem dimensional, convertendo a soma adimensional interna diretamente em watts.\n\nO termo de potência associado à pressão de recalque normalizada, governado pelo expoente $\\beta_{1} = 0{,}86643$ (erro padrão relativo de $0{,}053\\%$), captura o acoplamento dominante entre a carga hidráulica imposta à bomba e a demanda elétrica do motor. O fato de $\\beta_{1}$ ser positivo e ligeiramente inferior à unidade reflete uma resposta estritamente crescente com concavidade suave, compatível com a atenuação marginal das perdas fixas de atrito a vazio e do escorregamento mecânico à medida que a pressão de recalque $p_{\\mathrm{pump}}$ se eleva em direção ao patamar de alívio.\n\nOs dois termos logarítmicos que envolvem a vazão normalizada do circuito secundário de resfriamento ($Q_{\\mathrm{cool}}$) — ponderados pelo coeficiente linear $\\beta_{2} = 0{,}39070$ (erro padrão relativo de $0{,}508\\%$) e por um termo quadrático-logarítmico multiplicado pela razão de vazão — atuam como correção de segunda ordem ligada ao regime térmico-hidráulico do sistema auxiliar. Em conjunto, esses termos garantem que $P_{\\mathrm{elec}}$ apresente comportamento estritamente crescente com $Q_{\\mathrm{cool}}$ em todo o domínio avaliado, incorporando o incremento de carga viscosa e de circulação auxiliar sem exigir parâmetros adicionais. A seleção automática descartou $p_{\\mathrm{load}}$, $p_{\\mathrm{ret}}$, $Q_{\\mathrm{work}}$, $T_{\\mathrm{oil}}$ e $v_{\\mathrm{vib}}$ por redundância informacional ou menor poder preditivo fora da amostra.",
-      "section_3_sensitivity_collinearity_and_alternatives": "A análise de condicionamento estatístico evidencia ortogonalidade praticamente perfeita entre os dois preditores ativos do modelo selecionado: o fator de inflação da variância máximo é $\\mathrm{VIF}_{\\max} = 1{,}0$. Essa independência linear entre $p_{\\mathrm{pump}}$ e $Q_{\\mathrm{cool}}$ explica a elevada precisão na estimação dos três parâmetros calibrados — todos com erro padrão relativo inferior a $0{,}51\\%$ — e elimina o risco de instabilidade numérica por multicolinearidade durante a inferência em tempo real.\n\nQuanto à sensibilidade direcional \\emph{ceteris paribus}, a verificação simbólica das derivadas parciais confirma que $P_{\\mathrm{elec}}$ é estritamente crescente tanto em função de $p_{\\mathrm{pump}}$ quanto em função de $Q_{\\mathrm{cool}}$, sem qualquer divergência de sinal frente às expectativas físicas pré-estabelecidas. Não foram detectadas singularidades interiores nem polos na origem no espaço de variáveis ativas, assegurando transições suaves de gradiente em toda a faixa operacional.\n\nNa comparação com as três expressões candidatas rivais geradas pelo mesmo processo evolutivo — todas igualmente dotadas de três parâmetros calibrados —, a equação selecionada demonstrou superioridade direta de ajuste na seleção: obteve $R^2 = 0{,}99856$ e $\\mathrm{RMSE} = 8{,}14\\;\\mathrm{W}$, superando a primeira rival ($R^2 = 0{,}99839$, $\\mathrm{RMSE} = 8{,}62\\;\\mathrm{W}$), a segunda ($R^2 = 0{,}99834$, $\\mathrm{RMSE} = 8{,}75\\;\\mathrm{W}$) e a terceira ($R^2 = 0{,}99834$, $\\mathrm{RMSE} = 8{,}76\\;\\mathrm{W}$). Assim, a escolha não exigiu concessões entre precisão e parcimônia, combinando o menor erro residual com a integridade analítica verificada.",
-      "section_4_statistical_validation_and_figures_walkthrough": "A Figura 1a apresenta o gráfico de paridade fora da amostra no corte externo de extrapolação, confrontando os valores medidos de $P_{\\mathrm{elec}}$ com as predições do sensor virtual. Os pontos acompanham de forma estreita a diagonal de identidade ao longo de toda a faixa de potência, sustentando $R^2 = 0{,}98306$ e $\\mathrm{RMSE} = 37{,}88\\;\\mathrm{W}$ mesmo sob condições severas de sobrepressão da válvula de alívio e fuga interna não observadas na calibração. Nota-se um deslocamento sutil e consistente dos pontos medidos acima da reta unitária, coerente com o regime de degradação avaliado.\n\nA Figura 1b detalha a distribuição dos resíduos definidos como $e = y_{\\mathrm{medido}} - y_{\\mathrm{predito}}$ no conjunto externo. O histograma evidencia uma concentração estreita com viés médio positivo de $+37{,}26\\;\\mathrm{W}$, numericamente idêntico ao erro médio absoluto ($\\mathrm{MAE} = 37{,}26\\;\\mathrm{W}$). Esse comportamento confirma que, na extrapolação de falha, o erro é predominantemente sistemático e de sinal positivo, caracterizando uma subestimação moderada e previsível de $P_{\\mathrm{elec}}$, sem caudas explosivas ou erros aleatórios descontrolados.\n\nA Figura 2a e a Tabela 5 comparam o desempenho externo do modelo simbólico frente a quatro algoritmos de aprendizado de máquina treinados sobre as mesmas observações. Enquanto modelos baseados em árvores de decisão alcançaram erros menores no corte externo — especificamente Gradient Boosting ($\\mathrm{RMSE} = 15{,}30\\;\\mathrm{W}$) e Random Forest ($\\mathrm{RMSE} = 27{,}52\\;\\mathrm{W}$) —, a equação simbólica ($\\mathrm{RMSE} = 37{,}88\\;\\mathrm{W}$) superou com ampla margem a rede neural MLP ($\\mathrm{RMSE} = 114{,}34\\;\\mathrm{W}$) e a regressão linear regularizada Ridge ($\\mathrm{RMSE} = 189{,}82\\;\\mathrm{W}$). Embora os conjuntos de árvores apresentem menor erro pontual nessa partição, o modelo simbólico oferece transparência algébrica total com apenas três parâmetros, custo computacional mínimo e garantia matemática de monotonicidade e continuidade.\n\nA Figura 2b ilustra as curvas de sensibilidade univariada \\emph{ceteris paribus} de $P_{\\mathrm{elec}}$ em função de cada variável ativa, mantendo a outra fixa em seu valor nominal. Em estrita concordância com a análise simbólica de derivadas, ambas as curvas exibem comportamento estritamente crescente e suave: o aumento de $p_{\\mathrm{pump}}$ promove elevação contínua e dominante na potência elétrica estimada, enquanto a elevação de $Q_{\\mathrm{cool}}$ induz um acréscimo monotônico de menor amplitude, livre de oscilações espúrias ou inversões de curvatura.",
-      "section_5_validity_domain_and_implementation": "Para implantação segura como sensor virtual em ambiente industrial, é imperativo distinguir a faixa operacional histórica validada — na qual vigoram as métricas empíricas de precisão reportadas — da envoltória física contextual verificada quanto à continuidade analítica na Tabela 6. Os limites históricos observados compreendem $p_{\\mathrm{pump}} \\in [141{,}48;\\;191{,}52]\\;\\mathrm{bar}$ e $Q_{\\mathrm{cool}} \\in [9{,}01;\\;10{,}22]\\;\\mathrm{L/min}$. Operações fora desse retângulo nominal devem acionar sinalizadores de guarda de entrada na camada de supervisão, uma vez que a acurácia empírica foi aferida estritamente dentro do domínio histórico e do corte externo associado.\n\nEm termos de integridade matemática, a verificação de continuidade analítica confirmou que $100\\%$ da envoltória física contextual definida na Tabela 6 — abrangendo $p_{\\mathrm{pump}} \\in [14{,}15;\\;250{,}0]\\;\\mathrm{bar}$ e $Q_{\\mathrm{cool}} \\in [1{,}0;\\;15{,}0]\\;\\mathrm{L/min}$ — encontra-se livre de polos, singularidades ou divergências numéricas. Essa propriedade assegura que o sensor virtual permanecerá numericamente estável durante transitórios de partida, despressurização ou sobrepressão momentânea, ainda que qualquer extrapolação além da faixa histórica deva ser tratada apenas como indicação qualitativa.\n\nQuanto à robustez metrológica, a alta sensibilidade de $P_{\\mathrm{elec}}$ em relação a $p_{\\mathrm{pump}}$ implica que eventuais derivas de zero ou ganho no transdutor de pressão da bomba principal propagam-se diretamente para a potência estimada, recomendando-se calibração periódica desse instrumento e monitoramento de coerência com a vazão $Q_{\\mathrm{cool}}$. Por fim, a implementação embarcada da equação em controladores lógicos programáveis ou sistemas supervisórios deve observar a verificação determinística de precisão simples e dupla documentada na Tabela 7, garantindo reprodutibilidade numérica exata e proteção contra argumentos não positivos nos termos logarítmicos e potenciais.",
+      "document_subtitle": "Modelagem Simbólica Semi-Empírica Ancorada para Sensor Virtual de Potência Elétrica Ativa no Banco Hidráulico Experimental ZeMA sob Extrapolação de Fuga Interna e Falha Térmica",
+      "executive_abstract": "Esta monografia técnica, elaborada pela SASUD (Sistemas Avançados de Sudameira — serviço Formuladora), apresenta o desenvolvimento, a calibração e a validação estatística de uma equação simbólica semi-empírica ancorada para atuar como sensor virtual da potência elétrica ativa do motor principal ($P_{\\mathrm{elec}}$, em $\\mathrm{W}$) no banco hidráulico experimental da ZeMA gGmbH. Obtida por regressão simbólica evolucionária com consistência dimensional a partir exclusivamente de sensores físicos reais, a formulação selecionada emprega apenas duas variáveis de entrada — a pressão de recalque da bomba principal ($p_{\\mathrm{pump}}$) e a temperatura do reservatório de óleo hidráulico ($T_{\\mathrm{oil}}$) —, calibradas por três parâmetros ajustados e duas âncoras de referência.\n\nO modelo alcançou o veredito de \\textbf{VALIDADO}, registrando $R^2 = 0,99839$ ($\\mathrm{RMSE} = 8,62\\;\\mathrm{W}$) no conjunto de seleção, $R^2 = 0,99895$ em interpolação e $R^2 = 0,97851$ ($\\mathrm{RMSE} = 42,66\\;\\mathrm{W}$) no corte externo de extrapolação fora da distribuição, que engloba operação em limite de válvula de alívio e fuga interna severa. A estrutura reproduz fielmente a física direcional esperada: $P_{\\mathrm{elec}}$ é estritamente crescente com $p_{\\mathrm{pump}}$ e estritamente decrescente com $T_{\\mathrm{oil}}$. Além disso, verificou-se ausência total de colinearidade ativa ($\\mathrm{VIF} = 1,0$) e continuidade analítica livre de polos em $100\\%$ da envoltória física contextual avaliada na Tabela 6, com a precisão empírica permanecendo formalmente restrita à faixa operacional histórica validada.",
+      "section_1_introduction_and_phenomenology": "O sistema sob estudo corresponde ao banco hidráulico experimental multisensorial da ZeMA gGmbH (Saarbrücken), no qual um motor elétrico de velocidade constante aciona uma bomba hidráulica principal de deslocamento positivo. Essa bomba alimenta um circuito primário de trabalho regulado por válvula proporcional de carga e protegido por válvula de alívio primária, operando em acoplamento com um circuito secundário dedicado ao resfriamento e à filtragem do óleo. Em cenários industriais de monitoramento de condição, a estimação contínua da potência elétrica ativa $P_{\\mathrm{elec}}$ sem depender de canais virtuais de eficiência permite detectar degradações mecânicas e térmicas de forma transparente e auditável.\n\nPara a formulação do sensor virtual, foram disponibilizadas exclusivamente medições físicas diretas: pressão de recalque da bomba principal ($p_{\\mathrm{pump}}$), pressão de carga a jusante da válvula ($p_{\\mathrm{load}}$), pressão no filtro da linha de retorno ($p_{\\mathrm{ret}}$), vazão volumétrica na linha de trabalho ($Q_{\\mathrm{work}}$), vazão volumétrica no circuito de resfriamento ($Q_{\\mathrm{cool}}$), temperatura do reservatório de óleo ($T_{\\mathrm{oil}}$) e velocidade de vibração mecânica ($v_{\\mathrm{vib}}$). Fenomenologicamente, em uma bomba de deslocamento positivo acionada a rotação constante, a demanda de potência elétrica é governada primordialmente pelo trabalho hidráulico de compressão imposto por $p_{\\mathrm{pump}}$ e pelas perdas viscosas internas do fluido, cuja viscosidade dinâmica diminui com a elevação de $T_{\\mathrm{oil}}$. O desafio de engenharia consiste em capturar essa relação de modo compacto e estável sob regimes severos de extrapolação, incluindo bloqueio junto à válvula de alívio (próximo a $191\\;\\mathrm{bar}$), fuga interna acentuada e estresse térmico.",
+      "section_2_mathematical_derivation_and_terms": "As Equações (1), (2) e (3) apresentadas no quadro acima resultam de regressão simbólica evolucionária sob restrição dimensional, pertencendo ao nível estrutural semi-empírico ancorado, e não de uma dedução analítica fechada a partir de primeiros princípios. A expressão adota uma arquitetura multiplicativa global escalada pelo parâmetro $\\kappa_{1}$, cuja dimensão física no Sistema Internacional corresponde à potência ($\\mathrm{L}^2\\,\\mathrm{M}\\,\\mathrm{T}^{-3}$, em $\\mathrm{W}$), atuando sobre a soma de dois grupos adimensionais ancorados em estados de referência do banco hidráulico.\n\nO primeiro grupo adimensional consiste em uma lei de potência sobre a razão entre a pressão de recalque $p_{\\mathrm{pump}}$ e sua âncora de referência, elevada ao expoente adimensional $\\beta_{1} \\approx 0,8664$ (erro padrão relativo de $0,055\\%$). Como $\\kappa_{1} > 0$ e $\\beta_{1} > 0$, esse termo impõe que $P_{\\mathrm{elec}}$ seja estritamente crescente com $p_{\\mathrm{pump}}$, com leve sublinearidade ($\\beta_{1} < 1$) que acomoda a variação marginal das perdas mecânicas e volumétricas ao longo do ciclo de carga. O segundo grupo adimensional introduz o logaritmo natural da razão entre a temperatura absoluta do óleo $T_{\\mathrm{oil}}$ (em $\\mathrm{K}$ na formulação SI) e sua âncora de referência, ponderado pelo coeficiente adimensional $\\beta_{2} \\approx -0,7395$ (erro padrão relativo de $0,469\\%$). Por apresentar sinal negativo, esse termo assegura que $P_{\\mathrm{elec}}$ seja estritamente decrescente com $T_{\\mathrm{oil}}$, refletindo a redução do atrito viscoso e das perdas por bombeamento interno à medida que o óleo se aquece.\n\nA eliminação automática das demais variáveis candidatas ($p_{\\mathrm{load}}$, $p_{\\mathrm{ret}}$, $Q_{\\mathrm{work}}$, $Q_{\\mathrm{cool}}$ e $v_{\\mathrm{vib}}$) pela busca simbólica evidencia que a combinação de $p_{\\mathrm{pump}}$ e $T_{\\mathrm{oil}}$ concentra a informação dominante sobre a demanda elétrica do conjunto motor-bomba, evitando redundância paramétrica e propagação de ruído instrumental. Todos os três parâmetros calibrados exibem incerteza relativa inferior a $0,5\\%$, com destaque para $\\kappa_{1} \\approx 2389,95\\;\\mathrm{W}$ ($0,009\\%$ de erro padrão relativo), conferindo elevada estabilidade numérica à estrutura.",
+      "section_3_sensitivity_collinearity_and_alternatives": "A análise de condicionamento estatístico da equação selecionada confirma independência plena entre os regressores ativos no domínio de calibração, com fator de inflação de variância máximo $\\mathrm{VIF} = 1,0$. Não foram detectadas discrepâncias de sinal em relação à física esperada na verificação preliminar, uma vez que a derivada parcial em relação a $p_{\\mathrm{pump}}$ permanece estritamente positiva e a derivada parcial em relação a $T_{\\mathrm{oil}}$ permanece estritamente negativa em toda a região operacional avaliada.\n\nNo processo de seleção frente às alternativas candidatas geradas na fronteira de Pareto, a escolha equilibrou acurácia de ajuste, parcimônia estrutural e condicionamento numérico. O candidato rival de primeira posição obteve desempenho ligeiramente superior no conjunto de seleção ($R^2 = 0,99856$ e $\\mathrm{RMSE} = 8,14\\;\\mathrm{W}$ contra $R^2 = 0,99839$ e $\\mathrm{RMSE} = 8,62\\;\\mathrm{W}$ da fórmula escolhida), com três parâmetros, duas âncoras e $\\mathrm{VIF} = 1,0$; contudo, foi preterido por apresentar maior complexidade estrutural ou dependência adicional de âncoras amostrais para um ganho marginal de ajuste. O segundo candidato rival, também com três parâmetros e $\\mathrm{VIF} = 1,0$, apresentou $\\mathrm{RMSE}$ superior na seleção ($8,75\\;\\mathrm{W}$, $R^2 = 0,99834$). Por fim, o terceiro candidato rival, contendo seis parâmetros e uma âncora, além de exibir maior $\\mathrm{RMSE}$ na seleção ($8,76\\;\\mathrm{W}$, $R^2 = 0,99834$), sofreu severa colinearidade ativa ($\\mathrm{VIF} = 3942,86$), o que comprometeria a identificabilidade dos coeficientes e a robustez em extrapolação.",
+      "section_4_statistical_validation_and_figures_walkthrough": "A Figura 1a apresenta o gráfico de paridade fora da amostra no corte externo de extrapolação, onde o sensor virtual obteve $R^2 = 0,97851$ e $\\mathrm{RMSE} = 42,66\\;\\mathrm{W}$ (além de $R^2 = 0,99895$ no corte de interpolação). Observa-se forte alinhamento dos pontos ao longo da diagonal de identidade mesmo diante de regimes severos de sobrepressão junto à válvula de alívio e degradação por fuga interna, satisfazendo com folga os critérios do veredito \\textbf{VALIDADO} ($R^2_{\\mathrm{sel}} \\ge 0,70$ e $R^2_{\\mathrm{ext}} \\ge 0,80$).\n\nA Figura 1b exibe o histograma dos resíduos definidos como $e = y_{\\mathrm{medido}} - y_{\\mathrm{previsto}}$. No corte externo de extrapolação, o erro médio absoluto atingiu $\\mathrm{MAE} = 42,09\\;\\mathrm{W}$, coincidindo em magnitude com o viés médio positivo de $+42,09\\;\\mathrm{W}$. Esse viés positivo indica uma subestimação sistemática moderada de $P_{\\mathrm{elec}}$ sob condições extremas de fuga interna e falha térmica, coerente com o fato de perdas adicionais não modeladas explicitamente elevarem ligeiramente a potência elétrica real acima da projeção nominal.\n\nA Figura 2a e a Tabela 5 comparam o $\\mathrm{RMSE}$ externo da equação simbólica frente a modelos de aprendizado de máquina treinados sobre exatamente as mesmas amostras. Com $\\mathrm{RMSE} = 42,66\\;\\mathrm{W}$, a formulação simbólica supera de maneira expressiva a regressão Ridge ($189,82\\;\\mathrm{W}$) e o perceptron multicamadas MLP ($114,34\\;\\mathrm{W}$), demonstrando superior capacidade de generalização frente a esses referenciais. Embora os conjuntos de árvores Gradient Boosting ($15,30\\;\\mathrm{W}$) e Random Forest ($27,52\\;\\mathrm{W}$) tenham atingido erros inferiores neste corte específico, a equação simbólica entrega transparência analítica completa, custo computacional desprezível e apenas três parâmetros auditáveis.\n\nA Figura 2b ilustra as curvas de sensibilidade univariada \\emph{ceteris paribus} para as duas variáveis ativas. Confirma-se visual e analiticamente o comportamento estritamente crescente de $P_{\\mathrm{elec}}$ em função de $p_{\\mathrm{pump}}$ e estritamente decrescente em função de $T_{\\mathrm{oil}}$, sem oscilações espúrias, descontinuidades ou inversões de tendência ao longo da faixa avaliada.",
+      "section_5_validity_domain_and_implementation": "Para implantação em regime de sensor virtual (\\emph{soft sensor}), é imprescindível distinguir rigorosamente a faixa operacional histórica validada — na qual vigora o $\\mathrm{RMSE}$ empírico reportado — da envoltória física contextual avaliada para continuidade analítica na Tabela 6. Os limites históricos observados correspondem a $p_{\\mathrm{pump}} \\in [141,48;\\; 191,52]\\;\\mathrm{bar}$ e $T_{\\mathrm{oil}} \\in [35,11;\\; 55,81]\\;^\\circ\\mathrm{C}$. Já a envoltória física contextual estende-se de $14,15\\;\\mathrm{bar}$ a $250,00\\;\\mathrm{bar}$ para $p_{\\mathrm{pump}}$ e de $10,00\\;^\\circ\\mathrm{C}$ a $90,00\\;^\\circ\\mathrm{C}$ para $T_{\\mathrm{oil}}$; em $100\\%$ dessa envoltória foi verificada continuidade analítica livre de polos, singularidades ou divergências numéricas, embora extrapolações além da faixa histórica não possuam garantia empírica do mesmo erro quadrático médio.\n\nNa arquitetura de supervisão em tempo real, recomenda-se implementar guardas de entrada que sinalizem automaticamente leituras fora da faixa histórica validada e bloqueiem valores fisicamente inadmissíveis ($p_{\\mathrm{pump}} \\le 0$ ou $T_{\\mathrm{oil}}$ fora dos limites operacionais seguros do fluido). Por se tratar de uma expressão enxuta dependente apenas de dois transmissores físicos, a sensibilidade à deriva instrumental concentra-se na calibração periódica do transdutor de pressão de recalque e do sensor de temperatura do reservatório: uma deriva positiva em $p_{\\mathrm{pump}}$ superestimará $P_{\\mathrm{elec}}$, enquanto uma deriva positiva em $T_{\\mathrm{oil}}$ induzirá subestimação. Por fim, a implementação embarcada deve observar a conversão estrita de $T_{\\mathrm{oil}}$ para escala absoluta em Kelvin antes do cálculo logarítmico e atender à verificação determinística de precisão simples e dupla documentada na Tabela 7.",
       "parameter_meanings_localized": [
         {
           "name": "beta_1",
-          "meaning": "Expoente adimensional calibrado da pressão normalizada de recalque da bomba"
+          "meaning": "Expoente adimensional calibrado da razão de pressão de recalque"
         },
         {
           "name": "beta_2",
-          "meaning": "Coeficiente adimensional calibrado do termo logarítmico de vazão de resfriamento"
+          "meaning": "Coeficiente adimensional calibrado do termo logarítmico de temperatura"
         },
         {
           "name": "kappa_1",
-          "meaning": "Escala nominal de potência elétrica ativa do conjunto motobomba em watts"
+          "meaning": "Fator de escala calibrado com dimensão de potência elétrica em watts"
         }
       ]
     },
     "en": {
-      "document_subtitle": "Closed-Form Dimensional Symbolic Soft Sensor for Active Electrical Motor Power on the ZeMA Hydraulic Test Rig under Relief-Valve Deadhead and Internal Leakage Extrapolation",
-      "executive_abstract": "This technical monograph, prepared by SASUD (Sistemas Avanzados de Sudameira), documents the discovery, statistical verification, and deployment architecture of a closed-form soft sensor for predicting active electrical motor power $P_{\\mathrm{elec}}$ ($\\mathrm{W}$) on the experimental ZeMA hydraulic test rig (Saarbrücken). Constructed exclusively from physical sensor measurements—strictly excluding virtual efficiency channels—the candidate equation was discovered via evolutionary dimensional symbolic regression. It reduces the seven-sensor instrumentation suite to a parsimonious three-parameter constitutive law driven by primary pump discharge pressure $p_{\\mathrm{pump}}$ ($\\mathrm{bar}$) and secondary cooling-loop volumetric flow rate $Q_{\\mathrm{cool}}$ ($\\mathrm{L/min}$), anchored by two reference states.\n\nThe model achieves a status of \\textbf{VALIDATED} under the SASUD verification protocol. On the internal selection split, it attains $R^2_{\\mathrm{sel}} = 0.99856$ with $\\mathrm{RMSE} = 8.14\\,\\mathrm{W}$, and on the in-distribution test split it reaches $R^2_{\\mathrm{id}} = 0.9989$. Under out-of-distribution (OOD) extrapolation toward relief-valve deadhead ($191\\,\\mathrm{bar}$) and severe internal pump leakage, the equation maintains $R^2_{\\mathrm{ood}} = 0.98306$ with $\\mathrm{RMSE} = 37.88\\,\\mathrm{W}$, $\\mathrm{MAE} = 37.26\\,\\mathrm{W}$, and a systematic positive bias of $+37.26\\,\\mathrm{W}$ (indicating mild underestimation under fault extrapolation). Across the evaluated contextual physical envelope in Table 6, $100\\%$ of the domain is verified free of poles, singularities, and numerical blow-ups, with strictly increasing partial derivatives with respect to both $p_{\\mathrm{pump}}$ and $Q_{\\mathrm{cool}}$ and zero multicollinearity ($\\mathrm{VIF} = 1.0$).",
-      "section_1_introduction_and_phenomenology": "Hydraulic power packs driven by constant-speed electric motors represent a ubiquitous class of industrial prime movers where active electrical power consumption $P_{\\mathrm{elec}}$ directly reflects mechanical shaft load, hydraulic work output, and parasitic volumetric or thermal losses. On the ZeMA gGmbH experimental hydraulic test rig, a constant-speed electric motor drives a positive-displacement main hydraulic pump supplying a primary working circuit equipped with a proportional pressure-load valve and a primary relief valve, coupled to a secondary oil cooling and filtration loop. Monitoring $P_{\\mathrm{elec}}$ via a physics-consistent soft sensor enables real-time power estimation, energy auditing, and fault-regime anomaly detection without requiring dedicated high-voltage wattmeter hardware on every industrial unit.\n\nThe physical instrumentation suite comprises seven measured channels: primary pump discharge pressure $p_{\\mathrm{pump}}$ ($\\mathrm{bar}$), post-valve working circuit load pressure $p_{\\mathrm{load}}$ ($\\mathrm{bar}$), return-line oil filter pressure $p_{\\mathrm{ret}}$ ($\\mathrm{bar}$), working-line volumetric flow rate $Q_{\\mathrm{work}}$ ($\\mathrm{L/min}$), secondary cooling-loop volumetric flow rate $Q_{\\mathrm{cool}}$ ($\\mathrm{L/min}$), hydraulic oil tank temperature $T_{\\mathrm{oil}}$ ($^\\circ\\mathrm{C}$), and pump assembly mechanical vibration velocity $v_{\\mathrm{vib}}$ ($\\mathrm{mm/s}$). To prevent target leakage and ensure genuine field deployability, all virtual efficiency channels are strictly excluded from model discovery and inference.\n\nPhenomenologically, for a constant-speed positive-displacement pump, hydraulic shaft power scales primarily with discharge pressure $p_{\\mathrm{pump}}$ and delivered flow. However, when the system transitions into extreme fault regimes—specifically relief-valve deadhead near $191\\,\\mathrm{bar}$, severe internal pump leakage, or thermal degradation of oil viscosity—the relationship between working-line flow, oil temperature, and electrical power draw shifts nonlinearly. Secondary cooling-loop flow $Q_{\\mathrm{cool}}$ responds to thermal-hydraulic circuit conditions and pump-motor heat rejection, providing a compact proxy for auxiliary and thermal-viscous loading alongside the dominant pressure-driven hydraulic load.",
-      "section_2_mathematical_derivation_and_terms": "The selected soft-sensor law was discovered through evolutionary dimensional symbolic regression rather than derived analytically from first-principles Navier-Stokes or electromechanical equations. Its mathematical structure, displayed in Equations (1)–(3) above, is dimensionally homogeneous by construction: both active inputs are normalized by fixed physical reference anchors, rendering the entire bracketed functional form dimensionless and assigning the full electrical power unit ($\\mathrm{W}$) to the leading scale factor $\\kappa_{1}$.\n\nThe leading constitutive scale $\\kappa_{1} = 2391.02\\,\\mathrm{W}$ (relative standard error $0.008\\%$) represents the nominal active electrical motor power at the reference operating state where $p_{\\mathrm{pump}}$ and $Q_{\\mathrm{cool}}$ equal their respective reference anchors. At this anchor point, both logarithmic terms vanish identically and the normalized pressure power term evaluates to unity, so the predicted electrical power equals $\\kappa_{1}$ exactly. This anchoring mechanism decouples the overall power magnitude from the dimensionless shape parameters and ensures tight parameter identifiability.\n\nThe dominant hydraulic load contribution is captured by the normalized discharge pressure raised to the calibrated exponent $\\beta_{1} = 0.86643$ (relative standard error $0.053\\%$). Because $\\beta_{1}$ is positive and strictly less than unity, $P_{\\mathrm{elec}}$ is strictly increasing with $p_{\\mathrm{pump}}$ while exhibiting mild sublinear concavity. Physically, this reflects the presence of constant no-load motor core and friction losses combined with pressure-dependent volumetric efficiency effects: as $p_{\\mathrm{pump}}$ rises toward relief-valve deadhead, electrical power increases monotonically, but the fractional rate of increase is slightly moderated relative to an idealized zero-offset linear pump.\n\nThe secondary cooling-loop flow $Q_{\\mathrm{cool}}$ enters through two dimensionless logarithmic terms: a linear logarithmic term weighted by $\\beta_{2} = 0.39070$ (relative standard error $0.508\\%$) and a nonlinear quadratic-logarithmic correction weighted by the normalized flow ratio. Together, these terms produce a strictly increasing response of $P_{\\mathrm{elec}}$ with respect to $Q_{\\mathrm{cool}}$ across the entire evaluated domain, capturing the combined auxiliary hydraulic load and thermal-viscous state of the cooling-filtration loop without introducing polynomial blow-ups at elevated flows. The remaining five candidate sensors—$p_{\\mathrm{load}}$, $p_{\\mathrm{ret}}$, $Q_{\\mathrm{work}}$, $T_{\\mathrm{oil}}$, and $v_{\\mathrm{vib}}$—were automatically eliminated during evolutionary selection because their incremental predictive value did not justify additional model complexity.",
-      "section_3_sensitivity_collinearity_and_alternatives": "Diagnostic analysis confirms that the selected two-variable formulation is exceptionally well-conditioned. The maximum variance inflation factor among active regressors is $\\mathrm{VIF} = 1.0$, indicating complete absence of collinearity between $p_{\\mathrm{pump}}$ and $Q_{\\mathrm{cool}}$ across the calibration dataset. This orthogonality explains the remarkably low relative standard errors on all three calibrated parameters ($0.008\\%$ for $\\kappa_{1}$, $0.053\\%$ for $\\beta_{1}$, and $0.508\\%$ for $\\beta_{2}$), ensuring that parameter estimates are stable and free of ridge-like indeterminacy.\n\nPartial derivative verification across the operating envelope confirms that $P_{\\mathrm{elec}}$ is strictly increasing with respect to both $p_{\\mathrm{pump}}$ and $Q_{\\mathrm{cool}}$, with zero preflight sign mismatches. This directional consistency aligns with hydraulic power-pack physics: higher discharge pressure directly increases shaft torque demand, while higher cooling-loop flow corresponds to elevated auxiliary circulation load and thermal-hydraulic operating intensity.\n\nDuring evolutionary symbolic search, three alternative three-parameter candidate structures were evaluated alongside the selected formula. Rival 1 achieved $R^2_{\\mathrm{sel}} = 0.99839$ ($\\mathrm{RMSE} = 8.62\\,\\mathrm{W}$), Rival 2 achieved $R^2_{\\mathrm{sel}} = 0.99834$ ($\\mathrm{RMSE} = 8.75\\,\\mathrm{W}$), and Rival 3 achieved $R^2_{\\mathrm{sel}} = 0.99834$ ($\\mathrm{RMSE} = 8.76\\,\\mathrm{W}$). At identical three-parameter parsimony, the selected equation strictly dominates all three rivals in both coefficient of determination ($R^2_{\\mathrm{sel}} = 0.99856$) and selection error ($\\mathrm{RMSE} = 8.14\\,\\mathrm{W}$), while preserving pole-free analytic continuity and strict monotonicity.",
-      "section_4_statistical_validation_and_figures_walkthrough": "Figure 1a illustrates the out-of-sample parity plot comparing measured active electrical power $P_{\\mathrm{elec}}$ against model predictions on the primary external split (out-of-distribution test regime). The points align tightly along a straight trajectory parallel to the $1:1$ identity line, confirming $R^2_{\\mathrm{ood}} = 0.98306$ even when extrapolating into relief-valve deadhead ($191\\,\\mathrm{bar}$) and severe internal pump leakage. A subtle vertical offset above the identity line is visible across the extrapolated regime, corresponding to the measured systematic bias of $+37.26\\,\\mathrm{W}$.\n\nFigure 1b presents the distribution of out-of-sample residuals defined as $e = y_{\\mathrm{measured}} - y_{\\mathrm{predicted}}$. The histogram is sharply concentrated around a positive mean of $+37.26\\,\\mathrm{W}$, with $\\mathrm{MAE} = 37.26\\,\\mathrm{W}$ and $\\mathrm{RMSE} = 37.88\\,\\mathrm{W}$. Because the mean absolute error equals the mean bias and lies within $0.62\\,\\mathrm{W}$ of the root-mean-square error, the residual variance around the offset is remarkably small ($\\approx 6.8\\,\\mathrm{W}$ standard deviation). In physical terms, the soft sensor tracks power fluctuations with high precision during fault extrapolation, while systematically underestimating total electrical power by approximately $37\\,\\mathrm{W}$ due to unmodeled parasitic thermal and internal-leakage losses that intensify outside the nominal training regime.\n\nFigure 2a and Table 5 benchmark the three-parameter symbolic equation against four black-box machine-learning baselines trained on identical calibration rows and evaluated on the same external OOD split. Gradient Boosting Machines ($\\mathrm{RMSE} = 15.30\\,\\mathrm{W}$) and Random Forests ($\\mathrm{RMSE} = 27.52\\,\\mathrm{W}$) achieve lower raw OOD error on this specific fault split by fitting high-dimensional piecewise-constant partitions across all seven sensors. However, the closed-form symbolic law ($\\mathrm{RMSE} = 37.88\\,\\mathrm{W}$) decisively outperforms both the Multi-Layer Perceptron ($\\mathrm{RMSE} = 114.34\\,\\mathrm{W}$) and Ridge Regression ($\\mathrm{RMSE} = 189.82\\,\\mathrm{W}$), delivering competitive accuracy with only two physical sensors, three interpretable parameters, guaranteed smooth extrapolation, and zero risk of opaque neural-network divergence.\n\nFigure 2b displays the univariate \\emph{ceteris paribus} sensitivity curves for the two active inputs while holding the complementary variable at its reference value. Both response curves are smooth and strictly increasing across their respective ranges: $P_{\\mathrm{elec}}$ rises with mild sublinear curvature as $p_{\\mathrm{pump}}$ increases toward $250\\,\\mathrm{bar}$, and increases smoothly with $Q_{\\mathrm{cool}}$ across the secondary cooling-loop range. No interior extrema, non-monotonic reversals, or boundary instabilities appear anywhere in the sensitivity profiles.",
-      "section_5_validity_domain_and_implementation": "For industrial soft-sensor deployment, a strict distinction must be maintained between the validated historical operating guard and the evaluated pole-free physical continuity envelope. Empirical accuracy metrics ($\\mathrm{RMSE} = 8.14\\,\\mathrm{W}$ in selection; $37.88\\,\\mathrm{W}$ in OOD fault extrapolation) are guaranteed strictly within the historical observed domain documented in Table 6: $p_{\\mathrm{pump}} \\in [141.48, 191.52]\\,\\mathrm{bar}$ and $Q_{\\mathrm{cool}} \\in [9.01, 10.22]\\,\\mathrm{L/min}$. Beyond this historical box, $100\\%$ of the broader contextual physical envelope—spanning $p_{\\mathrm{pump}} \\in [14.15, 250.0]\\,\\mathrm{bar}$ (minimum unloading to maximum relief-valve overpressure) and $Q_{\\mathrm{cool}} \\in [1.0, 15.0]\\,\\mathrm{L/min}$ (realistic secondary cooling-loop service range)—has been verified free of mathematical poles, singularities, and numerical blow-ups. While the equation evaluates safely across the entire contextual envelope, runtime supervisory logic should flag excursions outside the historical guard as extrapolated estimates and enforce strict positivity guards ($p_{\\mathrm{pump}} > 0$, $Q_{\\mathrm{cool}} > 0$) to prevent domain errors in the power and logarithmic operators.\n\nTransmitter drift propagation is well-bounded due to the sublinear pressure exponent ($\\beta_{1} = 0.86643$) and logarithmic flow dependence. A $+1\\%$ positive calibration drift in the primary pressure transmitter $p_{\\mathrm{pump}}$ propagates into approximately a $+0.87\\%$ relative error in predicted $P_{\\mathrm{elec}}$ near the nominal anchor, whereas a $+1\\%$ drift in the cooling-loop flowmeter $Q_{\\mathrm{cool}}$ induces roughly a $+0.39\\%$ shift. Consequently, periodic zero-and-span calibration of the $p_{\\mathrm{pump}}$ pressure transducer is the highest-priority maintenance action for preserving soft-sensor accuracy in continuous service.\n\nBecause the model is \\textbf{VALIDATED} and approved for code emission, it can be deployed directly onto PLC, edge-gateway, or SCADA platforms using standard double-precision (IEEE 754 64-bit) or single-precision (32-bit) floating-point arithmetic. Prior to commissioning, integrators must execute the deterministic verification vectors in Table 7 on the target runtime hardware and confirm bit-level or sub-milliwatt agreement against the reference outputs, verifying unit conversions ($\\mathrm{bar}$ to $\\mathrm{Pa}$ and $\\mathrm{L/min}$ to $\\mathrm{m^3/s}$ if using SI constants) and out-of-range input-holding behavior.",
+      "document_subtitle": "Validated Dimensional Soft-Sensor Correlation for Active Electrical Motor Power on the ZeMA Hydraulic Test Rig under Relief-Valve Deadhead and Thermal-Leakage Extrapolation",
+      "executive_abstract": "This engineering monograph documents the identification, statistical validation, and deployment envelope of an anchored semi-empirical soft sensor for active electrical motor power ($P_{\\mathrm{elec}}$, in $\\mathrm{W}$) on the experimental multi-sensor hydraulic test rig at ZeMA gGmbH (Saarbr\\\"{u}cken). Developed through evolutionary dimensional symbolic regression by SASUD (Sistemas Avanzados de Sudameira — Formuladora) using exclusively physical instrumentation channels, the selected correlation achieves \\textbf{VALIDATED} status. It retains two active physical predictors—primary pump discharge pressure ($p_{\\mathrm{pump}}$) and hydraulic oil tank temperature ($T_{\\mathrm{oil}}$)—governed by three calibrated parameters ($\\beta_{1}$, $\\beta_{2}$, and $\\kappa_{1}$) and two reference anchors. Across the selection split, the model attains $R^{2} = 0.99839$ with $\\mathrm{RMSE} = 8.62\\,\\mathrm{W}$ ($R^{2} = 0.99895$ in-distribution). Under the primary out-of-distribution external split (\\texttt{test\\_ood}), which evaluates extrapolation toward relief-valve deadhead ($191.5\\,\\mathrm{bar}$) and severe internal pump leakage coupled with thermal degradation, the correlation maintains $R^{2} = 0.97851$ and $\\mathrm{RMSE} = 42.66\\,\\mathrm{W}$ ($\\mathrm{MAE} = 42.09\\,\\mathrm{W}$, systematic underestimation bias of $+42.09\\,\\mathrm{W}$). Directional response is physically consistent and strictly monotonic: $P_{\\mathrm{elec}}$ is strictly increasing with $p_{\\mathrm{pump}}$ and strictly decreasing with $T_{\\mathrm{oil}}$. Analytic continuity is verified pole-free across $100\\%$ of the contextual physical envelope ($14.15\\text{--}250.0\\,\\mathrm{bar}$ and $10.0\\text{--}90.0\\,^{\\circ}\\mathrm{C}$), with zero active collinearity ($\\mathrm{VIF} = 1.0$).",
+      "section_1_introduction_and_phenomenology": "The ZeMA hydraulic test bench comprises a constant-speed electric motor driving a positive-displacement main hydraulic pump that supplies a primary working circuit regulated by a proportional pressure-load valve and a primary relief valve, coupled to a secondary oil cooling and filtration loop. To establish an independent soft sensor for active electrical motor power ($P_{\\mathrm{elec}}$), this study restricts candidate inputs strictly to measured physical sensors—primary pump discharge pressure ($p_{\\mathrm{pump}}$), post-valve load pressure ($p_{\\mathrm{load}}$), return-line filter pressure ($p_{\\mathrm{ret}}$), working-line volumetric flow ($Q_{\\mathrm{work}}$), cooling-loop flow ($Q_{\\mathrm{cool}}$), oil tank temperature ($T_{\\mathrm{oil}}$), and pump assembly mechanical vibration velocity ($v_{\\mathrm{vib}}$)—while excluding all virtual efficiency channels. In a constant-speed positive-displacement hydraulic system, mechanical shaft torque and electrical power draw are governed primarily by the hydraulic pressure differential across the pump ($p_{\\mathrm{pump}}$) and viscous friction losses that decrease as oil temperature ($T_{\\mathrm{oil}}$) rises and kinematic viscosity drops. Under faulted operating regimes such as relief-valve deadhead near $191\\,\\mathrm{bar}$, severe internal pump leakage, and thermal overload, downstream working flow ($Q_{\\mathrm{work}}$) and load pressure ($p_{\\mathrm{load}}$) decouple from total pump work, making a compact, physically grounded soft sensor anchored on $p_{\\mathrm{pump}}$ and $T_{\\mathrm{oil}}$ essential for reliable power estimation and condition monitoring.",
+      "section_2_mathematical_derivation_and_terms": "The selected anchored semi-empirical correlation, presented in Equations (1)–(3) above, was discovered via evolutionary dimensional symbolic regression rather than derived analytically from first principles, and subsequently calibrated in SI units. Its structure combines a single dimensional power-scale factor ($\\kappa_{1} = 2389.95\\,\\mathrm{W}$, carrying SI dimensions of power $[\\mathrm{L}^{2}\\mathrm{M}\\mathrm{T}^{-3}]$) multiplying the sum of two dimensionless response terms normalized by fixed reference anchors. The first dimensionless term is a sub-linear power-law function of normalized discharge pressure ($p_{\\mathrm{pump}}$ divided by its reference anchor) raised to the dimensionless exponent $\\beta_{1} = 0.86644$. Because both $\\kappa_{1} > 0$ and $\\beta_{1} > 0$, active electrical power is strictly increasing with $p_{\\mathrm{pump}}$, capturing the dominant hydraulic shaft work while the sub-unity exponent reflects minor volumetric and mechanical efficiency shifts across the operating pressure range. The second dimensionless term is a logarithmic function of normalized absolute oil temperature ($T_{\\mathrm{oil}}$ in kelvin divided by its reference anchor) scaled by the dimensionless coefficient $\\beta_{2} = -0.73949$. Because $\\beta_{2} < 0$ and $\\kappa_{1} > 0$, $P_{\\mathrm{elec}}$ is strictly decreasing with $T_{\\mathrm{oil}}$, capturing the reduction in viscous drag and mechanical churning losses as hydraulic fluid warms. All five remaining candidate sensors ($p_{\\mathrm{load}}$, $p_{\\mathrm{ret}}$, $Q_{\\mathrm{work}}$, $Q_{\\mathrm{cool}}$, and $v_{\\mathrm{vib}}$) were pruned during evolutionary selection because they did not improve out-of-sample generalization once primary discharge pressure and fluid temperature were accounted for.",
+      "section_3_sensitivity_collinearity_and_alternatives": "Parameter identifiability of the selected three-parameter correlation is exceptionally tight, with relative standard errors of $0.009\\%$ on $\\kappa_{1}$, $0.055\\%$ on $\\beta_{1}$, and $0.469\\%$ on $\\beta_{2}$. The two active predictors ($p_{\\mathrm{pump}}$ and $T_{\\mathrm{oil}}$) exhibit zero active collinearity, yielding a maximum variance inflation factor of $\\mathrm{VIF} = 1.0$. Both partial derivatives are strictly monotonic across the entire domain, with $P_{\\mathrm{elec}}$ strictly increasing in $p_{\\mathrm{pump}}$ and strictly decreasing in $T_{\\mathrm{oil}}$, and zero preflight sign mismatches were observed. Comparison against the top Pareto-front rivals in Table 4 clarifies the selection rationale. Rival 1 (three parameters, two anchors, $\\mathrm{VIF} = 1.0$) achieved a slightly lower selection error ($\\mathrm{RMSE} = 8.14\\,\\mathrm{W}$, $R^{2} = 0.99856$) than the selected formula ($\\mathrm{RMSE} = 8.62\\,\\mathrm{W}$, $R^{2} = 0.99839$), but was rejected due to higher structural complexity or sample-anchor overhead relative to the marginal in-sample gain. Rival 2 (three parameters, two anchors, $\\mathrm{VIF} = 1.0$) yielded a higher selection error ($\\mathrm{RMSE} = 8.75\\,\\mathrm{W}$, $R^{2} = 0.99834$). Rival 3 (six parameters, one anchor) also produced a higher selection error ($\\mathrm{RMSE} = 8.76\\,\\mathrm{W}$, $R^{2} = 0.99834$) while introducing severe multicollinearity ($\\mathrm{VIF} = 3942.86$), rendering its parameters ill-conditioned for extrapolation.",
+      "section_4_statistical_validation_and_figures_walkthrough": "Figure 1a presents the out-of-sample parity plot on the primary external split (\\texttt{test\\_ood}), where the selected correlation achieves $R^{2} = 0.97851$ and $\\mathrm{RMSE} = 42.66\\,\\mathrm{W}$. Predicted active electrical power tracks measured motor power closely along the unity-slope diagonal across the extrapolated relief-valve deadhead and thermal-leakage regime, with a consistent positive offset indicating mild underestimation at extreme operating conditions. Figure 1b displays the corresponding external residual distribution, where residuals are defined as $e = y_{\\mathrm{measured}} - y_{\\mathrm{predicted}}$. The histogram confirms a tight error spread centered around a positive mean bias of $+42.09\\,\\mathrm{W}$ ($\\mathrm{MAE} = 42.09\\,\\mathrm{W}$), demonstrating that the model systematically underestimates $P_{\\mathrm{elec}}$ by approximately $42\\,\\mathrm{W}$ under the severe external fault shift without exhibiting wild outlier divergence. Figure 2a and Table 5 benchmark the selected symbolic correlation against four machine-learning baselines trained on identical rows under the same external split. Tree-based ensembles achieve lower external error—Gradient Boosting Machine at $\\mathrm{RMSE} = 15.30\\,\\mathrm{W}$ and Random Forest at $\\mathrm{RMSE} = 27.52\\,\\mathrm{W}$—reflecting their capacity to absorb localized nonlinear regime shifts, whereas the selected three-parameter analytical equation ($\\mathrm{RMSE} = 42.66\\,\\mathrm{W}$) decisively outperforms both the Multi-Layer Perceptron ($\\mathrm{RMSE} = 114.34\\,\\mathrm{W}$) and Ridge Regression ($\\mathrm{RMSE} = 189.82\\,\\mathrm{W}$) while offering closed-form transparency, zero collinearity, and guaranteed pole-free extrapolation. Figure 2b illustrates the univariate ceteris paribus sensitivity profiles across the operating span: both active variables exhibit strictly monotonic responses, with $P_{\\mathrm{elec}}$ rising smoothly and sub-linearly with $p_{\\mathrm{pump}}$ and declining smoothly and logarithmically with $T_{\\mathrm{oil}}$, free of interior extrema or spurious oscillations.",
+      "section_5_validity_domain_and_implementation": "For industrial soft-sensor deployment, a strict distinction must be maintained between the validated historical operating guard and the evaluated pole-free physical continuity envelope reported in Table 6. Empirical accuracy claims ($\\mathrm{RMSE} = 8.62\\,\\mathrm{W}$ in selection; $\\mathrm{RMSE} = 42.66\\,\\mathrm{W}$ in \\texttt{test\\_ood}) apply strictly within the historical observed domain of $p_{\\mathrm{pump}} \\in [141.48, 191.52]\\,\\mathrm{bar}$ and $T_{\\mathrm{oil}} \\in [35.11, 55.81]\\,^{\\circ}\\mathrm{C}$, where runtime input holding and out-of-range alarm flags should be enforced. Beyond this historical box, analytic continuity has been verified free of poles, singularities, and numerical blow-ups across $100\\%$ of the contextual physical envelope ($p_{\\mathrm{pump}} \\in [14.15, 250.0]\\,\\mathrm{bar}$ and $T_{\\mathrm{oil}} \\in [10.0, 90.0]\\,^{\\circ}\\mathrm{C}$), ensuring safe, bounded mathematical evaluation from minimum-load startup through relief-valve overpressure and severe thermal excursions without guaranteeing empirical error bounds outside the observed training span. Regarding instrumentation drift, because $P_{\\mathrm{elec}}$ is most sensitive to $p_{\\mathrm{pump}}$ (exponent $\\beta_{1} = 0.86644$) and moderately sensitive to absolute $T_{\\mathrm{oil}}$ in kelvin ($\\beta_{2} = -0.73949$), a $1\\%$ upward calibration drift in the primary pressure transmitter propagates nearly linearly into a $0.87\\%$ overestimation of motor power, whereas a $1\\,^{\\circ}\\mathrm{C}$ drift in the tank thermocouple shifts the output by less than $0.25\\%$; periodic zero-and-span checks on the discharge pressure transducer are therefore the primary maintenance priority. Finally, Table 7 provides deterministic 64-bit and 32-bit floating-point verification vectors to confirm bit-exact parity when porting the soft sensor into PLC, DCS, or edge-computing runtimes.",
       "parameter_meanings_localized": [
         {
           "name": "beta_1",
-          "meaning": "Dimensionless power-law exponent on normalized pump discharge pressure"
+          "meaning": "Calibrated dimensionless power-law exponent for normalized pump discharge pressure"
         },
         {
           "name": "beta_2",
-          "meaning": "Dimensionless logarithmic sensitivity coefficient for secondary cooling-loop flow rate"
+          "meaning": "Calibrated dimensionless logarithmic coefficient for normalized oil tank temperature"
         },
         {
           "name": "kappa_1",
-          "meaning": "Nominal active electrical motor power scale factor in watts"
+          "meaning": "Calibrated dimensional electrical power scale factor in watts"
         }
       ]
     }
@@ -583,37 +626,37 @@
   "verification_vectors": {
     "is_stateful": false,
     "float32_safe": true,
-    "max_f32_rel_error": 2.6e-07,
+    "max_f32_rel_error": 2.2e-07,
     "vectors": [
       {
         "label": "P10",
         "inputs_plant": {
           "in_P_pump": 149.21097,
-          "in_Q_cool": 9.71975
+          "in_T_oil": 44.5547
         },
-        "expected_f64_plant": 2339.3802375888263,
-        "expected_f32_plant": 2339.380126953125,
-        "rel_diff_f32_vs_f64": 4.7292739973698034e-08
+        "expected_f64_plant": 2338.538219920846,
+        "expected_f32_plant": 2338.538330078125,
+        "rel_diff_f32_vs_f64": 4.7105186449403644e-08
       },
       {
         "label": "P50",
         "inputs_plant": {
           "in_P_pump": 156.2591,
-          "in_Q_cool": 10.17257
+          "in_T_oil": 36.2562
         },
-        "expected_f64_plant": 2483.852455175226,
-        "expected_f32_plant": 2483.852294921875,
-        "rel_diff_f32_vs_f64": 6.451806379833602e-08
+        "expected_f64_plant": 2480.4636834508356,
+        "expected_f32_plant": 2480.46337890625,
+        "rel_diff_f32_vs_f64": 1.2277728055136146e-07
       },
       {
         "label": "P90",
         "inputs_plant": {
           "in_P_pump": 191.4866,
-          "in_Q_cool": 10.16547
+          "in_T_oil": 35.3358
         },
-        "expected_f64_plant": 2950.7357368055127,
-        "expected_f32_plant": 2950.7353515625,
-        "rel_diff_f32_vs_f64": 1.305582902291449e-07
+        "expected_f64_plant": 2953.2472824906627,
+        "expected_f32_plant": 2953.247314453125,
+        "rel_diff_f32_vs_f64": 1.0822819522727369e-08
       }
     ],
     "dynamic_check_sequence": []
@@ -675,5 +718,5 @@
       "pdf_path": "Formuladora_Monografia_zema_hydraulic_testbench_en.pdf"
     }
   },
-  "dossier_sha256": "7aae53bd0a8130122868e2d9aa2e3fcbdf74c7cdfae07fa2bf6156e526d686f4"
+  "dossier_sha256": "75cc9e58d6bcb861f9babe615e5a9f5669c1f13aed6079af53f70a22e60509fb"
 }

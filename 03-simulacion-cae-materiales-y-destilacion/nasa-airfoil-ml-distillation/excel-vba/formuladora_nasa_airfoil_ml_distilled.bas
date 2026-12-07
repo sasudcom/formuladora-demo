@@ -1,6 +1,6 @@
 Attribute VB_Name = "ModFrm_NasaAirfoilMlDistilled"
 ' SASUD — Sistemas Avanzados de Sudameira | Servicio: Formuladora
-' Modulo VBA Determinista (ModFrm_NasaAirfoilMlDistilled) | UDF: Formuladora_NasaAirfoilMlDistilled | Caso: nasa_airfoil_ml_distilled | SHA-256: ad193d5037a0699cb7a12c12
+' Modulo VBA Determinista (ModFrm_NasaAirfoilMlDistilled) | UDF: Formuladora_NasaAirfoilMlDistilled | Caso: nasa_airfoil_ml_distilled | SHA-256: 291d57c13225b3bbb84c0674
 Option Explicit
 
 Private Function FrmTanh40(ByVal z As Double) As Double
@@ -33,7 +33,6 @@ Public Function Formuladora_NasaAirfoilMlDistilled(ByVal in_U_inf As Double, ByV
     Dim si_delta_star_raw As Double
     Dim si_f_raw As Double
     Dim t_ssa_0 As Double
-    Dim t_ssa_1 As Double
     Dim y_si_out As Double
     Dim out_plant As Double
 
@@ -42,9 +41,8 @@ Public Function Formuladora_NasaAirfoilMlDistilled(ByVal in_U_inf As Double, ByV
     si_c_raw = (in_c * 1.0) + 0
     si_delta_star_raw = (in_delta_star * 1.0) + 0
     si_f_raw = (in_f * 1.0) + 0
-    t_ssa_0 = ((si_c_raw) / (si_delta_star_raw))
-    t_ssa_1 = Log((((si_c_raw * si_f_raw)) / (si_U_inf_raw)))
-    y_si_out = ((((Sqr(t_ssa_0) + (((si_alpha_raw - 11.514418101607061)) ^ 2)) - ((t_ssa_1) ^ 2)) - (0.12506807404424666 * t_ssa_0)) - ((6.948060763284881 * si_alpha_raw) * (((t_ssa_1 + (2.135736953878609 * si_alpha_raw))) ^ 2)))
+    t_ssa_0 = Log((((si_c_raw * si_f_raw)) / (si_U_inf_raw)))
+    y_si_out = ((((((si_alpha_raw - 11.610322731284363)) ^ 2) - ((t_ssa_0) ^ 2)) - ((7.110481126151422 * si_alpha_raw) * (((t_ssa_0 + (2.4619819736522914 * si_alpha_raw))) ^ 2))) - (((0.11301500686631226 * si_U_inf_raw)) / ((si_delta_star_raw * si_f_raw))))
     out_plant = (y_si_out - 0) / 1.0
     If (out_plant < -104555680.44843525) Or (out_plant > 140467894.4962294) Then GoTo DomainFault
     Formuladora_NasaAirfoilMlDistilled = out_plant

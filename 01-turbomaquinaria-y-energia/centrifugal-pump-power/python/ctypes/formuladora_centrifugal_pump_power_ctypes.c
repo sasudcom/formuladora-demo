@@ -1,5 +1,5 @@
 /* SASUD — Sistemas Avanzados de Sudameira | Servicio: Formuladora */
-/* Puente C99 para Python ctypes / FFI: formuladora_centrifugal_pump_power_ctypes.c | SHA-256: a38be65f55904b8c62b2f0f9 */
+/* Puente C99 para Python ctypes / FFI: formuladora_centrifugal_pump_power_ctypes.c | SHA-256: a2845ed0f81b8e0b3fa7a52e */
 #if defined(__has_include) && __has_include("../../c99/formuladora_centrifugal_pump_power.h")
 #include "../../c99/formuladora_centrifugal_pump_power.h"
 #else

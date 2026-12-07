@@ -1,4 +1,4 @@
-/* SASUD — Sistemas Avanzados de Sudameira | Formuladora | gas_turbine_power_15k | SHA-256: b3a95deab4ea7b79b1d75d4c */
+/* SASUD — Sistemas Avanzados de Sudameira | Formuladora | gas_turbine_power_15k | SHA-256: d4d12c733413997be08933a2 */
 #ifndef SASUD_FORMULADORA_GAS_TURBINE_POWER_15K_LEAN_H
 #define SASUD_FORMULADORA_GAS_TURBINE_POWER_15K_LEAN_H
 #include <math.h>
@@ -7,8 +7,7 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-static inline double _fm_b3a95d_gd(double n,double d,double e,bool *f){if(!isfinite(d)||fabs(d)<=e){*f=1;d=(d<0?-e:e);}return n/d;}
-static inline double _fm_b3a95d_sq(double x,bool *f){if(!isfinite(x)||x<0.0){*f=1;return 0.0;}return sqrt(x);}
+static inline double _fm_d4d12c_gd(double n,double d,double e,bool *f){if(!isfinite(d)||fabs(d)<=e){*f=1;d=(d<0?-e:e);}return n/d;}
 static inline double formuladora_gas_turbine_power_15k_fast(double in_AP, double in_AT, double in_CDP, double in_TIT, int *q) {
   if (!isfinite(in_AP)||!isfinite(in_AT)||!isfinite(in_CDP)||!isfinite(in_TIT)) { if (q) *q=1; return 133.77; }
   if (in_AP<985.3665||in_AP>1034.6835||in_AT<-0.05654149999999847||in_AT>35.27539149999998||in_CDP<9.823344||in_CDP>15.133056||in_TIT<999.7999999999998||in_TIT>1101.7999999999997) { if (q) *q=2; return 133.77; }
@@ -17,7 +16,7 @@ static inline double formuladora_gas_turbine_power_15k_fast(double in_AP, double
   const double s2=(in_CDP * 100000.0);
   const double s3=(in_TIT + 273.15);
   bool df=false;(void)df;
-  const double y_si=_fm_b3a95d_gd((((0.5431361480251776*s2)*((s3*s3)*_fm_b3a95d_sq(s3,&df)))*(1.0+_fm_b3a95d_gd(708.4333831519718,s1,1e-15,&df))),_fm_b3a95d_sq(s0,&df),1e-15,&df);
+  const double y_si=_fm_d4d12c_gd((((64.8629246869771*s2)*s3)*((0.003472576836099604*s0)-s3)),(s1*((0.0008091109282283889*s1)-1.0)),1e-15,&df);
   if (df||!isfinite(y_si)) { if (q) *q=3; return 133.77; }
   const double out=(y_si / 3600000000.0);
   if (!isfinite(out)||out<0.0||out>546.8100000000001) { if (q) *q=3; return 133.77; }

@@ -1,5 +1,5 @@
 /* SASUD — Sistemas Avanzados de Sudameira | Servicio: Formuladora */
-/* Puente C99 para Python ctypes / FFI: formuladora_stodola_steam_turbine_ctypes.c | SHA-256: c709965a4edf19608252e96f */
+/* Puente C99 para Python ctypes / FFI: formuladora_stodola_steam_turbine_ctypes.c | SHA-256: 4be902b4468c200802a88bdb */
 #if defined(__has_include) && __has_include("../../c99/formuladora_stodola_steam_turbine.h")
 #include "../../c99/formuladora_stodola_steam_turbine.h"
 #else

@@ -1,7 +1,7 @@
 /* ============================================================================ */
 /* SASUD — Sistemas Avanzados de Sudameira | Servicio: Formuladora              */
 /* Cabecera ISO C99 Autocontenida: formuladora_mining_slurry_tms.h             */
-/* Caso: mining_slurry_tms | SHA-256 Expediente: 3734a8a38924f0383e94d952... */
+/* Caso: mining_slurry_tms | SHA-256 Expediente: d2a2ac134fb80d413904bfc4... */
 /* ============================================================================ */
 #ifndef SASUD_FORMULADORA_MINING_SLURRY_TMS_H
 #define SASUD_FORMULADORA_MINING_SLURRY_TMS_H
@@ -63,7 +63,7 @@ static inline double formuladora_mining_slurry_tms_step(formuladora_mining_slurr
     state->initialized = true;
 
     bool domain_fault = false;
-    const double y_si_out = ((0.021961531806729117 * si_Q_pulp_raw) * ((2.955664011446686 * si_dP_exc_raw) - si_dP_fric_raw));
+    const double y_si_out = ((0.06491090917609064 * si_Q_pulp_raw) * (si_dP_exc_raw - (0.3383334484578687 * si_dP_fric_raw)));
     if (!isfinite(y_si_out)) { domain_fault = true; }
     if (domain_fault) {
         if (quality_code != NULL) { *quality_code = (int)FORMULADORA_MINING_SLURRY_TMS_QUALITY_DOMAIN_GUARD_HOLD; }

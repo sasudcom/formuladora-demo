@@ -1,9 +1,9 @@
 /* ============================================================================ */
 /* SASUD — Sistemas Avanzados de Sudameira | Servicio: Formuladora              */
 /* Pasarela MATLAB / Simulink MEX (ISO C99): mex_formuladora_zema_hydraulic_testbench.c */
-/* Caso: zema_hydraulic_testbench | SHA-256 Expediente: 7aae53bd0a8130122868e2d9... */
+/* Caso: zema_hydraulic_testbench | SHA-256 Expediente: 75cc9e58d6bcb861f9babe61... */
 /* Compilacion en MATLAB:  mex mex_formuladora_zema_hydraulic_testbench.c */
-/* Uso: [y, q] = mex_formuladora_zema_hydraulic_testbench(in_P_pump, in_Q_cool);  % opcional: (..., dt_s, reset) */
+/* Uso: [y, q] = mex_formuladora_zema_hydraulic_testbench(in_P_pump, in_T_oil);  % opcional: (..., dt_s, reset) */
 /* ============================================================================ */
 #include "mex.h"
 #if defined(__has_include) && __has_include("../c99/formuladora_zema_hydraulic_testbench.h")
@@ -21,7 +21,7 @@ static void _formuladora_mex_atexit(void) {
 
 void mexFunction(int nlhs, mxArray *plhs[], int nrhs, const mxArray *prhs[]) {
     if (nrhs < 2 || nrhs > 4) {
-        mexErrMsgIdAndTxt("SASUD:Formuladora:Arity", "Se requieren 2 entradas (in_P_pump, in_Q_cool) [+ opcionales dt_s, reset].");
+        mexErrMsgIdAndTxt("SASUD:Formuladora:Arity", "Se requieren 2 entradas (in_P_pump, in_T_oil) [+ opcionales dt_s, reset].");
     }
     if (nlhs > 2) {
         mexErrMsgIdAndTxt("SASUD:Formuladora:Outputs", "Devuelve como maximo 2 salidas: [y, quality_code].");

@@ -1,6 +1,6 @@
 Attribute VB_Name = "ModFrm_GasTurbineCoKinetics"
 ' SASUD — Sistemas Avanzados de Sudameira | Servicio: Formuladora
-' Modulo VBA Determinista (ModFrm_GasTurbineCoKinetics) | UDF: Formuladora_GasTurbineCoKinetics | Caso: gas_turbine_co_kinetics | SHA-256: b88c2575ca5c1c048592a2ca
+' Modulo VBA Determinista (ModFrm_GasTurbineCoKinetics) | UDF: Formuladora_GasTurbineCoKinetics | Caso: gas_turbine_co_kinetics | SHA-256: ca2959ab3eaf1943593cd09f
 Option Explicit
 
 Private Function FrmTanh40(ByVal z As Double) As Double
@@ -36,7 +36,7 @@ Public Function Formuladora_GasTurbineCoKinetics(ByVal in_AH As Double, ByVal in
     If (in_TIT < 999.7999999999998) Or (in_TIT > 1101.7999999999997) Then GoTo DomainFault
     si_AH_raw = (in_AH * 0.01) + 0
     si_TIT_raw = (in_TIT * 1.0) + 273.15
-    y_si_out = (1.0070613101304819e-25 * FrmExpClip(((si_AH_raw + ((60139.7770038617) / (si_TIT_raw))) - 0.8226600000000001)))
+    y_si_out = ((4.776179177275866e-26 * (1.0 + si_AH_raw)) * FrmExpClip(((60357.26724402808) / (si_TIT_raw))))
     out_plant = (y_si_out - 0) / 1e-06
     If (out_plant < 0) Or (out_plant > 264.61606245) Then GoTo DomainFault
     Formuladora_GasTurbineCoKinetics = out_plant

@@ -7,7 +7,7 @@
 **SASUD — Sistemas Avanzados de Sudameira | Servicio: Formuladora**  
 - **Caso:** `mining_slurry_tms` — Minería / Concentradora — Tonelaje Seco de Sólidos en Pulpa sin Fuente Nuclear (TMS)
 - **Cabecera:** `formuladora_mining_slurry_tms.h` (autocontenida ISO C99, compatible `extern "C"` para C++, cero memoria dinámica)
-- **Huella SHA-256 del Expediente:** `3734a8a38924f0383e94d95208882167b9ce6e1116245999f87e60cb0499155f`
+- **Huella SHA-256 del Expediente:** `d2a2ac134fb80d413904bfc4f007b602a0200179072b071330717859f70f4b52`
 
 ---
 
@@ -49,7 +49,7 @@ gcc -std=c99 -O2 -Wall -Wextra -Werror main.c -lm -o app
 | :--- | :--- | ---: | ---: |
 | **P10** | `in_Q_pulp=656.13`, `in_dP_exc=5.89912`, `in_dP_fric=2.00335` | `222.375978` | `222.376` |
 | **P50** | `in_Q_pulp=1077.472`, `in_dP_exc=7.41057`, `in_dP_fric=5.19248` | `395.423628` | `395.4237` |
-| **P90** | `in_Q_pulp=806.568`, `in_dP_exc=15.24597`, `in_dP_fric=3.84103` | `730.165743` | `730.1657` |
+| **P90** | `in_Q_pulp=806.568`, `in_dP_exc=15.24597`, `in_dP_fric=3.84103` | `730.165743` | `730.1658` |
 
 
 ### Variante Ultra-Compacta Sin Estado (`formuladora_mining_slurry_tms_lean.h`)

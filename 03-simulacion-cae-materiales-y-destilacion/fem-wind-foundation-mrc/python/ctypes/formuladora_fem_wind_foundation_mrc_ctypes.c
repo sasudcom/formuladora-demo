@@ -1,5 +1,5 @@
 /* SASUD — Sistemas Avanzados de Sudameira | Servicio: Formuladora */
-/* Puente C99 para Python ctypes / FFI: formuladora_fem_wind_foundation_mrc_ctypes.c | SHA-256: 36c15e39fe6201a0d24c7fd7 */
+/* Puente C99 para Python ctypes / FFI: formuladora_fem_wind_foundation_mrc_ctypes.c | SHA-256: d79d6a20c00b2e6d1a9969a3 */
 #if defined(__has_include) && __has_include("../../c99/formuladora_fem_wind_foundation_mrc.h")
 #include "../../c99/formuladora_fem_wind_foundation_mrc.h"
 #else

@@ -1,7 +1,7 @@
 /* ============================================================================ */
 /* SASUD — Sistemas Avanzados de Sudameira | Servicio: Formuladora              */
 /* Cabecera ISO C99 Autocontenida: formuladora_fem_wind_foundation_mr_t.h      */
-/* Caso: fem_wind_foundation_mr_t | SHA-256 Expediente: f23bbbba7dcc7f2f35152367... */
+/* Caso: fem_wind_foundation_mr_t | SHA-256 Expediente: 04cadd92bee01b8d1c23a845... */
 /* ============================================================================ */
 #ifndef SASUD_FORMULADORA_FEM_WIND_FOUNDATION_MR_T_H
 #define SASUD_FORMULADORA_FEM_WIND_FOUNDATION_MR_T_H
@@ -64,21 +64,20 @@ static inline double formuladora_fem_wind_foundation_mr_t_step(formuladora_fem_w
     state->initialized = true;
 
     bool domain_fault = false;
-    const double t_ssa_0 = ((si_Esoil_raw) / 70386850.0);
+    const double t_ssa_0 = ((si_H2_raw) / 1.5);
     if (!isfinite(t_ssa_0)) { domain_fault = true; }
-    const double t_ssa_1 = ((si_H2_raw) / 1.5);
+    const double t_ssa_1 = ((si_ecc_raw) / 15.49095);
     if (!isfinite(t_ssa_1)) { domain_fault = true; }
-    const double t_ssa_2 = ((si_ecc_raw) / 15.49095);
+    const double t_ssa_2 = ((si_Dbot_raw) / 20.0);
     if (!isfinite(t_ssa_2)) { domain_fault = true; }
-    const double t_ssa_3 = ((si_Dbot_raw) / 20.0);
-    if (!isfinite(t_ssa_3)) { domain_fault = true; }
-    double g_lg_1 = ((si_N_raw) / 2000000.0);
+    double g_lg_1 = t_ssa_2;
     if (!isfinite(g_lg_1) || g_lg_1 <= 1e-18) { domain_fault = true; g_lg_1 = 1.0; }
-    double g_lg_2 = t_ssa_3;
-    if (!isfinite(g_lg_2) || g_lg_2 <= 1e-18) { domain_fault = true; g_lg_2 = 1.0; }
-    double g_lg_3 = (((si_Dbot_raw * si_Dbot_raw)) / 400.0);
-    if (!isfinite(g_lg_3) || g_lg_3 <= 1e-18) { domain_fault = true; g_lg_3 = 1.0; }
-    const double y_si_out = (((-(((1212016.6563190366 * t_ssa_3) * (((t_ssa_2 + (0.11928050018712832 * t_ssa_1)) + (t_ssa_2 * log(g_lg_1))) - 0.2124718267527804)))) - (((100662.53780706621 * t_ssa_2) * si_H1_raw) * (t_ssa_0 + t_ssa_1))) - (((((1212016.6563190366 * t_ssa_2) * (t_ssa_0 - 3.879945361696028)) * (t_ssa_2 - si_gammaG_raw)) * log(g_lg_2)) * log(g_lg_3)));
+    const double g_pw_2 = log(g_lg_1);
+    double g_den_3 = ((si_gammaG_raw * si_gammaG_raw * si_gammaG_raw) * 3717.3560202250324);
+    if (!isfinite(g_den_3) || fabs(g_den_3) <= 1e-15) { domain_fault = true; g_den_3 = 1.0; }
+    double g_lg_4 = ((si_N_raw) / 2000000.0);
+    if (!isfinite(g_lg_4) || g_lg_4 <= 1e-18) { domain_fault = true; g_lg_4 = 1.0; }
+    const double y_si_out = ((((((1845553.3944310723 * (si_ecc_raw * si_ecc_raw * si_ecc_raw)) * (g_pw_2 * g_pw_2))) / g_den_3) - ((1205779.3527644344 * t_ssa_2) * (((t_ssa_1 + (0.11633696136062667 * t_ssa_0)) + (t_ssa_1 * log(g_lg_4))) - 0.20030613533775823))) - (((105208.24092424658 * t_ssa_1) * si_H1_raw) * (t_ssa_0 + ((si_Esoil_raw) / 70386850.0))));
     if (!isfinite(y_si_out)) { domain_fault = true; }
     if (domain_fault) {
         if (quality_code != NULL) { *quality_code = (int)FORMULADORA_FEM_WIND_FOUNDATION_MR_T_QUALITY_DOMAIN_GUARD_HOLD; }

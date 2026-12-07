@@ -1,7 +1,7 @@
 """
 SASUD — Sistemas Avanzados de Sudameira | Servicio: Formuladora
 Módulo Python Determinista Autocontenido: formuladora_stodola_steam_turbine.py
-Caso: stodola_steam_turbine | SHA-256 Expediente: c709965a4edf19608252e96f1de297091c58d3e5b1d75cd7ce6257ea57203aef
+Caso: stodola_steam_turbine | SHA-256 Expediente: 4be902b4468c200802a88bdb610b11fec580952d475dc2cd0e0c107a5e02c6dc
 
 Códigos de calidad (`quality_code`):
   0 = OK
@@ -17,7 +17,7 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 import math
 
-DOSSIER_SHA256 = 'c709965a4edf19608252e96f1de297091c58d3e5b1d75cd7ce6257ea57203aef'
+DOSSIER_SHA256 = '4be902b4468c200802a88bdb610b11fec580952d475dc2cd0e0c107a5e02c6dc'
 NOMINAL_DT_S = 1.0
 SAFE_DEFAULT_OUT = 3.4436868063676824
 IS_STATEFUL = False
@@ -82,16 +82,16 @@ def step(state: FormuladoraState, in_x1: float, in_x2: float, in_x3: float, in_x
         domain_fault = True; g_sq_3 = 0.0
     elif g_sq_3 < 0.0:
         g_sq_3 = 0.0
-    g_den_4 = (t_ssa_0 - 0.9501245593975524)
+    g_den_4 = (t_ssa_0 - 0.9501245593975466)
     if (not math.isfinite(g_den_4)) or abs(g_den_4) <= 1e-15:
         domain_fault = True; g_den_4 = 1.0
     g_den_5 = (si_x2_raw * si_x2_raw)
     if (not math.isfinite(g_den_5)) or abs(g_den_5) <= 1e-15:
         domain_fault = True; g_den_5 = 1.0
-    g_den_6 = ((((si_x1_raw * si_x1_raw)) / g_den_5) - 0.2795450301059121)
+    g_den_6 = ((((si_x1_raw * si_x1_raw)) / g_den_5) - 0.27954503010590015)
     if (not math.isfinite(g_den_6)) or abs(g_den_6) <= 1e-15:
         domain_fault = True; g_den_6 = 1.0
-    y_si_out = (((si_x4_raw * math.sqrt(g_sq_2)) * math.sqrt(g_sq_3)) * (((((0.6810405703093608 * t_ssa_0) - 0.6569166186078269)) / g_den_4) - ((0.3088361791192245) / g_den_6)))
+    y_si_out = (((si_x4_raw * math.sqrt(g_sq_2)) * math.sqrt(g_sq_3)) * (((((0.6810405703093613 * t_ssa_0) - 0.6569166186078248)) / g_den_4) - ((0.3088361791192223) / g_den_6)))
     if not math.isfinite(y_si_out):
         domain_fault = True
     if domain_fault:

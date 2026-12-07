@@ -1,7 +1,7 @@
 """
 SASUD — Sistemas Avanzados de Sudameira | Servicio: Formuladora
 Módulo Python Determinista Autocontenido: formuladora_mining_slurry_tms.py
-Caso: mining_slurry_tms | SHA-256 Expediente: 3734a8a38924f0383e94d95208882167b9ce6e1116245999f87e60cb0499155f
+Caso: mining_slurry_tms | SHA-256 Expediente: d2a2ac134fb80d413904bfc4f007b602a0200179072b071330717859f70f4b52
 
 Códigos de calidad (`quality_code`):
   0 = OK
@@ -17,7 +17,7 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 import math
 
-DOSSIER_SHA256 = '3734a8a38924f0383e94d95208882167b9ce6e1116245999f87e60cb0499155f'
+DOSSIER_SHA256 = 'd2a2ac134fb80d413904bfc4f007b602a0200179072b071330717859f70f4b52'
 NOMINAL_DT_S = 1.0
 SAFE_DEFAULT_OUT = 398.32574999999997
 IS_STATEFUL = False
@@ -60,7 +60,7 @@ def step(state: FormuladoraState, in_Q_pulp: float, in_dP_exc: float, in_dP_fric
     si_dP_fric_raw = (in_dP_fric * 1000.0)
     state.initialized = True
     domain_fault = False
-    y_si_out = ((0.021961531806729117 * si_Q_pulp_raw) * ((2.955664011446686 * si_dP_exc_raw) - si_dP_fric_raw))
+    y_si_out = ((0.06491090917609064 * si_Q_pulp_raw) * (si_dP_exc_raw - (0.3383334484578687 * si_dP_fric_raw)))
     if not math.isfinite(y_si_out):
         domain_fault = True
     if domain_fault:

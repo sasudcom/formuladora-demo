@@ -7,7 +7,7 @@
 **SASUD — Sistemas Avanzados de Sudameira | Servicio: Formuladora**  
 - **Caso:** `pipe_pressure_drop` — Tuberías Industriales — Pérdida de Carga en Líneas de Proceso
 - **Archivos:** `mex_formuladora_pipe_pressure_drop.c`, `formuladora_pipe_pressure_drop_matlab.m`, `formuladora_pipe_pressure_drop.h`
-- **Huella SHA-256 del Expediente:** `e0e076a1b397c950cc660d6b7b4135e547cd24c5599c75910138b8c76ed678b5`
+- **Huella SHA-256 del Expediente:** `e0ca27a7c428cfb89ccce78674101e1b67b0038a0a6cdd51768a47497031e9f4`
 
 ---
 

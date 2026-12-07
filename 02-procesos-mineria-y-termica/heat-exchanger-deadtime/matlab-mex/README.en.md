@@ -7,7 +7,7 @@
 **SASUD — Sistemas Avanzados de Sudameira | Service: Formuladora**  
 - **Case:** `heat_exchanger_deadtime` — Thermal Processes — Industrial Heat Exchanger with Piping Dead-Time (τ_d = 60 s)
 - **Files:** `mex_formuladora_heat_exchanger_deadtime.c`, `formuladora_heat_exchanger_deadtime_matlab.m`, `formuladora_heat_exchanger_deadtime.h`
-- **Dossier SHA-256 Fingerprint:** `ec67aa6ccae437cc0ca85a7f3ab67e15fa41bef8365648a715338e2ac88bd07c`
+- **Dossier SHA-256 Fingerprint:** `4e17782752405ba8b617e5deaa8d48f6460d5e81416396a8d176c929f87b86e8`
 
 ---
 
@@ -31,6 +31,6 @@ Supports both scalar stepping (preserving internal state in Simulink loops) and 
 ## 3. Deterministic Verification Vectors
 | Quantile | Inputs (`in_T_cold_in` [degC], `in_T_hot_in` [degC], `in_m_dot_cold` [kg/s], `in_m_dot_hot` [kg/s]) | `double` Output (`kW`) | 32-bit Output (`kW`) |
 | :--- | :--- | ---: | ---: |
-| **P10** | `in_T_cold_in=21.7502`, `in_T_hot_in=142.8416`, `in_m_dot_cold=8.15034`, `in_m_dot_hot=2.32261` | `1026.5215` | `1026.521` |
-| **P50** | `in_T_cold_in=24.6576`, `in_T_hot_in=126.7457`, `in_m_dot_cold=6.04523`, `in_m_dot_hot=4.89257` | `1596.70568` | `1596.706` |
-| **P90** | `in_T_cold_in=23.3933`, `in_T_hot_in=142.9947`, `in_m_dot_cold=6.56419`, `in_m_dot_hot=5.62947` | `2128.04576` | `2128.046` |
+| **P10** | `in_T_cold_in=21.7502`, `in_T_hot_in=142.8416`, `in_m_dot_cold=8.15034`, `in_m_dot_hot=2.32261` | `1022.77803` | `1022.778` |
+| **P50** | `in_T_cold_in=24.6576`, `in_T_hot_in=126.7457`, `in_m_dot_cold=6.04523`, `in_m_dot_hot=4.89257` | `1595.41024` | `1595.41` |
+| **P90** | `in_T_cold_in=23.3933`, `in_T_hot_in=142.9947`, `in_m_dot_cold=6.56419`, `in_m_dot_hot=5.62947` | `2127.9379` | `2127.938` |
