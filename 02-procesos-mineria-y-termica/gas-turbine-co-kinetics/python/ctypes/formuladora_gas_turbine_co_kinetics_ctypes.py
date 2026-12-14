@@ -1,14 +1,14 @@
 """
 SASUD — Sistemas Avanzados de Sudameira | Servicio: Formuladora
 Envoltura Python ctypes de alto rendimiento: formuladora_gas_turbine_co_kinetics_ctypes.py
-Caso: gas_turbine_co_kinetics | SHA-256 Expediente: ca2959ab3eaf1943593cd09ff425a76a4a66dbb665826b4b629f802eefba809f
+Caso: gas_turbine_co_kinetics | SHA-256 Expediente: 7ddfbb2fc5925baae3ab92bfe783f1847c3376b894e8bf873b4c871f1c24ac49
 """
 from __future__ import annotations
 import ctypes
 from pathlib import Path
 import sys
 
-DOSSIER_SHA256 = 'ca2959ab3eaf1943593cd09ff425a76a4a66dbb665826b4b629f802eefba809f'
+DOSSIER_SHA256 = '7ddfbb2fc5925baae3ab92bfe783f1847c3376b894e8bf873b4c871f1c24ac49'
 
 def load_native_lib(lib_path: str | Path | None = None) -> ctypes.CDLL:
     if lib_path is None:
@@ -18,19 +18,19 @@ def load_native_lib(lib_path: str | Path | None = None) -> ctypes.CDLL:
     if not p.is_file():
         raise FileNotFoundError(f'Libreria nativa ctypes no encontrada en {p}. Compile formuladora_gas_turbine_co_kinetics_ctypes.c con gcc/clang/cl.')
     lib = ctypes.CDLL(str(p))
-    lib.formuladora_gas_turbine_co_kinetics_eval_batch.argtypes = [ctypes.c_int, ctypes.POINTER(ctypes.c_double), ctypes.POINTER(ctypes.c_double), ctypes.POINTER(ctypes.c_double), ctypes.POINTER(ctypes.c_int)]
+    lib.formuladora_gas_turbine_co_kinetics_eval_batch.argtypes = [ctypes.c_int, ctypes.POINTER(ctypes.c_double), ctypes.POINTER(ctypes.c_double), ctypes.POINTER(ctypes.c_int)]
     lib.formuladora_gas_turbine_co_kinetics_eval_batch.restype = None
-    lib.formuladora_gas_turbine_co_kinetics_eval_c.argtypes = [ctypes.c_double, ctypes.c_double, ctypes.POINTER(ctypes.c_int)]
+    lib.formuladora_gas_turbine_co_kinetics_eval_c.argtypes = [ctypes.c_double, ctypes.POINTER(ctypes.c_int)]
     lib.formuladora_gas_turbine_co_kinetics_eval_c.restype = ctypes.c_double
     return lib
 
-def eval_scalar(lib: ctypes.CDLL, in_AH: float, in_TIT: float) -> tuple[float, int]:
+def eval_scalar(lib: ctypes.CDLL, in_TIT: float) -> tuple[float, int]:
     q = ctypes.c_int(0)
-    y = float(lib.formuladora_gas_turbine_co_kinetics_eval_c(float(in_AH), float(in_TIT), ctypes.byref(q)))
+    y = float(lib.formuladora_gas_turbine_co_kinetics_eval_c(float(in_TIT), ctypes.byref(q)))
     return y, int(q.value)
 
-def eval_batch(lib: ctypes.CDLL, in_AH, in_TIT) -> tuple[list[float], list[int]]:
-    cols = [list(c) for c in (in_AH, in_TIT)]
+def eval_batch(lib: ctypes.CDLL, in_TIT) -> tuple[list[float], list[int]]:
+    cols = [list(c) for c in (in_TIT,)]
     n = len(cols[0])
     if any(len(c) != n for c in cols):
         raise ValueError(f'Todas las columnas en eval_batch deben tener igual longitud; recibido: {[len(c) for c in cols]}')
@@ -39,5 +39,5 @@ def eval_batch(lib: ctypes.CDLL, in_AH, in_TIT) -> tuple[list[float], list[int]]
     arr_t = ctypes.c_double * n
     y_buf = (ctypes.c_double * n)()
     q_buf = (ctypes.c_int * n)()
-    lib.formuladora_gas_turbine_co_kinetics_eval_batch(n, arr_t(*cols[0]), arr_t(*cols[1]), y_buf, q_buf)
+    lib.formuladora_gas_turbine_co_kinetics_eval_batch(n, arr_t(*cols[0]), y_buf, q_buf)
     return [float(y_buf[i]) for i in range(n)], [int(q_buf[i]) for i in range(n)]

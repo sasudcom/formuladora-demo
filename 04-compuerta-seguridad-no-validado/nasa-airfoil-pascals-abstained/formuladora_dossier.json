@@ -1,7 +1,7 @@
 {
   "organization": "SASUD — Sistemas Avanzados de Sudameira",
   "service": "Formuladora",
-  "generated_utc": "2026-12-07T17:08:38.771709+00:00",
+  "generated_utc": "2026-12-14T01:02:30.690318+00:00",
   "case_id": "nasa_airfoil_pascals_ood",
   "title": "Aeroacústica NASA RP-1218 — Presión Acústica RMS en Pascales (Extrapolación a Cuerda c = 0.3048 m)",
   "application_mode": "characterization",
@@ -32,122 +32,63 @@
     "verdict_code": "NO_VALIDADO",
     "loss_mode": "log_relative",
     "primary_external_split": "sealed_ood_extrapolation",
-    "sel_r2": 0.73719,
-    "sel_r2_linear": 0.51061,
-    "id_r2": 0.59289,
-    "ood_r2": 0.4741,
+    "sel_r2": 0.69644,
+    "sel_r2_linear": 0.3851,
+    "id_r2": 0.4753,
+    "ood_r2": 0.39691,
     "future_r2": null,
-    "primary_external_r2": 0.4741,
-    "id_r2_linear": 0.48184,
-    "ood_r2_linear": -0.6525,
+    "primary_external_r2": 0.39691,
+    "id_r2_linear": 0.20834,
+    "ood_r2_linear": -1.41051,
     "future_r2_linear": null,
-    "primary_external_r2_linear": -0.6525,
+    "primary_external_r2_linear": -1.41051,
     "linear_scale_gate_blocked": true,
     "beats_trivial_baselines": true,
     "domain_gate_downgraded": false,
-    "domain_gate_reason": "R² lineal negativo en validación externa (-0.6525 < 0)",
+    "domain_gate_reason": "R² lineal negativo en validación externa (-1.4105 < 0)",
     "allow_code_emission": false,
     "decision_rule_es": "\\textbf{VALIDADO} si $R^2_{\\log,\\mathrm{sel}} \\ge 0.70$, $R^2_{\\log,\\mathrm{ext}} \\ge 0.80$ y $R^2_{\\mathrm{ext}} \\ge 0$ en escala física lineal y continuidad analítica verificada en caja nominal ($+0\\%$); \\textbf{VALIDADO SOLO EN INTERPOLACIÓN} si $R^2_{\\log,\\mathrm{interp}} \\ge 0.85$ ($R^2_{\\mathrm{interp}} \\ge 0.80$ lineal, caja nominal continua y retención fuera de rango) con $R^2_{\\log,\\mathrm{extrap}} < 0.80$; \\textbf{CORRELACIÓN TENDENCIAL ACOTADA} si $R^2_{\\log,\\mathrm{sel}} \\ge 0.45$ y $0.35 \\le R^2_{\\log,\\mathrm{ext}} < 0.80$ y $R^2_{\\mathrm{ext}} \\ge 0$ en escala física lineal ($R^2_{\\mathrm{ext}} \\ge 0$ en todos los cortes externos) superando referencias triviales (o ante singularidad detectada en caja nominal); \\textbf{NO VALIDADO} en caso contrario (incluyendo todo modelo con $R^2 < 0$ sin interpolación validada $\\ge 0.85$).",
     "decision_rule_pt_br": "\\textbf{VALIDADO} se $R^2_{\\log,\\mathrm{sel}} \\ge 0.70$, $R^2_{\\log,\\mathrm{ext}} \\ge 0.80$ e $R^2_{\\mathrm{ext}} \\ge 0$ em escala física linear e continuidade analítica verificada na caixa nominal ($+0\\%$); \\textbf{VALIDADO APENAS EM INTERPOLAÇÃO} se $R^2_{\\log,\\mathrm{interp}} \\ge 0.85$ ($R^2_{\\mathrm{interp}} \\ge 0.80$ linear, caixa nominal contínua e retenção fora de faixa) com $R^2_{\\log,\\mathrm{extrap}} < 0.80$; \\textbf{CORRELAÇÃO TENDENCIAL LIMITADA} se $R^2_{\\log,\\mathrm{sel}} \\ge 0.45$ e $0.35 \\le R^2_{\\log,\\mathrm{ext}} < 0.80$ e $R^2_{\\mathrm{ext}} \\ge 0$ em escala física linear ($R^2_{\\mathrm{ext}} \\ge 0$ em todos os cortes externos) superando referências triviais (ou diante de singularidade na caixa nominal); \\textbf{NÃO VALIDADO} caso contrário (incluindo qualquer modelo com $R^2 < 0$ sem interpolação validada $\\ge 0.85$).",
     "decision_rule_en": "\\textbf{VALIDATED} if $R^2_{\\log,\\mathrm{sel}} \\ge 0.70$, $R^2_{\\log,\\mathrm{ext}} \\ge 0.80$ and linear-scale $R^2_{\\mathrm{ext}} \\ge 0$ and analytic continuity holds on the nominal box ($+0\\%$); \\textbf{VALIDATED FOR INTERPOLATION ONLY} if $R^2_{\\log,\\mathrm{interp}} \\ge 0.85$ (linear $R^2_{\\mathrm{interp}} \\ge 0.80$, continuous nominal box, out-of-range hold enforced) with $R^2_{\\log,\\mathrm{extrap}} < 0.80$; \\textbf{BOUNDED TREND CORRELATION} if $R^2_{\\log,\\mathrm{sel}} \\ge 0.45$ and $0.35 \\le R^2_{\\log,\\mathrm{ext}} < 0.80$ and linear-scale $R^2_{\\mathrm{ext}} \\ge 0$ (with linear $R^2_{\\mathrm{ext}} \\ge 0$ across all external splits) beating trivial references (or if a nominal-box singularity is detected); \\textbf{NOT VALIDATED} otherwise (including any model with $R^2 < 0$ lacking validated interpolation $\\ge 0.85$)."
   },
   "selected_formula": {
-    "expression_si": "U_inf*kappa_1*(beta_1 + exp(beta_2*(-log(c*f/U_inf) + c*f/U_inf)/((-alpha + beta_3)*(beta_4 - c/delta_star))))*(beta_5*(beta_1 + exp(beta_2*(-log(c*f/U_inf) + c*f/U_inf)/((-alpha + beta_3)*(beta_4 - c/delta_star)))) + 1)",
-    "formula_si": "p_rms = U_inf*kappa_1*(beta_1 + exp(beta_2*(-log(c*f/U_inf) + c*f/U_inf)/((-alpha + beta_3)*(beta_4 - c/delta_star))))*(beta_5*(beta_1 + exp(beta_2*(-log(c*f/U_inf) + c*f/U_inf)/((-alpha + beta_3)*(beta_4 - c/delta_star)))) + 1)",
-    "formula_plant_units": "p_rms [Pa] = 5.78312*U_inf*(0.962913 - 0.958442*exp(15.2584*(-log(c*f/U_inf) + c*f/U_inf)/((1.00594 - 0.0174533*alpha)*(-c/delta_star - 10.6986))))*(exp(15.2584*(-log(c*f/U_inf) + c*f/U_inf)/((1.00594 - 0.0174533*alpha)*(-c/delta_star - 10.6986))) + 0.0386954)",
+    "expression_si": "U_inf*kappa_1/sqrt(U_inf*beta_1/(c*f) + c*delta_star*f**2/U_inf**2)",
+    "formula_si": "p_rms = U_inf*kappa_1/sqrt(U_inf*beta_1/(c*f) + c*delta_star*f**2/U_inf**2)",
+    "formula_plant_units": "p_rms [Pa] = 1.05235*U_inf/sqrt(0.749293*U_inf/(c*f) + c*delta_star*f**2/U_inf**2)",
     "equations_latex": {
-      "eq1_symbolic_si_latex": "\\begin{aligned} p_{\\mathrm{rms}} &= u_{\\mathrm{inf}} \\cdot \\Psi_{2} \\cdot \\kappa_{1} \\cdot \\left(\\Psi_{2} \\cdot \\beta_{5} + 1\\right) \\\\ \\Psi_{1} &= \\frac{c \\cdot f}{u_{\\mathrm{inf}}} \\\\ \\Psi_{2} &= \\beta_{1} + e^{- \\frac{\\beta_{2} \\cdot \\left(- \\Psi_{1} + \\log{\\left(\\Psi_{1} \\right)}\\right)}{\\left(\\alpha - \\beta_{3}\\right) \\cdot \\left(\\frac{c}{\\delta^{*}} - \\beta_{4}\\right)}} \\end{aligned}",
-      "eq2_numeric_si_latex": "\\begin{aligned} p_{\\mathrm{rms}} &= - 5.78312 \\cdot u_{\\mathrm{inf}} \\cdot \\left(0.958442 \\cdot \\Psi_{2} - 0.962913\\right) \\cdot \\left(\\Psi_{2} + 0.0386954\\right) \\\\ \\Psi_{1} &= \\frac{c \\cdot f}{u_{\\mathrm{inf}}} \\\\ \\Psi_{2} &= e^{- \\frac{15.2584 \\cdot \\left(- \\Psi_{1} + \\log{\\left(\\Psi_{1} \\right)}\\right)}{\\left(\\alpha - 1.00594\\right) \\cdot \\left(\\frac{c}{\\delta^{*}} + 10.6986\\right)}} \\end{aligned}",
-      "eq3_plant_units_latex": "\\begin{aligned} p_{\\mathrm{rms}} &= - 5.78312 \\cdot u_{\\mathrm{inf}} \\cdot \\left(0.958442 \\cdot \\Psi_{2} - 0.962913\\right) \\cdot \\left(\\Psi_{2} + 0.0386954\\right) \\\\ \\Psi_{1} &= \\frac{c \\cdot f}{u_{\\mathrm{inf}}} \\\\ \\Psi_{2} &= e^{- \\frac{15.2584 \\cdot \\left(- \\Psi_{1} + \\log{\\left(\\Psi_{1} \\right)}\\right)}{\\left(0.0174533 \\cdot \\alpha - 1.00594\\right) \\cdot \\left(\\frac{c}{\\delta^{*}} + 10.6986\\right)}} \\end{aligned}",
-      "plain_plant_units_str": "p_rms [Pa] = 5.78312*U_inf*(0.962913 - 0.958442*exp(15.2584*(-log(c*f/U_inf) + c*f/U_inf)/((1.00594 - 0.0174533*alpha)*(-c/delta_star - 10.6986))))*(exp(15.2584*(-log(c*f/U_inf) + c*f/U_inf)/((1.00594 - 0.0174533*alpha)*(-c/delta_star - 10.6986))) + 0.0386954)"
+      "eq1_symbolic_si_latex": "p_{\\mathrm{rms}} = \\frac{\\kappa_{1} \\cdot u_{\\mathrm{inf}}}{\\sqrt{\\frac{u_{\\mathrm{inf}} \\cdot \\beta_{1}}{c \\cdot f} + \\frac{c \\cdot \\delta^{*} \\cdot f^{2}}{u_{\\mathrm{inf}}^{2}}}}",
+      "eq2_numeric_si_latex": "p_{\\mathrm{rms}} = \\frac{1.05235 \\cdot u_{\\mathrm{inf}}}{\\sqrt{\\frac{0.749293 \\cdot u_{\\mathrm{inf}}}{c \\cdot f} + \\frac{c \\cdot \\delta^{*} \\cdot f^{2}}{u_{\\mathrm{inf}}^{2}}}}",
+      "eq3_plant_units_latex": "p_{\\mathrm{rms}} = \\frac{1.05235 \\cdot u_{\\mathrm{inf}}}{\\sqrt{\\frac{0.749293 \\cdot u_{\\mathrm{inf}}}{c \\cdot f} + \\frac{c \\cdot \\delta^{*} \\cdot f^{2}}{u_{\\mathrm{inf}}^{2}}}}",
+      "plain_plant_units_str": "p_rms [Pa] = 1.05235*U_inf/sqrt(0.749293*U_inf/(c*f) + c*delta_star*f**2/U_inf**2)"
     },
     "used_features": [
       "U_inf",
-      "alpha",
       "c",
       "delta_star",
       "f"
     ],
-    "n_parameters": 6,
+    "n_parameters": 2,
     "n_reference_anchors": 0,
     "parameters_si": {
-      "beta_1": 0.03869540041182481,
-      "beta_2": 15.258408841141408,
-      "beta_3": 1.0059392498658077,
-      "beta_4": -10.698562726246312,
-      "kappa_1": 5.78311687810518,
-      "beta_5": -0.9584424769633668
+      "beta_1": 0.7492926435778295,
+      "kappa_1": 1.0523499209041607
     },
     "parameter_uncertainties": {
-      "n_fitted_parameters": 6,
+      "n_fitted_parameters": 2,
       "n_reference_anchors": 0,
-      "jacobian_condition_number": 42.644,
+      "jacobian_condition_number": 2.6013,
       "effective_sample_size": 1151.0,
       "residual_lag1_autocorr": 0.0,
-      "max_relative_std_error_pct": 28.209,
+      "max_relative_std_error_pct": 8.041,
       "well_conditioned": true,
       "parameters": [
         {
           "name": "beta_1",
-          "estimate_si": 0.03869540041182481,
-          "std_error_si": 0.0022977170574197633,
-          "rel_std_error_pct": 5.938,
-          "ci95_low_si": 0.034187192250895754,
-          "ci95_high_si": 0.04320360857275386,
-          "dimension": [
-            0.0,
-            0.0,
-            0.0,
-            0.0,
-            0.0,
-            0.0,
-            0.0
-          ],
-          "meaning": "Parámetro adimensional calibrado (coeficiente)"
-        },
-        {
-          "name": "beta_2",
-          "estimate_si": 15.258408841141408,
-          "std_error_si": 4.214421345231798,
-          "rel_std_error_pct": 27.62,
-          "ci95_low_si": 6.989554048592142,
-          "ci95_high_si": 23.527263633690673,
-          "dimension": [
-            0.0,
-            0.0,
-            0.0,
-            0.0,
-            0.0,
-            0.0,
-            0.0
-          ],
-          "meaning": "Parámetro adimensional calibrado (coeficiente)"
-        },
-        {
-          "name": "beta_3",
-          "estimate_si": 1.0059392498658077,
-          "std_error_si": 0.28376702882300253,
-          "rel_std_error_pct": 28.209,
-          "ci95_low_si": 0.44917755851159546,
-          "ci95_high_si": 1.5627009412200201,
-          "dimension": [
-            0.0,
-            0.0,
-            0.0,
-            0.0,
-            0.0,
-            0.0,
-            0.0
-          ],
-          "meaning": "Parámetro adimensional calibrado (coeficiente)"
-        },
-        {
-          "name": "beta_4",
-          "estimate_si": -10.698562726246312,
-          "std_error_si": 1.5648577628512232,
-          "rel_std_error_pct": 14.627,
-          "ci95_low_si": -13.76887310863134,
-          "ci95_high_si": -7.628252343861284,
+          "estimate_si": 0.7492926435778295,
+          "std_error_si": 0.060251153403567556,
+          "rel_std_error_pct": 8.041,
+          "ci95_low_si": 0.6310780270308977,
+          "ci95_high_si": 0.8675072601247614,
           "dimension": [
             0.0,
             0.0,
@@ -161,11 +102,11 @@
         },
         {
           "name": "kappa_1",
-          "estimate_si": 5.78311687810518,
-          "std_error_si": 0.27475054058285076,
-          "rel_std_error_pct": 4.751,
-          "ci95_low_si": 5.2440458792302325,
-          "ci95_high_si": 6.322187876980128,
+          "estimate_si": 1.0523499209041607,
+          "std_error_si": 0.02399629215227074,
+          "rel_std_error_pct": 2.28,
+          "ci95_low_si": 1.0052684574784188,
+          "ci95_high_si": 1.0994313843299026,
           "dimension": [
             -2.0,
             1.0,
@@ -176,32 +117,14 @@
             0.0
           ],
           "meaning": "Coeficiente dimensional calibrado [L^-2 * M * T^-1]"
-        },
-        {
-          "name": "beta_5",
-          "estimate_si": -0.9584424769633668,
-          "std_error_si": 0.024705420489483446,
-          "rel_std_error_pct": 2.578,
-          "ci95_low_si": -1.0069154505656714,
-          "ci95_high_si": -0.9099695033610622,
-          "dimension": [
-            0.0,
-            0.0,
-            0.0,
-            0.0,
-            0.0,
-            0.0,
-            0.0
-          ],
-          "meaning": "Parámetro adimensional de acoplamiento secundario"
         }
       ],
       "reference_anchors": []
     },
-    "sel_r2": 0.51061,
-    "sel_rmse_unit": 27.499691,
-    "sel_mae_unit": 18.555522,
-    "sel_bias_unit": 6.372193
+    "sel_r2": 0.3851,
+    "sel_rmse_unit": 30.824861,
+    "sel_mae_unit": 20.505483,
+    "sel_bias_unit": 6.842563
   },
   "domain_and_sensitivity": {
     "domain_audit": {
@@ -211,53 +134,40 @@
           "unit": "m/s",
           "obs_min_unit": 31.7,
           "obs_max_unit": 71.3,
-          "eval_min_unit": 10.0,
+          "eval_min_unit": 5.0,
           "eval_max_unit": 100.0,
           "obs_min_si": 31.7,
           "obs_max_si": 71.3,
-          "eval_min_si": 10.0,
+          "eval_min_si": 5.0,
           "eval_max_si": 100.0,
           "source": "contextual_physical",
-          "rationale": "Velocidades subsónicas incompresibles operativas en túnel de viento anecoico sin compresibilidad severa."
-        },
-        "alpha": {
-          "unit": "deg",
-          "obs_min_unit": 0.0,
-          "obs_max_unit": 22.2,
-          "eval_min_unit": -5.0,
-          "eval_max_unit": 30.0,
-          "obs_min_si": 0.0,
-          "obs_max_si": 0.38746309,
-          "eval_min_si": -0.08726646,
-          "eval_max_si": 0.52359878,
-          "source": "contextual_physical",
-          "rationale": "Rango operativo de ángulos de ataque subsonicos incluyendo régimen pre y post pérdida."
+          "rationale": "Velocidades de flujo subsónico incompresible a bajo Mach en túneles de viento anecoicos."
         },
         "c": {
           "unit": "m",
           "obs_min_unit": 0.0254,
           "obs_max_unit": 0.2286,
           "eval_min_unit": 0.00508,
-          "eval_max_unit": 0.5,
+          "eval_max_unit": 1.0,
           "obs_min_si": 0.0254,
           "obs_max_si": 0.2286,
           "eval_min_si": 0.00508,
-          "eval_max_si": 0.5,
+          "eval_max_si": 1.0,
           "source": "contextual_physical",
-          "rationale": "Longitudes de cuerda constructivas plausibles para modelos de perfil en túnel de viento."
+          "rationale": "Cuerdas constructivas realistas para secciones de perfil ensayadas en túneles aeroacústicos subsónicos."
         },
         "delta_star": {
           "unit": "m",
           "obs_min_unit": 0.000401,
           "obs_max_unit": 0.058411,
           "eval_min_unit": 4e-05,
-          "eval_max_unit": 0.1,
+          "eval_max_unit": 0.15,
           "obs_min_si": 0.00040068,
           "obs_max_si": 0.0584113,
           "eval_min_si": 4.007e-05,
-          "eval_max_si": 0.1,
+          "eval_max_si": 0.15,
           "source": "contextual_physical",
-          "rationale": "Espesores de desplazamiento físicamente realizables en capa límite turbulenta o separada."
+          "rationale": "Espesores de desplazamiento físicamente plausibles desde capa límite delgada hasta separación desarrollada."
         },
         "f": {
           "unit": "Hz",
@@ -298,23 +208,27 @@
           "high_si": 40000.0
         },
         "alpha": {
-          "low_si": -0.08726646259971647,
+          "low_si": -0.03874630939427412,
           "high_si": 0.5235987755982988
         },
         "c": {
           "low_si": 0.005079999999999998,
-          "high_si": 0.5
+          "high_si": 1.0
         },
         "U_inf": {
-          "low_si": 10.0,
+          "low_si": 5.0,
           "high_si": 100.0
         },
         "delta_star": {
           "low_si": 4.00682e-05,
-          "high_si": 0.1
+          "high_si": 0.15
         }
       },
-      "applied_domain_constraints": []
+      "applied_domain_constraints": [],
+      "observed_same_dim_strict_orderings": [
+        "c >= delta_star + 0.0024972"
+      ],
+      "interior_failure_only_outside_observed_ordering": false
     },
     "collinearity_and_partials": {
       "partials_by_feature": {
@@ -322,29 +236,13 @@
           "sign_code": "strictly_increasing",
           "positive_fraction": 1.0,
           "negative_fraction": 0.0,
-          "median_partial_si": 1.0373023966348744,
-          "p05_partial_si": 0.17086965510987379,
-          "p95_partial_si": 2.1925972254437394,
+          "median_partial_si": 1.0095312505589524,
+          "p05_partial_si": 0.2770505636836002,
+          "p95_partial_si": 2.1647522257878693,
           "characteristic_span_si": 39.599999999999994,
-          "characteristic_effect_si": 41.07717490674102,
-          "vif": 1.05,
+          "characteristic_effect_si": 39.97743752213451,
+          "vif": 1.02,
           "expected_open_loop_sign": "positive",
-          "sign_inverted_vs_preflight": false,
-          "suspected_closed_loop_inversion": false,
-          "is_dead_active_variable": false,
-          "spurious_tail_turnaround": false
-        },
-        "alpha": {
-          "sign_code": "non_monotonic",
-          "positive_fraction": 0.2381,
-          "negative_fraction": 0.7619,
-          "median_partial_si": -28.73538483261745,
-          "p05_partial_si": -94.13303540567316,
-          "p95_partial_si": 35.34466188362899,
-          "characteristic_span_si": 0.38746309394274114,
-          "characteristic_effect_si": -11.133901112881274,
-          "vif": 4.01,
-          "expected_open_loop_sign": "non_monotonic",
           "sign_inverted_vs_preflight": false,
           "suspected_closed_loop_inversion": false,
           "is_dead_active_variable": false,
@@ -352,14 +250,14 @@
         },
         "c": {
           "sign_code": "non_monotonic",
-          "positive_fraction": 0.3496,
-          "negative_fraction": 0.6504,
-          "median_partial_si": -22.88878513377332,
-          "p05_partial_si": -833.8225273771645,
-          "p95_partial_si": 1013.886813002178,
+          "positive_fraction": 0.4437,
+          "negative_fraction": 0.5563,
+          "median_partial_si": -29.766390950723824,
+          "p05_partial_si": -447.7108826494658,
+          "p95_partial_si": 849.6285412348315,
           "characteristic_span_si": 0.2032,
-          "characteristic_effect_si": -4.651001139182739,
-          "vif": 1.79,
+          "characteristic_effect_si": -6.048530641187081,
+          "vif": 1.01,
           "expected_open_loop_sign": "non_monotonic",
           "sign_inverted_vs_preflight": false,
           "suspected_closed_loop_inversion": false,
@@ -367,15 +265,15 @@
           "spurious_tail_turnaround": false
         },
         "delta_star": {
-          "sign_code": "non_monotonic",
-          "positive_fraction": 0.2381,
-          "negative_fraction": 0.7619,
-          "median_partial_si": -299.49877909037036,
-          "p05_partial_si": -23943.811700282997,
-          "p95_partial_si": 24753.586455175577,
+          "sign_code": "strictly_decreasing",
+          "positive_fraction": 0.0,
+          "negative_fraction": 1.0,
+          "median_partial_si": -1235.4187227262194,
+          "p05_partial_si": -22691.36222382064,
+          "p95_partial_si": -7.99883675679539,
           "characteristic_span_si": 0.052436409999999996,
-          "characteristic_effect_si": -15.704640774882087,
-          "vif": 2.8,
+          "characteristic_effect_si": -64.78092266654835,
+          "vif": 1.09,
           "expected_open_loop_sign": "non_monotonic",
           "sign_inverted_vs_preflight": false,
           "suspected_closed_loop_inversion": false,
@@ -384,14 +282,14 @@
         },
         "f": {
           "sign_code": "non_monotonic",
-          "positive_fraction": 0.4216,
-          "negative_fraction": 0.5761,
-          "median_partial_si": -0.0004947189242442925,
-          "p05_partial_si": -0.029580394649078884,
-          "p95_partial_si": 0.05279342009085046,
+          "positive_fraction": 0.3705,
+          "negative_fraction": 0.6295,
+          "median_partial_si": -0.0027062742774745293,
+          "p05_partial_si": -0.02741769776349225,
+          "p95_partial_si": 0.0552040091541296,
           "characteristic_span_si": 12300.0,
-          "characteristic_effect_si": -6.085042768204798,
-          "vif": 1.21,
+          "characteristic_effect_si": -33.28717361293671,
+          "vif": 1.1,
           "expected_open_loop_sign": "non_monotonic",
           "sign_inverted_vs_preflight": false,
           "suspected_closed_loop_inversion": false,
@@ -399,7 +297,7 @@
           "spurious_tail_turnaround": false
         }
       },
-      "max_active_vif": 4.01,
+      "max_active_vif": 1.1,
       "closed_loop_inversion_flags": [],
       "preflight_sign_mismatches": [],
       "dead_active_features": [],
@@ -418,47 +316,17 @@
           "dim_l1_norm": 0.0
         },
         {
-          "name": "beta_2",
-          "si_unit": "1",
-          "si_dimension": "1 (adimensional)",
-          "has_fractional_si_exponents": false,
-          "nnz_si_axes": 0,
-          "dim_l1_norm": 0.0
-        },
-        {
-          "name": "beta_3",
-          "si_unit": "1",
-          "si_dimension": "1 (adimensional)",
-          "has_fractional_si_exponents": false,
-          "nnz_si_axes": 0,
-          "dim_l1_norm": 0.0
-        },
-        {
-          "name": "beta_4",
-          "si_unit": "1",
-          "si_dimension": "1 (adimensional)",
-          "has_fractional_si_exponents": false,
-          "nnz_si_axes": 0,
-          "dim_l1_norm": 0.0
-        },
-        {
           "name": "kappa_1",
           "si_unit": "m^-2*kg*s^-1",
           "si_dimension": "L^-2 * M * T^-1",
           "has_fractional_si_exponents": false,
           "nnz_si_axes": 3,
           "dim_l1_norm": 4.0
-        },
-        {
-          "name": "beta_5",
-          "si_unit": "1",
-          "si_dimension": "1 (adimensional)",
-          "has_fractional_si_exponents": false,
-          "nnz_si_axes": 0,
-          "dim_l1_norm": 0.0
         }
       ],
       "dimensional_sponge_flags": [],
+      "partnered_scale_pin_flags": [],
+      "cross_dimensional_bridge_flags": [],
       "unpaired_same_dim_anchors": [],
       "shared_dimension_scaling": {
         "m": {
@@ -470,10 +338,11 @@
             "c",
             "delta_star"
           ],
-          "median_scaling_exponent": -0.0956,
-          "p05_scaling_exponent": -1.6844,
-          "p95_scaling_exponent": 0.6581,
-          "two_scale_exponent_drift": 0.26444,
+          "is_decoupled_axis_group": false,
+          "median_scaling_exponent": -0.5383,
+          "p05_scaling_exponent": -0.9982,
+          "p95_scaling_exponent": 0.4834,
+          "two_scale_exponent_drift": 0.08698,
           "is_power_homogeneous": false
         }
       }
@@ -488,20 +357,8 @@
         "span_plant": 39.599999999999994,
         "perturbation_plant": 0.39599999999999996,
         "perturbation_span_pct": 1.0,
-        "median_output_shift_unit": 0.41737842348882026,
-        "p95_output_shift_unit": 0.8728281090007961
-      },
-      {
-        "feature": "alpha",
-        "unit": "deg",
-        "p02_plant": 0.0,
-        "p50_plant": 6.7,
-        "p98_plant": 22.2,
-        "span_plant": 22.2,
-        "perturbation_plant": 0.222,
-        "perturbation_span_pct": 1.0,
-        "median_output_shift_unit": 0.13146122906820068,
-        "p95_output_shift_unit": 0.354507237719508
+        "median_output_shift_unit": 0.4029823850802643,
+        "p95_output_shift_unit": 0.8533841566995051
       },
       {
         "feature": "c",
@@ -512,8 +369,8 @@
         "span_plant": 0.2032,
         "perturbation_plant": 0.002032,
         "perturbation_span_pct": 1.0,
-        "median_output_shift_unit": 0.21738678486797625,
-        "p95_output_shift_unit": 2.334945004791704
+        "median_output_shift_unit": 0.2812031248784095,
+        "p95_output_shift_unit": 1.6814513779061588
       },
       {
         "feature": "delta_star",
@@ -524,8 +381,8 @@
         "span_plant": 0.052420235999999995,
         "perturbation_plant": 0.00052420236,
         "perturbation_span_pct": 1.0,
-        "median_output_shift_unit": 0.9572396853533931,
-        "p95_output_shift_unit": 23.116526451797913
+        "median_output_shift_unit": 0.5950046299019718,
+        "p95_output_shift_unit": 13.066758514759119
       },
       {
         "feature": "f",
@@ -536,45 +393,45 @@
         "span_plant": 12300.0,
         "perturbation_plant": 123.0,
         "perturbation_span_pct": 1.0,
-        "median_output_shift_unit": 1.328546798179227,
-        "p95_output_shift_unit": 7.1979973765902585
+        "median_output_shift_unit": 1.566469026905569,
+        "p95_output_shift_unit": 7.531662116455939
       }
     ]
   },
   "alternatives": [
     {
       "rank": 1,
-      "expression_si": "U_inf*kappa_1*(beta_1 + exp(beta_2*(-log(c*f/U_inf) + c*f/U_inf)/((-alpha + beta_3)*(beta_4 - c/delta_star))))*exp(beta_5*c**2*(beta_1 + exp(beta_2*(-log(c*f/U_inf) + c*f/U_inf)/((-alpha + beta_3)*(beta_4 - c/delta_star))))**2/delta_star**2)",
-      "n_parameters": 6,
-      "sel_r2": 0.47889,
-      "sel_rmse_unit": 28.37681
+      "expression_si": "U_inf*kappa_1*sqrt((-alpha*delta_star + c)/(c*(U_inf/(c*f) + c*delta_star*f**2/U_inf**2)))*(alpha*(alpha + beta_3) + beta_1 + beta_2*c/delta_star)",
+      "n_parameters": 4,
+      "sel_r2": 0.39086,
+      "sel_rmse_unit": 30.680155
     },
     {
       "rank": 2,
-      "expression_si": "U_inf*kappa_1*(beta_1 + exp(beta_2*(beta_5 - log(c*f/U_inf) + c*f/U_inf)/((-alpha + beta_3)*(beta_4 - c/delta_star))))*exp(beta_6*c**2/delta_star**2)",
-      "n_parameters": 7,
-      "sel_r2": 0.4705,
-      "sel_rmse_unit": 28.604415
+      "expression_si": "U_inf*kappa_1*sqrt((-alpha*delta_star + c)/(c*(U_inf*beta_1/(c*f) + c*delta_star*f**2/U_inf**2)))*(beta_2*c*(-alpha*delta_star + c)/(delta_star**2*(U_inf*beta_1/(c*f) + c*delta_star*f**2/U_inf**2)) + 1)",
+      "n_parameters": 3,
+      "sel_r2": 0.4404,
+      "sel_rmse_unit": 29.406067
     },
     {
       "rank": 3,
-      "expression_si": "U_inf*kappa_1*(beta_1 + exp(beta_2*(beta_5 - log(c*f/U_inf) + c*f/U_inf)/((-alpha + beta_3)*(beta_4 - c/delta_star))))*exp(beta_6*c**3/delta_star**3)",
-      "n_parameters": 7,
-      "sel_r2": 0.46242,
-      "sel_rmse_unit": 28.82164
+      "expression_si": "U_inf*kappa_1*sqrt((-alpha*delta_star + c)/(c*(U_inf/(c*f) + c*delta_star*f**2/U_inf**2)))*(-alpha + beta_1*c/delta_star + 1)",
+      "n_parameters": 2,
+      "sel_r2": 0.42768,
+      "sel_rmse_unit": 29.738447
     }
   ],
   "benchmarks": {
     "selection": {
       "n_rows": 290,
       "selected_equation": {
-        "r2": 0.51061,
-        "rmse": 27.499691,
-        "mae": 18.555522,
-        "bias": 6.372193,
-        "rmsle": 0.445031,
-        "r2_log": 0.73719,
-        "mape_pct": 36.787
+        "r2": 0.3851,
+        "rmse": 30.824861,
+        "mae": 20.505483,
+        "bias": 6.842563,
+        "rmsle": 0.478297,
+        "r2_log": 0.69644,
+        "mape_pct": 39.206
       },
       "gbm_all_features": {
         "r2": 0.46864,
@@ -586,13 +443,13 @@
         "mape_pct": 30.265
       },
       "gbm_formula_features": {
-        "r2": 0.46864,
-        "rmse": 28.654376,
-        "mae": 16.785846,
-        "bias": 8.004904,
-        "rmsle": 0.417623,
-        "r2_log": 0.76857,
-        "mape_pct": 30.265
+        "r2": 0.52303,
+        "rmse": 27.148356,
+        "mae": 16.204442,
+        "bias": 6.607581,
+        "rmsle": 0.419134,
+        "r2_log": 0.76689,
+        "mape_pct": 31.019
       },
       "rf_all_features": {
         "r2": 0.40711,
@@ -604,13 +461,13 @@
         "mape_pct": 33.494
       },
       "rf_formula_features": {
-        "r2": 0.40711,
-        "rmse": 30.268143,
-        "mae": 17.214408,
-        "bias": 7.291647,
-        "rmsle": 0.449116,
-        "r2_log": 0.73235,
-        "mape_pct": 33.494
+        "r2": 0.40364,
+        "rmse": 30.356598,
+        "mae": 17.416462,
+        "bias": 6.919836,
+        "rmsle": 0.46423,
+        "r2_log": 0.71403,
+        "mape_pct": 34.107
       },
       "ridge_linear": {
         "r2": 0.09369,
@@ -645,13 +502,13 @@
       "sealed_id_test": {
         "n_rows": 164,
         "selected_equation": {
-          "r2": 0.48184,
-          "rmse": 24.777938,
-          "mae": 18.917582,
-          "bias": -4.011233,
-          "rmsle": 0.475812,
-          "r2_log": 0.59289,
-          "mape_pct": 46.317
+          "r2": 0.20834,
+          "rmse": 30.626816,
+          "mae": 22.038835,
+          "bias": -0.033105,
+          "rmsle": 0.540174,
+          "r2_log": 0.4753,
+          "mape_pct": 51.996
         },
         "gbm_all_features": {
           "r2": 0.52592,
@@ -663,13 +520,13 @@
           "mape_pct": 34.422
         },
         "gbm_formula_features": {
-          "r2": 0.52592,
-          "rmse": 23.700502,
-          "mae": 15.64535,
-          "bias": 0.366315,
-          "rmsle": 0.3863,
-          "r2_log": 0.73166,
-          "mape_pct": 34.422
+          "r2": 0.5925,
+          "rmse": 21.973359,
+          "mae": 14.676022,
+          "bias": -1.752748,
+          "rmsle": 0.375394,
+          "r2_log": 0.74659,
+          "mape_pct": 34.052
         },
         "rf_all_features": {
           "r2": 0.4431,
@@ -681,13 +538,13 @@
           "mape_pct": 39.32
         },
         "rf_formula_features": {
-          "r2": 0.4431,
-          "rmse": 25.687416,
-          "mae": 16.808934,
-          "bias": -1.388891,
-          "rmsle": 0.42975,
-          "r2_log": 0.6679,
-          "mape_pct": 39.32
+          "r2": 0.46862,
+          "rmse": 25.092125,
+          "mae": 16.28776,
+          "bias": -1.305871,
+          "rmsle": 0.425297,
+          "r2_log": 0.67474,
+          "mape_pct": 38.571
         },
         "ridge_linear": {
           "r2": 0.16298,
@@ -721,13 +578,13 @@
       "sealed_ood_extrapolation": {
         "n_rows": 188,
         "selected_equation": {
-          "r2": -0.6525,
-          "rmse": 23.132823,
-          "mae": 15.983641,
-          "bias": -12.763628,
-          "rmsle": 0.510932,
-          "r2_log": 0.4741,
-          "mape_pct": 55.683
+          "r2": -1.41051,
+          "rmse": 27.939058,
+          "mae": 19.224863,
+          "bias": -14.651667,
+          "rmsle": 0.547146,
+          "r2_log": 0.39691,
+          "mape_pct": 61.79
         },
         "gbm_all_features": {
           "r2": 0.69628,
@@ -739,13 +596,13 @@
           "mape_pct": 24.313
         },
         "gbm_formula_features": {
-          "r2": 0.69628,
-          "rmse": 9.91728,
-          "mae": 6.923832,
-          "bias": -5.241155,
-          "rmsle": 0.261939,
-          "r2_log": 0.86178,
-          "mape_pct": 24.313
+          "r2": 0.68121,
+          "rmse": 10.160434,
+          "mae": 6.967651,
+          "bias": -5.349329,
+          "rmsle": 0.258526,
+          "r2_log": 0.86536,
+          "mape_pct": 23.676
         },
         "rf_all_features": {
           "r2": 0.75908,
@@ -757,13 +614,13 @@
           "mape_pct": 26.516
         },
         "rf_formula_features": {
-          "r2": 0.75908,
-          "rmse": 8.832624,
-          "mae": 6.509769,
-          "bias": -4.60279,
-          "rmsle": 0.282939,
-          "r2_log": 0.83873,
-          "mape_pct": 26.516
+          "r2": 0.66004,
+          "rmse": 10.49239,
+          "mae": 7.33906,
+          "bias": -6.206756,
+          "rmsle": 0.287902,
+          "r2_log": 0.83302,
+          "mape_pct": 27.221
         },
         "ridge_linear": {
           "r2": 0.38892,
@@ -798,107 +655,59 @@
   },
   "monograph_prose_by_lang": {
     "es": {
-      "document_subtitle": "Caracterización simbólica dimensional NO VALIDADA para presión acústica RMS en perfil NACA 0012 con extrapolación a cuerda c = 0.3048 m",
-      "executive_abstract": "Esta monografía técnica de SASUD (Sistemas Avanzados de Sudameira) documenta el estudio de caracterización simbólica dimensional de la presión acústica eficaz $p_{\\mathrm{rms}}$ en Pascales a partir de los 1503 ensayos en túnel de viento anecoico del informe NASA RP-1218 sobre perfiles aerodinámicos NACA 0012. La ecuación candidata obtenida mediante regresión simbólica dimensional de cierre puro combina seis parámetros calibrados sin anclas de referencia externas y alcanzó en selección un coeficiente de determinación $R^2_{\\log,\\mathrm{sel}} = 0.73719$ en escala logarítmica relativa ($R^2_{\\mathrm{sel}} = 0.51061$ y $\\mathrm{RMSE} = 27.50\\ \\mathrm{Pa}$ en escala física lineal).\n\nNo obstante, el veredicto formal del estudio es \\textbf{NO VALIDADO}. Al someter la expresión a la partición externa sellada de extrapolación fuera de distribución correspondiente a la mayor longitud de cuerda ($c = 0.3048\\ \\mathrm{m}$, 188 ensayos no vistos), el desempeño en escala física lineal cayó a $R^2_{\\mathrm{ext}} = -0.6525$ con $\\mathrm{RMSE} = 23.13\\ \\mathrm{Pa}$, $\\mathrm{MAE} = 15.98\\ \\mathrm{Pa}$ y un sesgo medio de $-12.76\\ \\mathrm{Pa}$, evidenciando una sobreestimación sistemática frente a los valores medidos (aun cuando en escala logarítmica relativa retuvo $R^2_{\\log,\\mathrm{ext}} = 0.4741$). Esta degradación obedece al cambio de régimen aeroacústico al extrapolar la escala geométrica del perfil y a la ausencia de variables gobernantes no medidas en el conjunto original, como la densidad del aire, la viscosidad cinemática y la intensidad de turbulencia libre.\n\nEn el análisis direccional ceteris paribus, la formulación responde de manera estrictamente creciente respecto de la velocidad de corriente libre $u_{\\mathrm{inf}}$, mientras que presenta respuestas no monótonas frente a la frecuencia $f$, el ángulo de ataque $\\alpha$, la cuerda $c$ y el espesor de desplazamiento $\\delta^{*}$. Aunque la estructura resultó analíticamente continua en el 100\\% de la envolvente física contextual evaluada, se desaconseja terminantemente su despliegue autónomo en producción y se bloqueó de forma preventiva la emisión de código ejecutable.",
-      "section_1_introduction_and_phenomenology": "El ruido propio generado por el borde de fuga de perfiles aerodinámicos constituye un fenómeno central en aeroacústica subsónica, relevante para rotores, turbinas eólicas y superficies sustentadoras. El conjunto experimental NASA RP-1218 (UCI \\#291) reúne 1503 mediciones reales en túnel de viento anecoico sobre secciones de perfil NACA 0012, donde la variable objetivo se expresa aquí como la presión acústica física eficaz $p_{\\mathrm{rms}}$ en $\\mathrm{Pa}$, obtenida por conversión exacta desde el nivel de presión sonora escalado mediante $p_{\\mathrm{rms}} = 20\\ \\mu\\mathrm{Pa} \\cdot 10^{\\mathrm{SSPL}/20}$.\n\nTrabajar directamente sobre $p_{\\mathrm{rms}}$ habilita un análisis dimensional riguroso en función de cinco magnitudes medidas: la frecuencia central de tercio de octava $f$, el ángulo de ataque $\\alpha$, la longitud de cuerda $c$, la velocidad de corriente libre $u_{\\mathrm{inf}}$ y el espesor de desplazamiento de la capa límite en el lado de succión $\\delta^{*}$. Estas variables conforman grupos adimensionales clásicos de la aeroacústica, tales como el número de Strouhal basado en la cuerda $c f / u_{\\mathrm{inf}}$, el número de Strouhal basado en la capa límite $f \\delta^{*} / u_{\\mathrm{inf}}$ y la relación geométrica de esbeltez de capa límite $c / \\delta^{*}$.\n\nPara evaluar la capacidad de generalización estructural más allá de la interpolación local, se definió un protocolo de extrapolación sellada fuera de distribución que retiene la totalidad de los 188 ensayos realizados sobre el modelo de mayor cuerda ($c = 0.3048\\ \\mathrm{m}$), manteniendo en entrenamiento y selección las cuerdas menores entre $0.0254\\ \\mathrm{m}$ y $0.2286\\ \\mathrm{m}$. Este diseño experimental exige que cualquier expresión candidata capture correctamente el escalamiento espacial y espectral del ruido de borde de fuga sin disponer de datos de calibración en la escala máxima.",
-      "section_2_mathematical_derivation_and_terms": "La ecuación candidata presentada en el recuadro superior no proviene de una derivación analítica de primeros principios, sino de un proceso de regresión simbólica dimensional de cierre puro con optimización en escala logarítmica relativa. Su estructura agrupa las cinco variables activas en un prefactor dimensional lineal en $u_{\\mathrm{inf}}$ multiplicado por un factor adimensional no lineal compuesto por dos términos acoplados.\n\nEl coeficiente dimensional calibrado $\\kappa_{1}$ posee dimensiones de $\\mathrm{L}^{-2}\\cdot\\mathrm{M}\\cdot\\mathrm{T}^{-1}$ (equivalentes a $\\mathrm{kg}/(\\mathrm{m}^{2}\\cdot\\mathrm{s})$ en el Sistema Internacional), de modo que el producto $u_{\\mathrm{inf}}\\kappa_{1}$ restituye exactamente la unidad física de presión en $\\mathrm{Pa}$. En términos físicos, $\\kappa_{1}$ absorbe de manera agregada propiedades del fluido no medidas explícitamente en el conjunto de datos, como la densidad y la impedancia acústica efectiva del entorno de ensayo, lo que impone una limitación estructural ante cambios de condición atmosférica o de régimen compresible.\n\nEl núcleo adimensional de la expresión depende del número de Strouhal de cuerda $c f / u_{\\mathrm{inf}}$ a través de la combinación no monótona $(c f / u_{\\mathrm{inf}}) - \\ln(c f / u_{\\mathrm{inf}})$, modulada en el denominador por el producto $(-\\alpha + \\beta_{3})(\\beta_{4} - c/\\delta^{*})$ y ponderada por $\\beta_{2}$ dentro de una función exponencial desplazada por $\\beta_{1}$. La segunda etapa de acoplamiento introduce el parámetro adimensional $\\beta_{5} \\approx -0.9584$, que forma un polinomio cuadrático sobre dicho núcleo exponencial y permite moldear la atenuación espectral en altas frecuencias y la curvatura de la envolvente acústica.\n\nDesde el punto de vista de la homogeneidad de escala en la dimensión de longitud (compartida por $c$ y $\\delta^{*}$), el diagnóstico estructural confirma que la expresión no es homogénea de potencia, con un exponente de escalamiento mediano de $-0.0956$ (percentil 5 en $-1.6844$ y percentil 95 en $0.6581$) y una deriva entre escalas de $0.26444$. Respecto de la monotonicidad ceteris paribus, la presión predicha $p_{\\mathrm{rms}}$ es estrictamente creciente con la velocidad de corriente libre $u_{\\mathrm{inf}}$, mientras que exhibe un comportamiento no monótono frente a $f$, $\\alpha$, $c$ y $\\delta^{*}$, reflejando la existencia de picos espectrales y transiciones de régimen en la capa límite.",
-      "section_3_sensitivity_collinearity_and_alternatives": "El análisis de colinealidad entre las variables activas arroja un factor de inflación de varianza máximo de $\\mathrm{VIF} = 4.01$, un nivel moderado que no compromete la estabilidad numérica del ajuste. Sin embargo, la inspección de las incertidumbres relativas de los seis parámetros calibrados revela un contraste marcado: mientras $\\beta_{5}$ ($2.58\\%$), $\\kappa_{1}$ ($4.75\\%$) y $\\beta_{1}$ ($5.94\\%$) se encuentran bien identificados, los parámetros alojados dentro del argumento exponencial presentan errores estándar relativos elevados, en particular $\\beta_{4}$ ($14.63\\%$), $\\beta_{2}$ ($27.62\\%$) y $\\beta_{3}$ ($28.21\\%$). Esta incertidumbre paramétrica en el denominador de la exponencial contribuye directamente a la pérdida de precisión al extrapolar hacia cuerdas mayores.\n\nDurante la selección estructural se comparó la ecuación retenida frente a tres candidatas rivales de la misma familia simbólica, todas con idéntico $\\mathrm{VIF}$ máximo ($4.01$) y sin anclas de referencia. La ecuación seleccionada alcanzó un $\\mathrm{RMSE}$ en selección de $27.50\\ \\mathrm{Pa}$ ($R^2_{\\mathrm{sel}} = 0.51061$) con $6$ parámetros, superando en ajuste a la primera rival ($6$ parámetros, $\\mathrm{RMSE} = 28.38\\ \\mathrm{Pa}$, $R^2_{\\mathrm{sel}} = 0.47889$), descartada por presentar mayor error cuadrático medio en selección.\n\nLas candidatas segunda y tercera incorporaron un séptimo parámetro sin mejorar el desempeño en selección ($\\mathrm{RMSE} = 28.60\\ \\mathrm{Pa}$ con $R^2_{\\mathrm{sel}} = 0.4705$ y $\\mathrm{RMSE} = 28.82\\ \\mathrm{Pa}$ con $R^2_{\\mathrm{sel}} = 0.46242$, respectivamente), por lo que fueron descartadas por mayor complejidad en un margen de desempeño inferior. Aun siendo la mejor alternativa dentro de su frente de Pareto interno, ninguna de estas variantes logró superar el umbral de validación externa en escala física lineal.",
-      "section_4_statistical_validation_and_figures_walkthrough": "La Figura 1a presenta el diagrama de paridad fuera de muestra sobre los 188 ensayos de extrapolación sellada ($c = 0.3048\\ \\mathrm{m}$). La dispersión respecto de la diagonal ideal confirma el resultado $R^2_{\\mathrm{ext}} = -0.6525$ en escala lineal, donde la ecuación candidata sobrestima sistemáticamente las presiones acústicas más elevadas y arroja un $\\mathrm{RMSE}$ externo de $23.13\\ \\mathrm{Pa}$ (y $\\mathrm{MAE} = 15.98\\ \\mathrm{Pa}$). Aunque el ajuste interno de interpolación alcanzó $R^2_{\\mathrm{id}} = 0.48184$ en escala lineal ($R^2_{\\log,\\mathrm{id}} = 0.59289$), la compuerta de validación en escala física lineal bloqueó el modelo al registrarse un $R^2$ negativo en extrapolación.\n\nLa Figura 1b muestra el histograma de residuos definidos como $e = y_{\\mathrm{medido}} - y_{\\mathrm{predicho}}$. La distribución se encuentra claramente desplazada hacia valores negativos, con un sesgo medio de $-12.76\\ \\mathrm{Pa}$, lo que indica que $y_{\\mathrm{predicho}}$ excede de manera recurrente a $y_{\\mathrm{medido}}$ en la cuerda extrapolada. Las colas asimétricas hacia residuos negativos reflejan la amplificación exponencial de la discrepancia cuando el cociente $c/\\delta^{*}$ y el número de Strouhal de cuerda operan fuera del rango histórico de entrenamiento.\n\nLa Figura 2a y la Tabla 5 contrastan el $\\mathrm{RMSE}$ externo de la ecuación simbólica ($23.13\\ \\mathrm{Pa}$) contra cuatro modelos de referencia de aprendizaje automático entrenados sobre exactamente las mismas filas. Todos los referentes numéricos superaron con amplitud a la expresión simbólica en la extrapolación a $c = 0.3048\\ \\mathrm{m}$: el perceptrón multicapa (MLP) obtuvo $4.54\\ \\mathrm{Pa}$, Random Forest $8.83\\ \\mathrm{Pa}$, Gradient Boosting (GBM) $9.92\\ \\mathrm{Pa}$ y la regresión Ridge $14.07\\ \\mathrm{Pa}$. Esta brecha demuestra que el conjunto de datos contiene señal predictiva aprovechable en extrapolación que la estructura simbólica candidata no consiguió capturar en escala física lineal.\n\nFinalmente, la Figura 2b ilustra las curvas de sensibilidad univariada ceteris paribus de $p_{\\mathrm{rms}}$ frente a cada entrada activa. En estricta concordancia con el diagnóstico analítico de derivadas parciales, únicamente la velocidad de corriente libre $u_{\\mathrm{inf}}$ exhibe una respuesta estrictamente creciente en todo el rango evaluado. Por el contrario, las respuestas respecto de la frecuencia $f$, el ángulo de ataque $\\alpha$, la longitud de cuerda $c$ y el espesor de desplazamiento $\\delta^{*}$ son no monótonas, mostrando curvaturas marcadas y extremos interiores asociados a la competencia entre los términos logarítmico y lineal del número de Strouhal y la modulación cuadrática introducida por $\\beta_{5}$.",
-      "section_5_validity_domain_and_implementation": "El análisis de continuidad analítica se ejecutó bajo el modo de envolvente física contextual, verificando que el 100\\% de la envolvente física contextual detallada en la Tabla 6 ($u_{\\mathrm{inf}} \\in [10.0, 100.0]\\ \\mathrm{m/s}$, $\\alpha \\in [-5.0, 30.0]^\\circ$, $c \\in [0.00508, 0.5]\\ \\mathrm{m}$, $\\delta^{*} \\in [4\\times 10^{-5}, 0.1]\\ \\mathrm{m}$ y $f \\in [20.0, 40000.0]\\ \\mathrm{Hz}$) se encuentra libre de polos, singularidades o divergencias numéricas. No obstante, la salud analítica del dominio no implica validez predictiva: la Tabla 6 documenta únicamente el rango histórico evaluado y la sensibilidad de la estructura candidata en modo de caracterización exploratoria.\n\nDebido a que la ecuación candidata obtuvo el veredicto formal \\textbf{NO VALIDADO} por presentar un $R^2$ lineal negativo en la partición externa de extrapolación ($-0.6525 < 0$), \\textbf{la emisión de módulos ejecutables (\\texttt{.st}, \\texttt{.h}, \\texttt{.py}) y la generación de vectores de verificación (Tabla 7) fueron bloqueadas de forma preventiva}. Esta expresión no debe emplearse en sistemas de control, monitoreo en línea ni diseño aeroacústico autónomo.\n\nPara avanzar hacia una formulación validable en iteraciones futuras, se recomienda incorporar explícitamente las propiedades termofísicas del fluido (densidad y viscosidad del aire) para desacoplar el coeficiente dimensional $\\kappa_{1}$, así como evaluar formulaciones que penalicen directamente el error en escala física lineal durante la búsqueda simbólica y reduzcan la incertidumbre paramétrica en los grupos exponenciales.",
+      "document_subtitle": "Caracterización simbólica dimensional NO VALIDADA en extrapolación fuera de distribución (cuerda $c = 0{,}3048\\ \\mathrm{m}$) sobre ensayos aeroacústicos NASA RP-1218",
+      "executive_abstract": "La presente monografía técnica documenta la caracterización dimensional de la presión acústica eficaz $p_{\\mathrm{rms}}$ (en $\\mathrm{Pa}$) radiada por secciones de perfil aerodinámico NACA 0012 en túnel de viento anecoico, a partir de 1.503 ensayos experimentales del conjunto NASA RP-1218. El veredicto oficial de validación es \\textbf{NO VALIDADO}: la estructura simbólica candidata obtenida mediante regresión simbólica evolutiva con cierre dimensional puro no superó la prueba externa sellada de extrapolación fuera de distribución sobre la cuerda mayor ($c = 0{,}3048\\ \\mathrm{m}$, 188 mediciones retenidas), registrando un coeficiente de determinación lineal negativo ($R^2 = -1{,}4105$) y un error cuadrático medio de $27{,}94\\ \\mathrm{Pa}$, con un sesgo de $-14{,}65\\ \\mathrm{Pa}$ indicativo de sobrestimación sistemática.\n\nA pesar de exhibir continuidad analítica verificada en el $100\\%$ de la envolvente física contextual (Tabla 6) y una colinealidad mínima ($\\mathrm{VIF} = 1{,}1$), la ecuación omite el ángulo de ataque $\\alpha$ y otros efectos de régimen de capa límite no capturados por sus dos parámetros calibrados ($\\kappa_{1}$ y $\\beta_{1}$). En términos direccionales ceteris paribus, el modelo predice un incremento estrictamente creciente de $p_{\\mathrm{rms}}$ con la velocidad de corriente libre $u_{\\mathrm{inf}}$, una disminución estrictamente decreciente con el espesor de desplazamiento $\\delta^{*}$, y respuestas no monótonas respecto de la cuerda $c$ y la frecuencia $f$. Debido al fallo en extrapolación externa, se desaconseja terminantemente el despliegue autónomo de esta fórmula y se ha bloqueado preventivamente la emisión de código ejecutable.",
+      "section_1_introduction_and_phenomenology": "El ruido propio generado por perfiles aerodinámicos subsónicos constituye un fenómeno aeroacústico complejo dominado por la interacción de la capa límite turbulenta con el borde de fuga. El conjunto experimental NASA RP-1218 (UCI \\#291) reúne 1.503 mediciones realizadas en túnel de viento anecoico sobre secciones NACA 0012, donde el nivel de presión sonora escalado fue convertido exactamente a presión acústica física eficaz $p_{\\mathrm{rms}}$ en Pascales mediante la relación de referencia estándar de $20\\ \\mu\\mathrm{Pa}$. Esta transformación habilita el análisis dimensional directo en términos de grupos de Strouhal basados en el espesor de desplazamiento ($f\\delta^{*}/u_{\\mathrm{inf}}$) y en la cuerda ($fc/u_{\\mathrm{inf}}$), la razón geométrica de capa límite ($\\delta^{*}/c$) y el ángulo de ataque $\\alpha$.\n\nEl estudio se planteó en modo de caracterización con una partición externa sellada de extrapolación geométrica: se retuvieron íntegramente las 188 mediciones correspondientes a la mayor longitud de cuerda ensayada ($c = 0{,}3048\\ \\mathrm{m}$), manteniendo en entrenamiento las cuerdas menores ($0{,}0254\\ \\mathrm{m}$ a $0{,}2286\\ \\mathrm{m}$). Este diseño experimental somete a cualquier modelo empírico o simbólico a un cambio de escala geométrica severo, exponiendo de inmediato si la estructura candidata captura adecuadamente las leyes de escalamiento aeroacústico o si sufre degradación al extrapolar hacia números de Reynolds y escalas de borde de fuga fuera del rango observado.",
+      "section_2_mathematical_derivation_and_terms": "La estructura candidata reportada en las Ecuaciones (1) a (3) fue identificada mediante regresión simbólica evolutiva bajo una arquitectura de cierre dimensional puro, sin derivarse analíticamente desde primeros principios de la mecánica de fluidos. La fórmula emplea únicamente cuatro variables activas ($u_{\\mathrm{inf}}$, $c$, $\\delta^{*}$ y $f$) y descarta explícitamente el ángulo de ataque $\\alpha$, integrando dos parámetros calibrados: el coeficiente dimensional $\\kappa_{1} = 1{,}0523$ (con dimensión física $L^{-2} M T^{-1}$ y error estándar relativo de $2{,}28\\%$) y el parámetro adimensional $\\beta_{1} = 0{,}7493$ (con error estándar relativo de $8{,}04\\%$).\n\nEstructuralmente, el numerador aporta la escala lineal de presión dinámica modificada a través del producto entre la velocidad de corriente libre $u_{\\mathrm{inf}}$ y el coeficiente dimensional $\\kappa_{1}$. El denominador introduce la raíz cuadrada de la suma de dos términos adimensionales que compiten en régimen espectral y geométrico: el primer sumando representa el inverso del número de Strouhal basado en la cuerda, ponderado por $\\beta_{1}$, el cual atenúa la presión acústica a bajas frecuencias; el segundo sumando combina el producto de los números de Strouhal de cuerda y de capa límite, penalizando la respuesta a altas frecuencias y espesores de desplazamiento elevados.\n\nEl análisis de derivadas parciales ceteris paribus confirma que $p_{\\mathrm{rms}}$ es estrictamente creciente con la velocidad de corriente libre $u_{\\mathrm{inf}}$ y estrictamente decreciente con el espesor de desplazamiento $\\delta^{*}$. Por el contrario, debido a la competencia entre ambos términos adimensionales en el radicando, la respuesta respecto de la cuerda $c$ y de la frecuencia $f$ es no monótona, presentando un máximo interior seguido de una caída asintótica. Asimismo, el análisis de escalamiento en la dimensión de longitud compartida ($c$ y $\\delta^{*}$) evidencia ausencia de homogeneidad de potencia exacta, con un exponente de escalamiento mediano de $-0{,}5383$ (rango percentil 5 a 95 entre $-0{,}9982$ y $0{,}4834$).",
+      "section_3_sensitivity_collinearity_and_alternatives": "La selección de la estructura candidata frente a las alternativas exploradas durante la búsqueda evolutiva obedeció estrictamente a criterios de continuidad física y condicionamiento numérico, y no a una ventaja en el error de ajuste en entrenamiento. En efecto, los tres modelos rivales principales alcanzaron errores cuadráticos medios ligeramente inferiores en selección ($30{,}68\\ \\mathrm{Pa}$ para el rival de rango 1 con 4 parámetros, $29{,}41\\ \\mathrm{Pa}$ para el de rango 2 con 3 parámetros y $29{,}74\\ \\mathrm{Pa}$ para el de rango 3 con 2 parámetros), frente a los $30{,}82\\ \\mathrm{Pa}$ ($R^2 = 0{,}3851$ en escala lineal) de la fórmula elegida.\n\nNo obstante, los tres rivales fueron descartados por presentar rupturas analíticas dentro de la envolvente física contextual y una colinealidad sensiblemente superior ($\\mathrm{VIF} = 4{,}01$ en los tres casos). En contraste, la ecuación seleccionada mantiene un factor de inflación de varianza máximo de apenas $1{,}1$, garantiza estabilidad numérica sin polos en el origen ni singularidades interiores, y exhibe una parsimonia de dos parámetros con incertidumbres relativas acotadas. Sin embargo, esta robustez estructural no resultó suficiente para compensar la omisión de $\\alpha$ ni la rigidez funcional en escala lineal de Pascales.",
+      "section_4_statistical_validation_and_figures_walkthrough": "La Figura 1a presenta el diagrama de paridad fuera de muestra sobre el conjunto sellado de extrapolación ($c = 0{,}3048\\ \\mathrm{m}$). La dispersión respecto de la identidad es pronunciada y asimétrica: la ecuación arroja un $R^2$ lineal negativo de $-1{,}4105$ (aunque en escala logarítmica relativa alcanza $R^2_{\\log} = 0{,}3969$, frente a $0{,}6964$ en selección y $0{,}4753$ en interpolación interna), con un error cuadrático medio externo de $27{,}94\\ \\mathrm{Pa}$ y un error absoluto medio de $19{,}22\\ \\mathrm{Pa}$. Esta discrepancia confirma que el ajuste logrado en escala logarítmica no se traduce en fidelidad cuantitativa al regresar a unidades físicas lineales de presión acústica.\n\nLa Figura 1b muestra el histograma de residuos definidos como $e = y_{\\mathrm{medido}} - y_{\\mathrm{predicho}}$. La distribución exhibe un desplazamiento marcado hacia valores negativos, cuantificado por un sesgo medio de $-14{,}65\\ \\mathrm{Pa}$. Dado que un residuo negativo implica que la predicción supera a la medición experimental, el modelo sobrestima sistemáticamente la presión acústica eficaz cuando se extrapola hacia la cuerda de $0{,}3048\\ \\mathrm{m}$, reflejando que la ley de escalamiento geométrico inferida sobre cuerdas menores no amortigua adecuadamente la amplitud acústica a mayor escala.\n\nLa Figura 2a y la Tabla 5 contrastan el desempeño externo de la fórmula simbólica frente a cuatro modelos de referencia entrenados sobre las mismas observaciones. El error cuadrático medio de la ecuación candidata ($27{,}94\\ \\mathrm{Pa}$) resulta sustancialmente superior al de todas las alternativas de aprendizaje automático: el perceptrón multicapa (MLP) obtiene $4{,}54\\ \\mathrm{Pa}$, el bosque aleatorio (Random Forest) registra $8{,}83\\ \\mathrm{Pa}$, el algoritmo de potenciación de gradiente (GBM) alcanza $9{,}92\\ \\mathrm{Pa}$ y la regresión Ridge logra $14{,}07\\ \\mathrm{Pa}$. Esta brecha evidencia que existen patrones no lineales y efectos de variables omitidas —notablemente el ángulo de ataque $\\alpha$— que los modelos de caja negra logran aproximar con mucha mayor precisión.\n\nFinalmente, la Figura 2b ilustra las curvas de sensibilidad univariada ceteris paribus de la estructura seleccionada. En plena concordancia con el análisis diferencial, la presión $p_{\\mathrm{rms}}$ responde de manera estrictamente creciente frente a la velocidad de corriente libre $u_{\\mathrm{inf}}$ y estrictamente decreciente frente al espesor de desplazamiento $\\delta^{*}$. Por el contrario, las respuestas frente a la longitud de cuerda $c$ y la frecuencia acústica $f$ son claramente no monótonas, exhibiendo curvatura con un pico interior que separa el régimen dominado por el primer término adimensional del régimen atenuado por el segundo.",
+      "section_5_validity_domain_and_implementation": "La Tabla 6 documenta exclusivamente el rango histórico observado en túnel de viento y la envolvente física contextual evaluada para la estructura candidata: velocidades $u_{\\mathrm{inf}}$ de $5{,}0$ a $100{,}0\\ \\mathrm{m/s}$ (observado: $31{,}7$ a $71{,}3\\ \\mathrm{m/s}$), cuerdas $c$ de $0{,}00508$ a $1{,}0\\ \\mathrm{m}$ (observado: $0{,}0254$ a $0{,}2286\\ \\mathrm{m}$), espesores de desplazamiento $\\delta^{*}$ de $4{,}007\\times 10^{-5}$ a $0{,}15\\ \\mathrm{m}$ (observado: $4{,}01\\times 10^{-4}$ a $0{,}05841\\ \\mathrm{m}$) y frecuencias $f$ de $20{,}0$ a $40.000{,}0\\ \\mathrm{Hz}$ (observado: $200{,}0$ a $20.000{,}0\\ \\mathrm{Hz}$). Aunque la ecuación candidata está libre de polos y singularidades en el $100\\%$ de dicha envolvente física contextual, esta continuidad matemática no implica precisión predictiva fuera ni dentro del dominio histórico.\n\nEn estricto cumplimiento del protocolo de aseguramiento técnico de SASUD (Sistemas Avanzados de Sudameira) para modelos con veredicto \\textbf{NO VALIDADO} ($R^2 = -1{,}4105 < 0$ en escala física lineal sobre el corte externo sellado), se deja constancia explícita de que la emisión de módulos ejecutables (\\texttt{.st}, \\texttt{.h}, \\texttt{.py}) y la generación de vectores de verificación fueron bloqueadas preventivamente. Esta ecuación debe considerarse únicamente como una referencia exploratoria de caracterización dimensional y no debe implementarse en sistemas de predicción, control o diseño aeroacústico.",
       "parameter_meanings_localized": [
         {
           "name": "beta_1",
-          "meaning": "Desplazamiento adimensional base del núcleo exponencial aeroacústico"
-        },
-        {
-          "name": "beta_2",
-          "meaning": "Factor adimensional de escala en el exponente espectral de Strouhal"
-        },
-        {
-          "name": "beta_3",
-          "meaning": "Desplazamiento angular adimensional modulador del ángulo de ataque"
-        },
-        {
-          "name": "beta_4",
-          "meaning": "Desplazamiento adimensional de referencia para la relación cuerda-capa límite"
+          "meaning": "Parámetro adimensional calibrado que pondera el inverso del número de Strouhal de cuerda"
         },
         {
           "name": "kappa_1",
-          "meaning": "Coeficiente dimensional calibrado de impedancia efectiva en kg/(m2·s)"
-        },
-        {
-          "name": "beta_5",
-          "meaning": "Coeficiente adimensional de acoplamiento cuadrático secundario del núcleo"
+          "meaning": "Coeficiente dimensional calibrado de escala aeroacústica en unidades de impedancia por metro"
         }
       ]
     },
     "pt-BR": {
-      "document_subtitle": "Monografia Técnica de Caracterização Aeroacústica (Perfil NACA 0012, NASA RP-1218) — Equação Candidata NÃO VALIDADA na Extrapolação Externa para Cuerda $c = 0.3048\\,\\mathrm{m}$",
-      "executive_abstract": "Esta monografia técnica, elaborada pela SASUD (Sistemas Avançados de Sudameira), documenta a caracterização simbólica dimensional da pressão acústica eficaz $p_{\\mathrm{rms}}$ (em $\\mathrm{Pa}$) gerada por seções de perfil aerodinâmico NACA 0012 em túnel de viento anecoico, a partir de 1.503 ensaios reais do conjunto NASA RP-1218. A equação candidata, obtida por regressão simbólica dimensional pura com 6 parâmetros calibrados e sem âncoras de referência, \\textbf{NÃO FOI VALIDADA} no protocolo de extrapolação externa selada (\\emph{out-of-distribution}) correspondente à maior corda ensaiada ($c = 0.3048\\,\\mathrm{m}$, 188 medições inéditas).\n\nEmbora a estrutura apresente coeficiente de determinação em escala logarítmica de $R^2_{\\log,\\mathrm{sel}} = 0.73719$ na seleção e $R^2_{\\log,\\mathrm{ext}} = 0.4741$ na extrapolação externa, o desempenho em escala física linear degradou-se severamente para $R^2_{\\mathrm{ext}} = -0.6525$, com erro quadrático médio de $23.1328\\,\\mathrm{Pa}$, erro absoluto médio de $15.9836\\,\\mathrm{Pa}$ e viés médio de $-12.7636\\,\\mathrm{Pa}$ (indicando superestimação sistemática das pressões acústicas na corda extrapolada). Esse valor negativo de $R^2_{\\mathrm{ext}}$ acionou o bloqueio de escala linear, reprovando o modelo frente aos critérios de validação e situando-o substancialmente atrás de referências estatísticas como MLP ($4.5402\\,\\mathrm{Pa}$), Random Forest ($8.8326\\,\\mathrm{Pa}$), GBM ($9.9173\\,\\mathrm{Pa}$) e Ridge ($14.0672\\,\\mathrm{Pa}$).\n\nSob o ponto de vista fenomenológico e analítico, a expressão conserva continuidade analítica verificada em 100\\% da envoltória física contextual da Tabela 6 (sem polos ou singularidades detectadas), exibe colinearidade moderada ($\\mathrm{VIF}_{\\max} = 4.01$) e responde de forma estritamente crescente à velocidade de escoamento livre $u_{\\mathrm{inf}}$, enquanto apresenta comportamento não monótono em relação à frequência $f$, ao ângulo de ataque $\\alpha$, à corda $c$ e à espessura de deslocamento da camada limite $\\delta^{*}$. Contudo, a quebra de escala na extrapolação geométrica evidencia a presença de efeitos de regime de camada limite e acoplamento acústico não capturados pela forma fechada proposta. Recomenda-se categoricamente \\textbf{não utilizar} esta equação para implantação autônoma ou projeto acústico preditivo; a emissão de código executável e vetores de verificação foi preventivamente bloqueada.",
-      "section_1_introduction_and_phenomenology": "O ruído próprio gerado por perfis aerodinâmicos em escoamento subsônico constitui um problema clássico da aeroacústica experimental e computacional, sendo o conjunto de dados NASA RP-1218 (ensaios em túnel de vento anecoico sobre perfis NACA 0012) uma referência consolidada para o estudo de mecanismos de emissão sonora de bordo de fuga e camada limite turbulenta. O banco experimental compreende 1.503 medições reais abrangendo variações de frequência central de banda de terço de oitava $f$, ângulo de ataque $\\alpha$, comprimento de corda $c$, velocidade de corrente livre $u_{\\mathrm{inf}}$ e espessura de deslocamento da camada limite no lado de sucção $\\delta^{*}$.\n\nPara viabilizar uma análise dimensional direta e fisicamente consistente, o nível de pressão sonora escalado foi convertido exatamente para a grandeza física de pressão acústica eficaz $p_{\\mathrm{rms}}$ em Pascals ($\\mathrm{Pa}$), mediante a relação padrão de referência de $20\\,\\mu\\mathrm{Pa}$. Essa conversão permite estruturar a modelagem em torno de grupos adimensionais fundamentais da aeroacústica, tais como o número de Strouhal baseado na corda ($c\\,f/u_{\\mathrm{inf}}$), o número de Strouhal baseado na camada limite ($\\delta^{*}\\,f/u_{\\mathrm{inf}}$), a razão geométrica entre corda e espessura de deslocamento ($c/\\delta^{*}$) e o ângulo de ataque $\\alpha$.\n\nO protocolo de avaliação adotado neste estudo de caracterização impõe um teste rigoroso de extrapolação fora da distribuição (\\emph{out-of-distribution}, OOD): todas as 188 medições correspondentes à maior corda ensaiada ($c = 0.3048\\,\\mathrm{m}$) foram mantidas seladas fora do conjunto de calibração e seleção, enquanto o treinamento operou exclusivamente sobre cordas entre $0.0254\\,\\mathrm{m}$ e $0.2286\\,\\mathrm{m}$. Esse desenho experimental testa diretamente a capacidade de generalização geométrica e de escala da equação candidata quando o perfil opera em números de Reynolds e razões de escala acústica superiores aos observados na calibração.",
-      "section_2_mathematical_derivation_and_terms": "A estrutura matemática apresentada nas Equações (1) a (3) foi descoberta por regressão simbólica dimensional pura (sem derivação analítica a partir de primeiros princípios), utilizando fechamento dimensional estrito em torno das cinco variáveis físicas ativas ($u_{\\mathrm{inf}}$, $f$, $c$, $\\delta^{*}$ e $\\alpha$) e seis parâmetros calibrados ($\\kappa_{1}$ e $\\beta_{1}$ a $\\beta_{5}$), sem o uso de âncoras de referência. A homogeneidade dimensional é assegurada pelo prefator linear na velocidade de corrente livre $u_{\\mathrm{inf}}$ multiplicado pelo coeficiente dimensional calibrado $\\kappa_{1}$, cuja dimensão no Sistema Internacional é $\\mathrm{M}\\cdot\\mathrm{L}^{-2}\\cdot\\mathrm{T}^{-1}$ (equivalente a $\\mathrm{Pa}\\cdot\\mathrm{s}/\\mathrm{m}$, isto é, impedância acústica específica efetiva por unidade de velocidade).\n\nO núcleo adimensional da expressão combina um termo de deslocamento constante $\\beta_{1}$ com uma função exponencial cujo argumento acopla três grupos adimensionais: o numerador contém a diferença entre o número de Strouhal baseado na corda ($c\\,f/u_{\\mathrm{inf}}$) e seu logaritmo natural, ponderada pelo parâmetro $\\beta_{2}$; o denominador consiste no produto de dois fatores lineares deslocados, um dependente do ângulo de ataque ($\\beta_{3} - \\alpha$) e outro dependente da razão geométrica inversa da camada limite ($\\beta_{4} - c/\\delta^{*}$). Essa composição modula a atenuação e a forma espectral da resposta acústica em função da frequência reduzida, da incidência aerodinâmica e do desenvolvimento relativo da camada limite.\n\nO fator multiplicativo externo introduz uma realimentação quadrática sobre o mesmo núcleo adimensional por meio do parâmetro de acoplamento secundário $\\beta_{5}$ (calibrado com sinal negativo, $\\beta_{5} \\approx -0.9584$), o que permite à equação reproduzir efeitos de saturação e curvatura não linear na amplitude de $p_{\\mathrm{rms}}$. A análise de escala compartilhada sobre as grandezas de comprimento ($c$ e $\\delta^{*}$) confirma que a expressão não é homogênea em potência ($\\text{expoente mediano de escala} = -0.0956$, com deriva de dois níveis de $0.26444$), refletindo a não linearidade do acoplamento logarítmico-exponencial. Em termos de direcionalidade \\emph{ceteris paribus}, a pressão $p_{\\mathrm{rms}}$ cresce de forma estritamente monótona com $u_{\\mathrm{inf}}$, ao passo que exibe respostas não monótonas em relação a $f$, $\\alpha$, $c$ e $\\delta^{*}$.",
-      "section_3_sensitivity_collinearity_and_alternatives": "A análise de colinearidade entre as variáveis ativas no conjunto de calibração indica um fator de inflação de variância máximo moderado ($\\mathrm{VIF}_{\\max} = 4.01$), situando-se em patamar aceitável para estimação paramétrica sem degeneração severa da matriz de informação. Contudo, a incerteza relativa dos parâmetros calibrados revela heterogeneidade expressiva: enquanto o prefator dimensional $\\kappa_{1}$ (erro padrão relativo de $4.751\\%$), o acoplamento secundário $\\beta_{5}$ ($2.578\\%$) e o deslocamento $\\beta_{1}$ ($5.938\\%$) são bem identificados, os parâmetros internos do argumento exponencial apresentam incertezas substanciais — notadamente $\\beta_{2}$ ($27.62\\%$), $\\beta_{3}$ ($28.209\\%$) e $\\beta_{4}$ ($14.627\\%$). Essa dispersão evidencia acoplamento parcial entre a sensibilidade espectral e os deslocamentos de ângulo de ataque e razão de camada limite.\n\nNa comparação com as estruturas simbólicas rivais geradas no mesmo processo de busca (Tabela 4), a equação selecionada apresentou o menor erro quadrático médio na etapa de seleção ($27.4997\\,\\mathrm{Pa}$, com $R^2_{\\mathrm{sel}} = 0.51061$ em escala linear) utilizando 6 parâmetros e mantendo o mesmo $\\mathrm{VIF}_{\\max} = 4.01$. A rival de posto 1, igualmente com 6 parâmetros, registrou RMSE superior na seleção ($28.3768\\,\\mathrm{Pa}$, $R^2_{\\mathrm{sel}} = 0.47889$). As rivais de postos 2 e 3 exigiram maior complexidade paramétrica (7 parâmetros) sem ganho de precisão, resultando em RMSE de seleção de $28.6044\\,\\mathrm{Pa}$ ($R^2_{\\mathrm{sel}} = 0.4705$) e $28.8216\\,\\mathrm{Pa}$ ($R^2_{\\mathrm{sel}} = 0.46242$), respectivamente. Assim, a escolha da candidata justificou-se por parcimônia estrutural e menor erro na seleção interna, embora nenhuma das formas fechadas tenha superado a barreira de generalização física na extrapolação de corda.",
-      "section_4_statistical_validation_and_figures_walkthrough": "A Figura 1a apresenta o diagrama de paridade fora da amostra para o conjunto selado de extrapolação ($c = 0.3048\\,\\mathrm{m}$, 188 medições). Observa-se dispersão acentuada em torno da linha de identidade, com tendência pronunciada de superestimação nos níveis intermediários e elevados de pressão acústica, refletida no coeficiente de determinação linear negativo ($R^2_{\\mathrm{ext}} = -0.6525$) e no RMSE de $23.1328\\,\\mathrm{Pa}$. Embora em escala logarítmica o modelo capture parcialmente a ordenação relativa das amplitudes ($R^2_{\\log,\\mathrm{ext}} = 0.4741$, frente a $R^2_{\\log,\\mathrm{sel}} = 0.73719$ na seleção e $R^2_{\\log,\\mathrm{id}} = 0.59289$ na interpolação), o erro em escala física linear inviabiliza a validação.\n\nA Figura 1b exibe o histograma dos resíduos externos, definidos como $e = p_{\\mathrm{rms,medido}} - p_{\\mathrm{rms,predito}}$. A distribuição dos resíduos é assimétrica e deslocada para valores negativos, coerente com o viés médio de $-12.7636\\,\\mathrm{Pa}$ e o erro absoluto médio de $15.9836\\,\\mathrm{Pa}$. A predominância de resíduos negativos ($e < 0$) confirma que a equação candidata superestima sistematicamente a pressão acústica eficaz quando extrapolada para a maior corda geométrica, indicando que o crescimento previsto pelo termo exponencial não acompanha a atenuação física real observada no túnel de vento para $c = 0.3048\\,\\mathrm{m}$.\n\nA Figura 2a e a Tabela 5 comparam o RMSE externo da equação simbólica candidata com quatro modelos de referência treinados sobre exatamente as mesmas linhas de dados. A equação candidata ($23.1328\\,\\mathrm{Pa}$) apresenta erro significativamente superior ao de todas as referências avaliadas: regressão Ridge ($14.0672\\,\\mathrm{Pa}$), Gradient Boosting Machine — GBM ($9.9173\\,\\mathrm{Pa}$), Random Forest — RF ($8.8326\\,\\mathrm{Pa}$) e Perceptron Multicamadas — MLP ($4.5402\\,\\mathrm{Pa}$). Essa discrepância de quase cinco vezes em relação ao MLP demonstra que a informação preditiva necessária para extrapolar até $c = 0.3048\\,\\mathrm{m}$ está presente nas variáveis medidas, mas a forma funcional fechada da equação candidata não conseguiu representá-la adequadamente em escala linear.\n\nA Figura 2b ilustra a análise de sensibilidade univariada \\emph{ceteris paribus} de $p_{\\mathrm{rms}}$ em relação a cada variável de entrada mantidas as demais fixas. Conforme verificado analiticamente, apenas a velocidade de corrente livre $u_{\\mathrm{inf}}$ produz resposta estritamente crescente em todo o intervalo avaliado. As demais quatro variáveis — frequência $f$, ângulo de ataque $\\alpha$, corda $c$ e espessura de deslocamento $\\delta^{*}$ — exibem perfis não monótonos, com curvaturas pronunciadas e extremos interiores decorrentes do acoplamento entre o termo logarítmico do número de Strouhal e os fatores racionais no argumento exponencial.",
-      "section_5_validity_domain_and_implementation": "A Tabela 6 documenta exclusivamente a faixa histórica observada na calibração, a envoltória física contextual avaliada e o comportamento de sensibilidade da equação candidata. Na verificação de continuidade analítica sobre a envoltória física contextual ($u_{\\mathrm{inf}} \\in [10.0, 100.0]\\,\\mathrm{m/s}$, $\\alpha \\in [-5.0, 30.0]^{\\circ}$, $c \\in [0.00508, 0.5]\\,\\mathrm{m}$, $\\delta^{*} \\in [4.0\\times 10^{-5}, 0.1]\\,\\mathrm{m}$ e $f \\in [20.0, 40000.0]\\,\\mathrm{Hz}$), a expressão manteve-se livre de polos, divisões por zero ou divergências numéricas em 100\\% da envoltória verificada. Ressalta-se, porém, que a regularidade analítica não implica precisão empírica: qualquer interpretação quantitativa permanece severamente limitada pelo resultado \\textbf{NÃO VALIDADO} na validação externa ($R^2_{\\mathrm{ext}} = -0.6525$ em escala física linear).\n\nEm conformidade com a política de governança técnica da SASUD para o modo de caracterização, a reprovação nos critérios de validação externa acionou o bloqueio preventivo de implantação. Declara-se explicitamente que a emissão de módulos de código executável (\\texttt{.st}, \\texttt{.h}, \\texttt{.py}) e a geração de vetores de verificação numérica (Tabela 7) foram \\textbf{BLOQUEADAS}. Esta equação deve ser tratada apenas como registro diagnóstico de pesquisa exploratória, recomendando-se investigações futuras com decomposição espectral por regime de camada limite ou modelos híbridos antes de qualquer aplicação em engenharia acústica.",
+      "document_subtitle": "Caracterização Aeroacústica Simbólica (NÃO VALIDADA em Extrapolação Externa) — Pressão Acústica RMS em Perfil NACA 0012 (NASA RP-1218)",
+      "executive_abstract": "Esta monografia técnica da SASUD (Sistemas Avançados de Sudameira — serviço Formuladora) documenta a caracterização por regressão simbólica dimensional da pressão acústica eficaz $p_{\\mathrm{rms}}$ ($\\mathrm{Pa}$) irradiada por seções de perfil aerodinâmico NACA 0012 em túnel de vento anecoico (base NASA RP-1218 / UCI 291, 1.503 ensaios reais). O veredito oficial de validação é \\textbf{NÃO VALIDADO}: a equação candidata falhou na partição externa selada de extrapolação fora de distribuição (cuerda máxima retida $c = 0{,}3048\\ \\mathrm{m}$, 188 ensaios inéditos), registrando coeficiente de determinação negativo em escala física linear ($R^2_{\\mathrm{ext}} = -1{,}4105$) e erro quadrático médio de $27{,}94\\ \\mathrm{Pa}$ (viés médio de $-14{,}65\\ \\mathrm{Pa}$, indicando superestimação sistemática), apesar de apresentar $R^2_{\\log,\\mathrm{ext}} = 0{,}3969$ em escala logarítmica relativa.\n\nA estrutura selecionada emprega dois parâmetros calibrados ($\\beta_{1}$ e $\\kappa_{1}$) sobre quatro variáveis ativas ($u_{\\mathrm{inf}}$, $c$, $\\delta^{*}$ e $f$), omitindo o ângulo de ataque $\\alpha$. Embora exiba continuidade analítica sem polos em $100\\%$ da envoltória física contextual avaliada (Tabela 6) e baixa colinearidade ($\\mathrm{VIF}_{\\max} = 1{,}1$), a equação é superada amplamente por modelos de referência não lineares treinados nos mesmos dados (como MLP com RMSE externo de $4{,}54\\ \\mathrm{Pa}$ e Random Forest com $8{,}83\\ \\mathrm{Pa}$). Em decorrência da reprovação externa, recomenda-se expressamente contra qualquer implantação autônoma desta equação em sistemas de predição ou controle, tendo sido bloqueada preventivamente a emissão de código executável.",
+      "section_1_introduction_and_phenomenology": "O ruído próprio de bordo de fuga (\\emph{airfoil self-noise}) em perfis aerodinâmicos subsônicos constitui um fenômeno aeroacústico governado pela interação da camada limite turbulenta com a aresta de saída do perfil. No conjunto experimental NASA RP-1218, ensaios em túnel de vento anecoico sobre seções NACA 0012 mediram o nível de pressão sonora escalado em bandas de terço de octava, convertido exatamente para pressão acústica física eficaz $p_{\\mathrm{rms}}$ em Pascais ($\\mathrm{Pa}$) a partir da referência de $20\\ \\mu\\mathrm{Pa}$. Essa conversão direta para unidades do Sistema Internacional (SI) permite formular a modelagem em termos de grupos adimensionais clássicos de Strouhal baseados na espessura de deslocamento da camada limite no lado de sucção ($f\\delta^{*}/u_{\\mathrm{inf}}$) e na corda do perfil ($fc/u_{\\mathrm{inf}}$), além da razão geométrica $\\delta^{*}/c$.\n\nO objetivo deste estudo de caracterização foi investigar se uma expressão fechada, obtida por regressão simbólica evolutiva com fechamento dimensional puro, consegue generalizar a resposta aeroacústica para uma escala geométrica superior não observada durante o ajuste. Para testar rigorosamente a capacidade de extrapolação estrutural, todos os 188 ensaios correspondentes à maior corda ensaiada ($c = 0{,}3048\\ \\mathrm{m}$) foram segregados em uma partição externa selada. A falha da equação candidata nessa extrapolação evidencia a presença de efeitos de escala e de regimes de separação da camada limite não capturados pela forma fechada de dois parâmetros, em particular pela ausência explícita do ângulo de ataque $\\alpha$ e pela complexidade espectral do ruído de bordo de fuga em diferentes regimes de número de Reynolds.",
+      "section_2_mathematical_derivation_and_terms": "A equação candidata apresentada acima não foi deduzida analiticamente a partir de primeiros princípios das equações de Navier-Stokes ou da analogia acústica de Lighthill, mas sim obtida por regressão simbólica evolutiva sob restrição de fechamento dimensional puro. Sua arquitetura combina um fator de escala convectivo no numerador, proporcional à velocidade de corrente libre $u_{\\mathrm{inf}}$ multiplicada pelo coeficiente dimensional calibrado $\\kappa_{1}$ (com dimensão $[L^{-2} M T^{-1}]$, equivalente a $\\mathrm{Pa\\cdot s/m}$), dividido pela raiz quadrada da soma de dois termos adimensionais concorrentes que governam a distribuição espectral da energia acústica.\n\nO primeiro termo sob o radical atua como um inverso de número de Strouhal baseado na corda, escalado pelo parâmetro adimensional $\\beta_{1} = 0{,}7493$ (erro padrão relativo de $8{,}041\\%$). Em frequências baixas ou cordas pequenas, esse termo domina o denominador e limita o crescimento de $p_{\\mathrm{rms}}$, induzindo o decaimento espectral característico da região de baixa frequência. O segundo termo sob o radical reúne o produto de dois números de Strouhal — baseados na corda $c$ e na espessura de deslocamento $\\delta^{*}$ —, crescendo quadraticamente com a frequência $f$ e inversamente com o quadrado da velocidade $u_{\\mathrm{inf}}$. Em altas frequências, esse segundo termo domina o denominador e impõe atenuação espectral. A coexistência dessas duas contribuições adimensionais explica o comportamento \\emph{ceteris paribus} das derivadas parciais da equação: $p_{\\mathrm{rms}}$ é estritamente crescente com a velocidade $u_{\\mathrm{inf}}$, estritamente decrescente com a espessura de deslocamento $\\delta^{*}$, e não monótona tanto em relação à frequência $f$ quanto em relação à corda $c$, apresentando um pico interior onde os dois termos do denominador se equilibram.\n\nA análise de escalonamento dimensional conjunto no grupo de comprimento ($c$ e $\\delta^{*}$) confirma que a estrutura não é homogênea em potência, com expoente mediano de escalonamento igual a $-0{,}5383$ (intervalo entre o percentil 5 de $-0{,}9982$ e o percentil 95 de $0{,}4834$, e deriva de expoente de duas escalas de $0{,}08698$). Embora o coeficiente dimensional $\\kappa_{1} = 1{,}0523$ apresente baixa incerteza paramétrica relativa ($2{,}28\\%$), a exclusão do ângulo de ataque $\\alpha$ pela busca simbólica deixa a equação dependente apenas de $\\delta^{*}$ para refletir indiretamente a carga aerodinâmica, o que se mostra insuficiente para preservar a precisão quantitativa em escala linear fora da faixa de cordas de treinamento.",
+      "section_3_sensitivity_collinearity_and_alternatives": "O condicionamento numérico da equação selecionada é favorável, apresentando fator de inflação de variância máximo $\\mathrm{VIF}_{\\max} = 1{,}1$ entre suas variáveis ativas e incertezas paramétricas relativas moderadas ($2{,}28\\%$ para $\\kappa_{1}$ e $8{,}041\\%$ para $\\beta_{1}$). Além disso, a expressão manteve integridade analítica sem singularidades ou divergências em $100\\%$ da envoltória física contextual avaliada (Tabela 6), sem polos na origem ou falhas internas de domínio.\n\nNo processo de seleção frente às alternativas geradas pela busca simbólica (Tabela 4), é fundamental registrar com rigor que todas as três equações rivais obtiveram erro quadrático médio de seleção inferior e $R^2$ linear de seleção superior aos da fórmula escolhida ($\\mathrm{RMSE}_{\\mathrm{sel}} = 30{,}82\\ \\mathrm{Pa}$ e $R^2_{\\mathrm{sel}} = 0{,}3851$): a rival de posto 1 (4 parâmetros) alcançou $30{,}68\\ \\mathrm{Pa}$ ($R^2 = 0{,}3909$), a de posto 2 (3 parâmetros) atingiu $29{,}41\\ \\mathrm{Pa}$ ($R^2 = 0{,}4404$) e a de posto 3 (2 parâmetros) registrou $29{,}74\\ \\mathrm{Pa}$ ($R^2 = 0{,}4277$). Contudo, as três rivais apresentaram colinearidade mais elevada ($\\mathrm{VIF}_{\\max} = 4{,}01$) e foram descartadas pelo critério eliminatório de ruptura na envoltória física contextual. Assim, a escolha da equação atual baseou-se estritamente na integridade de domínio e no melhor condicionamento numérico, e não em superioridade de ajuste estatístico — o que, ainda assim, não foi suficiente para aprová-la na validação externa.",
+      "section_4_statistical_validation_and_figures_walkthrough": "A Figura 1a apresenta o diagrama de paridade fora da amostra na partição externa selada de extrapolação ($c = 0{,}3048\\ \\mathrm{m}$, 188 ensaios). Observa-se severa dispersão em relação à linha de identidade, refletida no coeficiente de determinação linear negativo ($R^2_{\\mathrm{ext}} = -1{,}4105$) e no erro absoluto médio de $19{,}22\\ \\mathrm{Pa}$. Embora em escala logarítmica relativa a tendência retenha $R^2_{\\log,\\mathrm{ext}} = 0{,}3969$, a transformação de volta para Pascais amplifica os desvios nos níveis de maior pressão acústica, bloqueando o critério de validação em escala física linear.\n\nA Figura 1b exibe o histograma dos resíduos externos, definidos como $e = p_{\\mathrm{rms,medido}} - p_{\\mathrm{rms,predito}}$. A distribuição revela deslocamento sistemático para valores negativos, com viés médio de $-14{,}65\\ \\mathrm{Pa}$, o que indica que a equação candidata superestima sistematicamente a pressão acústica irradiada para a corda de $0{,}3048\\ \\mathrm{m}$. Esse comportamento confirma que a lei de escala inferida em cordas menores ($0{,}0254\\ \\mathrm{m}$ a $0{,}2286\\ \\mathrm{m}$) não captura adequadamente a atenuação física observada na extrapolação geométrica.\n\nA Figura 2a e a Tabela 5 comparam o desempenho externo em $\\mathrm{RMSE}$ ($\\mathrm{Pa}$) da equação simbólica contra quatro modelos de aprendizado de máquina treinados exatamente nas mesmas linhas de dados. A equação candidata ($27{,}94\\ \\mathrm{Pa}$) apresenta erro substancialmente superior ao de todas as referências avaliadas: regressão Ridge ($14{,}07\\ \\mathrm{Pa}$), Gradient Boosting ($9{,}92\\ \\mathrm{Pa}$), Random Forest ($8{,}83\\ \\mathrm{Pa}$) e Perceptron Multicamadas — MLP ($4{,}54\\ \\mathrm{Pa}$). Essa lacuna demonstra que há sinal preditivo consistente nos dados experimentais para a extrapolação à corda de $0{,}3048\\ \\mathrm{m}$, mas que a estrutura fechada de dois parâmetros é excessivamente restritiva para representá-lo.\n\nA Figura 2b ilustra as curvas de sensibilidade univariada \\emph{ceteris paribus} da equação candidata sobre as quatro variáveis ativas. Coerentemente com a análise de monotonicidade das derivadas parciais, as respostas não são globalmente monótonas para todas as entradas: $p_{\\mathrm{rms}}$ responde de forma estritamente crescente à velocidade de corrente libre $u_{\\mathrm{inf}}$ e estritamente decrescente à espessura de deslocamento $\\delta^{*}$, enquanto exibe curvatura não monótona com máximo interior tanto em função da frequência acústica $f$ quanto da corda $c$.",
+      "section_5_validity_domain_and_implementation": "Os limites operacionais históricos e a envoltória física contextual verificada para a equação candidata estão consolidados na Tabela 6. Embora a análise de continuidade analítica tenha confirmado ausência de polos ou divergências em $100\\%$ da envoltória física contextual avaliada ($u_{\\mathrm{inf}} \\in [5{,}0;\\ 100{,}0]\\ \\mathrm{m/s}$, $c \\in [0{,}00508;\\ 1{,}0]\\ \\mathrm{m}$, $\\delta^{*} \\in [4{,}007 \\times 10^{-5};\\ 0{,}15]\\ \\mathrm{m}$ e $f \\in [20{,}0;\\ 40000{,}0]\\ \\mathrm{Hz}$), a integridade matemática da fórmula não implica validade empírica. A equação foi classificada como \\textbf{NÃO VALIDADO} por apresentar $R^2_{\\mathrm{ext}} = -1{,}4105 < 0$ em escala física linear na extrapolação externa, além de $R^2$ linear limitado mesmo em interpolação ($0{,}2083$).\n\nEm conformidade com o protocolo de caracterização da SASUD, a Tabela 6 registra exclusivamente a faixa histórica avaliada e a sensibilidade estrutural da equação candidata para fins de diagnóstico científico. A emissão de módulos executáveis (\\texttt{.st}, \\texttt{.h}, \\texttt{.py}) e a geração de vetores de verificação numérica foram \\textbf{bloqueadas preventivamente} em razão da reprovação na validação externa; consequentemente, este documento não inclui códigos anexos nem vetores de implantação. Para futuros ciclos de modelagem aeroacústica deste fenômeno, recomenda-se incorporar explicitamente o ângulo de ataque $\\alpha$ e avaliar formulações em escala logarítmica com termos adicionais capazes de distinguir os regimes de camada limite aderida e separada.",
       "parameter_meanings_localized": [
         {
           "name": "beta_1",
-          "meaning": "Parâmetro adimensional de deslocamento base no núcleo exponencial"
-        },
-        {
-          "name": "beta_2",
-          "meaning": "Parâmetro adimensional de ganho do termo de Strouhal no expoente"
-        },
-        {
-          "name": "beta_3",
-          "meaning": "Parâmetro adimensional de deslocamento do ângulo de ataque no denominador"
-        },
-        {
-          "name": "beta_4",
-          "meaning": "Parâmetro adimensional de deslocamento da razão geométrica corda-camada limite"
+          "meaning": "Parâmetro adimensional calibrado de ponderação espectral em baixa frequência"
         },
         {
           "name": "kappa_1",
-          "meaning": "Coeficiente dimensional de escala acústica efetiva por unidade de velocidade"
-        },
-        {
-          "name": "beta_5",
-          "meaning": "Parâmetro adimensional de acoplamento quadrático secundário da amplitude"
+          "meaning": "Coeficiente dimensional calibrado de escala de pressão acústica"
         }
       ]
     },
     "en": {
-      "document_subtitle": "Not Validated Candidate Correlation for NACA 0012 RMS Acoustic Pressure Under Chord-Length Extrapolation (NASA RP-1218)",
-      "executive_abstract": "This technical monograph evaluates a six-parameter symbolic regression candidate generated by the SASUD (Sistemas Avanzados de Sudameira) Formuladora service to characterize the physical root-mean-square acoustic pressure $p_{\\mathrm{rms}}$ (in $\\mathrm{Pa}$) radiated by NACA 0012 airfoil sections in the NASA RP-1218 anechoic wind-tunnel dataset (1,503 trials). The candidate equation did NOT pass external validation and is classified as \\textbf{NOT VALIDATED}. Although it achieves a log-relative selection coefficient of determination of $R^2_{\\log,\\mathrm{sel}} = 0.73719$ (linear-scale $R^2 = 0.51061$, $\\mathrm{RMSE} = 27.50\\,\\mathrm{Pa}$) and maintains pole-free analytic continuity across 100\\% of the contextual physical envelope in Table 6, its performance degrades severely on the sealed out-of-distribution extrapolation split holding out the largest chord length ($c = 0.3048\\,\\mathrm{m}$, 188 unseen measurements). On that external split, the linear-scale coefficient of determination drops to $R^2 = -0.6525$ ($R^2_{\\log,\\mathrm{ext}} = 0.4741$, $\\mathrm{RMSE} = 23.13\\,\\mathrm{Pa}$, $\\mathrm{MAE} = 15.98\\,\\mathrm{Pa}$) with a systematic overestimation bias of $-12.76\\,\\mathrm{Pa}$. Across the operating envelope, $p_{\\mathrm{rms}}$ is strictly increasing with free-stream velocity $u_{\\mathrm{inf}}$ and exhibits non-monotonic dependence on acoustic frequency $f$, angle of attack $\\alpha$, chord length $c$, and suction-side boundary-layer displacement thickness $\\delta^{*}$. Because the linear-scale external validation gate is blocked and all four reference machine-learning baselines achieve substantially lower extrapolation error, autonomous deployment is not recommended and executable code emission has been preventively blocked.",
-      "section_1_introduction_and_phenomenology": "Trailing-edge self-noise from lifting surfaces is a central aeroacoustic phenomenon in wind-turbine blades, rotorcraft, and airframe high-lift devices. The NASA RP-1218 experimental campaign investigated two-dimensional NACA 0012 airfoil sections across multiple chord lengths, free-stream velocities, and angles of attack in an anechoic wind tunnel, yielding 1,503 real acoustic trials. In the present characterization study, the scaled sound pressure level is converted exactly into physical root-mean-square acoustic pressure $p_{\\mathrm{rms}}$ in Pascals via the standard acoustic reference of $20\\,\\mu\\mathrm{Pa}$. Expressing the target directly in $\\mathrm{Pa}$ enables dimensional analysis linking $p_{\\mathrm{rms}}$ to the five measured governing variables: third-octave center frequency $f$, angle of attack $\\alpha$, airfoil chord $c$, free-stream air velocity $u_{\\mathrm{inf}}$, and suction-side boundary-layer displacement thickness $\\delta^{*}$.\n\nPhysically, airfoil self-noise arises from multiple competing mechanisms, including turbulent boundary-layer trailing-edge scattering, laminar boundary-layer vortex shedding, and separation-stall noise at elevated $\\alpha$. These mechanisms are governed by dimensionless Strouhal numbers such as $fc/u_{\\mathrm{inf}}$ and $f\\delta^{*}/u_{\\mathrm{inf}}$, as well as the geometric boundary-layer ratio $c/\\delta^{*}$. However, several influential aeroacoustic quantities—such as air density, speed of sound (Mach number), kinematic viscosity (Reynolds number), spanwise correlation length, and trailing-edge bluntness—are not explicitly varied as independent inputs in the dataset. Consequently, extrapolating from smaller wind-tunnel models ($c \\le 0.2286\\,\\mathrm{m}$) to the held-out largest chord ($c = 0.3048\\,\\mathrm{m}$) exposes the model to unmeasured Reynolds-number and spanwise-coherence regime shifts.",
-      "section_2_mathematical_derivation_and_terms": "The candidate structure shown in Equations (1)–(3) was discovered via dimensional symbolic regression under a pure dimensional closure tier rather than derived analytically from first-principles aeroacoustic equations. The leading prefactor combines the free-stream velocity $u_{\\mathrm{inf}}$ with the calibrated dimensional coefficient $\\kappa_{1}$, which carries SI dimensions of $\\mathrm{L}^{-2}\\,\\mathrm{M}\\,\\mathrm{T}^{-1}$ (equivalent to $\\mathrm{Pa}\\cdot\\mathrm{s}/\\mathrm{m}$). This prefactor absorbs the unmeasured fluid impedance and geometric scaling constants required to map the dimensionless response function into physical pressure units of $\\mathrm{Pa}$.\n\nInside the dimensionless response kernel, the symbolic expression constructs two physically meaningful dimensionless groups: the chord-based Strouhal number $fc/u_{\\mathrm{inf}}$ and the inverse boundary-layer thickness ratio $c/\\delta^{*}$, alongside the angle of attack $\\alpha$ (evaluated in radians in SI). The exponential argument couples the nonlinear Strouhal term $fc/u_{\\mathrm{inf}} - \\ln(fc/u_{\\mathrm{inf}})$—which has a unique minimum at $fc/u_{\\mathrm{inf}} = 1$—with a rational denominator formed by $(-\\alpha + \\beta_{3})(\\beta_{4} - c/\\delta^{*})$, scaled by the dimensionless coefficient $\\beta_{2}$. Because both $c$ and $\\delta^{*}$ share the length dimension $\\mathrm{m}$ and enter non-homogeneously across the Strouhal and thickness-ratio groups, the shared-length scaling exponent drifts across the domain (median $-0.0956$, 5th–95th percentile range $-1.6844$ to $0.6581$, two-scale drift $0.26444$), confirming that the expression is not power-homogeneous in length.\n\nThe outer quadratic-like structure multiplies the shifted exponential term (offset by $\\beta_{1}$) by a secondary coupling factor governed by $\\beta_{5} = -0.958442$. Evaluated across the operating domain, the partial derivatives confirm that $p_{\\mathrm{rms}}$ is strictly increasing with $u_{\\mathrm{inf}}$, whereas its responses to $f$, $\\alpha$, $c$, and $\\delta^{*}$ are all non-monotonic, reflecting the peaked spectral and stall-transition behavior captured by the exponential-logarithmic kernel.",
-      "section_3_sensitivity_collinearity_and_alternatives": "Parameter identifiability across the six calibrated constants exhibits moderate-to-high uncertainty in the internal exponential kernel. While the dimensional prefactor $\\kappa_{1}$ (relative standard error $4.751\\%$), the baseline offset $\\beta_{1}$ ($5.938\\%$), and the secondary coupling parameter $\\beta_{5}$ ($2.578\\%$) are tightly constrained, the kernel parameters $\\beta_{2}$ ($27.62\\%$), $\\beta_{3}$ ($28.209\\%$), and $\\beta_{4}$ ($14.627\\%$) display elevated relative standard errors. This indicates partial trade-offs between the Strouhal scaling strength and the denominator offsets in $\\alpha$ and $c/\\delta^{*}$. Nevertheless, the maximum active variance inflation factor across the predictor set is $\\mathrm{VIF} = 4.01$, indicating acceptable multicollinearity without severe linear degeneracy.\n\nDuring symbolic model selection (Table 4), the chosen six-parameter candidate ($R^2_{\\mathrm{sel}} = 0.51061$, $\\mathrm{RMSE} = 27.50\\,\\mathrm{Pa}$) outperformed all three top-ranked rival formulations. The rank-1 rival, also with six parameters and $\\mathrm{VIF} = 4.01$, was rejected due to a higher selection error ($R^2_{\\mathrm{sel}} = 0.47889$, $\\mathrm{RMSE} = 28.38\\,\\mathrm{Pa}$). The rank-2 and rank-3 rivals each required seven parameters while delivering both higher complexity and worse selection accuracy ($\\mathrm{RMSE} = 28.60\\,\\mathrm{Pa}$ and $28.82\\,\\mathrm{Pa}$, respectively). Thus, the selected equation represents the best parsimony-accuracy trade-off among the discovered symbolic candidates, even though its external extrapolation accuracy remains inadequate for validation.",
-      "section_4_statistical_validation_and_figures_walkthrough": "Figure 1a presents the out-of-sample parity plot comparing measured versus predicted $p_{\\mathrm{rms}}$ on the sealed chord-extrapolation split ($c = 0.3048\\,\\mathrm{m}$, 188 trials). The scatter exhibits pronounced upward dispersion above the 1:1 identity line in predicted values, corresponding to a negative linear-scale $R^2 = -0.6525$ ($R^2_{\\log,\\mathrm{ext}} = 0.4741$) and an external $\\mathrm{RMSE}$ of $23.13\\,\\mathrm{Pa}$ ($\\mathrm{MAE} = 15.98\\,\\mathrm{Pa}$). Even on the in-distribution holdout split, linear-scale accuracy remains modest ($R^2 = 0.48184$, $R^2_{\\log} = 0.59289$), confirming that the six-parameter structure does not capture the full variance of the aeroacoustic spectrum.\n\nFigure 1b illustrates the distribution of external residuals, defined as $e = p_{\\mathrm{rms,measured}} - p_{\\mathrm{rms,predicted}}$. The histogram is shifted noticeably into negative territory with a mean bias of $-12.76\\,\\mathrm{Pa}$, demonstrating that the candidate equation systematically overestimates acoustic pressure ($e < 0$) when extrapolated to the $0.3048\\,\\mathrm{m}$ chord. This systematic overprediction indicates that the empirical scaling in $c$ and $c/\\delta^{*}$ learned on smaller chords does not generalize to the larger airfoil geometry.\n\nFigure 2a and Table 5 benchmark the symbolic candidate against four standard statistical and machine-learning models trained on identical rows and evaluated on the same sealed extrapolation split. Every reference baseline achieves substantially lower external $\\mathrm{RMSE}$ than the symbolic candidate ($23.13\\,\\mathrm{Pa}$): Ridge regression reaches $14.07\\,\\mathrm{Pa}$, Gradient Boosting (GBM) reaches $9.92\\,\\mathrm{Pa}$, Random Forest reaches $8.83\\,\\mathrm{Pa}$, and the Multilayer Perceptron (MLP) achieves $4.54\\,\\mathrm{Pa}$. This large performance gap confirms that the failure to validate is driven by structural underfitting and poor chord-scaling generalization in the symbolic expression rather than irreducible noise in the wind-tunnel measurements.\n\nFigure 2b displays the univariate ceteris paribus sensitivity profiles of $p_{\\mathrm{rms}}$ across each active input variable. Consistent with the analytical partial-derivative audit, only free-stream velocity $u_{\\mathrm{inf}}$ produces a strictly increasing monotonic response across the operating range. In contrast, frequency $f$, angle of attack $\\alpha$, chord length $c$, and boundary-layer displacement thickness $\\delta^{*}$ all exhibit non-monotonic curvature with interior extrema, reflecting the complex spectral and geometric trade-offs encoded in the exponential Strouhal kernel.",
-      "section_5_validity_domain_and_implementation": "Analytic continuity verification confirmed that the candidate expression is mathematically well-behaved across 100\\% of the contextual physical envelope documented in Table 6 ($u_{\\mathrm{inf}} \\in [10.0, 100.0]\\,\\mathrm{m/s}$, $\\alpha \\in [-5.0, 30.0]^\\circ$, $c \\in [0.00508, 0.5]\\,\\mathrm{m}$, $\\delta^{*} \\in [4.0 \\times 10^{-5}, 0.1]\\,\\mathrm{m}$, and $f \\in [20.0, 40000.0]\\,\\mathrm{Hz}$), with zero interior singularities, poles, or numerical blow-ups detected. However, mathematical continuity does not imply empirical validity. Table 6 is provided strictly to document the historical training envelope ($u_{\\mathrm{inf}} \\in [31.7, 71.3]\\,\\mathrm{m/s}$, $\\alpha \\in [0.0, 22.2]^\\circ$, $c \\in [0.0254, 0.2286]\\,\\mathrm{m}$, $\\delta^{*} \\in [4.01 \\times 10^{-4}, 0.0584]\\,\\mathrm{m}$, $f \\in [200.0, 20000.0]\\,\\mathrm{Hz}$) and candidate sensitivity.\n\nBecause this characterization candidate failed external validation with a negative linear-scale $R^2$ ($-0.6525 < 0$) on the sealed chord-extrapolation split, the validation gate classified the model as \\textbf{NOT VALIDATED}. In strict accordance with SASUD engineering governance, automated generation of executable software modules (\\texttt{.st}, \\texttt{.h}, \\texttt{.py}) and numerical verification check vectors (Table 7) has been preventively \\textbf{BLOCKED}. The equation must not be deployed for autonomous aeroacoustic prediction, design optimization, or control; future modeling should incorporate explicit Reynolds-number, Mach-number, and spanwise-coherence terms or adopt validated higher-capacity surrogates.",
+      "document_subtitle": "Dimensional Symbolic Regression Characterization of NACA 0012 Airfoil RMS Acoustic Pressure (NOT VALIDATED for External Large-Chord Extrapolation)",
+      "executive_abstract": "This engineering monograph documents the dimensional symbolic regression characterization of physical root-mean-square acoustic pressure $p_{\\mathrm{rms}}$ [Pa] radiated by NACA 0012 airfoil sections in anechoic wind-tunnel tests (NASA RP-1218, 1,503 trials). The candidate two-parameter closed-form correlation, discovered via evolutionary symbolic regression under strict dimensional closure, did NOT pass external validation (verdict: \\textbf{NOT VALIDATED}). While the model achieves a logarithmic-scale selection coefficient of determination $R^2_{\\log,\\mathrm{sel}} = 0.6964$ ($R^2_{\\mathrm{sel}} = 0.3851$, $\\mathrm{RMSE} = 30.82\\,\\mathrm{Pa}$ on the linear scale), it fails the sealed out-of-distribution extrapolation test on the largest airfoil chord ($c = 0.3048\\,\\mathrm{m}$, 188 unseen measurements), yielding a negative linear-scale $R^2_{\\mathrm{ood}} = -1.4105$ ($R^2_{\\log,\\mathrm{ood}} = 0.3969$, $\\mathrm{RMSE} = 27.94\\,\\mathrm{Pa}$, $\\mathrm{MAE} = 19.22\\,\\mathrm{Pa}$). A systematic negative bias of $-14.65\\,\\mathrm{Pa}$ confirms that the candidate equation consistently overestimates $p_{\\mathrm{rms}}$ when extrapolating to larger chord lengths.\n\nStructurally, the selected expression relates $p_{\\mathrm{rms}}$ to free-stream velocity $u_{\\mathrm{inf}}$, airfoil chord $c$, suction-side boundary-layer displacement thickness $\\delta^{*}$, and third-octave center frequency $f$, while omitting the angle of attack $\\alpha$. Within the evaluated contextual physical envelope (Table 6), the equation is verified 100\\% free of poles and numerical blow-ups, exhibits low collinearity ($\\mathrm{VIF} = 1.10$), and displays strictly increasing sensitivity to $u_{\\mathrm{inf}}$, strictly decreasing sensitivity to $\\delta^{*}$, and non-monotonic spectral and geometric responses to $f$ and $c$. However, because the linear-scale external validation gate is breached and unmodeled aeroacoustic mechanisms (such as angle-of-attack loading, flow separation, and large-chord trailing-edge scattering) govern the extrapolation regime, autonomous deployment is strictly discouraged and executable code emission has been preventively blocked.",
+      "section_1_introduction_and_phenomenology": "Airfoil self-noise is a fundamental aeroacoustic phenomenon in subsonic aerodynamics, governing acoustic emissions from wind-turbine blades, helicopter rotors, and low-Mach turbomachinery. The benchmark dataset analyzed in this monograph originates from the NASA Reference Publication 1218 anechoic wind-tunnel campaign on two-dimensional NACA 0012 airfoil sections (1,503 experimental trials). To enable direct dimensional analysis, the reported scaled sound pressure levels (SSPL) are converted exactly into physical root-mean-square acoustic pressure $p_{\\mathrm{rms}}$ in Pascals using the standard acoustic reference pressure of $20\\,\\mu\\mathrm{Pa}$.\n\nIn subsonic boundary-layer trailing-edge noise, acoustic radiation is governed by the interaction of turbulent boundary-layer eddies with the sharp trailing edge, modulated by flow velocity $u_{\\mathrm{inf}}$, chord length $c$, suction-side displacement thickness $\\delta^{*}$, acoustic frequency $f$, and angle of attack $\\alpha$. Classical scaling laws organize these variables into Strouhal numbers based on chord ($f c / u_{\\mathrm{inf}}$) and displacement thickness ($f \\delta^{*} / u_{\\mathrm{inf}}$), alongside the geometric boundary-layer ratio $\\delta^{*} / c$. To evaluate whether a compact symbolic law can generalize across geometric scales, the validation protocol seals the largest tested airfoil chord ($c = 0.3048\\,\\mathrm{m}$, comprising 188 unseen wind-tunnel measurements) as a strict out-of-distribution extrapolation split.",
+      "section_2_mathematical_derivation_and_terms": "The candidate model presented in Equations (1)–(3) was not analytically derived from first-principles aeroacoustic theory; rather, it was discovered via evolutionary symbolic regression constrained to pure dimensional closure. The resulting structure combines two calibrated parameters—a dimensional prefactor $\\kappa_{1}$ and a dimensionless coefficient $\\beta_{1}$—with four active physical variables ($u_{\\mathrm{inf}}$, $c$, $\\delta^{*}$, and $f$), while excluding the angle of attack $\\alpha$ from the final expression.\n\nIn the numerator, $p_{\\mathrm{rms}}$ scales directly with the product of the free-stream velocity $u_{\\mathrm{inf}}$ and the calibrated dimensional coefficient $\\kappa_{1} \\approx 1.0523\\,\\mathrm{kg}\\,\\mathrm{m}^{-2}\\,\\mathrm{s}^{-1}$ (relative standard error $2.28\\%$). Because $\\kappa_{1}$ carries units of $\\mathrm{L}^{-2}\\,\\mathrm{M}\\,\\mathrm{T}^{-1}$ (equivalent to $\\mathrm{Pa}\\cdot\\mathrm{s}/\\mathrm{m}$), the product $\\kappa_{1} u_{\\mathrm{inf}}$ directly establishes the target pressure dimension in Pascals. Physically, this linear velocity numerator is modulated by the dimensionless denominator, resulting in a net $p_{\\mathrm{rms}}$ response that is strictly increasing with $u_{\\mathrm{inf}}$ across the entire operating domain.\n\nThe denominator takes the square root of the sum of two competing dimensionless groups that govern the spectral and geometric attenuation of the radiated pressure. The first term, $\\beta_{1} u_{\\mathrm{inf}} / (c f)$ with $\\beta_{1} \\approx 0.7493$ (relative standard error $8.04\\%$), is proportional to the inverse chord-based Strouhal number and dominates at low frequencies or small chords, causing $p_{\\mathrm{rms}}$ to rise with $f$ and $c$ in the low-frequency regime. The second term, $c \\delta^{*} f^{2} / u_{\\mathrm{inf}}^{2}$, represents the product of the chord-based and displacement-thickness-based Strouhal numbers and dominates at high frequencies, enforcing a high-frequency spectral roll-off. Because $\\delta^{*}$ appears exclusively in this second denominator term with a positive sign, $p_{\\mathrm{rms}}$ is strictly decreasing with $\\delta^{*}$ ceteris paribus. Conversely, the opposing roles of $c$ and $f$ in the two denominator terms produce non-monotonic responses with an interior spectral peak. Furthermore, joint length-scale analysis across $c$ and $\\delta^{*}$ confirms that the expression is not power-homogeneous (median scaling exponent $-0.5383$, two-scale exponent drift $0.0870$), reflecting the transition between the low- and high-Strouhal regimes.",
+      "section_3_sensitivity_collinearity_and_alternatives": "Local partial-derivative diagnostics across the evaluated domain confirm well-behaved, pole-free gradients with zero preflight sign mismatches. The model exhibits strictly increasing sensitivity to $u_{\\mathrm{inf}}$, strictly decreasing sensitivity to $\\delta^{*}$, and non-monotonic sensitivity to both $f$ and $c$. Active predictor collinearity is minimal, with a maximum variance inflation factor of $\\mathrm{VIF} = 1.10$, indicating that the two calibrated parameters ($\\kappa_{1}$ and $\\beta_{1}$) are well-conditioned and statistically identifiable on the training set (relative standard errors of $2.28\\%$ and $8.04\\%$, respectively).\n\nDuring candidate selection, three evolutionary rival expressions achieved marginally lower selection RMSE than the chosen two-parameter model ($30.82\\,\\mathrm{Pa}$, $R^2_{\\mathrm{sel}} = 0.3851$): Rank 1 (4 parameters, $\\mathrm{RMSE} = 30.68\\,\\mathrm{Pa}$, $R^2_{\\mathrm{sel}} = 0.3909$), Rank 2 (3 parameters, $\\mathrm{RMSE} = 29.41\\,\\mathrm{Pa}$, $R^2_{\\mathrm{sel}} = 0.4404$), and Rank 3 (2 parameters, $\\mathrm{RMSE} = 29.74\\,\\mathrm{Pa}$, $R^2_{\\mathrm{sel}} = 0.4277$). Despite their slightly superior in-sample fit, all three rivals were rejected because they suffered from physical envelope breakdown (singularities or numerical blow-ups within the contextual physical envelope) and exhibited substantially higher active collinearity ($\\mathrm{VIF} = 4.01$). The selected formula was therefore retained as the most parsimonious, well-conditioned, and globally continuous dimensional closure, even though it ultimately failed external validation.",
+      "section_4_statistical_validation_and_figures_walkthrough": "Figure 1a presents the out-of-sample parity plot on the sealed large-chord extrapolation split ($c = 0.3048\\,\\mathrm{m}$, 188 measurements). While the logarithmic-scale correlation remains positive ($R^2_{\\log,\\mathrm{ood}} = 0.3969$), the linear-scale parity degrades severely ($R^2_{\\mathrm{ood}} = -1.4105$, $\\mathrm{RMSE} = 27.94\\,\\mathrm{Pa}$, $\\mathrm{MAE} = 19.22\\,\\mathrm{Pa}$). Data points fall systematically below the $45^{\\circ}$ identity line at moderate-to-high predicted pressures, visually confirming that the two-parameter closure overpredicts acoustic pressure when extrapolated to larger chord lengths.\n\nFigure 1b displays the distribution of external residuals, defined as $e = y_{\\mathrm{measured}} - y_{\\mathrm{predicted}}$. The histogram is noticeably shifted toward negative values, quantified by a mean bias of $-14.65\\,\\mathrm{Pa}$. Because $e < 0$ indicates overestimation, this negative skew demonstrates a systematic structural mismatch rather than zero-mean random measurement noise, attributable to the omission of angle-of-attack effects ($\\alpha$) and unmodeled trailing-edge scattering physics at $c = 0.3048\\,\\mathrm{m}$.\n\nFigure 2a and Table 5 benchmark the candidate symbolic model against four black-box machine-learning baselines trained on identical rows and evaluated on the same sealed OOD split. Every baseline substantially outperforms the symbolic candidate ($27.94\\,\\mathrm{Pa}$): Multi-Layer Perceptron achieves the lowest external error ($\\mathrm{RMSE} = 4.54\\,\\mathrm{Pa}$), followed by Random Forest ($8.83\\,\\mathrm{Pa}$), Gradient Boosting Machine ($9.92\\,\\mathrm{Pa}$), and Ridge Regression ($14.07\\,\\mathrm{Pa}$). This wide performance gap confirms that the dataset contains recoverable predictive structure—likely involving nonlinear interactions with $\\alpha$ and multi-scale boundary-layer dynamics—that the compact two-parameter closure fails to capture.\n\nFigure 2b illustrates the univariate ceteris paribus sensitivity profiles of $p_{\\mathrm{rms}}$ across the four active inputs. Consistent with the analytical partial derivatives, the response curves are not globally monotonic across all variables: $p_{\\mathrm{rms}}$ increases monotonically with $u_{\\mathrm{inf}}$ and decreases monotonically with $\\delta^{*}$, whereas $f$ and $c$ exhibit distinct non-monotonic curvature with interior maxima reflecting the balance between the low-frequency and high-frequency Strouhal terms in the denominator.",
+      "section_5_validity_domain_and_implementation": "Table 6 documents the historical experimental envelope observed during training ($u_{\\mathrm{inf}} \\in [31.7, 71.3]\\,\\mathrm{m/s}$, $c \\in [0.0254, 0.2286]\\,\\mathrm{m}$, $\\delta^{*} \\in [0.000401, 0.058411]\\,\\mathrm{m}$, $f \\in [200, 20000]\\,\\mathrm{Hz}$) alongside the broader contextual physical envelope ($u_{\\mathrm{inf}} \\in [5.0, 100.0]\\,\\mathrm{m/s}$, $c \\in [0.00508, 1.0]\\,\\mathrm{m}$, $\\delta^{*} \\in [4.0 \\times 10^{-5}, 0.15]\\,\\mathrm{m}$, $f \\in [20, 40000]\\,\\mathrm{Hz}$) used for mathematical continuity screening. Although 100\\% of the contextual physical envelope in Table 6 was verified free of poles and numerical blow-ups, analytic continuity does not imply empirical validity. Table 6 serves strictly as a characterization record of the historical input bounds and candidate sensitivity.\n\nBecause the candidate equation received a \\textbf{NOT VALIDATED} verdict—blocked by its negative linear-scale external $R^2$ ($-1.4105 < 0$) and poor in-distribution linear fit ($R^2_{\\mathrm{id}} = 0.2083$)—this model must not be deployed in autonomous engineering software, acoustic design tools, or real-time monitoring systems. In accordance with SASUD (Sistemas Avanzados de Sudameira) quality-assurance protocols, executable code generation (\\texttt{.st}, \\texttt{.h}, \\texttt{.py}) and numerical verification check vectors (Table 7) have been preventively \\textbf{BLOCKED}. Future modeling efforts should incorporate the angle of attack $\\alpha$, separate suction- and pressure-side boundary-layer mechanisms, and evaluate multi-regime aeroacoustic formulations before attempting large-chord extrapolation.",
       "parameter_meanings_localized": [
         {
           "name": "beta_1",
-          "meaning": "Dimensionless baseline offset added to the exponential acoustic response kernel"
-        },
-        {
-          "name": "beta_2",
-          "meaning": "Dimensionless gain scaling the Strouhal logarithmic-linear exponential argument"
-        },
-        {
-          "name": "beta_3",
-          "meaning": "Dimensionless angle-of-attack shift in the kernel denominator"
-        },
-        {
-          "name": "beta_4",
-          "meaning": "Dimensionless boundary-layer thickness ratio shift in the kernel denominator"
+          "meaning": "Calibrated dimensionless coefficient weighting the inverse chord-based Strouhal term"
         },
         {
           "name": "kappa_1",
-          "meaning": "Dimensional acoustic impedance prefactor converting velocity to RMS pressure"
-        },
-        {
-          "name": "beta_5",
-          "meaning": "Dimensionless secondary quadratic coupling coefficient on the response kernel"
+          "meaning": "Calibrated dimensional acoustic-velocity scaling coefficient in kilograms per square meter second"
         }
       ]
     }
@@ -919,5 +728,5 @@
       "pdf_path": "Formuladora_Monografia_nasa_airfoil_pascals_ood_en.pdf"
     }
   },
-  "dossier_sha256": "d74a6d23bf92b3a9d6796cf3968bdc530f02c47c00fcae9e188871b799ea871a"
+  "dossier_sha256": "f9e4f08b1fac874efe7eff664dd332ef8c18dc539575d972f42d6079b56c49fb"
 }

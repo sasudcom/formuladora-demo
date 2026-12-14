@@ -1,14 +1,14 @@
 """
 SASUD — Sistemas Avanzados de Sudameira | Servicio: Formuladora
 Envoltura Python ctypes de alto rendimiento: formuladora_chemical_reactor_cstr_ctypes.py
-Caso: chemical_reactor_cstr | SHA-256 Expediente: 480ca7524bcc7036600797c1e44af86f94f0c007872a98af0dbeb0c7f241eb68
+Caso: chemical_reactor_cstr | SHA-256 Expediente: 041a32a33acf17f638f4063bb50b57adbc777559f41226217f4d41cf4889b13b
 """
 from __future__ import annotations
 import ctypes
 from pathlib import Path
 import sys
 
-DOSSIER_SHA256 = '480ca7524bcc7036600797c1e44af86f94f0c007872a98af0dbeb0c7f241eb68'
+DOSSIER_SHA256 = '041a32a33acf17f638f4063bb50b57adbc777559f41226217f4d41cf4889b13b'
 
 def load_native_lib(lib_path: str | Path | None = None) -> ctypes.CDLL:
     if lib_path is None:

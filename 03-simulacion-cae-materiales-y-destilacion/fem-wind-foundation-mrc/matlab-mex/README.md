@@ -7,7 +7,7 @@
 **SASUD — Sistemas Avanzados de Sudameira | Servicio: Formuladora**  
 - **Caso:** `fem_wind_foundation_mrc` — Simulación CAE / Elementos Finitos — Momento Flector Radial en Zapata Eólica Circular
 - **Archivos:** `mex_formuladora_fem_wind_foundation_mrc.c`, `formuladora_fem_wind_foundation_mrc_matlab.m`, `formuladora_fem_wind_foundation_mrc.h`
-- **Huella SHA-256 del Expediente:** `d79d6a20c00b2e6d1a9969a3e286ea54ad23f2bf18292d6a6e599a7cacabaa06`
+- **Huella SHA-256 del Expediente:** `7f3142f84da2f63961e396dcfbe84bf07b653232aef146d1d41f5553cc7c31f9`
 
 ---
 
@@ -15,7 +15,7 @@
 Ejecute `formuladora_fem_wind_foundation_mrc_matlab.m` para compilar la pasarela C99 MEX y verificar automáticamente los cuantiles `P10 / P50 / P90` y el manejo seguro de arreglos vacíos `[]`:
 ```matlab
 run('formuladora_fem_wind_foundation_mrc_matlab.m');
-[y, q] = mex_formuladora_fem_wind_foundation_mrc(20, 75, 1.6, 2000, 18);
+[y, q] = mex_formuladora_fem_wind_foundation_mrc(20, 30000, 75, 1.6, 2000, 18);
 ```
 Admite evaluación escalar (conservando estado dinámico en lazos Simulink) y evaluación vectorizada `N x 1`.
 
@@ -23,6 +23,7 @@ Admite evaluación escalar (conservando estado dinámico en lazos Simulink) y ev
 | Entrada MEX | Variable Original | Unidad | Rango Validado | Descripción |
 | :--- | :--- | :---: | :--- | :--- |
 | `in_Dbot` | `Dbot` | `m` | `[16.94, 23.06]` | Diámetro inferior de la zapata circular |
+| `in_Econc` | `Econc` | `MPa` | `[29930, 37070]` | Módulo elástico del hormigón armado |
 | `in_Esoil` | `Esoil` | `MPa` | `[24.0645, 119.487]` | Módulo elástico del suelo de cimentación |
 | `in_H1` | `H1` | `m` | `[0.792, 1.608]` | Espesor de borde perimetral de zapata |
 | `in_N` | `N` | `kN` | `[1976.09, 4414.74]` | Carga axial vertical de torre eólica |
@@ -30,8 +31,8 @@ Admite evaluación escalar (conservando estado dinámico en lazos Simulink) y ev
 | **`out_Mr_c`** | `Mr_c` | `MN*m/m` | *(salida)* | Momento flector radial máximo por unidad de ancho (cara comprimida) |
 
 ## 3. Vectores de Verificación Determinista
-| Cuantil | Entradas (`in_Dbot` [m], `in_Esoil` [MPa], `in_H1` [m], `in_N` [kN], `in_ecc` [m]) | Salida `double` (`MN*m/m`) | Salida 32-bit (`MN*m/m`) |
+| Cuantil | Entradas (`in_Dbot` [m], `in_Econc` [MPa], `in_Esoil` [MPa], `in_H1` [m], `in_N` [kN], `in_ecc` [m]) | Salida `double` (`MN*m/m`) | Salida 32-bit (`MN*m/m`) |
 | :--- | :--- | ---: | ---: |
-| **P10** | `in_Dbot=23`, `in_Esoil=25`, `in_H1=1.2`, `in_N=2000`, `in_ecc=0` | `0.18336995` | `0.1833699` |
-| **P50** | `in_Dbot=20`, `in_Esoil=75`, `in_H1=1.6`, `in_N=2000`, `in_ecc=18` | `1.56981959` | `1.56982` |
-| **P90** | `in_Dbot=23`, `in_Esoil=25`, `in_H1=1.2`, `in_N=2000`, `in_ecc=26` | `2.8360954` | `2.836096` |
+| **P10** | `in_Dbot=23`, `in_Econc=37000`, `in_Esoil=25`, `in_H1=1.2`, `in_N=2000`, `in_ecc=0` | `0.0872119373` | `0.08721194` |
+| **P50** | `in_Dbot=20`, `in_Econc=30000`, `in_Esoil=75`, `in_H1=1.6`, `in_N=2000`, `in_ecc=18` | `1.68454711` | `1.684547` |
+| **P90** | `in_Dbot=23`, `in_Econc=37000`, `in_Esoil=25`, `in_H1=1.2`, `in_N=2000`, `in_ecc=26` | `2.77415425` | `2.774154` |

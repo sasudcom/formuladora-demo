@@ -1,17 +1,17 @@
 % SASUD — Sistemas Avanzados de Sudameira | Servicio: Formuladora
 % Script de Compilacion y Verificacion MATLAB/Simulink: formuladora_chemical_reactor_cstr_matlab.m
-% Caso: chemical_reactor_cstr | SHA-256 Expediente: 480ca7524bcc7036600797c1e44af86f94f0c007872a98af0dbeb0c7f241eb68
+% Caso: chemical_reactor_cstr | SHA-256 Expediente: 041a32a33acf17f638f4063bb50b57adbc777559f41226217f4d41cf4889b13b
 
 fprintf('Compilando mex_formuladora_chemical_reactor_cstr.c ...\n');
 mex('mex_formuladora_chemical_reactor_cstr.c');
 
 % Verificacion determinista contra vectores P10 / P50 / P90:
 [y_P10, q_P10] = mex_formuladora_chemical_reactor_cstr(173.65799999999999, 46.073900000000002, 67.388000000000005, 0.51280000000000003);
-assert(q_P10 == 0 && abs(y_P10 - (0.1072340672240828)) <= 1e-08, 'Error en vector P10');
+assert(q_P10 == 0 && abs(y_P10 - (0.10723406768836601)) <= 1e-08, 'Error en vector P10');
 [y_P50, q_P50] = mex_formuladora_chemical_reactor_cstr(249.31200000000001, 64.181799999999996, 109.429, 1.0688);
-assert(q_P50 == 0 && abs(y_P50 - (0.24412281277163209)) <= 1e-08, 'Error en vector P50');
+assert(q_P50 == 0 && abs(y_P50 - (0.24412279895306532)) <= 1e-08, 'Error en vector P50');
 [y_P90, q_P90] = mex_formuladora_chemical_reactor_cstr(424.30399999999997, 81.204300000000003, 93.638000000000005, 1.1309);
-assert(q_P90 == 0 && abs(y_P90 - (0.51262575209054773)) <= 1e-08, 'Error en vector P90');
+assert(q_P90 == 0 && abs(y_P90 - (0.51262573748492224)) <= 1e-08, 'Error en vector P90');
 [y_emp, q_emp] = mex_formuladora_chemical_reactor_cstr([], [], [], []);
 assert(isempty(y_emp) && isempty(q_emp), 'Error en manejo de entrada vacia []');
 fprintf('[OK] Verificacion MATLAB MEX superada en P10 / P50 / P90 y [].\n');

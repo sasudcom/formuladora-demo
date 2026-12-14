@@ -1,7 +1,7 @@
 /* ============================================================================ */
 /* SASUD — Sistemas Avanzados de Sudameira | Servicio: Formuladora              */
 /* Cabecera ISO C99 Autocontenida: formuladora_gas_turbine_power_15k.h         */
-/* Caso: gas_turbine_power_15k | SHA-256 Expediente: d4d12c733413997be08933a2... */
+/* Caso: gas_turbine_power_15k | SHA-256 Expediente: 7f9a3f1bd366ec8e16d76f26... */
 /* ============================================================================ */
 #ifndef SASUD_FORMULADORA_GAS_TURBINE_POWER_15K_H
 #define SASUD_FORMULADORA_GAS_TURBINE_POWER_15K_H
@@ -64,9 +64,19 @@ static inline double formuladora_gas_turbine_power_15k_step(formuladora_gas_turb
     state->initialized = true;
 
     bool domain_fault = false;
-    double g_den_1 = (si_AT_raw * ((0.0008091109282283889 * si_AT_raw) - 1.0));
+    double g_den_1 = si_AP_raw;
     if (!isfinite(g_den_1) || fabs(g_den_1) <= 1e-15) { domain_fault = true; g_den_1 = 1.0; }
-    const double y_si_out = (((((64.8629246869771 * si_CDP_raw) * si_TIT_raw) * ((0.003472576836099604 * si_AP_raw) - si_TIT_raw))) / g_den_1);
+    const double t_ssa_0 = ((si_CDP_raw) / g_den_1);
+    if (!isfinite(t_ssa_0)) { domain_fault = true; }
+    double g_sq_2 = t_ssa_0;
+    if (!isfinite(g_sq_2) || g_sq_2 < (-1e-12)) { domain_fault = true; g_sq_2 = 0.0; } else if (g_sq_2 < 0.0) { g_sq_2 = 0.0; }
+    double g_den_3 = (si_AP_raw * si_AP_raw);
+    if (!isfinite(g_den_3) || fabs(g_den_3) <= 1e-15) { domain_fault = true; g_den_3 = 1.0; }
+    double g_ex_4 = (-(t_ssa_0));
+    if (!isfinite(g_ex_4) || fabs(g_ex_4) > 80.0) { domain_fault = true; g_ex_4 = 0.0; }
+    double g_den_5 = si_TIT_raw;
+    if (!isfinite(g_den_5) || fabs(g_den_5) <= 1e-15) { domain_fault = true; g_den_5 = 1.0; }
+    const double y_si_out = ((656327.4070229642 * si_CDP_raw) * ((((107.2911723701762 * sqrt(g_sq_2)) - (((14.301023197618314 * (si_CDP_raw * si_CDP_raw))) / g_den_3)) * exp(g_ex_4)) - ((((1.7654230868851406 * si_AT_raw) - si_TIT_raw)) / g_den_5)));
     if (!isfinite(y_si_out)) { domain_fault = true; }
     if (domain_fault) {
         if (quality_code != NULL) { *quality_code = (int)FORMULADORA_GAS_TURBINE_POWER_15K_QUALITY_DOMAIN_GUARD_HOLD; }

@@ -1,5 +1,5 @@
 /* SASUD — Sistemas Avanzados de Sudameira | Servicio: Formuladora */
-/* Puente C99 para Python ctypes / FFI: formuladora_concrete_strength_uci165_ctypes.c | SHA-256: 07636db6bfcdbf6e5728422d */
+/* Puente C99 para Python ctypes / FFI: formuladora_concrete_strength_uci165_ctypes.c | SHA-256: aec8bf8755088445bbb8dc8d */
 #if defined(__has_include) && __has_include("../../c99/formuladora_concrete_strength_uci165.h")
 #include "../../c99/formuladora_concrete_strength_uci165.h"
 #else

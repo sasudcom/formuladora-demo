@@ -1,6 +1,6 @@
 Attribute VB_Name = "ModFrm_GasTurbineCoKinetics"
 ' SASUD — Sistemas Avanzados de Sudameira | Servicio: Formuladora
-' Modulo VBA Determinista (ModFrm_GasTurbineCoKinetics) | UDF: Formuladora_GasTurbineCoKinetics | Caso: gas_turbine_co_kinetics | SHA-256: ca2959ab3eaf1943593cd09f
+' Modulo VBA Determinista (ModFrm_GasTurbineCoKinetics) | UDF: Formuladora_GasTurbineCoKinetics | Caso: gas_turbine_co_kinetics | SHA-256: 7ddfbb2fc5925baae3ab92bf
 Option Explicit
 
 Private Function FrmTanh40(ByVal z As Double) As Double
@@ -25,18 +25,15 @@ Private Function FrmExpClip(ByVal z As Double) As Double
     End If
 End Function
 
-Public Function Formuladora_GasTurbineCoKinetics(ByVal in_AH As Double, ByVal in_TIT As Double) As Variant
+Public Function Formuladora_GasTurbineCoKinetics(ByVal in_TIT As Double) As Variant
     On Error GoTo DomainFault
-    Dim si_AH_raw As Double
     Dim si_TIT_raw As Double
     Dim y_si_out As Double
     Dim out_plant As Double
 
-    If (in_AH < 26.777040000000003) Or (in_AH > 100.2) Then GoTo DomainFault
     If (in_TIT < 999.7999999999998) Or (in_TIT > 1101.7999999999997) Then GoTo DomainFault
-    si_AH_raw = (in_AH * 0.01) + 0
     si_TIT_raw = (in_TIT * 1.0) + 273.15
-    y_si_out = ((4.776179177275866e-26 * (1.0 + si_AH_raw)) * FrmExpClip(((60357.26724402808) / (si_TIT_raw))))
+    y_si_out = (5.488884283210417e-26 * FrmExpClip(((60980.40284843698) / (si_TIT_raw))))
     out_plant = (y_si_out - 0) / 1e-06
     If (out_plant < 0) Or (out_plant > 264.61606245) Then GoTo DomainFault
     Formuladora_GasTurbineCoKinetics = out_plant

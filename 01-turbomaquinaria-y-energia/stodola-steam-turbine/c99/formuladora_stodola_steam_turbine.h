@@ -1,7 +1,7 @@
 /* ============================================================================ */
 /* SASUD — Sistemas Avanzados de Sudameira | Servicio: Formuladora              */
 /* Cabecera ISO C99 Autocontenida: formuladora_stodola_steam_turbine.h         */
-/* Caso: stodola_steam_turbine | SHA-256 Expediente: 4be902b4468c200802a88bdb... */
+/* Caso: stodola_steam_turbine | SHA-256 Expediente: 6bdca9c28dcabed91cc2473f... */
 /* ============================================================================ */
 #ifndef SASUD_FORMULADORA_STODOLA_STEAM_TURBINE_H
 #define SASUD_FORMULADORA_STODOLA_STEAM_TURBINE_H
@@ -64,21 +64,15 @@ static inline double formuladora_stodola_steam_turbine_step(formuladora_stodola_
     state->initialized = true;
 
     bool domain_fault = false;
-    double g_den_1 = si_x2_raw;
-    if (!isfinite(g_den_1) || fabs(g_den_1) <= 1e-15) { domain_fault = true; g_den_1 = 1.0; }
-    const double t_ssa_0 = ((si_x1_raw) / g_den_1);
-    if (!isfinite(t_ssa_0)) { domain_fault = true; }
-    double g_sq_2 = si_x1_raw;
+    double g_sq_1 = si_x1_raw;
+    if (!isfinite(g_sq_1) || g_sq_1 < (-1e-12)) { domain_fault = true; g_sq_1 = 0.0; } else if (g_sq_1 < 0.0) { g_sq_1 = 0.0; }
+    double g_sq_2 = si_x3_raw;
     if (!isfinite(g_sq_2) || g_sq_2 < (-1e-12)) { domain_fault = true; g_sq_2 = 0.0; } else if (g_sq_2 < 0.0) { g_sq_2 = 0.0; }
-    double g_sq_3 = si_x3_raw;
-    if (!isfinite(g_sq_3) || g_sq_3 < (-1e-12)) { domain_fault = true; g_sq_3 = 0.0; } else if (g_sq_3 < 0.0) { g_sq_3 = 0.0; }
-    double g_den_4 = (t_ssa_0 - 0.9501245593975466);
-    if (!isfinite(g_den_4) || fabs(g_den_4) <= 1e-15) { domain_fault = true; g_den_4 = 1.0; }
-    double g_den_5 = (si_x2_raw * si_x2_raw);
-    if (!isfinite(g_den_5) || fabs(g_den_5) <= 1e-15) { domain_fault = true; g_den_5 = 1.0; }
-    double g_den_6 = ((((si_x1_raw * si_x1_raw)) / g_den_5) - 0.27954503010590015);
-    if (!isfinite(g_den_6) || fabs(g_den_6) <= 1e-15) { domain_fault = true; g_den_6 = 1.0; }
-    const double y_si_out = (((si_x4_raw * sqrt(g_sq_2)) * sqrt(g_sq_3)) * (((((0.6810405703093613 * t_ssa_0) - 0.6569166186078248)) / g_den_4) - ((0.3088361791192223) / g_den_6)));
+    double g_den_3 = (si_x1_raw * si_x1_raw);
+    if (!isfinite(g_den_3) || fabs(g_den_3) <= 1e-15) { domain_fault = true; g_den_3 = 1.0; }
+    double g_sq_4 = (0.46188615970594243 - (((0.46192595592167457 * (si_x2_raw * si_x2_raw))) / g_den_3));
+    if (!isfinite(g_sq_4) || g_sq_4 < (-1e-12)) { domain_fault = true; g_sq_4 = 0.0; } else if (g_sq_4 < 0.0) { g_sq_4 = 0.0; }
+    const double y_si_out = (((si_x4_raw * sqrt(g_sq_1)) * sqrt(g_sq_2)) * sqrt(g_sq_4));
     if (!isfinite(y_si_out)) { domain_fault = true; }
     if (domain_fault) {
         if (quality_code != NULL) { *quality_code = (int)FORMULADORA_STODOLA_STEAM_TURBINE_QUALITY_DOMAIN_GUARD_HOLD; }

@@ -7,7 +7,7 @@
 **SASUD — Sistemas Avançados de Sudameira | Serviço: Formuladora**  
 - **Caso:** `gas_turbine_power_15k` — Turbina a Gás Industrial — Geração Elétrica Horária (15.039 linhas, 2011–2015)
 - **Bloco Funcional:** `FB_FM_GasTurbinePower15k` (`FB_FM_GasTurbinePower15k.st`)
-- **Impressão Digital SHA-256 do Dossiê:** `d4d12c733413997be08933a2baa3dc356e621194257ccd1a0124299494aadb82`
+- **Impressão Digital SHA-256 do Dossiê:** `7f9a3f1bd366ec8e16d76f2624688a5c25e8244e0226cc7b4cde8564770bc73f`
 
 ---
 
@@ -54,6 +54,6 @@ fbModel(
 ## 5. Vetores de Verificação Determinística (Comissionamento)
 | Quantil | Entradas de Engenharia (`in_AP` [mbar], `in_AT` [degC], `in_CDP` [bar], `in_TIT` [degC]) | Saída 64-bit `LREAL` (`MWh`) | Saída 32-bit `REAL` (`MWh`) |
 | :--- | :--- | ---: | ---: |
-| **P10** | `in_AP=1012.6`, `in_AT=15.258`, `in_CDP=10.468`, `in_TIT=1055.5` | `110.730753` | `110.7308` |
-| **P50** | `in_AP=1016`, `in_AT=27.628`, `in_CDP=12.274`, `in_TIT=1094` | `134.754867` | `134.7549` |
-| **P90** | `in_AP=1025.8`, `in_AT=13.306`, `in_CDP=13.926`, `in_TIT=1100` | `159.215091` | `159.2151` |
+| **P10** | `in_AP=1012.6`, `in_AT=15.258`, `in_CDP=10.468`, `in_TIT=1055.5` | `110.395724` | `110.3957` |
+| **P50** | `in_AP=1016`, `in_AT=27.628`, `in_CDP=12.274`, `in_TIT=1094` | `134.684421` | `134.6844` |
+| **P90** | `in_AP=1025.8`, `in_AT=13.306`, `in_CDP=13.926`, `in_TIT=1100` | `159.661751` | `159.6618` |

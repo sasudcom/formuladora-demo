@@ -7,7 +7,7 @@
 **SASUD — Sistemas Avançados de Sudameira | Serviço: Formuladora**  
 - **Caso:** `gas_turbine_co_kinetics` — Turbina a Gás Industrial — Monitoramento Preditivo de Emissões de CO na Exaustão
 - **Bloco Funcional:** `FB_FM_GasTurbineCoKinetics` (`FB_FM_GasTurbineCoKinetics.st`)
-- **Impressão Digital SHA-256 do Dossiê:** `ca2959ab3eaf1943593cd09ff425a76a4a66dbb665826b4b629f802eefba809f`
+- **Impressão Digital SHA-256 do Dossiê:** `7ddfbb2fc5925baae3ab92bfe783f1847c3376b894e8bf873b4c871f1c24ac49`
 
 ---
 
@@ -18,7 +18,6 @@
 ## 2. Mapeamento de Portas e Faixas Validadas
 | Porta ST | Variável Original | Unidade | Faixa Validada | Descrição |
 | :--- | :--- | :---: | :--- | :--- |
-| `in_AH` | `AH` | `percent` | `[26.777, 100.2]` | Umidade relativa ambiente |
 | `in_TIT` | `TIT` | `degC` | `[999.8, 1101.8]` | Temperatura de combustão na entrada da turbina |
 | **`out_CO`** | `CO` | `mg/m3` | *(saída)* | Concentração mássica de monóxido de carbono (CO) na exaustão |
 
@@ -34,7 +33,7 @@ VAR
 END_VAR
 
 fbModel(
-    in_AH := 82.781, in_TIT := 1088.1,
+    in_TIT := 1088.1,
     rDtScan_s := 3600,
     xReset := FALSE
 );
@@ -50,8 +49,8 @@ fbModel(
 | `3` | `DOMAIN_GUARD_HOLD` | Guarda interna FPU acionada ou saída fora da faixa de sanidade (`[0, 264.616] mg/m3`); retém última saída válida. |
 
 ## 5. Vetores de Verificação Determinística (Comissionamento)
-| Quantil | Entradas de Engenharia (`in_AH` [percent], `in_TIT` [degC]) | Saída 64-bit `LREAL` (`mg/m3`) | Saída 32-bit `REAL` (`mg/m3`) |
+| Quantil | Entradas de Engenharia (`in_TIT` [degC]) | Saída 64-bit `LREAL` (`mg/m3`) | Saída 32-bit `REAL` (`mg/m3`) |
 | :--- | :--- | ---: | ---: |
-| **P10** | `in_AH=59.612`, `in_TIT=1099.9` | `0.939930137` | `0.9399289` |
-| **P50** | `in_AH=95.714`, `in_TIT=1084.7` | `1.88520772` | `1.885208` |
-| **P90** | `in_AH=62.787`, `in_TIT=1047.3` | `5.52250232` | `5.522491` |
+| **P10** | `in_TIT=1099.9` | `1.06544425` | `1.06544` |
+| **P50** | `in_TIT=1084.7` | `1.75163797` | `1.751636` |
+| **P90** | `in_TIT=1047.3` | `6.24983041` | `6.249823` |

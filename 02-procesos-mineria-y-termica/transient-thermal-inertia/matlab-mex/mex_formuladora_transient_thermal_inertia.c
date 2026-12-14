@@ -1,7 +1,7 @@
 /* ============================================================================ */
 /* SASUD — Sistemas Avanzados de Sudameira | Servicio: Formuladora              */
 /* Pasarela MATLAB / Simulink MEX (ISO C99): mex_formuladora_transient_thermal_inertia.c */
-/* Caso: transient_thermal_inertia | SHA-256 Expediente: 0867f18cabab5f20a4140721... */
+/* Caso: transient_thermal_inertia | SHA-256 Expediente: 0119e7f4c407f911c18bb2fd... */
 /* Compilacion en MATLAB:  mex mex_formuladora_transient_thermal_inertia.c */
 /* Uso: [y, q] = mex_formuladora_transient_thermal_inertia(in_x1, in_x2, in_x3);  % opcional: (..., dt_s, reset) */
 /* ============================================================================ */

@@ -7,7 +7,7 @@
 **SASUD — Sistemas Avanzados de Sudameira | Service: Formuladora**  
 - **Case:** `gas_turbine_co_kinetics` — Industrial Gas Turbine — Predictive Exhaust Carbon Monoxide (CO) Emissions Monitoring
 - **Function Block:** `FB_FM_GasTurbineCoKinetics` (`FB_FM_GasTurbineCoKinetics.st`)
-- **Dossier SHA-256 Fingerprint:** `ca2959ab3eaf1943593cd09ff425a76a4a66dbb665826b4b629f802eefba809f`
+- **Dossier SHA-256 Fingerprint:** `7ddfbb2fc5925baae3ab92bfe783f1847c3376b894e8bf873b4c871f1c24ac49`
 
 ---
 
@@ -18,7 +18,6 @@
 ## 2. Input/Output Ports & Validated Envelope
 | ST Port | Source Tag | Unit | Validated Range | Description |
 | :--- | :--- | :---: | :--- | :--- |
-| `in_AH` | `AH` | `percent` | `[26.777, 100.2]` | Ambient relative humidity |
 | `in_TIT` | `TIT` | `degC` | `[999.8, 1101.8]` | Turbine inlet combustion temperature |
 | **`out_CO`** | `CO` | `mg/m3` | *(output)* | Exhaust Carbon Monoxide mass concentration |
 
@@ -34,7 +33,7 @@ VAR
 END_VAR
 
 fbModel(
-    in_AH := 82.781, in_TIT := 1088.1,
+    in_TIT := 1088.1,
     rDtScan_s := 3600,
     xReset := FALSE
 );
@@ -50,8 +49,8 @@ fbModel(
 | `3` | `DOMAIN_GUARD_HOLD` | Internal FPU domain guard triggered or output outside sanity envelope (`[0, 264.616] mg/m3`); holds last valid output. |
 
 ## 5. Deterministic Verification Vectors (Commissioning)
-| Quantile | Engineering Inputs (`in_AH` [percent], `in_TIT` [degC]) | 64-bit `LREAL` Output (`mg/m3`) | 32-bit `REAL` Output (`mg/m3`) |
+| Quantile | Engineering Inputs (`in_TIT` [degC]) | 64-bit `LREAL` Output (`mg/m3`) | 32-bit `REAL` Output (`mg/m3`) |
 | :--- | :--- | ---: | ---: |
-| **P10** | `in_AH=59.612`, `in_TIT=1099.9` | `0.939930137` | `0.9399289` |
-| **P50** | `in_AH=95.714`, `in_TIT=1084.7` | `1.88520772` | `1.885208` |
-| **P90** | `in_AH=62.787`, `in_TIT=1047.3` | `5.52250232` | `5.522491` |
+| **P10** | `in_TIT=1099.9` | `1.06544425` | `1.06544` |
+| **P50** | `in_TIT=1084.7` | `1.75163797` | `1.751636` |
+| **P90** | `in_TIT=1047.3` | `6.24983041` | `6.249823` |

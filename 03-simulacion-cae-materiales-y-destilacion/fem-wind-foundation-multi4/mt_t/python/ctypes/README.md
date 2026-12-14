@@ -7,7 +7,7 @@
 **SASUD — Sistemas Avanzados de Sudameira | Servicio: Formuladora**  
 - **Caso:** `fem_wind_foundation_mt_t` — Simulación CAE / Elementos Finitos — Momentos Flectores Acoplados en Zapata Eólica Circular — Mt_t
 - **Archivos:** `formuladora_fem_wind_foundation_mt_t_ctypes.py`, `formuladora_fem_wind_foundation_mt_t_ctypes.c` + librería compartida precompilada (`.dll` / `.so`)
-- **Huella SHA-256 del Expediente:** `3212c90a9632a0986585b2c6badcc7abf642813cdd857b2cd052ef38d7faf914`
+- **Huella SHA-256 del Expediente:** `8f0b4d627c45a0d9328e37573c515ed89f0b93aa475f7e7a234809a4816efe64`
 
 ---
 
@@ -16,14 +16,14 @@
 from formuladora_fem_wind_foundation_mt_t_ctypes import load_native_lib, eval_batch
 
 lib = load_native_lib()
-ys, qs = eval_batch(lib, [17], [1.6], [1], [2000], [18])
+ys, qs = eval_batch(lib, [17], [1.6], [1], [0.8], [2000], [18])
 print(ys, qs)
 ```
 Verifica longitudes idénticas en todas las columnas antes de cruzar la frontera binaria C99.
 
 ## 2. Vectores de Verificación Determinista
-| Cuantil | Entradas (`in_Dbot` [m], `in_H1` [m], `in_H2` [m], `in_N` [kN], `in_ecc` [m]) | Salida `double` (`MN*m/m`) | Salida 32-bit (`MN*m/m`) |
+| Cuantil | Entradas (`in_Dbot` [m], `in_H1` [m], `in_H2` [m], `in_H3` [m], `in_N` [kN], `in_ecc` [m]) | Salida `double` (`MN*m/m`) | Salida 32-bit (`MN*m/m`) |
 | :--- | :--- | ---: | ---: |
-| **P10** | `in_Dbot=20`, `in_H1=1.2`, `in_H2=2`, `in_N=2000`, `in_ecc=26` | `-1.00141415` | `-1.001414` |
-| **P50** | `in_Dbot=17`, `in_H1=1.6`, `in_H2=1`, `in_N=2000`, `in_ecc=18` | `-0.584143714` | `-0.5841438` |
-| **P90** | `in_Dbot=19.52819`, `in_H1=0.87827`, `in_H2=1.37375`, `in_N=2071.3077`, `in_ecc=0` | `0.0441755449` | `0.04417554` |
+| **P10** | `in_Dbot=20`, `in_H1=1.2`, `in_H2=2`, `in_H3=1.6`, `in_N=2000`, `in_ecc=26` | `-1.06982335` | `-1.069823` |
+| **P50** | `in_Dbot=17`, `in_H1=1.6`, `in_H2=1`, `in_H3=0.8`, `in_N=2000`, `in_ecc=18` | `-0.563595848` | `-0.5635959` |
+| **P90** | `in_Dbot=19.52819`, `in_H1=0.87827`, `in_H2=1.37375`, `in_H3=1.16383`, `in_N=2071.3077`, `in_ecc=0` | `0.046601789` | `0.04660179` |

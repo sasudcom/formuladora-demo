@@ -1,14 +1,13 @@
 (* ============================================================================ *)
 (* SASUD — Sistemas Avanzados de Sudameira | Servicio: Formuladora              *)
 (* Bloque Funcional Determinista IEC 61131-3: FB_FM_GasTurbineCoKinetics        *)
-(* Caso: gas_turbine_co_kinetics | SHA-256 Expediente: ca2959ab3eaf1943593cd09f... *)
+(* Caso: gas_turbine_co_kinetics | SHA-256 Expediente: 7ddfbb2fc5925baae3ab92bf... *)
 (* Códigos de calidad (iQualityCode):                                           *)
 (*   0 = OK                  1 = NAN_OR_INF_HOLD     2 = OUT_OF_RANGE_HOLD      *)
 (*   3 = DOMAIN_GUARD_HOLD   4 = DT_MISMATCH_HOLD                               *)
 (* ============================================================================ *)
 FUNCTION_BLOCK FB_FM_GasTurbineCoKinetics
 VAR_INPUT
-    in_AH : LREAL := 82.781; (* [percent] Rango validado: [26.777, 100.2] *)
     in_TIT : LREAL := 1088.1; (* [degC] Rango validado: [999.8, 1101.8] *)
     rDtScan_s : LREAL := 3600.0; (* [s] Periodo de ciclo de ejecucion *)
     xReset : BOOL := FALSE; (* Reinicio explícito de estados e historial *)
@@ -25,7 +24,6 @@ VAR
     xInputNanInf : BOOL := FALSE;
     xOutOfRange : BOOL := FALSE;
     xDomainFault : BOOL := FALSE;
-    si_AH_raw : LREAL := 0.0;
     si_TIT_raw : LREAL := 0.0;
     g_den_1 : LREAL := 0.0;
     g_ex_2 : LREAL := 0.0;
@@ -45,9 +43,7 @@ END_IF;
 xInputNanInf := FALSE;
 xOutOfRange := FALSE;
 xDomainFault := FALSE;
-IF (in_AH <> in_AH) OR (ABS(in_AH) > 1.0E300) THEN xInputNanInf := TRUE; END_IF;
 IF (in_TIT <> in_TIT) OR (ABS(in_TIT) > 1.0E300) THEN xInputNanInf := TRUE; END_IF;
-IF (NOT xInputNanInf) AND ((in_AH < 26.777040000000003) OR (in_AH > 100.2)) THEN xOutOfRange := TRUE; END_IF;
 IF (NOT xInputNanInf) AND ((in_TIT < 999.7999999999998) OR (in_TIT > 1101.7999999999997)) THEN xOutOfRange := TRUE; END_IF;
 
 IF xInputNanInf THEN
@@ -60,16 +56,15 @@ ELSIF xOutOfRange THEN
     out_CO := rLastValidOut;
 ELSE
     (* 3. Conversión exacta a unidades base del Sistema Internacional (SI) *)
-    si_AH_raw := (in_AH * 0.01) + 0.0;
     si_TIT_raw := (in_TIT * 1.0) + 273.15;
     xInitialized := TRUE;
 
     (* 5. Evaluación SSA con guardas de dominio matemático *)
     g_den_1 := si_TIT_raw;
     IF (g_den_1 <> g_den_1) OR (ABS(g_den_1) <= 1.0E-15) THEN xDomainFault := TRUE; g_den_1 := 1.0; END_IF;
-    g_ex_2 := ((60357.26724402808) / g_den_1);
+    g_ex_2 := ((60980.40284843698) / g_den_1);
     IF (g_ex_2 <> g_ex_2) OR (ABS(g_ex_2) > 80.0) THEN xDomainFault := TRUE; g_ex_2 := 0.0; END_IF;
-    y_si_out := ((4.776179177275866E-26 * (1.0 + si_AH_raw)) * EXP(g_ex_2));
+    y_si_out := (5.488884283210417E-26 * EXP(g_ex_2));
     IF (NOT xDomainFault) AND (y_si_out = y_si_out) AND (ABS(y_si_out) < 1.0E300) THEN
         rOutCandidate := (y_si_out - 0.0) / 1.0E-06;
         IF (rOutCandidate = rOutCandidate) AND (ABS(rOutCandidate) < 1.0E300) AND (rOutCandidate >= 0.0) AND (rOutCandidate <= 264.61606245) THEN

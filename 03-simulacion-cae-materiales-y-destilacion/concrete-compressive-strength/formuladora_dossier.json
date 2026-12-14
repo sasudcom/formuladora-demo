@@ -1,7 +1,7 @@
 {
   "organization": "SASUD — Sistemas Avanzados de Sudameira",
   "service": "Formuladora",
-  "generated_utc": "2026-12-07T15:23:40.215080+00:00",
+  "generated_utc": "2026-12-14T00:54:27.194658+00:00",
   "case_id": "concrete_strength_uci165",
   "title": "Dosificación Industrial de Hormigones — Resistencia a Compresión (UCI 165)",
   "application_mode": "characterization",
@@ -32,16 +32,16 @@
     "verdict_code": "CORRELACION_TENDENCIAL_ACOTADA",
     "loss_mode": "mse",
     "primary_external_split": "sealed_ood_extrapolation",
-    "sel_r2": 0.83151,
-    "sel_r2_linear": 0.83151,
-    "id_r2": 0.75935,
-    "ood_r2": 0.49751,
+    "sel_r2": 0.83925,
+    "sel_r2_linear": 0.83925,
+    "id_r2": 0.76451,
+    "ood_r2": 0.52015,
     "future_r2": null,
-    "primary_external_r2": 0.49751,
-    "id_r2_linear": 0.75935,
-    "ood_r2_linear": 0.49751,
+    "primary_external_r2": 0.52015,
+    "id_r2_linear": 0.76451,
+    "ood_r2_linear": 0.52015,
     "future_r2_linear": null,
-    "primary_external_r2_linear": 0.49751,
+    "primary_external_r2_linear": 0.52015,
     "linear_scale_gate_blocked": false,
     "beats_trivial_baselines": true,
     "domain_gate_downgraded": false,
@@ -52,14 +52,14 @@
     "decision_rule_en": "\\textbf{VALIDATED} if $R^2_{\\mathrm{sel}} \\ge 0.70$, $R^2_{\\mathrm{ext}} \\ge 0.80$ and analytic continuity holds on the nominal box ($+0\\%$); \\textbf{VALIDATED FOR INTERPOLATION ONLY} if $R^2_{\\mathrm{interp}} \\ge 0.85$ (linear $R^2_{\\mathrm{interp}} \\ge 0.80$, continuous nominal box, out-of-range hold enforced) with $R^2_{\\mathrm{extrap}} < 0.80$; \\textbf{BOUNDED TREND CORRELATION} if $R^2_{\\mathrm{sel}} \\ge 0.45$ and $0.35 \\le R^2_{\\mathrm{ext}} < 0.80$ (with linear $R^2_{\\mathrm{ext}} \\ge 0$ across all external splits) beating trivial references (or if a nominal-box singularity is detected); \\textbf{NOT VALIDATED} otherwise (including any model with $R^2 < 0$ lacking validated interpolation $\\ge 0.85$)."
   },
   "selected_formula": {
-    "expression_si": "kappa_1*((Cement + Fly_Ash*beta_2 + Slag*beta_1)/(Cement + Fly_Ash*beta_2 + Slag*beta_1 + Water))**beta_3*exp(beta_4*(1 - (ref_Age/Age)**0.5))",
-    "formula_si": "Strength = kappa_1*((Cement + Fly_Ash*beta_2 + Slag*beta_1)/(Cement + Fly_Ash*beta_2 + Slag*beta_1 + Water))**beta_3*exp(beta_4*(1 - (ref_Age/Age)**0.5))",
-    "formula_plant_units": "Strength [MPa] = 244.418*((Cement + 0.576753*Fly_Ash + 0.745783*Slag)/(Cement + 0.576753*Fly_Ash + 0.745783*Slag + Water))**3.4637*exp(-2.37469*(1/Age)**0.5)",
+    "expression_si": "kappa_1*(1 - exp(-beta_4*(Age/ref_Age)**0.5))*exp(-Water*beta_1/(Cement + Fly_Ash*beta_3 + Slag*beta_2))",
+    "formula_si": "Strength = kappa_1*(1 - exp(-beta_4*(Age/ref_Age)**0.5))*exp(-Water*beta_1/(Cement + Fly_Ash*beta_3 + Slag*beta_2))",
+    "formula_plant_units": "Strength [MPa] = 175.803*(1 - exp(-0.218828*Age**0.5))*exp(-2.32308*Water/(Cement + 0.5853*Fly_Ash + 0.764229*Slag))",
     "equations_latex": {
-      "eq1_symbolic_si_latex": "\\begin{aligned} \\sigma_{\\mathrm{c}} &= \\kappa_{1} \\cdot \\left(\\frac{\\Psi_{1}}{m_{\\mathrm{water}} + \\Psi_{1}}\\right)^{\\beta_{3}} \\cdot e^{- \\beta_{4} \\cdot \\left(\\left(\\frac{t_{\\mathrm{age}}^{\\mathrm{ref}}}{t_{\\mathrm{age}}}\\right)^{0.5} - 1\\right)} \\\\ \\Psi_{1} &= m_{\\mathrm{cement}} + m_{\\mathrm{flyash}} \\cdot \\beta_{2} + m_{\\mathrm{slag}} \\cdot \\beta_{1} \\end{aligned}",
-      "eq2_numeric_si_latex": "\\begin{aligned} \\sigma_{\\mathrm{c}} &= 2.44418 \\cdot 10^{8} \\cdot \\left(\\frac{\\Psi_{1}}{m_{\\mathrm{water}} + \\Psi_{1}}\\right)^{3.4637} \\cdot e^{- 698.013 \\cdot \\left(\\frac{1}{t_{\\mathrm{age}}}\\right)^{0.5}} \\\\ \\Psi_{1} &= m_{\\mathrm{cement}} + 0.576753 \\cdot m_{\\mathrm{flyash}} + 0.745783 \\cdot m_{\\mathrm{slag}} \\end{aligned}",
-      "eq3_plant_units_latex": "\\begin{aligned} \\sigma_{\\mathrm{c}} &= 244.418 \\cdot \\left(\\frac{\\Psi_{1}}{m_{\\mathrm{water}} + \\Psi_{1}}\\right)^{3.4637} \\cdot e^{- 2.37469 \\cdot \\left(\\frac{1}{t_{\\mathrm{age}}}\\right)^{0.5}} \\\\ \\Psi_{1} &= m_{\\mathrm{cement}} + 0.576753 \\cdot m_{\\mathrm{flyash}} + 0.745783 \\cdot m_{\\mathrm{slag}} \\end{aligned}",
-      "plain_plant_units_str": "Strength [MPa] = 244.418*((Cement + 0.576753*Fly_Ash + 0.745783*Slag)/(Cement + 0.576753*Fly_Ash + 0.745783*Slag + Water))**3.4637*exp(-2.37469*(1/Age)**0.5)"
+      "eq1_symbolic_si_latex": "\\sigma_{\\mathrm{c}} = \\kappa_{1} \\cdot \\left(1 - e^{- \\beta_{4} \\cdot \\left(\\frac{t_{\\mathrm{age}}}{t_{\\mathrm{age}}^{\\mathrm{ref}}}\\right)^{0.5}}\\right) \\cdot e^{- \\frac{m_{\\mathrm{water}} \\cdot \\beta_{1}}{m_{\\mathrm{cement}} + m_{\\mathrm{flyash}} \\cdot \\beta_{3} + m_{\\mathrm{slag}} \\cdot \\beta_{2}}}",
+      "eq2_numeric_si_latex": "\\sigma_{\\mathrm{c}} = 1.75803 \\cdot 10^{8} \\cdot \\left(1 - e^{- 0.000744469 \\cdot t_{\\mathrm{age}}^{0.5}}\\right) \\cdot e^{- \\frac{2.32308 \\cdot m_{\\mathrm{water}}}{m_{\\mathrm{cement}} + 0.5853 \\cdot m_{\\mathrm{flyash}} + 0.764229 \\cdot m_{\\mathrm{slag}}}}",
+      "eq3_plant_units_latex": "\\sigma_{\\mathrm{c}} = 175.803 \\cdot \\left(1 - e^{- 0.218828 \\cdot t_{\\mathrm{age}}^{0.5}}\\right) \\cdot e^{- \\frac{2.32308 \\cdot m_{\\mathrm{water}}}{m_{\\mathrm{cement}} + 0.5853 \\cdot m_{\\mathrm{flyash}} + 0.764229 \\cdot m_{\\mathrm{slag}}}}",
+      "plain_plant_units_str": "Strength [MPa] = 175.803*(1 - exp(-0.218828*Age**0.5))*exp(-2.32308*Water/(Cement + 0.5853*Fly_Ash + 0.764229*Slag))"
     },
     "used_features": [
       "Age",
@@ -71,28 +71,28 @@
     "n_parameters": 5,
     "n_reference_anchors": 1,
     "parameters_si": {
-      "kappa_1": 156038921.88802442,
-      "beta_1": 0.7457829282053078,
-      "beta_2": 0.576753060641148,
-      "beta_3": 3.463700502537962,
-      "beta_4": 0.4487741833779071
+      "kappa_1": 175803175.88757226,
+      "beta_1": 2.323077391679051,
+      "beta_2": 0.7642292806443151,
+      "beta_3": 0.5852999193875796,
+      "beta_4": 1.1579294839941203
     },
     "parameter_uncertainties": {
       "n_fitted_parameters": 5,
       "n_reference_anchors": 1,
-      "jacobian_condition_number": 13.7426,
+      "jacobian_condition_number": 14.8976,
       "effective_sample_size": 757.0,
       "residual_lag1_autocorr": 0.0,
-      "max_relative_std_error_pct": 6.49,
+      "max_relative_std_error_pct": 5.931,
       "well_conditioned": true,
       "parameters": [
         {
           "name": "kappa_1",
-          "estimate_si": 156038921.88802442,
-          "std_error_si": 7364078.633280726,
-          "rel_std_error_pct": 4.719,
-          "ci95_low_si": 141582325.34790868,
-          "ci95_high_si": 170495518.42814016,
+          "estimate_si": 175803175.88757226,
+          "std_error_si": 8512566.5251826,
+          "rel_std_error_pct": 4.842,
+          "ci95_low_si": 159091955.6652218,
+          "ci95_high_si": 192514396.1099227,
           "dimension": [
             -1.0,
             1.0,
@@ -102,15 +102,15 @@
             0.0,
             0.0
           ],
-          "meaning": "Resistencia característica de la matriz gel-espacio completamente densificada a edad de referencia"
+          "meaning": "Ultimate hydrated paste strength scale"
         },
         {
           "name": "beta_1",
-          "estimate_si": 0.7457829282053078,
-          "std_error_si": 0.02857334774512037,
-          "rel_std_error_pct": 3.831,
-          "ci95_low_si": 0.6896899149823345,
-          "ci95_high_si": 0.8018759414282811,
+          "estimate_si": 2.323077391679051,
+          "std_error_si": 0.07926772484690098,
+          "rel_std_error_pct": 3.412,
+          "ci95_low_si": 2.167465050498219,
+          "ci95_high_si": 2.478689732859883,
           "dimension": [
             0.0,
             0.0,
@@ -120,15 +120,15 @@
             0.0,
             0.0
           ],
-          "meaning": "Factor de contribución de la escoria al volumen de gel hidratado"
+          "meaning": "Water-to-binder exponential decay constant"
         },
         {
           "name": "beta_2",
-          "estimate_si": 0.576753060641148,
-          "std_error_si": 0.03743211461392839,
-          "rel_std_error_pct": 6.49,
-          "ci95_low_si": 0.5032691931317305,
-          "ci95_high_si": 0.6502369281505654,
+          "estimate_si": 0.7642292806443151,
+          "std_error_si": 0.027421611314277738,
+          "rel_std_error_pct": 3.588,
+          "ci95_low_si": 0.710397268387029,
+          "ci95_high_si": 0.8180612929016011,
           "dimension": [
             0.0,
             0.0,
@@ -138,15 +138,15 @@
             0.0,
             0.0
           ],
-          "meaning": "Factor de contribución de la ceniza volante al volumen de gel hidratado"
+          "meaning": "Slag cementing efficiency factor"
         },
         {
           "name": "beta_3",
-          "estimate_si": 3.463700502537962,
-          "std_error_si": 0.11687656974824784,
-          "rel_std_error_pct": 3.374,
-          "ci95_low_si": 3.234257350450058,
-          "ci95_high_si": 3.6931436546258665,
+          "estimate_si": 0.5852999193875796,
+          "std_error_si": 0.03471364307060536,
+          "rel_std_error_pct": 5.931,
+          "ci95_low_si": 0.5171527475144632,
+          "ci95_high_si": 0.6534470912606961,
           "dimension": [
             0.0,
             0.0,
@@ -156,15 +156,15 @@
             0.0,
             0.0
           ],
-          "meaning": "Exponente de Feret-Powers de sensibilidad a la compacidad de la pasta"
+          "meaning": "Fly ash cementing efficiency factor"
         },
         {
           "name": "beta_4",
-          "estimate_si": 0.4487741833779071,
-          "std_error_si": 0.014291857888273364,
-          "rel_std_error_pct": 3.185,
-          "ci95_low_si": 0.4207174999028432,
-          "ci95_high_si": 0.476830866852971,
+          "estimate_si": 1.1579294839941203,
+          "std_error_si": 0.05583280200695092,
+          "rel_std_error_pct": 4.822,
+          "ci95_low_si": 1.0483227928500494,
+          "ci95_high_si": 1.2675361751381913,
           "dimension": [
             0.0,
             0.0,
@@ -174,7 +174,7 @@
             0.0,
             0.0
           ],
-          "meaning": "Parámetro cinético s de tipo de cemento en la curva de maduración CEB-FIP"
+          "meaning": "Avrami-Erofeev hydration kinetic rate constant"
         }
       ],
       "reference_anchors": [
@@ -196,10 +196,10 @@
         }
       ]
     },
-    "sel_r2": 0.83151,
-    "sel_rmse_unit": 6.234427,
-    "sel_mae_unit": 4.897346,
-    "sel_bias_unit": 0.749146
+    "sel_r2": 0.83925,
+    "sel_rmse_unit": 6.089662,
+    "sel_mae_unit": 4.716357,
+    "sel_bias_unit": 0.596048
   },
   "domain_and_sensitivity": {
     "domain_audit": {
@@ -210,13 +210,13 @@
           "obs_min_unit": 1.0,
           "obs_max_unit": 365.0,
           "eval_min_unit": 0.1,
-          "eval_max_unit": 730.0,
+          "eval_max_unit": 1095.0,
           "obs_min_si": 86400.0,
           "obs_max_si": 31536000.0,
           "eval_min_si": 8640.0,
-          "eval_max_si": 63072000.0,
+          "eval_max_si": 94608000.0,
           "source": "contextual_physical",
-          "rationale": "Edad de curado desde ensayos tempranos de desmoldeo hasta evaluación estructural a dos años."
+          "rationale": "Edad de curado desde endurecimiento temprano hasta evolución resistente a largo plazo."
         },
         "Cement": {
           "unit": "kg/m**3",
@@ -229,7 +229,7 @@
           "eval_min_si": 59.4,
           "eval_max_si": 650.0,
           "source": "contextual_physical",
-          "rationale": "Dosificación de cemento Portland desde hormigones pobres hasta mezclas de muy alta resistencia."
+          "rationale": "Dosificación de cemento Portland en hormigones estructurales desde pobres hasta alta resistencia."
         },
         "Fly_Ash": {
           "unit": "kg/m**3",
@@ -242,7 +242,7 @@
           "eval_min_si": 0.0,
           "eval_max_si": 300.0,
           "source": "contextual_physical",
-          "rationale": "Dosificación de ceniza volante desde cero hasta adiciones puzolánicas altas en obra."
+          "rationale": "Ceniza volante puzolánica desde mezcla sin adición hasta hormigones de alto volumen."
         },
         "Slag": {
           "unit": "kg/m**3",
@@ -255,7 +255,7 @@
           "eval_min_si": 0.0,
           "eval_max_si": 450.0,
           "source": "contextual_physical",
-          "rationale": "Dosificación de escoria desde ausencia total hasta sustituciones elevadas en hormigones industriales."
+          "rationale": "Escoria granulada de alto horno desde ausencia total hasta mezclas con alta sustitución."
         },
         "Water": {
           "unit": "kg/m**3",
@@ -268,7 +268,7 @@
           "eval_min_si": 100.0,
           "eval_max_si": 280.0,
           "source": "contextual_physical",
-          "rationale": "Agua de amasado entre mezclas secas con superplastificante y hormigones fluidos convencionales."
+          "rationale": "Agua de amasado necesaria para hidratación y trabajabilidad sin segregación ni exudación excesiva."
         }
       },
       "domain_healthy": true,
@@ -312,19 +312,34 @@
           "high_si": 35.0
         },
         "Coarse_Agg": {
-          "low_si": 600.0,
+          "low_si": 650.0,
           "high_si": 1300.0
         },
         "Fine_Agg": {
-          "low_si": 450.0,
+          "low_si": 500.0,
           "high_si": 1100.0
         },
         "Age": {
           "low_si": 8640.0,
-          "high_si": 63072000.0
+          "high_si": 94608000.0
         }
       },
-      "applied_domain_constraints": []
+      "applied_domain_constraints": [],
+      "observed_same_dim_strict_orderings": [
+        "Cement > Superplasticizer",
+        "Coarse_Agg > Cement",
+        "Fine_Agg > Cement",
+        "Coarse_Agg > Slag",
+        "Fine_Agg > Slag",
+        "Coarse_Agg > Fly_Ash",
+        "Fine_Agg > Fly_Ash",
+        "Water > Superplasticizer",
+        "Coarse_Agg > Water",
+        "Fine_Agg > Water",
+        "Coarse_Agg > Superplasticizer",
+        "Fine_Agg > Superplasticizer"
+      ],
+      "interior_failure_only_outside_observed_ordering": false
     },
     "collinearity_and_partials": {
       "partials_by_feature": {
@@ -332,11 +347,11 @@
           "sign_code": "strictly_increasing",
           "positive_fraction": 1.0,
           "negative_fraction": 0.0,
-          "median_partial_si": 3.411440245578155,
-          "p05_partial_si": 0.2554266625195945,
-          "p95_partial_si": 38.51925451715223,
+          "median_partial_si": 4.011561541259474,
+          "p05_partial_si": 0.24884020989421954,
+          "p95_partial_si": 26.590661008076683,
           "characteristic_span_si": 23068800.0,
-          "characteristic_effect_si": 78697832.73719335,
+          "characteristic_effect_si": 92541910.88300656,
           "vif": 1.08,
           "expected_open_loop_sign": "positive",
           "sign_inverted_vs_preflight": false,
@@ -348,11 +363,11 @@
           "sign_code": "strictly_increasing",
           "positive_fraction": 1.0,
           "negative_fraction": 0.0,
-          "median_partial_si": 119819.53672428844,
-          "p05_partial_si": 49642.751963148854,
-          "p95_partial_si": 167376.5347855115,
+          "median_partial_si": 116801.41014175049,
+          "p05_partial_si": 56579.37299960356,
+          "p95_partial_si": 181942.37887719623,
           "characteristic_span_si": 368.0,
-          "characteristic_effect_si": 44093589.51453815,
+          "characteristic_effect_si": 42982918.93216418,
           "vif": 1.6,
           "expected_open_loop_sign": "positive",
           "sign_inverted_vs_preflight": false,
@@ -364,11 +379,11 @@
           "sign_code": "strictly_increasing",
           "positive_fraction": 1.0,
           "negative_fraction": 0.0,
-          "median_partial_si": 69106.2845303378,
-          "p05_partial_si": 28631.609133395446,
-          "p95_partial_si": 96534.92871705335,
+          "median_partial_si": 68363.85594032219,
+          "p05_partial_si": 33115.90245566777,
+          "p95_partial_si": 106490.85969000742,
           "characteristic_span_si": 174.88,
-          "characteristic_effect_si": 12085307.038665473,
+          "characteristic_effect_si": 11955471.126843544,
           "vif": 1.63,
           "expected_open_loop_sign": "positive",
           "sign_inverted_vs_preflight": false,
@@ -380,11 +395,11 @@
           "sign_code": "strictly_increasing",
           "positive_fraction": 1.0,
           "negative_fraction": 0.0,
-          "median_partial_si": 89359.36495444327,
-          "p05_partial_si": 37022.71692324694,
-          "p95_partial_si": 124826.56222519637,
+          "median_partial_si": 89263.05765087156,
+          "p05_partial_si": 43239.613526793415,
+          "p95_partial_si": 139045.6933280351,
           "characteristic_span_si": 282.8,
-          "characteristic_effect_si": 25270828.40911656,
+          "characteristic_effect_si": 25243592.70366648,
           "vif": 1.59,
           "expected_open_loop_sign": "positive",
           "sign_inverted_vs_preflight": false,
@@ -396,11 +411,11 @@
           "sign_code": "strictly_decreasing",
           "positive_fraction": 0.0,
           "negative_fraction": 1.0,
-          "median_partial_si": -221555.40675083207,
-          "p05_partial_si": -326338.1316893206,
-          "p95_partial_si": -87027.26405812497,
+          "median_partial_si": -225630.40838958268,
+          "p05_partial_si": -322491.1298741456,
+          "p95_partial_si": -102544.21768012678,
           "characteristic_span_si": 84.69999999999999,
-          "characteristic_effect_si": -18765742.951795474,
+          "characteristic_effect_si": -19110895.590597652,
           "vif": 1.31,
           "expected_open_loop_sign": "negative",
           "sign_inverted_vs_preflight": false,
@@ -461,6 +476,8 @@
         }
       ],
       "dimensional_sponge_flags": [],
+      "partnered_scale_pin_flags": [],
+      "cross_dimensional_bridge_flags": [],
       "unpaired_same_dim_anchors": [],
       "shared_dimension_scaling": {}
     },
@@ -474,8 +491,8 @@
         "span_plant": 267.0,
         "perturbation_plant": 2.67,
         "perturbation_span_pct": 1.0,
-        "median_output_shift_unit": 0.8072913132770546,
-        "p95_output_shift_unit": 10.488200733909991
+        "median_output_shift_unit": 0.9498515306140184,
+        "p95_output_shift_unit": 7.8922363447884125
       },
       {
         "feature": "Cement",
@@ -486,8 +503,8 @@
         "span_plant": 367.0,
         "perturbation_plant": 3.67,
         "perturbation_span_pct": 1.0,
-        "median_output_shift_unit": 0.4389715115582235,
-        "p95_output_shift_unit": 0.6218145564686297
+        "median_output_shift_unit": 0.427936744421456,
+        "p95_output_shift_unit": 0.6677837429812774
       },
       {
         "feature": "Fly_Ash",
@@ -498,8 +515,8 @@
         "span_plant": 174.876,
         "perturbation_plant": 1.74876,
         "perturbation_span_pct": 1.0,
-        "median_output_shift_unit": 0.12058853415209428,
-        "p95_output_shift_unit": 0.17089274704744256
+        "median_output_shift_unit": 0.11934848949230463,
+        "p95_output_shift_unit": 0.1862440588126406
       },
       {
         "feature": "Slag",
@@ -510,8 +527,8 @@
         "span_plant": 271.52799999999996,
         "perturbation_plant": 2.7152799999999995,
         "perturbation_span_pct": 1.0,
-        "median_output_shift_unit": 0.2422157161121834,
-        "p95_output_shift_unit": 0.34271257128815946
+        "median_output_shift_unit": 0.2418130169802308,
+        "p95_output_shift_unit": 0.37666429095600396
       },
       {
         "feature": "Water",
@@ -522,42 +539,42 @@
         "span_plant": 83.0,
         "perturbation_plant": 0.8300000000000001,
         "perturbation_span_pct": 1.0,
-        "median_output_shift_unit": 0.18551002604041247,
-        "p95_output_shift_unit": 0.27306800766773676
+        "median_output_shift_unit": 0.18815337979668378,
+        "p95_output_shift_unit": 0.26932074231713626
       }
     ]
   },
   "alternatives": [
     {
       "rank": 1,
-      "expression_si": "kappa_1*ref_Fine_Agg*(Cement*ref_Coarse_Agg*ref_Water**2/(Coarse_Agg*Water**2*ref_Cement) + beta_1)*exp((Superplasticizer*beta_2*ref_Coarse_Agg**2*ref_Fine_Agg*ref_Superplasticizer - beta_2*ref_Coarse_Agg**2*ref_Fine_Agg*ref_Superplasticizer**2 + beta_3*ref_Coarse_Agg**2*ref_Fine_Agg*ref_Superplasticizer**2*sqrt(Slag/ref_Slag) - beta_3*ref_Coarse_Agg**2*ref_Fine_Agg*ref_Superplasticizer**2 + beta_4*ref_Fine_Agg*(-Coarse_Agg*ref_Superplasticizer + Superplasticizer*ref_Coarse_Agg)**2)/(ref_Coarse_Agg**2*ref_Fine_Agg*ref_Superplasticizer**2))/(Fine_Agg*sqrt(Cement/ref_Cement + Coarse_Agg*ref_Age/(Age*ref_Coarse_Agg)))",
+      "expression_si": "Age*kappa_1*exp(-Water*beta_1/(Cement + Fly_Ash*beta_3 + Slag*beta_2))/(Age + kappa_2)",
       "n_parameters": 5,
-      "sel_r2": 0.84643,
-      "sel_rmse_unit": 5.952095
+      "sel_r2": 0.82509,
+      "sel_rmse_unit": 6.35215
     },
     {
       "rank": 2,
-      "expression_si": "kappa_1*ref_Fine_Agg*(Cement*ref_Coarse_Agg*ref_Water**2/(Coarse_Agg*Water**2*ref_Cement) + beta_1)*exp((2*Coarse_Agg*Fine_Agg*Superplasticizer*Water**2*beta_2*ref_Cement*ref_Fine_Agg**2*ref_Superplasticizer*sqrt((Age*Cement*ref_Coarse_Agg + Coarse_Agg*ref_Age*ref_Cement)/(Age*ref_Cement*ref_Coarse_Agg)) - 2*Coarse_Agg*Fine_Agg*Water**2*beta_2*ref_Cement*ref_Fine_Agg**2*ref_Superplasticizer**2*sqrt((Age*Cement*ref_Coarse_Agg + Coarse_Agg*ref_Age*ref_Cement)/(Age*ref_Cement*ref_Coarse_Agg)) + 2*Coarse_Agg*Fine_Agg*Water**2*beta_3*ref_Cement*ref_Fine_Agg**2*ref_Superplasticizer**2*sqrt(Slag/ref_Slag)*sqrt((Age*Cement*ref_Coarse_Agg + Coarse_Agg*ref_Age*ref_Cement)/(Age*ref_Cement*ref_Coarse_Agg)) - 2*Coarse_Agg*Fine_Agg*Water**2*beta_3*ref_Cement*ref_Fine_Agg**2*ref_Superplasticizer**2*sqrt((Age*Cement*ref_Coarse_Agg + Coarse_Agg*ref_Age*ref_Cement)/(Age*ref_Cement*ref_Coarse_Agg)) + 2*Coarse_Agg*Fine_Agg*Water**2*beta_4*ref_Cement*sqrt((Age*Cement*ref_Coarse_Agg + Coarse_Agg*ref_Age*ref_Cement)/(Age*ref_Cement*ref_Coarse_Agg))*(-Fine_Agg*ref_Superplasticizer + Superplasticizer*ref_Fine_Agg)**2)/(2*Coarse_Agg*Fine_Agg*Water**2*ref_Cement*ref_Fine_Agg**2*ref_Superplasticizer**2*sqrt((Age*Cement*ref_Coarse_Agg + Coarse_Agg*ref_Age*ref_Cement)/(Age*ref_Cement*ref_Coarse_Agg))))/(Fine_Agg*sqrt(Cement/ref_Cement + Coarse_Agg*ref_Age/(Age*ref_Coarse_Agg)))",
+      "expression_si": "kappa_1*(Superplasticizer*kappa_2 + 1)*(Cement + Fly_Ash*beta_2 + Slag*beta_1)*exp(beta_3*(1 - (ref_Age/Age)**0.5))/Water",
       "n_parameters": 5,
-      "sel_r2": 0.83934,
-      "sel_rmse_unit": 6.087819
+      "sel_r2": 0.82253,
+      "sel_rmse_unit": 6.398369
     },
     {
       "rank": 3,
-      "expression_si": "kappa_1*(Coarse_Agg**2*beta_3*sqrt(Slag/ref_Slag + Superplasticizer/ref_Superplasticizer)*(Cement*ref_Coarse_Agg*ref_Water**2/(Coarse_Agg*Water**2*ref_Cement) + beta_1)/(ref_Coarse_Agg**2*sqrt(Cement/ref_Cement + Coarse_Agg*ref_Age/(Age*ref_Coarse_Agg))) + beta_2 + ref_Fine_Agg*(Cement*ref_Coarse_Agg*ref_Water**2/(Coarse_Agg*Water**2*ref_Cement) + beta_1)/(Fine_Agg*sqrt(Cement/ref_Cement + Coarse_Agg*ref_Age/(Age*ref_Coarse_Agg))))",
+      "expression_si": "kappa_1*(beta_2 + ref_Fine_Agg*(Cement*ref_Coarse_Agg*ref_Water**2/(Coarse_Agg*Water**2*ref_Cement) + beta_1)/(Fine_Agg*sqrt(Cement/ref_Cement + Coarse_Agg*ref_Age/(Age*ref_Coarse_Agg))))*(Slag*kappa_2 + 1)",
       "n_parameters": 4,
-      "sel_r2": 0.83618,
-      "sel_rmse_unit": 6.147376
+      "sel_r2": 0.8052,
+      "sel_rmse_unit": 6.703572
     }
   ],
   "benchmarks": {
     "selection": {
       "n_rows": 136,
       "selected_equation": {
-        "r2": 0.83151,
-        "rmse": 6.234427,
-        "mae": 4.897346,
-        "bias": 0.749146
+        "r2": 0.83925,
+        "rmse": 6.089662,
+        "mae": 4.716357,
+        "bias": 0.596048
       },
       "gbm_all_features": {
         "r2": 0.89284,
@@ -607,10 +624,10 @@
       "sealed_id_test": {
         "n_rows": 145,
         "selected_equation": {
-          "r2": 0.75935,
-          "rmse": 7.043164,
-          "mae": 5.542969,
-          "bias": 0.246331
+          "r2": 0.76451,
+          "rmse": 6.967249,
+          "mae": 5.328204,
+          "bias": 0.159538
         },
         "gbm_all_features": {
           "r2": 0.92918,
@@ -659,10 +676,10 @@
       "sealed_ood_extrapolation": {
         "n_rows": 128,
         "selected_equation": {
-          "r2": 0.49751,
-          "rmse": 10.777463,
-          "mae": 9.266591,
-          "bias": 1.956754
+          "r2": 0.52015,
+          "rmse": 10.531888,
+          "mae": 9.011175,
+          "bias": 2.531834
         },
         "gbm_all_features": {
           "r2": 0.55128,
@@ -712,95 +729,95 @@
   },
   "monograph_prose_by_lang": {
     "es": {
-      "document_subtitle": "Caracterización semiempírica anclada de la resistencia a compresión del hormigón mediante compacidad de pasta y cinética de maduración (Veredicto: Correlación Tendencial Acotada)",
-      "executive_abstract": "El presente informe técnico de SASUD (Sistemas Avanzados de Sudameira — servicio Formuladora) documenta la calibración y validación externa de una estructura semiempírica anclada de literatura para caracterizar la resistencia a compresión $\\sigma_{\\mathrm{c}}$ (en $\\mathrm{MPa}$) de hormigones industriales con adiciones minerales. La expresión seleccionada emplea cinco parámetros ajustados y una única ancla de referencia temporal, logrando en selección $R^2_{\\mathrm{sel}} = 0.8315$ ($\\mathrm{RMSE}_{\\mathrm{sel}} = 6.234\\ \\mathrm{MPa}$) y en interpolación $R^2_{\\mathrm{interp}} = 0.7594$. En el corte externo primario de extrapolación sellada fuera de distribución, el modelo alcanza $R^2_{\\mathrm{ext}} = 0.4975$, $\\mathrm{RMSE}_{\\mathrm{ext}} = 10.777\\ \\mathrm{MPa}$, $\\mathrm{MAE}_{\\mathrm{ext}} = 9.267\\ \\mathrm{MPa}$ y un sesgo medio de $1.957\\ \\mathrm{MPa}$ (ligera subestimación promedio), superando a Random Forest ($11.703\\ \\mathrm{MPa}$) y Ridge ($14.789\\ \\mathrm{MPa}$), y situándose próximo a MLP ($10.457\\ \\mathrm{MPa}$) y GBM ($10.185\\ \\mathrm{MPa}$). Por consiguiente, el veredicto de validación corresponde a \\textbf{CORRELACIÓN TENDENCIAL ACOTADA}. Desde el punto de vista fenomenológico, $\\sigma_{\\mathrm{c}}$ es estrictamente creciente con la dosificación de cemento Portland $m_{\\mathrm{cement}}$, escoria de alto horno $m_{\\mathrm{slag}}$, ceniza volante $m_{\\mathrm{flyash}}$ y la edad de curado $t_{\\mathrm{age}}$, y estrictamente decreciente con el agua de amasado $m_{\\mathrm{water}}$. La ecuación exhibe baja colinealidad ($\\mathrm{VIF}_{\\max} = 1.63$) y continuidad analítica libre de polos verificada en el $100\\%$ de la envolvente física contextual (Tabla 6), restringiéndose la precisión empírica declarada al dominio histórico ensayado.",
-      "section_1_introduction_and_phenomenology": "La resistencia a compresión uniaxial $\\sigma_{\\mathrm{c}}$ constituye la propiedad mecánica fundamental en la dosificación industrial de hormigones estructurales. El conjunto de datos analizado (UCI 165) reúne ensayos destructivos de compresión sobre probetas elaboradas con proporciones variables de cemento Portland $m_{\\mathrm{cement}}$, escoria granulada de alto horno $m_{\\mathrm{slag}}$, ceniza volante $m_{\\mathrm{flyash}}$, agua de amasado $m_{\\mathrm{water}}$, superplastificante $m_{\\mathrm{superp}}$, árido grueso $m_{\\mathrm{coarse}}$ y árido fino $m_{\\mathrm{fineag}}$, evaluadas a distintas edades de curado $t_{\\mathrm{age}}$. Fenomenológicamente, el desarrollo resistente está gobernado por dos mecanismos acoplados: la compacidad volumétrica de la matriz cementicia hidratada (relación gel-espacio y razón agua-ligante efectiva) y la cinética de hidratación progresiva con el tiempo de curado. Mientras el cemento Portland domina la formación temprana de silicatos cálcicos hidratados, la escoria de alto horno y la ceniza volante aportan actividad hidráulica latente y puzolánica que incrementa la densidad microestructural a edades medias y avanzadas. Por el contrario, el exceso de agua de amasado aumenta la porosidad capilar interconectada, reduciendo drásticamente la capacidad portante del compuesto.",
-      "section_2_mathematical_derivation_and_terms": "La formulación seleccionada corresponde a una hipótesis previa de literatura calibrada de nivel estructural semiempírico anclado, que acopla de manera multiplicativa la ley de compacidad de pasta de Feret-Powers con la función exponencial de maduración CEB-FIP. En el primer factor adimensional de la Ecuación (1), el numerador pondera el ligante efectivo sumando $m_{\\mathrm{cement}}$, $m_{\\mathrm{slag}}$ afectado por el coeficiente de eficiencia $\\beta_{1} = 0.7458$ y $m_{\\mathrm{flyash}}$ ponderado por $\\beta_{2} = 0.5768$. Esta combinación refleja la jerarquía hidráulica esperada: la escoria contribuye en mayor proporción por unidad de masa al volumen de gel hidratado que la ceniza volante, y ambas aportan menos que el cemento Portland puro. Al dividir dicho ligante efectivo por la suma del ligante efectivo más $m_{\\mathrm{water}}$, se construye un índice acotado de compacidad de pasta que se eleva al exponente $\\beta_{3} = 3.4637$, capturando la fuerte sensibilidad no lineal de la resistencia frente a la porosidad capilar. El segundo factor adimensional modela la cinética de endurecimiento en función de la edad de curado $t_{\\mathrm{age}}$ normalizada respecto a una única ancla temporal de referencia, modulada por el parámetro cinético $\\beta_{4} = 0.4488$, garantizando crecimiento asintótico acotado con el tiempo. Finalmente, el prefactor dimensional $\\kappa_{1} = 156.04\\ \\mathrm{MPa}$ ($1.560 \\times 10^{8}\\ \\mathrm{Pa}$ en unidades del SI) representa la resistencia característica de la matriz gel-espacio completamente densificada a la edad de referencia. Todos los parámetros presentan errores estándar relativos acotados entre $3.19\\%$ y $6.49\\%$. Las variables $m_{\\mathrm{superp}}$, $m_{\\mathrm{coarse}}$ y $m_{\\mathrm{fineag}}$ no ingresan explícitamente en la expresión retenida, dado que su efecto principal en la resistencia se canaliza indirectamente a través de la reducción de $m_{\\mathrm{water}}$ y la relación agua-ligante. En concordancia con el análisis de derivadas parciales, la respuesta es estrictamente creciente con $m_{\\mathrm{cement}}$, $m_{\\mathrm{slag}}$, $m_{\\mathrm{flyash}}$ y $t_{\\mathrm{age}}$, y estrictamente decreciente con $m_{\\mathrm{water}}$.",
-      "section_3_sensitivity_collinearity_and_alternatives": "El acondicionamiento numérico de la estructura seleccionada es altamente favorable, registrando un factor de inflación de varianza máximo de $\\mathrm{VIF}_{\\max} = 1.63$ entre sus regresores activos, lo que descarta distorsiones por multicolinealidad severa y explica la estabilidad de las estimaciones paramétricas. En la Tabla 4 se contrastan tres expresiones candidatas rivales que obtuvieron errores cuadráticos medios marginalmente inferiores en el conjunto de selección: las alternativas de rango 1 ($\\mathrm{RMSE}_{\\mathrm{sel}} = 5.952\\ \\mathrm{MPa}$, $R^2_{\\mathrm{sel}} = 0.8464$) y rango 2 ($\\mathrm{RMSE}_{\\mathrm{sel}} = 6.088\\ \\mathrm{MPa}$, $R^2_{\\mathrm{sel}} = 0.8393$), ambas con cinco parámetros, y la alternativa de rango 3 ($\\mathrm{RMSE}_{\\mathrm{sel}} = 6.147\\ \\mathrm{MPa}$, $R^2_{\\mathrm{sel}} = 0.8362$) con cuatro parámetros. Pese a esa leve ventaja en el ajuste interno frente a los $6.234\\ \\mathrm{MPa}$ de la ecuación seleccionada, las tres rivales fueron descartadas por criterios estructurales y de robustez física: todas duplican la colinealidad activa ($\\mathrm{VIF}_{\\max} = 3.30$) y dependen de siete anclas muestrales de referencia frente a una sola ancla en el modelo elegido. Adicionalmente, las candidatas de rango 1 y 2 presentaron reversión no monótona en las colas del dominio, violando la monotonía física esperada ante variaciones extremas de dosificación o edad. La selección privilegia así la parsimonia estructural, el cumplimiento estricto de signos físicos y la estabilidad en extrapolación por sobre una ganancia marginal de ajuste interno.",
-      "section_4_statistical_validation_and_figures_walkthrough": "La Figura 1a presenta el diagrama de paridad fuera de muestra correspondiente al corte externo primario de extrapolación sellada fuera de distribución, donde el modelo alcanza $R^2_{\\mathrm{ext}} = 0.4975$ y $\\mathrm{RMSE}_{\\mathrm{ext}} = 10.777\\ \\mathrm{MPa}$. La nube de puntos sigue la tendencia diagonal principal de la resistencia medida frente a la predicha, aunque con una dispersión moderada que justifica el veredicto de correlación tendencial acotada en lugar de validación plena en extrapolación. En la Figura 1b, el histograma de residuos definidos como $e = \\sigma_{\\mathrm{c,med}} - \\sigma_{\\mathrm{c,pred}}$ muestra una distribución centrada cerca del origen con un sesgo medio positivo de $1.957\\ \\mathrm{MPa}$ y un error absoluto medio de $9.267\\ \\mathrm{MPa}$, lo cual indica una leve tendencia a subestimar la resistencia real en el régimen extrapolado. La Figura 2a y la Tabla 5 comparan el desempeño externo frente a cuatro modelos de referencia entrenados sobre las mismas filas: la ecuación cerrada seleccionada ($10.777\\ \\mathrm{MPa}$) supera con claridad a Random Forest ($11.703\\ \\mathrm{MPa}$) y a la regresión Ridge ($14.789\\ \\mathrm{MPa}$), manteniendo una brecha reducida respecto a MLP ($10.457\\ \\mathrm{MPa}$) y GBM ($10.185\\ \\mathrm{MPa}$), con la ventaja decisiva de ofrecer una forma analítica explícita de cinco parámetros e interpretación física directa. Por último, la Figura 2b ilustra las curvas de sensibilidad univariada ceteris paribus: se confirma visualmente que todas las variables activas responden de manera estrictamente monótona, con incrementos sostenidos de $\\sigma_{\\mathrm{c}}$ al aumentar $m_{\\mathrm{cement}}$, $m_{\\mathrm{slag}}$, $m_{\\mathrm{flyash}}$ y $t_{\\mathrm{age}}$, y una caída pronunciada y estrictamente decreciente conforme aumenta $m_{\\mathrm{water}}$.",
-      "section_5_validity_domain_and_implementation": "En el marco de la caracterización científica e industrial de mezclas de hormigón, resulta indispensable distinguir entre el rango experimental histórico validado y la envolvente física contextual de continuidad analítica detallada en la Tabla 6. La precisión empírica reportada rige estrictamente dentro de los límites observados en ensayo: $m_{\\mathrm{cement}} \\in [102.0,\\ 528.0]\\ \\mathrm{kg/m^3}$, $m_{\\mathrm{slag}} \\in [0.0,\\ 359.4]\\ \\mathrm{kg/m^3}$, $m_{\\mathrm{flyash}} \\in [0.0,\\ 200.1]\\ \\mathrm{kg/m^3}$, $m_{\\mathrm{water}} \\in [121.8,\\ 247.0]\\ \\mathrm{kg/m^3}$ y $t_{\\mathrm{age}} \\in [1.0,\\ 365.0]\\ \\mathrm{d}$. La verificación de continuidad analítica confirmó ausencia total de polos, singularidades o divergencias numéricas en el $100\\%$ de la envolvente física contextual evaluada (hasta $650.0\\ \\mathrm{kg/m^3}$ de cemento, $450.0\\ \\mathrm{kg/m^3}$ de escoria, $300.0\\ \\mathrm{kg/m^3}$ de ceniza volante, agua entre $100.0$ y $280.0\\ \\mathrm{kg/m^3}$ y edades desde $0.1$ hasta $730.0\\ \\mathrm{d}$), si bien fuera del rango histórico el modelo debe emplearse únicamente como guía tendencial acotada. Dado el exponente $\\beta_{3} = 3.4637$, la incertidumbre de pesaje o humedad en $m_{\\mathrm{water}}$ constituye la fuente más sensible de propagación de error: una perturbación del $\\pm 1\\%$ en las dosificaciones activas se propaga de forma suave y acotada, pero exige control riguroso del agua efectiva en laboratorio. Para garantizar la reproducibilidad numérica en estudios comparativos o planillas de dosificación, toda implementación de la Ecuación (1) debe cotejarse contra los vectores de verificación de la Tabla 7 en unidades consistentes del SI antes de su uso en análisis de laboratorio.",
+      "document_subtitle": "Monografía de Caracterización Semiempírica de la Resistencia a Compresión en Hormigones Industriales (Veredicto: Correlación Tendencial Acotada)",
+      "executive_abstract": "El presente estudio técnico de SASUD (Sistemas Avanzados de Sudameira) caracteriza la resistencia a compresión axial $\\sigma_{\\mathrm{c}}$ (en $\\mathrm{MPa}$) de hormigones industriales a partir de ensayos destructivos de probetas con dosificaciones variadas de cemento Portland ($m_{\\mathrm{cement}}$), escoria granulada de alto horno ($m_{\\mathrm{slag}}$), ceniza volante ($m_{\\mathrm{flyash}}$), agua de amasado ($m_{\\mathrm{water}}$) y edad de curado ($t_{\\mathrm{age}}$). Mediante la calibración de una estructura semiempírica anclada de literatura con cinco parámetros libres y una referencia temporal de curado, se obtuvo un ajuste en selección de $R^2_{\\mathrm{sel}} = 0.83925$ ($\\mathrm{RMSE} = 6.090\\,\\mathrm{MPa}$) y una capacidad de interpolación interna de $R^2_{\\mathrm{id}} = 0.76451$. En el corte externo sellado de extrapolación fuera de distribución, la expresión alcanza $R^2_{\\mathrm{ext}} = 0.52015$, $\\mathrm{RMSE} = 10.532\\,\\mathrm{MPa}$, $\\mathrm{MAE} = 9.011\\,\\mathrm{MPa}$ y un sesgo medio de $+2.532\\,\\mathrm{MPa}$ (subestimación promedio respecto de la resistencia medida), superando a las referencias triviales y posicionándose competitivamente frente a modelos de caja negra. En consecuencia, el veredicto de validación corresponde a \\textbf{CORRELACIÓN TENDENCIAL ACOTADA}: la fórmula reproduce fielmente la fenomenología física —con $\\sigma_{\\mathrm{c}}$ estrictamente creciente respecto de $m_{\\mathrm{cement}}$, $m_{\\mathrm{slag}}$, $m_{\\mathrm{flyash}}$ y $t_{\\mathrm{age}}$, y estrictamente decreciente respecto de $m_{\\mathrm{water}}$—, presenta colinealidad muy baja ($\\mathrm{VIF}_{\\max} = 1.63$) y garantiza continuidad analítica libre de polos en el $100\\%$ de la envolvente física contextual evaluada, aunque su precisión empírica cuantitativa queda acotada al dominio experimental histórico.",
+      "section_1_introduction_and_phenomenology": "La resistencia a compresión $\\sigma_{\\mathrm{c}}$ constituye el parámetro mecánico fundamental en el diseño estructural y el control de calidad de hormigones hidráulicos. Desde la mecánica de materiales cementíceos, el desarrollo resistente resulta del acoplamiento entre dos procesos físicos dominantes: la reducción de la porosidad capilar de la pasta endurecida, gobernada clásicamente por la relación agua-ligante efectiva (ley de Abrams), y la cinética de hidratación de los silicatos cálcicos y adiciones puzolánicas o latentes hidráulicas a lo largo del tiempo de curado $t_{\\mathrm{age}}$. En mezclas industriales modernas, la sustitución parcial de cemento Portland ($m_{\\mathrm{cement}}$) por escoria granulada de alto horno ($m_{\\mathrm{slag}}$) y ceniza volante ($m_{\\mathrm{flyash}}$) modifica tanto la eficiencia cementante equivalente como la velocidad de ganancia resistente. El conjunto de datos analizado (UCI 165) reúne ensayos destructivos de compresión sobre probetas con amplias variaciones de dosificación por metro cúbico, incluyendo además superplastificante ($m_{\\mathrm{superp}}$), árido grueso ($m_{\\mathrm{coarse}}$) y árido fino ($m_{\\mathrm{fineag}}$). El objetivo de esta caracterización es establecer una expresión cerrada, dimensionalmente consistente e interpretable que capture la dependencia estructural de $\\sigma_{\\mathrm{c}}$ frente a las variables de dosificación y curado, cuantificando con rigor sus límites de extrapolación fuera del dominio observado.",
+      "section_2_mathematical_derivation_and_terms": "La expresión seleccionada corresponde a una hipótesis estructural semiempírica anclada proveniente de la literatura de tecnología del hormigón, calibrada sobre el conjunto de selección con cinco parámetros ajustables ($\\kappa_{1}$, $\\beta_{1}$, $\\beta_{2}$, $\\beta_{3}$, $\\beta_{4}$) y un ancla dimensional de edad de referencia. Su arquitectura multiplicativa separa de manera limpia tres mecanismos físicos independientes sin introducir términos espurios ni parámetros redundantes. El factor de escala $\\kappa_{1}$ (con dimensión de tensión, estimado en $175.80\\,\\mathrm{MPa}$ en unidades del Sistema Internacional, con un error estándar relativo de $4.842\\%$) representa la resistencia asintótica teórica de una pasta cementícea completamente hidratada en el límite de porosidad nula. El segundo factor describe la evolución cinética de la hidratación mediante una forma exponencial de tipo Avrami-Erofeev con exponente difusivo $0.5$ sobre la edad adimensionalizada respecto de la edad de referencia; la constante cinética adimensional $\\beta_{4} = 1.158$ (error estándar relativo de $4.822\\%$) regula la rapidez con que la matriz alcanza su meseta resistente, garantizando un crecimiento estrictamente monótono con $t_{\\mathrm{age}}$ y una asíntota finita a edades prolongadas. El tercer factor implementa una ley exponencial de Abrams generalizada para ligantes compuestos: el numerador del exponente negativo es proporcional a la dosificación de agua de amasado $m_{\\mathrm{water}}$ escalada por la constante de decaimiento $\\beta_{1} = 2.323$ (error estándar relativo de $3.412\\%$), mientras que el denominador define un ligante efectivo equivalente mediante la suma ponderada de $m_{\\mathrm{cement}}$ (peso unitario), $m_{\\mathrm{slag}}$ ponderado por su factor de eficiencia cementante $\\beta_{2} = 0.764$ (error estándar relativo de $3.588\\%$) y $m_{\\mathrm{flyash}}$ ponderado por su factor de eficiencia $\\beta_{3} = 0.585$ (error estándar relativo de $5.931\\%$). Físicamente, la jerarquía $1 > \\beta_{2} > \\beta_{3} > 0$ refleja fielmente que la escoria de alto horno y la ceniza volante aportan capacidad cementante positiva aunque inferior por unidad de masa al cemento Portland puro. En concordancia exacta con el análisis de derivadas parciales, $\\sigma_{\\mathrm{c}}$ es estrictamente creciente con $m_{\\mathrm{cement}}$, $m_{\\mathrm{slag}}$, $m_{\\mathrm{flyash}}$ y $t_{\\mathrm{age}}$, y estrictamente decreciente con $m_{\\mathrm{water}}$. Las variables $m_{\\mathrm{superp}}$, $m_{\\mathrm{coarse}}$ y $m_{\\mathrm{fineag}}$ no ingresan en la formulación seleccionada, lo que concentra la explicación en la matriz ligante-agua y el tiempo de curado.",
+      "section_3_sensitivity_collinearity_and_alternatives": "La estabilidad estadística de la formulación seleccionada queda respaldada por una colinealidad muy reducida entre sus predictores activos, con un factor de inflación de varianza máximo de $\\mathrm{VIF}_{\\max} = 1.63$, muy por debajo de los umbrales críticos de inestabilidad paramétrica. Asimismo, los cinco parámetros calibrados exhiben incertidumbres relativas acotadas entre $3.412\\%$ y $5.931\\%$, lo que confirma una adecuada identificabilidad estructural sobre la muestra de entrenamiento. En la comparación contra las expresiones rivales evaluadas durante la selección (Tabla 4), la fórmula adoptada logra el menor error cuadrático medio en selección ($\\mathrm{RMSE} = 6.090\\,\\mathrm{MPa}$, $R^2_{\\mathrm{sel}} = 0.83925$). El rival de rango 1, también con cinco parámetros y $\\mathrm{VIF}_{\\max} = 1.63$ pero sin anclas de referencia, fue descartado por presentar un mayor error en selección ($\\mathrm{RMSE} = 6.352\\,\\mathrm{MPa}$, $R^2_{\\mathrm{sel}} = 0.82509$). El rival de rango 2, con cinco parámetros y un ancla, registró un desempeño inferior ($\\mathrm{RMSE} = 6.398\\,\\mathrm{MPa}$, $R^2_{\\mathrm{sel}} = 0.82253$), mayor colinealidad ($\\mathrm{VIF}_{\\max} = 2.55$) y dependencia de una escala fijada o puente empírico. Finalmente, el rival de rango 3, más parsimonioso en parámetros libres (cuatro parámetros y cinco anclas), no solo mostró el mayor error en selección ($\\mathrm{RMSE} = 6.704\\,\\mathrm{MPa}$, $R^2_{\\mathrm{sel}} = 0.80520$, $\\mathrm{VIF}_{\\max} = 2.10$), sino que fue rechazado por presentar ruptura de continuidad dentro de la envolvente física evaluada. La selección final responde, por tanto, a una superioridad simultánea en ajuste, condicionamiento numérico e integridad analítica.",
+      "section_4_statistical_validation_and_figures_walkthrough": "En la Figura 1a (diagrama de paridad fuera de muestra sobre el corte externo sellado de extrapolación), los valores predichos acompañan la tendencia diagonal de la resistencia medida $\\sigma_{\\mathrm{c}}$ con un coeficiente de determinación externo $R^2_{\\mathrm{ext}} = 0.52015$, un $\\mathrm{RMSE} = 10.532\\,\\mathrm{MPa}$ y un error absoluto medio $\\mathrm{MAE} = 9.011\\,\\mathrm{MPa}$. La dispersión adicional observada en extrapolación respecto del ajuste en selección ($R^2_{\\mathrm{sel}} = 0.83925$) y de la interpolación interna ($R^2_{\\mathrm{id}} = 0.76451$) explica el veredicto de \\textbf{CORRELACIÓN TENDENCIAL ACOTADA}, reflejando efectos secundarios no capturados por la matriz ligante-agua, tales como la interacción con superplastificantes o la granulometría de los áridos en mezclas extremas. En la Figura 1b (histograma de residuos definidos como $e = \\sigma_{\\mathrm{c,medido}} - \\sigma_{\\mathrm{c,predicho}}$), la distribución se concentra alrededor de un sesgo medio positivo de $+2.532\\,\\mathrm{MPa}$, lo cual indica una ligera subestimación promedio de la resistencia real en el régimen de extrapolación sin colas catastróficas ni divergencias numéricas. En la Figura 2a y la Tabla 5 (comparación de $\\mathrm{RMSE}$ externo frente a modelos de aprendizaje automático entrenados sobre exactamente las mismas filas), la expresión analítica ($10.532\\,\\mathrm{MPa}$) supera holgadamente a la regresión Ridge ($14.789\\,\\mathrm{MPa}$) y a Random Forest ($11.703\\,\\mathrm{MPa}$), situándose a menos de $0.35\\,\\mathrm{MPa}$ de los mejores algoritmos de caja negra —Gradient Boosting ($10.185\\,\\mathrm{MPa}$) y perceptrón multicapa MLP ($10.457\\,\\mathrm{MPa}$)— pero ofreciendo transparencia física completa con solo cinco parámetros. Finalmente, la Figura 2b (barridos univariados \\emph{ceteris paribus}) verifica la respuesta estrictamente monótona de todas las variables activas en el dominio de interés: $\\sigma_{\\mathrm{c}}$ crece de manera estrictamente monótona y suave al incrementar $m_{\\mathrm{cement}}$, $m_{\\mathrm{slag}}$, $m_{\\mathrm{flyash}}$ y $t_{\\mathrm{age}}$ (con saturación progresiva a edades avanzadas), mientras que decrece de forma estrictamente monótona al aumentar $m_{\\mathrm{water}}$, sin oscilaciones espurias ni cambios de signo no físicos.",
+      "section_5_validity_domain_and_implementation": "En el marco de la caracterización científica e industrial de materiales, debe distinguirse con precisión entre el dominio experimental histórico validado —donde rigen las métricas empíricas de precisión reportadas— y la envolvente física contextual evaluada para continuidad analítica (Tabla 6). El rango observado de calibración abarca $t_{\\mathrm{age}} \\in [1.0, 365.0]\\,\\mathrm{d}$, $m_{\\mathrm{cement}} \\in [102.0, 528.0]\\,\\mathrm{kg/m^3}$, $m_{\\mathrm{slag}} \\in [0.0, 359.4]\\,\\mathrm{kg/m^3}$, $m_{\\mathrm{flyash}} \\in [0.0, 200.1]\\,\\mathrm{kg/m^3}$ y $m_{\\mathrm{water}} \\in [121.8, 247.0]\\,\\mathrm{kg/m^3}$. Por su parte, la verificación de integridad analítica confirma que la fórmula está completamente libre de polos, singularidades o divergencias en el $100\\%$ de la envolvente física contextual definida en la Tabla 6 ($t_{\\mathrm{age}} \\in [0.1, 1095.0]\\,\\mathrm{d}$, $m_{\\mathrm{cement}} \\in [59.4, 650.0]\\,\\mathrm{kg/m^3}$, $m_{\\mathrm{slag}} \\in [0.0, 450.0]\\,\\mathrm{kg/m^3}$, $m_{\\mathrm{flyash}} \\in [0.0, 300.0]\\,\\mathrm{kg/m^3}$ y $m_{\\mathrm{water}} \\in [100.0, 280.0]\\,\\mathrm{kg/m^3}$), siempre que se mantenga estrictamente positivo el ligante efectivo en el denominador. No obstante, dado el veredicto de \\textbf{CORRELACIÓN TENDENCIAL ACOTADA}, toda estimación fuera del rango experimental observado debe interpretarse exclusivamente como proyección tendencial y nunca como sustituto de ensayos destructivos normalizados. Respecto de la propagación de incertidumbre experimental, la suavidad exponencial de la expresión garantiza que perturbaciones típicas de medición del orden de $\\pm 1\\%$ en las dosificaciones másicas o en la edad de ensayo no producen amplificaciones inestables en $\\sigma_{\\mathrm{c}}$, siendo la relación agua-ligante el canal de mayor sensibilidad relativa. Para asegurar la reproducibilidad numérica exacta en hojas de cálculo, programas de laboratorio o entornos de análisis científico, se recomienda verificar la implementación contra los vectores de prueba documentados en la Tabla 7 respetando estrictamente la conversión coherente de unidades al Sistema Internacional.",
       "parameter_meanings_localized": [
         {
           "name": "kappa_1",
-          "meaning": "Resistencia característica de la matriz gel-espacio completamente densificada a edad de referencia"
+          "meaning": "Escala de resistencia última de la pasta hidratada"
         },
         {
           "name": "beta_1",
-          "meaning": "Factor de contribución de la escoria al volumen de gel hidratado"
+          "meaning": "Constante de decaimiento exponencial por relación agua-ligante"
         },
         {
           "name": "beta_2",
-          "meaning": "Factor de contribución de la ceniza volante al volumen de gel hidratado"
+          "meaning": "Factor de eficiencia cementante de la escoria de alto horno"
         },
         {
           "name": "beta_3",
-          "meaning": "Exponente de Feret-Powers de sensibilidad a la compacidad de la pasta"
+          "meaning": "Factor de eficiencia cementante de la ceniza volante"
         },
         {
           "name": "beta_4",
-          "meaning": "Parámetro cinético de tipo de cemento en la curva de maduración CEB-FIP"
+          "meaning": "Constante cinética de hidratación de tipo Avrami-Erofeev"
         }
       ]
     },
     "pt-BR": {
-      "document_subtitle": "Caracterização Semiempírica Calibrada da Resistência à Compressão de Concretos Industriais sob Veredito de Correlação Tendencial Limitada",
-      "executive_abstract": "Esta monografia técnica da SASUD (Sistemas Avançados de Sudameira — serviço Formuladora) apresenta a caracterização físico-empírica da resistência à compressão axial ($\\sigma_{\\mathrm{c}}$, em $\\mathrm{MPa}$) de concretos industriais a partir de ensaios destrutivos de corpos de prova com variadas proporções de dosagem e idades de cura (conjunto UCI 165). A expressão selecionada corresponde a uma estrutura semiempírica ancorada proveniente de hipótese prévia da literatura, combinando a lei de compacidade de Feret-Powers com a cinética de maturação CEB-FIP, calibrada com 5 parâmetros ajustáveis e 1 âncora de referência temporal.\n\nNo conjunto de seleção, o modelo atingiu coeficiente de determinação $R^2 = 0,8315$ e erro quadrático médio $\\mathrm{RMSE} = 6,23\\ \\mathrm{MPa}$, enquanto na interpolação em domínio apresentou $R^2 = 0,7594$. Na partição externa primária de extrapolação fora de domínio (\\emph{sealed OOD extrapolation}), o desempenho resultou em $R^2 = 0,4975$, $\\mathrm{RMSE} = 10,78\\ \\mathrm{MPa}$, erro absoluto médio $\\mathrm{MAE} = 9,27\\ \\mathrm{MPa}$ e viés médio de $+1,96\\ \\mathrm{MPa}$. Em conformidade com o protocolo de validação, o modelo recebe o veredito de \\textbf{CORRELAÇÃO TENDENCIAL LIMITADA}, pois supera referências triviais e mantém $R^2$ positivo em todos os cortes externos, embora abaixo do limiar de $0,80$ exigido para validação plena em extrapolação.\n\nA formulação exibe comportamento estritamente crescente em relação às dosagens de cimento Portland ($m_{\\mathrm{cement}}$), escória de alto-forno ($m_{\\mathrm{slag}}$), cinza volante ($m_{\\mathrm{flyash}}$) e idade de cura ($t_{\\mathrm{age}}$), e estritamente decrescente em relação à água de amassamento ($m_{\\mathrm{water}}$), sem qualquer inversão de sinal. A continuidade analítica sem polos ou divergências foi verificada em $100\\%$ da envoltória física contextual da Tabela 6, mantendo-se a precisão empírica estritamente vinculada ao domínio experimental validado.",
-      "section_1_introduction_and_phenomenology": "A resistência à compressão axial do concreto ($\\sigma_{\\mathrm{c}}$) é a propriedade mecânica fundamental no dimensionamento estrutural e no controle tecnológico de centrais dosadoras. Em misturas industriais, o desempenho mecânico decorre da microestrutura formada durante a hidratação dos aglomerantes hidráulicos e das adições minerais suplementares, governada fundamentalmente pela relação entre o volume de produtos hidratados (gel C-S-H) e o espaço capilar disponível deixado pela água de amassamento.\n\nO banco de dados experimental analisado reúne ensaios destrutivos de compressão abrangendo oito variáveis de processo: dosagens por metro cúbico de cimento Portland ($m_{\\mathrm{cement}}$), escória granulada de alto-forno ($m_{\\mathrm{slag}}$), cinza volante ($m_{\\mathrm{flyash}}$), água de amassamento ($m_{\\mathrm{water}}$), aditivo superplastificante ($m_{\\mathrm{superp}}$), agregado graúdo ($m_{\\mathrm{coarse}}$) e agregado miúdo ($m_{\\mathrm{fineag}}$), além da idade de cura no momento do ensaio ($t_{\\mathrm{age}}$). Na formulação selecionada, as cinco variáveis diretamente responsáveis pela formação da pasta cimentícia e por sua cinética de hidratação ($m_{\\mathrm{cement}}$, $m_{\\mathrm{slag}}$, $m_{\\mathrm{flyash}}$, $m_{\\mathrm{water}}$ e $t_{\\mathrm{age}}$) permanecem ativas, enquanto $m_{\\mathrm{superp}}$, $m_{\\mathrm{coarse}}$ e $m_{\\mathrm{fineag}}$ não integram a expressão final por apresentarem efeito secundário ou indireto (por exemplo, a ação do superplastificante reflete-se primariamente na redução de $m_{\\mathrm{water}}$ para dada trabalhabilidade).\n\nEm vez de recorrer a regressão simbólica livre sem restrições fenomenológicas, a caracterização adotou uma estrutura semiempírica ancorada oriunda da literatura clássica de tecnologia do concreto. Essa escolha estrutural garante compatibilidade dimensional rigorosa no Sistema Internacional e assegura que os mecanismos físicos dominantes — densificação da matriz de gel e evolução temporal da hidratação — sejam representados de forma separável e interpretável.",
-      "section_2_mathematical_derivation_and_terms": "As Equações (1), (2) e (3), apresentadas no quadro acima, acoplam multiplicativamente dois blocos fenomenológicos adimensionais a um fator de escala de tensão. O parâmetro de escala $\\kappa_{1}$, estimado em $156,04\\ \\mathrm{MPa}$ ($1,5604 \\times 10^{8}\\ \\mathrm{Pa}$ no SI, com erro padrão relativo de $4,72\\%$), possui dimensão de tensão e representa a resistência característica da matriz gel-espaço completamente densificada na idade de referência.\n\nO primeiro bloco adimensional traduz o princípio de Feret-Powers para a compacidade da pasta cimentícia. No numerador, define-se uma massa efetiva de aglomerante ponderada pelos coeficientes de eficiência cimentícia $\\beta_{1} = 0,7458$ (erro padrão relativo de $3,83\\%$) para a escória de alto-forno ($m_{\\mathrm{slag}}$) e $\\beta_{2} = 0,5768$ (erro padrão relativo de $6,49\\%$) para a cinza volante ($m_{\\mathrm{flyash}}$), ambos adimensionais e menores que a unidade, refletindo a menor contribuição reativa específica dessas adições em comparação ao clínquer do cimento Portland ($m_{\\mathrm{cement}}$). A razão entre esse aglomerante efetivo e a soma do aglomerante efetivo com a água de amassamento ($m_{\\mathrm{water}}$) varia estritamente no intervalo aberto entre zero e um, sendo elevada ao expoente adimensional $\\beta_{3} = 3,4637$ (erro padrão relativo de $3,37\\%$), que quantifica a elevada sensibilidade não linear da resistência mecânica à porosidade capilar da pasta.\n\nO segundo bloco adimensional corresponde à função exponencial de maturação do modelo CEB-FIP, ancorada por uma única idade de referência temporal. O parâmetro cinético adimensional $\\beta_{4} = 0,4488$ (erro padrão relativo de $3,19\\%$) controla a taxa de ganho de resistência ao longo do tempo de cura ($t_{\\mathrm{age}}$) por meio da raiz quadrada da razão entre a idade de referência e $t_{\\mathrm{age}}$. Para $t_{\\mathrm{age}}$ tendendo a valores elevados, o fator de maturação converge assintoticamente para $\\exp(\\beta_{4})$, evitando divergência não física em idades avançadas.\n\nA inspeção analítica das derivadas parciais confirma integralmente a coerência física da formulação: $\\sigma_{\\mathrm{c}}$ é estritamente crescente em relação a $m_{\\mathrm{cement}}$, $m_{\\mathrm{slag}}$, $m_{\\mathrm{flyash}}$ e $t_{\\mathrm{age}}$, e estritamente decrescente em relação a $m_{\\mathrm{water}}$, com zero divergências de sinal em relação às expectativas fenomenológicas da engenharia de materiais.",
-      "section_3_sensitivity_collinearity_and_alternatives": "A estabilidade estatística da calibração é evidenciada pela baixa multicolinearidade entre os termos ativos da formulação selecionada, cujo fator de inflação da variância máximo é $\\mathrm{VIF}_{\\max} = 1,63$, valor muito inferior aos limiares usuais de alerta. Todos os cinco parâmetros calibrados apresentam incertezas relativas moderadas e bem controladas, situadas entre $3,19\\%$ (para $\\beta_{4}$) e $6,49\\%$ (para $\\beta_{2}$), o que confirma a identificabilidade numérica do modelo a partir do conjunto amostral.\n\nDurante o processo de seleção, três formulações candidatas rivais foram avaliadas sobre os mesmos dados. As candidatas de classificação 1 e 2 (ambas com 5 parâmetros) e a de classificação 3 (com 4 parâmetros) registraram coeficientes de determinação ligeiramente superiores e erros quadráticos médios marginalmente inferiores no conjunto de seleção ($R^2$ entre $0,8362$ e $0,8464$; $\\mathrm{RMSE}$ entre $5,95\\ \\mathrm{MPa}$ e $6,15\\ \\mathrm{MPa}$) em comparação à equação selecionada ($R^2 = 0,8315$; $\\mathrm{RMSE} = 6,23\\ \\mathrm{MPa}$).\n\nContudo, a pequena vantagem de ajuste amostral dessas alternativas não justificou sua adoção sob critérios rigorosos de engenharia. Todas as três rivais apresentaram maior colinearidade ($\\mathrm{VIF}_{\\max} = 3,30$, mais que o dobro da equação escolhida) e dependeram de 7 âncoras amostrais de referência, contra apenas 1 âncora na formulação selecionada. Mais criticamente, as candidatas de classificação 1 e 2 exibiram reversão não monótona na cauda do domínio, violando o comportamento físico esperado da resistência do concreto, enquanto a candidata de classificação 3 foi preterida pela maior complexidade estrutural associada ao excesso de âncoras amostrais. Assim, a equação selecionada representa o melhor compromisso entre fidelidade empírica, parcimônia estrutural e integridade física.",
-      "section_4_statistical_validation_and_figures_walkthrough": "A Figura 1a apresenta o gráfico de paridade fora de amostra na partição externa primária de extrapolação (\\emph{sealed OOD extrapolation}), comparando os valores medidos e preditos de $\\sigma_{\\mathrm{c}}$. Embora o modelo mantenha forte aderência no conjunto de seleção ($R^2 = 0,8315$; $\\mathrm{RMSE} = 6,23\\ \\mathrm{MPa}$) e desempenho consistente em interpolação ($R^2 = 0,7594$), observa-se maior dispersão na região de extrapolação, resultando em $R^2 = 0,4975$, $\\mathrm{RMSE} = 10,78\\ \\mathrm{MPa}$ e $\\mathrm{MAE} = 9,27\\ \\mathrm{MPa}$. Essa degradação reflete a presença de fatores não mensurados na base (como composição mineralógica do clínquer, granulometria dos agregados e condições térmicas de cura) que ganham relevância fora da distribuição nominal, fundamentando o enquadramento como \\textbf{CORRELAÇÃO TENDENCIAL LIMITADA}.\n\nA Figura 1b exibe o histograma dos resíduos externos, definidos como $e = y_{\\mathrm{med}} - y_{\\mathrm{pred}}$. A distribuição residual apresenta média de $+1,96\\ \\mathrm{MPa}$, indicando uma leve tendência sistemática de subestimação ($e > 0$) na partição de extrapolação. O desvio médio permanece pequeno frente à amplitude total das resistências ensaiadas, sem evidenciar colapso estrutural ou caudas divergentes.\n\nA Figura 2a e a Tabela 5 confrontam o erro quadrático médio externo da equação selecionada com quatro modelos de referência treinados sobre as mesmas observações. A formulação semiempírica ($\\mathrm{RMSE} = 10,78\\ \\mathrm{MPa}$) supera com folga a regressão linear regularizada Ridge ($14,79\\ \\mathrm{MPa}$) e o algoritmo Random Forest ($11,70\\ \\mathrm{MPa}$), posicionando-se em patamar muito próximo ao de modelos caixa-preta de alta capacidade como MLP ($10,46\\ \\mathrm{MPa}$) e GBM ($10,18\\ \\mathrm{MPa}$). Esse resultado demonstra que a estrutura analítica de 5 parâmetros captura a maior parte do sinal físico extrapolável sem sacrificar a transparência matemática.\n\nA Figura 2b ilustra a análise de sensibilidade univariada \\emph{ceteris paribus} de $\\sigma_{\\mathrm{c}}$ frente a cada variável ativa. Em plena concordância com a análise de derivadas parciais, as curvas são estritamente crescentes para $m_{\\mathrm{cement}}$, $m_{\\mathrm{slag}}$, $m_{\\mathrm{flyash}}$ e $t_{\\mathrm{age}}$, e estritamente decrescente para $m_{\\mathrm{water}}$. Destaca-se a elevada sensibilidade negativa à água de amassamento, amplificada pelo expoente $\\beta_{3} = 3,4637$, bem como a saturação assintótica suave da curva de maturação para idades de cura elevadas.",
-      "section_5_validity_domain_and_implementation": "No contexto de caracterização físico-empírica e experimental, é imprescindível distinguir o domínio experimental validado — onde vigoram as métricas de precisão reportadas — da envoltória física contextual avaliada quanto à continuidade analítica. O domínio experimental observado abrange $m_{\\mathrm{cement}} \\in [102,0;\\ 528,0]\\ \\mathrm{kg/m^3}$, $m_{\\mathrm{slag}} \\in [0,0;\\ 359,4]\\ \\mathrm{kg/m^3}$, $m_{\\mathrm{flyash}} \\in [0,0;\\ 200,1]\\ \\mathrm{kg/m^3}$, $m_{\\mathrm{water}} \\in [121,8;\\ 247,0]\\ \\mathrm{kg/m^3}$ e $t_{\\mathrm{age}} \\in [1,0;\\ 365,0]\\ \\mathrm{d}$. Para verificação de regularidade matemática, avaliou-se a envoltória física contextual detalhada na Tabela 6 ($m_{\\mathrm{cement}} \\in [59,4;\\ 650,0]\\ \\mathrm{kg/m^3}$, $m_{\\mathrm{slag}} \\in [0,0;\\ 450,0]\\ \\mathrm{kg/m^3}$, $m_{\\mathrm{flyash}} \\in [0,0;\\ 300,0]\\ \\mathrm{kg/m^3}$, $m_{\\mathrm{water}} \\in [100,0;\\ 280,0]\\ \\mathrm{kg/m^3}$ e $t_{\\mathrm{age}} \\in [0,1;\\ 730,0]\\ \\mathrm{d}$), confirmando-se $100\\%$ de continuidade analítica livre de polos, singularidades ou divergências (sem falhas no interior do domínio). Ainda assim, declarações quantitativas de exatidão empírica permanecem restritas ao domínio experimental validado e sujeitas às limitações do veredito de \\textbf{CORRELAÇÃO TENDENCIAL LIMITADA}.\n\nQuanto à propagação de incertezas experimentais, perturbações de $\\pm 1\\%$ na medição gravimétrica da água de amassamento ($m_{\\mathrm{water}}$) ou do cimento ($m_{\\mathrm{cement}}$) propagam-se de forma não linear para $\\sigma_{\\mathrm{c}}$ devido ao expoente de compacidade $\\beta_{3} = 3,4637$, podendo amplificar o erro relativo na resistência estimada em fator superior a $2\\%$ dependendo da relação água/aglomerante do traço. Por outro lado, incertezas de $\\pm 1\\%$ em $t_{\\mathrm{age}}$ exercem impacto reduzido em idades avançadas devido à derivada decrescente do termo exponencial de maturação, sendo mais sensíveis apenas em idades iniciais de desforma.\n\nPara garantir a reprodutibilidade numérica em estudos laboratoriais, planilhas de dosagem ou rotinas científicas de cálculo, a implementação deve respeitar rigorosamente a conversão das entradas para o Sistema Internacional (com $t_{\\mathrm{age}}$ em segundos e massas específicas em $\\mathrm{kg/m^3}$, resultando em $\\sigma_{\\mathrm{c}}$ em $\\mathrm{Pa}$ antes da conversão para $\\mathrm{MPa}$). Recomenda-se validar qualquer codificação da equação contra os vetores de verificação numérica da Tabela 7, exigindo concordância dentro da tolerância de precisão de ponto flutuante.",
+      "document_subtitle": "Caracterização Semiempírica da Resistência à Compressão de Concretos Industriais sob Dosagens Múltiplas e Evolução de Cura — Correlação Tendencial Limitada em Extrapolação",
+      "executive_abstract": "Esta monografia técnica da SASUD (Sistemas Avançados de Sudameira — serviço Formuladora) apresenta a caracterização físico-empírica da resistência à compressão $\\sigma_{\\mathrm{c}}$ (em $\\mathrm{MPa}$) de corpos de prova de concreto submetidos a ensaios destrutivos sob distintas proporções de mistura e idades de cura. A partir de uma hipótese estrutural ancorada na literatura de engenharia de materiais, calibrou-se uma formulação semiempírica fechada com 5 parâmetros ajustados e 1 âncora dimensional de referência, integrando a lei exponencial da relação água/aglomerante equivalente de Abrams-Bolomey com uma cinética de hidratação do tipo Avrami-Erofeev.\n\nNo conjunto de seleção, o modelo atingiu coeficiente de determinação $R^2_{\\mathrm{sel}} = 0,83925$ e erro quadrático médio $\\mathrm{RMSE}_{\\mathrm{sel}} = 6,090\\ \\mathrm{MPa}$. Na avaliação externa selada em regime de extrapolação fora da distribuição (\\emph{sealed OOD extrapolation}), registrou-se $R^2_{\\mathrm{ext}} = 0,52015$, $\\mathrm{RMSE}_{\\mathrm{ext}} = 10,532\\ \\mathrm{MPa}$, erro absoluto médio $\\mathrm{MAE}_{\\mathrm{ext}} = 9,011\\ \\mathrm{MPa}$ e viés médio de $+2,532\\ \\mathrm{MPa}$ (indicando subestimação média da resistência medida), enquanto na interpolação em distribuição obteve-se $R^2_{\\mathrm{id}} = 0,76451$. Conforme a regra de decisão vigente, o veredito de validação é \\textbf{CORRELAÇÃO TENDENCIAL LIMITADA}, superando referências triviais e apresentando desempenho comparável a modelos não paramétricos de caixa-preta treinados nas mesmas observações.\n\nA estrutura selecionada confirma comportamento estritamente crescente de $\\sigma_{\\mathrm{c}}$ em relação à idade de cura $t_{\\mathrm{age}}$ e às dosagens de cimento Portland $m_{\\mathrm{cement}}$, escória de alto-forno $m_{\\mathrm{slag}}$ e cinza volante $m_{\\mathrm{flyash}}$, e estritamente decrescente em relação à dosagem de água de amassamento $m_{\\mathrm{water}}$. A continuidade analítica sem polos foi verificada em $100\\%$ da envoltória física contextual avaliada (Tabela 6), sem falhas interiores de domínio e com baixa colinearidade ativa ($\\mathrm{VIF}_{\\max} = 1,63$). Entretanto, as garantias de precisão empírica permanecem estritamente restritas ao domínio experimental histórico observado.",
+      "section_1_introduction_and_phenomenology": "A resistência à compressão $\\sigma_{\\mathrm{c}}$ do concreto de cimento Portland é a principal propriedade mecânica empregada no controle tecnológico, na dosagem racional e na verificação estrutural de elementos construtivos. Trata-se de um compósito heterogêneo cuja matriz cimentícia evolui ao longo do tempo por meio de reações químicas de hidratação entre os compostos anidros do clínquer, as adições minerais suplementares e a água de amassamento. O conjunto experimental analisado reúne ensaios destrutivos de compressão abrangendo ampla variação de dosagens por metro cúbico de cimento Portland $m_{\\mathrm{cement}}$, escória granulada de alto-forno $m_{\\mathrm{slag}}$, cinza volante $m_{\\mathrm{flyash}}$, água de amassamento $m_{\\mathrm{water}}$, superplastificante $m_{\\mathrm{superp}}$, agregado graúdo $m_{\\mathrm{coarse}}$ e agregado miúdo $m_{\\mathrm{fineag}}$, associados à idade de cura $t_{\\mathrm{age}}$.\n\nFenomenologicamente, o desenvolvimento resistente é governado por dois mecanismos acoplados de primeira ordem. O primeiro é a porosidade capilar da pasta endurecida, classicamente controlada pela razão entre a massa de água livre e a massa efetiva de aglomerantes hidráulicos e pozolânicos: quanto maior $m_{\\mathrm{water}}$ para uma mesma massa de ligante, maior o volume de poros capilares remanescentes após a hidratação e menor a resistência mecânica final. O segundo mecanismo é o grau de hidratação acumulado ao longo do tempo $t_{\\mathrm{age}}$, que promove o preenchimento progressivo desses poros por silicatos de cálcio hidratados (C-S-H), elevando $\\sigma_{\\mathrm{c}}$ rapidamente nas primeiras idades e tendendo assintoticamente a um patamar em idades avançadas.\n\nA incorporação de adições minerais como $m_{\\mathrm{slag}}$ e $m_{\\mathrm{flyash}}$ introduz atividade hidráulica latente e pozolânica, contribuindo para o refinamento da microestrutura porosa, embora com eficiência cimentícia unitária tipicamente inferior à do cimento Portland puro. Por sua vez, variáveis como $m_{\\mathrm{superp}}$, $m_{\\mathrm{coarse}}$ e $m_{\\mathrm{fineag}}$ influenciam prioritariamente a reologia, a compacidade do esqueleto granular e a zona de transição interfacial, exercendo efeitos secundários sobre $\\sigma_{\\mathrm{c}}$ quando a relação água/aglomerante equivalente já está explicitamente contabilizada. O objetivo desta caracterização é consolidar uma equação semiempírica compacta, dimensionalmente consistente e fisicamente interpretável que capture a tendência global de $\\sigma_{\\mathrm{c}}$ frente às variáveis composicionais e temporais dominantes.",
+      "section_2_mathematical_derivation_and_terms": "A formulação selecionada, apresentada nas Equações (1), (2) e (3) acima, origina-se de uma hipótese estrutural calibrada da literatura (nível semiempírico ancorado), não constituindo uma derivação analítica pura a partir de primeiros princípios microestruturais. Sua arquitetura multiplica três fatores de papel físico distinto: uma escala de resistência assintótica da pasta hidratada, um fator cinético de evolução temporal adimensional e um fator exponencial de atenuação por porosidade capilar.\n\nO parâmetro de escala $\\kappa_{1}$, calibrado em aproximadamente $175,80\\ \\mathrm{MPa}$ ($1,758 \\times 10^{8}\\ \\mathrm{Pa}$ no Sistema Internacional, com erro padrão relativo de $4,842\\%$), possui dimensão de tensão e representa o limite teórico de resistência à compressão de uma pasta perfeitamente hidratada sob relação água/aglomerante tendendo a zero. O fator temporal adimensional emprega uma cinética do tipo Avrami-Erofeev com expoente fixo $0,5$ sobre a razão normalizada entre a idade de cura $t_{\\mathrm{age}}$ e a âncora temporal de referência, modulada pela constante cinética adimensional $\\beta_{4} = 1,1579$ (erro padrão relativo de $4,822\\%$). Esse termo é nulo na origem temporal, cresce monotonicamente com $t_{\\mathrm{age}}$ e converge suavemente para a unidade em idades prolongadas, refletindo a desaceleração difusiva da hidratação.\n\nO fator composicional adimensional reproduz a lei exponencial inversa da relação água/aglomerante equivalente. No denominador do expoente, define-se a massa de aglomerante equivalente pela soma ponderada de $m_{\\mathrm{cement}}$ (peso unitário), $m_{\\mathrm{slag}}$ ponderada pelo fator de eficiência cimentícia $\\beta_{2} = 0,7642$ (erro padrão relativo de $3,588\\%$) e $m_{\\mathrm{flyash}}$ ponderada pelo fator de eficiência $\\beta_{3} = 0,5853$ (erro padrão relativo de $5,931\\%$). A razão entre $m_{\\mathrm{water}}$ e esse aglomerante equivalente é escalada pela constante de decaimento exponencial adimensional $\\beta_{1} = 2,3231$ (erro padrão relativo de $3,412\\%$). A hierarquia obtida ($1 > \\beta_{2} > \\beta_{3} > 0$) é plenamente coerente com a tecnologia do concreto, evidenciando maior contribuição resistente unitária do cimento Portland, seguida pela escória de alto-forno e pela cinza volante.\n\nA análise de monotonicidade parcial confirma que $\\sigma_{\\mathrm{c}}$ é estritamente crescente em relação a $t_{\\mathrm{age}}$, $m_{\\mathrm{cement}}$, $m_{\\mathrm{slag}}$ e $m_{\\mathrm{flyash}}$, e estritamente decrescente em relação a $m_{\\mathrm{water}}$ em todo o domínio avaliado, sem qualquer discrepância de sinal pré-voo. As variáveis $m_{\\mathrm{superp}}$, $m_{\\mathrm{coarse}}$ e $m_{\\mathrm{fineag}}$ não ingressam na expressão selecionada, garantindo parcimônia estrutural e evitando sobreparametrização diante da colinearidade natural das misturas fechadas em volume.",
+      "section_3_sensitivity_collinearity_and_alternatives": "A estabilidade numérica da equação calibrada é corroborada pela baixa multicolinearidade entre as variáveis ativas, com fator de inflação de variância máximo $\\mathrm{VIF}_{\\max} = 1,63$, bem abaixo dos limiares críticos de degradação de condicionamento. Todos os 5 parâmetros estimados apresentam incerteza relativa reduzida, variando entre $3,412\\%$ para $\\beta_{1}$ e $5,931\\%$ para $\\beta_{3}$, o que confirma identificabilidade estatística robusta sem redundância paramétrica.\n\nNa comparação sistemática com as formulações candidatas concorrentes (Tabela 4), a equação selecionada obteve simultaneamente o melhor ajuste em seleção ($R^2_{\\mathrm{sel}} = 0,83925$ e $\\mathrm{RMSE}_{\\mathrm{sel}} = 6,090\\ \\mathrm{MPa}$) e o melhor equilíbrio estrutural. A alternativa classificada em primeiro lugar entre as rivais, com 5 parâmetros e nenhuma âncora de referência, apresentou $\\mathrm{VIF}_{\\max} = 1,63$, porém desempenho inferior em seleção ($R^2_{\\mathrm{sel}} = 0,82509$ e $\\mathrm{RMSE}_{\\mathrm{sel}} = 6,352\\ \\mathrm{MPa}$), sendo preterida pelo maior erro quadrático médio na seleção.\n\nA segunda candidata rival, igualmente com 5 parâmetros e 1 âncora de referência, registrou $R^2_{\\mathrm{sel}} = 0,82253$, $\\mathrm{RMSE}_{\\mathrm{sel}} = 6,398\\ \\mathrm{MPa}$ e maior colinearidade ativa ($\\mathrm{VIF}_{\\max} = 2,55$), tendo sido descartada por recorrer a escala fixa ou ponte empírica de menor generalidade física. Por fim, a terceira alternativa rival, mais enxuta em parâmetros (4 parâmetros e 5 âncoras de referência), exibiu $R^2_{\\mathrm{sel}} = 0,80520$, $\\mathrm{RMSE}_{\\mathrm{sel}} = 6,704\\ \\mathrm{MPa}$ e $\\mathrm{VIF}_{\\max} = 2,10$, mas sofreu ruptura na envoltória física avaliada, o que inviabilizou sua adoção. Assim, a formulação eleita domina estritamente as concorrentes em acurácia de seleção, integridade analítica e condicionamento numérico.",
+      "section_4_statistical_validation_and_figures_walkthrough": "A Figura 1a apresenta o diagrama de paridade fora da amostra no particionamento externo selado de extrapolação (\\emph{sealed OOD extrapolation}), comparando os valores medidos e preditos de $\\sigma_{\\mathrm{c}}$. Embora os pontos acompanhem a tendência crescente ao longo da reta de identidade ($R^2_{\\mathrm{ext}} = 0,52015$, $\\mathrm{RMSE}_{\\mathrm{ext}} = 10,532\\ \\mathrm{MPa}$ e $\\mathrm{MAE}_{\\mathrm{ext}} = 9,011\\ \\mathrm{MPa}$), observa-se dispersão relevante em relação ao desempenho de interpolação em distribuição ($R^2_{\\mathrm{id}} = 0,76451$). Essa degradação reflete a sensibilidade do concreto em regimes extremos de dosagem ou cura a fatores não contemplados diretamente pela equação fechada, tais como variações de aditivos superplastificantes, granulometria dos agregados e propriedades específicas do clínquer, justificando o enquadramento rigoroso como \\textbf{CORRELAÇÃO TENDENCIAL LIMITADA}.\n\nA Figura 1b exibe o histograma dos resíduos externos definidos como $e = \\sigma_{\\mathrm{c,med}} - \\sigma_{\\mathrm{c,pred}}$. A distribuição apresenta viés médio positivo de $+2,532\\ \\mathrm{MPa}$, indicando que, em média, a equação subestima ligeiramente a resistência à compressão medida no conjunto de extrapolação. A amplitude dos resíduos confirma que o erro não decorre de instabilidade algébrica ou explosão numérica, mas de variabilidade físico-experimental e deslocamento sistemático de regime fora da caixa de calibração.\n\nA Figura 2a e a Tabela 5 confrontam o erro quadrático médio externo da equação semiempírica ($10,532\\ \\mathrm{MPa}$) com modelos de aprendizado de máquina treinados sobre exatamente as mesmas linhas de dados. A formulação fechada supera expressivamente a regressão linear regularizada Ridge ($14,789\\ \\mathrm{MPa}$) e a Floresta Aleatória ($11,703\\ \\mathrm{MPa}$), mantendo-se muito próxima do Perceptron Multicamadas ($10,457\\ \\mathrm{MPa}$) e do Gradient Boosting ($10,185\\ \\mathrm{MPa}$). Esse resultado demonstra que uma expressão explícita de apenas 5 parâmetros preserva capacidade preditiva competitiva em extrapolação frente a modelos opacos de alta complexidade, com a vantagem decisiva de auditabilidade física completa.\n\nA Figura 2b ilustra as curvas de sensibilidade univariada \\emph{ceteris paribus} em torno do ponto de referência, evidenciando o comportamento estritamente monotônico de todas as cinco variáveis ativas. Verifica-se elevação contínua e suave de $\\sigma_{\\mathrm{c}}$ com o incremento de $t_{\\mathrm{age}}$ (com curvatura côncava típica da hidratação progressiva) e com o aumento das dosagens de $m_{\\mathrm{cement}}$, $m_{\\mathrm{slag}}$ e $m_{\\mathrm{flyash}}$, em contraste com a queda exponencial estritamente decrescente frente ao aumento de $m_{\\mathrm{water}}$. Nenhuma variável ativa exibe extremos interiores ou oscilações espúrias, ratificando a coerência fenomenológica da superfície de resposta.",
+      "section_5_validity_domain_and_implementation": "Para fins de caracterização físico-empírica e uso em estudos experimentais de dosagem, é indispensável distinguir rigorosamente dois domínios: o domínio experimental histórico validado e a envoltória física contextual de continuidade analítica (Tabela 6). As métricas empíricas de ajuste e erro reportadas nesta monografia vigoram exclusivamente no interior da faixa experimental observada: $t_{\\mathrm{age}} \\in [1,0;\\ 365,0]\\ \\mathrm{d}$, $m_{\\mathrm{cement}} \\in [102,0;\\ 528,0]\\ \\mathrm{kg/m^3}$, $m_{\\mathrm{slag}} \\in [0,0;\\ 359,4]\\ \\mathrm{kg/m^3}$, $m_{\\mathrm{flyash}} \\in [0,0;\\ 200,1]\\ \\mathrm{kg/m^3}$ e $m_{\\mathrm{water}} \\in [121,8;\\ 247,0]\\ \\mathrm{kg/m^3}$.\n\nA análise de integridade matemática verificou ausência total de polos, singularidades ou divergências numéricas em $100\\%$ da envoltória física contextual avaliada na Tabela 6, que abrange $t_{\\mathrm{age}} \\in [0,1;\\ 1095,0]\\ \\mathrm{d}$, $m_{\\mathrm{cement}} \\in [59,4;\\ 650,0]\\ \\mathrm{kg/m^3}$, $m_{\\mathrm{slag}} \\in [0,0;\\ 450,0]\\ \\mathrm{kg/m^3}$, $m_{\\mathrm{flyash}} \\in [0,0;\\ 300,0]\\ \\mathrm{kg/m^3}$ e $m_{\\mathrm{water}} \\in [100,0;\\ 280,0]\\ \\mathrm{kg/m^3}$. Ressalta-se que essa verificação de continuidade analítica sem polos garante apenas comportamento algébrico bem-posto na envoltória física contextual, não implicando garantia de precisão empírica fora do domínio experimental histórico. Ademais, o denominador do expoente exige estritamente que a massa de aglomerante equivalente seja positiva, condição naturalmente satisfeita em qualquer concreto estrutural com $m_{\\mathrm{cement}} > 0$.\n\nSob a ótica da metrologia experimental, perturbações típicas de medição de $\\pm 1\\%$ nas massas dosadas em balança ou no registro da idade de cura propagam-se de forma controlada devido à suavidade exponencial e à ausência de singularidades na equação, sendo a sensibilidade relativa mais acentuada em $m_{\\mathrm{water}}$ e $m_{\\mathrm{cement}}$ por atuarem diretamente no expoente da relação água/aglomerante. Por fim, para assegurar reprodutibilidade numérica exata em rotinas de cálculo científico, planilhas de laboratório ou códigos de caracterização de materiais, toda implementação deve ser confrontada com os vetores de verificação apresentados na Tabela 7, confirmando conversão consistente de unidades para o Sistema Internacional (especialmente $t_{\\mathrm{age}}$ em segundos e $\\sigma_{\\mathrm{c}}$ em $\\mathrm{Pa}$ antes da conversão final para $\\mathrm{MPa}$).",
       "parameter_meanings_localized": [
         {
           "name": "kappa_1",
-          "meaning": "Resistência característica da matriz gel-espaço densificada na idade de referência"
+          "meaning": "Escala assintótica de resistência da pasta cimentícia hidratada"
         },
         {
           "name": "beta_1",
-          "meaning": "Fator de contribuição da escória de alto-forno ao gel hidratado"
+          "meaning": "Constante exponencial de decaimento da relação água/aglomerante"
         },
         {
           "name": "beta_2",
-          "meaning": "Fator de contribuição da cinza volante ao gel hidratado"
+          "meaning": "Fator de eficiência cimentícia da escória de alto-forno"
         },
         {
           "name": "beta_3",
-          "meaning": "Expoente de Feret-Powers de sensibilidade à compacidade da pasta"
+          "meaning": "Fator de eficiência cimentícia da cinza volante"
         },
         {
           "name": "beta_4",
-          "meaning": "Parâmetro cinético de maturação temporal na curva CEB-FIP"
+          "meaning": "Constante cinética de hidratação de Avrami-Erofeev"
         }
       ]
     },
     "en": {
-      "document_subtitle": "Semi-Empirical Characterization of Concrete Compressive Strength from Mix Proportions and Curing Age (Bounded Trend Correlation)",
-      "executive_abstract": "This technical monograph, prepared by SASUD (Sistemas Avanzados de Sudameira — Formuladora), documents the semi-empirical characterization of destructive compressive strength ($\\sigma_{\\mathrm{c}}$, in $\\mathrm{MPa}$) for industrial concrete mixes across varied binder proportions and curing ages (UCI 165 dataset). Starting from an anchored literature-prior hypothesis rather than an unguided black-box fit, the selected five-parameter formulation with a single reference age anchor achieves a selection coefficient of determination of $R^2_{\\mathrm{sel}} = 0.83151$ ($\\mathrm{RMSE} = 6.234\\,\\mathrm{MPa}$) and an in-distribution interpolation score of $R^2_{\\mathrm{id}} = 0.75935$. Under the primary sealed out-of-distribution (OOD) extrapolation protocol, predictive accuracy attenuates to $R^2_{\\mathrm{ext}} = 0.49751$ ($\\mathrm{RMSE} = 10.777\\,\\mathrm{MPa}$, $\\mathrm{MAE} = 9.267\\,\\mathrm{MPa}$, mean residual bias $+1.957\\,\\mathrm{MPa}$), yielding a formal validation verdict of \\textbf{BOUNDED TREND CORRELATION}.\n\nStructurally, the selected equation couples a Feret-Powers paste-compactness ratio with a CEB-FIP square-root curing maturation law. Compressive strength $\\sigma_{\\mathrm{c}}$ is strictly increasing with Portland cement dosage ($m_{\\mathrm{cement}}$), blast furnace slag dosage ($m_{\\mathrm{slag}}$), fly ash dosage ($m_{\\mathrm{flyash}}$), and curing age ($t_{\\mathrm{age}}$), and strictly decreasing with mixing water dosage ($m_{\\mathrm{water}}$), with zero preflight sign mismatches. Analytic continuity is verified across $100\\%$ of the contextual physical envelope defined in Table 6 without poles or interior singularities, while maximum active collinearity remains low ($\\mathrm{VIF} = 1.63$). Empirical accuracy claims remain strictly bounded to the historical experimental domain, and the model is recommended for engineering trend analysis, mix-design screening, and experimental characterization rather than high-precision OOD extrapolation.",
-      "section_1_introduction_and_phenomenology": "Concrete compressive strength $\\sigma_{\\mathrm{c}}$ is the primary mechanical acceptance metric in structural engineering and industrial batching plants. Its evolution is governed by two coupled physicochemical mechanisms: the initial volumetric compactness of the hydrated cementitious paste (controlled by the ratio of reactive binder to mixing water) and the time-dependent hydration kinetics of Portland cement and supplementary cementitious materials (SCMs) such as blast furnace slag and fly ash. Destructive compression testing of cured specimens provides direct measurements of $\\sigma_{\\mathrm{c}}$, but laboratory campaigns are costly and slow, motivating compact analytical correlations capable of mapping mix proportions and curing age to expected mechanical resistance.\n\nThe UCI 165 experimental dataset comprises destructive compression tests spanning a wide industrial spectrum of mix designs and curing durations. Recorded inputs per cubic meter of concrete include Portland cement ($m_{\\mathrm{cement}}$), blast furnace slag ($m_{\\mathrm{slag}}$), fly ash ($m_{\\mathrm{flyash}}$), mixing water ($m_{\\mathrm{water}}$), superplasticizer ($m_{\\mathrm{superp}}$), coarse aggregate ($m_{\\mathrm{coarse}}$), and fine aggregate ($m_{\\mathrm{fineag}}$), alongside curing age at test ($t_{\\mathrm{age}}$). Because supplementary binders hydrate at different rates and efficiencies than Portland clinker, and because water-to-binder ratios span both dry superplasticized mixes and conventional fluid concretes, capturing the governing trend without overfitting requires a physically anchored functional form.",
-      "section_2_mathematical_derivation_and_terms": "Equations (1), (2), and (3) above present the calibrated anchored semi-empirical formulation generated from a literature-prior hypothesis combining Feret-Powers gel-space compactness with CEB-FIP hydration maturation. Rather than being derived from first-principles continuum mechanics, the structure is a calibrated engineering law whose five fitted parameters and single reference age anchor are estimated directly from the experimental dataset.\n\nThe leading scale factor $\\kappa_{1}$ carries the SI dimension of stress ($\\mathrm{Pa}$, equivalent to approximately $156.04\\,\\mathrm{MPa}$) and represents the characteristic compressive strength of a fully densified gel-space matrix at the reference curing age. It is estimated with a relative standard error of $4.719\\%$, providing a well-conditioned global amplitude anchor.\n\nThe dimensionless compactness ratio inside the power law aggregates the effective binder mass in the numerator as $m_{\\mathrm{cement}} + \\beta_{1} m_{\\mathrm{slag}} + \\beta_{2} m_{\\mathrm{flyash}}$, divided by the total paste mass including mixing water $m_{\\mathrm{water}}$. The dimensionless weighting coefficients $\\beta_{1} \\approx 0.746$ ($\\mathrm{RSE} = 3.831\\%$) and $\\beta_{2} \\approx 0.577$ ($\\mathrm{RSE} = 6.490\\%$) quantify the relative efficiency of blast furnace slag and fly ash, respectively, in contributing to hydrated gel volume compared to Portland cement. Because both coefficients are strictly positive and $m_{\\mathrm{water}}$ enters exclusively in the denominator, $\\sigma_{\\mathrm{c}}$ is strictly increasing with $m_{\\mathrm{cement}}$, $m_{\\mathrm{slag}}$, and $m_{\\mathrm{flyash}}$, and strictly decreasing with $m_{\\mathrm{water}}$. Raising this ratio to the Feret-Powers exponent $\\beta_{3} \\approx 3.464$ ($\\mathrm{RSE} = 3.374\\%$) captures the strong nonlinear sensitivity of compressive strength to capillary porosity.\n\nThe exponential maturation factor modulates strength across curing time $t_{\\mathrm{age}}$ relative to the reference age anchor via the dimensionless kinetic parameter $\\beta_{4} \\approx 0.449$ ($\\mathrm{RSE} = 3.185\\%$). Because the square-root ratio decreases as $t_{\\mathrm{age}}$ grows, the exponent increases monotonically toward an asymptotic ceiling, ensuring that $\\sigma_{\\mathrm{c}}$ is strictly increasing with $t_{\\mathrm{age}}$ across all positive curing durations. Notably, superplasticizer ($m_{\\mathrm{superp}}$), coarse aggregate ($m_{\\mathrm{coarse}}$), and fine aggregate ($m_{\\mathrm{fineag}}$) are inactive in the selected equation; their primary influence on strength is mediated indirectly through the achievable mixing water dosage $m_{\\mathrm{water}}$ and binder paste fraction.",
-      "section_3_sensitivity_collinearity_and_alternatives": "Parameter identifiability and numerical conditioning are strong across the selected five-parameter formulation. All five fitted coefficients exhibit low relative standard errors ranging from $3.185\\%$ ($\\beta_{4}$) to $6.490\\%$ ($\\beta_{2}$), and the maximum active variance inflation factor is $\\mathrm{VIF} = 1.63$, confirming minimal collinearity among the five active predictors ($m_{\\mathrm{cement}}$, $m_{\\mathrm{slag}}$, $m_{\\mathrm{flyash}}$, $m_{\\mathrm{water}}$, and $t_{\\mathrm{age}}$). Partial-derivative auditing across the operating domain confirms strict monotonicity for every active variable—strictly increasing with $m_{\\mathrm{cement}}$, $m_{\\mathrm{slag}}$, $m_{\\mathrm{flyash}}$, and $t_{\\mathrm{age}}$, and strictly decreasing with $m_{\\mathrm{water}}$—with zero preflight sign mismatches.\n\nDuring candidate selection, three competing expressions (Table 4) achieved marginally lower selection RMSE than the selected equation ($6.234\\,\\mathrm{MPa}$, $R^2_{\\mathrm{sel}} = 0.83151$): Rank 1 achieved $R^2_{\\mathrm{sel}} = 0.84643$ ($\\mathrm{RMSE} = 5.952\\,\\mathrm{MPa}$, 5 parameters, 7 anchors), Rank 2 achieved $R^2_{\\mathrm{sel}} = 0.83934$ ($\\mathrm{RMSE} = 6.088\\,\\mathrm{MPa}$, 5 parameters, 7 anchors), and Rank 3 achieved $R^2_{\\mathrm{sel}} = 0.83618$ ($\\mathrm{RMSE} = 6.147\\,\\mathrm{MPa}$, 4 parameters, 7 anchors). Despite their slight in-sample RMSE advantage, all three rivals were rejected on structural and physical grounds: Ranks 1 and 2 exhibited non-monotonic tail reversals violating concrete hydration physics, while Rank 3 relied on seven sample-specific reference anchors and doubled active collinearity ($\\mathrm{VIF} = 3.3$ across all three rivals versus $1.63$ for the selected model). The selected equation was therefore preferred for its physical monotonicity, single-anchor parsimony, and superior numerical conditioning.",
-      "section_4_statistical_validation_and_figures_walkthrough": "Figure 1a illustrates the out-of-sample parity plot comparing measured compressive strength $\\sigma_{\\mathrm{c}}$ against predictions on the primary sealed OOD extrapolation split. While the selected formulation tracks the global strength trend across low- to high-strength mixes ($R^2_{\\mathrm{ext}} = 0.49751$, $\\mathrm{RMSE} = 10.777\\,\\mathrm{MPa}$, $\\mathrm{MAE} = 9.267\\,\\mathrm{MPa}$), dispersion widens substantially relative to the selection split ($R^2_{\\mathrm{sel}} = 0.83151$, $\\mathrm{RMSE} = 6.234\\,\\mathrm{MPa}$) and the in-distribution interpolation split ($R^2_{\\mathrm{id}} = 0.75935$). This degradation under OOD extrapolation—likely driven by unmodeled chemical admixture interactions, aggregate-paste interfacial transition zone effects, and cement-chemistry variability—places the model formally in the \\textbf{BOUNDED TREND CORRELATION} tier.\n\nFigure 1b displays the distribution of external residuals, defined as $e = \\sigma_{\\mathrm{c,measured}} - \\sigma_{\\mathrm{c,predicted}}$. The residual histogram exhibits a positive mean bias of $+1.957\\,\\mathrm{MPa}$, indicating a modest net underestimation of measured compressive strength on the sealed OOD split. Although the distribution remains unimodal and centered near zero relative to the full strength span, the tails reflect the $\\sim 10.8\\,\\mathrm{MPa}$ root-mean-square scatter expected when extrapolating a five-parameter paste-compactness law beyond the calibration envelope.\n\nFigure 2a and Table 5 benchmark the selected semi-empirical equation against four standard machine-learning regressors trained on identical data rows and evaluated on the same sealed OOD split. The selected formula ($\\mathrm{RMSE} = 10.777\\,\\mathrm{MPa}$) outperforms both Random Forest ($11.703\\,\\mathrm{MPa}$) and Ridge regression ($14.789\\,\\mathrm{MPa}$), while remaining competitive with Gradient Boosting Machines ($10.185\\,\\mathrm{MPa}$) and Multi-Layer Perceptrons ($10.457\\,\\mathrm{MPa}$). Achieving within $0.6\\,\\mathrm{MPa}$ of the best opaque tree ensemble using only five interpretable parameters and one reference anchor confirms that the primary error floor is governed by dataset variance and OOD shift rather than functional-form inadequacy.\n\nFigure 2b presents the univariate \\emph{ceteris paribus} sensitivity curves obtained by varying each active input individually while holding all other inputs at their nominal reference values. Consistent with the analytical partial-derivative audit, every active variable displays a strictly monotonic response: $\\sigma_{\\mathrm{c}}$ increases smoothly and monotonically with $m_{\\mathrm{cement}}$, $m_{\\mathrm{slag}}$, $m_{\\mathrm{flyash}}$, and $t_{\\mathrm{age}}$, and decreases smoothly and monotonically with $m_{\\mathrm{water}}$, exhibiting no spurious inflections or interior extrema.",
-      "section_5_validity_domain_and_implementation": "For engineering and experimental characterization, a strict distinction must be maintained between the historical validated experimental domain and the wider contextual physical continuity envelope documented in Table 6. Empirical accuracy metrics ($R^2_{\\mathrm{sel}} = 0.83151$, $R^2_{\\mathrm{id}} = 0.75935$, and $R^2_{\\mathrm{ext}} = 0.49751$) apply strictly within the observed experimental bounds: $t_{\\mathrm{age}} \\in [1.0, 365.0]\\,\\mathrm{d}$, $m_{\\mathrm{cement}} \\in [102.0, 528.0]\\,\\mathrm{kg/m^3}$, $m_{\\mathrm{flyash}} \\in [0.0, 200.1]\\,\\mathrm{kg/m^3}$, $m_{\\mathrm{slag}} \\in [0.0, 359.4]\\,\\mathrm{kg/m^3}$, and $m_{\\mathrm{water}} \\in [121.8, 247.0]\\,\\mathrm{kg/m^3}$. Analytic continuity—verified free of poles, singularities, and numerical blow-ups across $100\\%$ of the contextual physical envelope in Table 6 ($t_{\\mathrm{age}} \\in [0.1, 730.0]\\,\\mathrm{d}$, $m_{\\mathrm{cement}} \\in [59.4, 650.0]\\,\\mathrm{kg/m^3}$, $m_{\\mathrm{flyash}} \\in [0.0, 300.0]\\,\\mathrm{kg/m^3}$, $m_{\\mathrm{slag}} \\in [0.0, 450.0]\\,\\mathrm{kg/m^3}$, and $m_{\\mathrm{water}} \\in [100.0, 280.0]\\,\\mathrm{kg/m^3}$)—guarantees well-behaved mathematical evaluation, but does not extend empirical accuracy guarantees beyond the historical calibration domain.\n\nIn laboratory and batching characterization workflows, measurement uncertainty propagates nonlinearly through the Feret-Powers compactness term. Because the exponent $\\beta_{3} \\approx 3.464$ amplifies relative variations in the water-to-binder ratio, a $\\pm 1\\%$ batching error in $m_{\\mathrm{water}}$ or $m_{\\mathrm{cement}}$ induces a magnified relative shift in predicted $\\sigma_{\\mathrm{c}}$, whereas equivalent $\\pm 1\\%$ uncertainties in $m_{\\mathrm{slag}}$, $m_{\\mathrm{flyash}}$, or late-age $t_{\\mathrm{age}}$ exert a smaller influence. Engineers using this correlation for mix-design screening should therefore prioritize tight gravimetric control of mixing water and Portland cement dosages, and enforce input range checks against Table 6.\n\nTo guarantee exact numerical reproducibility across spreadsheet, Python, or laboratory information management implementations, all computations should be executed in consistent SI units (converting $\\mathrm{Pa}$ to $\\mathrm{MPa}$ by dividing by $10^6$) and verified against the reference check vectors in Table 7 prior to routine characterization use.",
+      "document_subtitle": "Anchored Semi-Empirical Characterization of Concrete Compressive Strength (Bounded Trend Correlation under Out-of-Distribution Extrapolation)",
+      "executive_abstract": "This technical monograph prepared by SASUD (Sistemas Avanzados de Sudameira, Formuladora service) presents the mathematical characterization of uniaxial compressive strength $\\sigma_{\\mathrm{c}}$ ($\\mathrm{MPa}$) for industrial concrete mixes based on destructive compression test data (UCI 165). Using a calibrated literature-prior hypothesis structure, the selected anchored semi-empirical formulation relates $\\sigma_{\\mathrm{c}}$ to five active variables: Portland cement dosage $m_{\\mathrm{cement}}$, blast furnace slag dosage $m_{\\mathrm{slag}}$, fly ash dosage $m_{\\mathrm{flyash}}$, mixing water dosage $m_{\\mathrm{water}}$, and curing age $t_{\\mathrm{age}}$. On the selection dataset, the model achieves $R^2 = 0.83925$ with a root mean squared error (RMSE) of $6.0897\\,\\mathrm{MPa}$ using five fitted parameters and one reference time anchor. Under sealed out-of-distribution (OOD) extrapolation, predictive performance attains $R^2 = 0.52015$ and $\\mathrm{RMSE} = 10.5319\\,\\mathrm{MPa}$ (with in-domain $R^2 = 0.76451$), yielding a validation verdict of \\textbf{BOUNDED TREND CORRELATION}. Across the entire contextual physical envelope evaluated in Table 6, the expression is verified free of poles and numerical blow-ups, with strictly increasing response in $m_{\\mathrm{cement}}$, $m_{\\mathrm{slag}}$, $m_{\\mathrm{flyash}}$, and $t_{\\mathrm{age}}$, and strictly decreasing response in $m_{\\mathrm{water}}$. While the formulation outperforms Ridge regression and Random Forest and remains competitive with Gradient Boosting and Multilayer Perceptron benchmarks on identical external rows, its empirical accuracy is restricted to the historical characterization domain.",
+      "section_1_introduction_and_phenomenology": "Uniaxial compressive strength $\\sigma_{\\mathrm{c}}$ is the primary mechanical property governing structural concrete mix design and quality characterization. In industrial batching, strength development results from the coupled interaction between the water-to-binder ratio, the hydration kinetics of Portland cement, and the latent hydraulic or pozzolanic reactivity of supplementary cementitious materials (SCMs) such as ground granulated blast furnace slag and fly ash. The underlying experimental dataset comprises destructive compression tests performed across varied mix proportions and curing ages, recording per-cubic-meter dosages of Portland cement ($m_{\\mathrm{cement}}$), blast furnace slag ($m_{\\mathrm{slag}}$), fly ash ($m_{\\mathrm{flyash}}$), mixing water ($m_{\\mathrm{water}}$), superplasticizer ($m_{\\mathrm{superp}}$), coarse aggregate ($m_{\\mathrm{coarse}}$), and fine aggregate ($m_{\\mathrm{fineag}}$), together with curing age ($t_{\\mathrm{age}}$). From a phenomenological standpoint, capillary porosity in the hardened cement paste increases with $m_{\\mathrm{water}}$ and decreases as total effective binder increases, directly governing the load-bearing cross-section of the paste matrix. Concurrently, hydration progresses over time from early stiffening to long-term pozzolanic strength gain, approaching an asymptotic strength ceiling determined by the paste microstructure. Although superplasticizer and aggregate gradations influence workability, packing density, and interfacial transition zone mechanics, the dominant first-order strength variance in this characterization dataset is captured by the five-variable binder-water-age subsystem.",
+      "section_2_mathematical_derivation_and_terms": "The selected formulation presented in Equations (1) through (3) above is an anchored semi-empirical structure derived from a calibrated literature-prior hypothesis rather than unconstrained symbolic regression. It factorizes concrete compressive strength $\\sigma_{\\mathrm{c}}$ into three physically interpretable multiplicative components: an ultimate strength scale, a dimensionless hydration kinetics factor, and an Abrams-type water-to-effective-binder attenuation factor. The leading parameter $\\kappa_{1}$ carries the SI dimension of stress ($\\mathrm{Pa}$, equivalent to $175.80\\,\\mathrm{MPa}$) and represents the asymptotic strength scale of a fully hydrated, zero-porosity paste matrix. The kinetic factor depends on the dimensionless curing age normalized by its reference anchor, raised to the $0.5$ power inside an Avrami-Erofeev exponential saturation term governed by the dimensionless rate constant $\\beta_{4}$. This sublinear square-root time dependence reflects diffusion-controlled hydration product growth, ensuring that $\\sigma_{\\mathrm{c}}$ starts at zero at $t_{\\mathrm{age}} = 0$ and increases strictly monotonically toward unity as curing progresses. The third factor is a negative exponential of the dimensionless water-to-effective-binder ratio, scaled by the decay constant $\\beta_{1}$. In the denominator of this ratio, Portland cement $m_{\\mathrm{cement}}$ enters with unit weight, while blast furnace slag $m_{\\mathrm{slag}}$ and fly ash $m_{\\mathrm{flyash}}$ are weighted by their respective dimensionless cementing efficiency factors $\\beta_{2} = 0.764$ and $\\beta_{3} = 0.585$. This weighting is physically consistent with concrete technology, where slag exhibits higher latent hydraulic efficiency than fly ash relative to ordinary Portland cement. Consequently, partial derivatives confirm strictly increasing monotonicity with respect to $m_{\\mathrm{cement}}$, $m_{\\mathrm{slag}}$, $m_{\\mathrm{flyash}}$, and $t_{\\mathrm{age}}$, and strictly decreasing monotonicity with respect to $m_{\\mathrm{water}}$, with zero sign mismatches against physical expectations.",
+      "section_3_sensitivity_collinearity_and_alternatives": "Parameter identifiability and multicollinearity diagnostics confirm a well-conditioned estimation problem. The maximum Variance Inflation Factor among the five active predictors is $\\mathrm{VIF} = 1.63$, well below standard collinearity concern thresholds, indicating that cement, slag, fly ash, water, and curing age contribute independent explanatory information. All five fitted parameters exhibit tight relative standard errors ranging from $3.412\\%$ for $\\beta_{1}$ and $3.588\\%$ for $\\beta_{2}$ to $4.822\\%$ for $\\beta_{4}$, $4.842\\%$ for $\\kappa_{1}$, and $5.931\\%$ for $\\beta_{3}$. The slightly higher relative uncertainty on $\\beta_{3}$ reflects the narrower dosage range and slower pozzolanic contribution of fly ash compared to Portland cement and slag. Comparison against the top three candidate rivals in Table 4 demonstrates the structural and statistical superiority of the selected model. Rival 1 (five parameters, zero reference anchors, $\\mathrm{VIF} = 1.63$) achieved a lower selection $R^2$ of $0.82509$ and a higher selection RMSE of $6.3522\\,\\mathrm{MPa}$ compared to $6.0897\\,\\mathrm{MPa}$ for the selected equation. Rival 2 (five parameters, one reference anchor) yielded $R^2 = 0.82253$, a higher RMSE of $6.3984\\,\\mathrm{MPa}$, and elevated collinearity ($\\mathrm{VIF} = 2.55$), while relying on a pinned scale or empirical bridge. Rival 3 (four parameters, five reference anchors) exhibited both degraded accuracy ($R^2 = 0.80520$, $\\mathrm{RMSE} = 6.7036\\,\\mathrm{MPa}$, $\\mathrm{VIF} = 2.10$) and a physical envelope breakdown. Thus, the selected anchored semi-empirical expression simultaneously minimizes selection error, maintains low predictor collinearity, and preserves full analytic regularity across the contextual physical envelope.",
+      "section_4_statistical_validation_and_figures_walkthrough": "Figure 1a displays the out-of-sample parity plot comparing measured compressive strength against model predictions on the sealed out-of-distribution (OOD) extrapolation split. While the selected formulation achieves $R^2 = 0.83925$ ($\\mathrm{RMSE} = 6.0897\\,\\mathrm{MPa}$) on the selection set and $R^2 = 0.76451$ on the in-domain holdout, performance under OOD extrapolation moderates to $R^2 = 0.52015$ with $\\mathrm{RMSE} = 10.5319\\,\\mathrm{MPa}$ and $\\mathrm{MAE} = 9.0112\\,\\mathrm{MPa}$. Because $R^2_{\\mathrm{ext}}$ lies between $0.35$ and $0.80$ while beating trivial baselines across all external splits, the model is classified as \\textbf{BOUNDED TREND CORRELATION}. Figure 1b presents the distribution of out-of-sample residuals defined as $e = y_{\\mathrm{measured}} - y_{\\mathrm{predicted}}$. The external bias is $+2.5318\\,\\mathrm{MPa}$, indicating a modest systematic underestimation of measured compressive strength in the extrapolated regime, likely attributable to unmodeled secondary effects such as superplasticizer dispersion efficiency and aggregate-paste interfacial bond variations at extreme mix proportions. Figure 2a and Table 5 benchmark the selected five-parameter equation against black-box and regularized machine learning models trained on identical rows. On the sealed OOD split, the selected equation ($\\mathrm{RMSE} = 10.5319\\,\\mathrm{MPa}$) substantially outperforms Ridge regression ($14.7893\\,\\mathrm{MPa}$) and Random Forest ($11.7029\\,\\mathrm{MPa}$), and performs within $0.7\\%$ of a Multilayer Perceptron ($10.4574\\,\\mathrm{MPa}$) and within $3.4\\%$ of Gradient Boosting ($10.1845\\,\\mathrm{MPa}$), while offering complete algebraic transparency and physical monotonicity. Figure 2b illustrates the univariate ceteris paribus sensitivity curves evaluated across the operating domain. Consistent with the analytical partial derivatives, the response is strictly monotonically increasing with $m_{\\mathrm{cement}}$, $m_{\\mathrm{slag}}$, $m_{\\mathrm{flyash}}$, and $t_{\\mathrm{age}}$, and strictly monotonically decreasing with $m_{\\mathrm{water}}$, displaying smooth saturating curvature at high curing ages and steep strength attenuation as mixing water increases.",
+      "section_5_validity_domain_and_implementation": "For rigorous experimental and engineering characterization, a strict distinction must be maintained between the historical validated domain and the evaluated contextual physical envelope documented in Table 6. The empirical accuracy metrics reported in this monograph apply strictly within the observed experimental bounds: $t_{\\mathrm{age}} \\in [1.0, 365.0]\\,\\mathrm{d}$, $m_{\\mathrm{cement}} \\in [102.0, 528.0]\\,\\mathrm{kg/m^3}$, $m_{\\mathrm{flyash}} \\in [0.0, 200.1]\\,\\mathrm{kg/m^3}$, $m_{\\mathrm{slag}} \\in [0.0, 359.4]\\,\\mathrm{kg/m^3}$, and $m_{\\mathrm{water}} \\in [121.8, 247.0]\\,\\mathrm{kg/m^3}$. Analytic continuity verification confirms that $100\\%$ of the broader contextual physical envelope ($t_{\\mathrm{age}} \\in [0.1, 1095.0]\\,\\mathrm{d}$, $m_{\\mathrm{cement}} \\in [59.4, 650.0]\\,\\mathrm{kg/m^3}$, $m_{\\mathrm{flyash}} \\in [0.0, 300.0]\\,\\mathrm{kg/m^3}$, $m_{\\mathrm{slag}} \\in [0.0, 450.0]\\,\\mathrm{kg/m^3}$, and $m_{\\mathrm{water}} \\in [100.0, 280.0]\\,\\mathrm{kg/m^3}$) is free of poles, singularities, and numerical blow-ups; however, predictions outside the historical experimental bounds represent bounded trend extrapolations and must not be assigned the selection-set error bars. Under a $\\pm 1\\%$ batching or measurement uncertainty on input dosages, error propagation is amplified primarily by $m_{\\mathrm{water}}$ and $m_{\\mathrm{cement}}$ due to their exponential sensitivity in the water-to-effective-binder ratio, whereas $\\pm 1\\%$ uncertainty in $t_{\\mathrm{age}}$ has diminishing impact at late curing ages because of the square-root saturation kinetics. When implementing the correlation in laboratory analysis scripts or mix-design spreadsheets, all inputs must be converted to coherent SI units ($\\mathrm{kg/m^3}$ for dosages, $\\mathrm{s}$ for curing age, returning $\\mathrm{Pa}$ before dividing by $10^6$ for $\\mathrm{MPa}$), and numerical reproducibility must be verified against the reference check vectors provided in Table 7.",
       "parameter_meanings_localized": [
         {
           "name": "kappa_1",
-          "meaning": "Characteristic strength of fully densified gel-space matrix at reference age"
+          "meaning": "Ultimate hydrated paste compressive strength scale in Pascals"
         },
         {
           "name": "beta_1",
-          "meaning": "Blast furnace slag contribution factor to hydrated gel volume"
+          "meaning": "Water-to-effective-binder exponential strength decay constant"
         },
         {
           "name": "beta_2",
-          "meaning": "Fly ash contribution factor to hydrated gel volume"
+          "meaning": "Blast furnace slag cementing efficiency factor relative to Portland cement"
         },
         {
           "name": "beta_3",
-          "meaning": "Feret-Powers exponent governing paste compactness sensitivity"
+          "meaning": "Fly ash cementing efficiency factor relative to Portland cement"
         },
         {
           "name": "beta_4",
-          "meaning": "CEB-FIP cement-type kinetic parameter in maturation curve"
+          "meaning": "Avrami-Erofeev diffusion-controlled hydration kinetic rate constant"
         }
       ]
     }
@@ -808,7 +825,7 @@
   "verification_vectors": {
     "is_stateful": false,
     "float32_safe": true,
-    "max_f32_rel_error": 4e-07,
+    "max_f32_rel_error": 3.1e-07,
     "vectors": [
       {
         "label": "P10",
@@ -819,9 +836,9 @@
           "in_Slag": 0.0,
           "in_Water": 159.3
         },
-        "expected_f64_plant": 12.472752642374754,
-        "expected_f32_plant": 12.472757339477539,
-        "rel_diff_f32_vs_f64": 3.765891074426749e-07
+        "expected_f64_plant": 14.17446077284377,
+        "expected_f32_plant": 14.174457550048828,
+        "rel_diff_f32_vs_f64": 2.2736631698274373e-07
       },
       {
         "label": "P50",
@@ -832,9 +849,9 @@
           "in_Slag": 236.0,
           "in_Water": 176.0
         },
-        "expected_f64_plant": 34.85162805167019,
-        "expected_f32_plant": 34.85163116455078,
-        "rel_diff_f32_vs_f64": 8.931808255559395e-08
+        "expected_f64_plant": 34.84466246584254,
+        "expected_f32_plant": 34.84465789794922,
+        "rel_diff_f32_vs_f64": 1.3109305693409495e-07
       },
       {
         "label": "P90",
@@ -845,9 +862,9 @@
           "in_Slag": 0.0,
           "in_Water": 228.0
         },
-        "expected_f64_plant": 37.36048413273198,
-        "expected_f32_plant": 37.36048126220703,
-        "rel_diff_f32_vs_f64": 7.683318400695025e-08
+        "expected_f64_plant": 38.148733165172416,
+        "expected_f32_plant": 38.14872741699219,
+        "rel_diff_f32_vs_f64": 1.5067814188757126e-07
       }
     ],
     "dynamic_check_sequence": []
@@ -906,5 +923,5 @@
       "pdf_path": "Formuladora_Monografia_concrete_strength_uci165_en.pdf"
     }
   },
-  "dossier_sha256": "07636db6bfcdbf6e5728422d0b12c61060bd2a9594513885c34adc5106893c03"
+  "dossier_sha256": "aec8bf8755088445bbb8dc8dcc7b12e2004081da32e33db37a1bf5b56789f9c2"
 }

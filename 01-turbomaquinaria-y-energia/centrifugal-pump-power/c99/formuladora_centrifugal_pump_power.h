@@ -1,7 +1,7 @@
 /* ============================================================================ */
 /* SASUD — Sistemas Avanzados de Sudameira | Servicio: Formuladora              */
 /* Cabecera ISO C99 Autocontenida: formuladora_centrifugal_pump_power.h        */
-/* Caso: centrifugal_pump_power | SHA-256 Expediente: a2845ed0f81b8e0b3fa7a52e... */
+/* Caso: centrifugal_pump_power | SHA-256 Expediente: 90caf6e0839ff60778e0e6c3... */
 /* ============================================================================ */
 #ifndef SASUD_FORMULADORA_CENTRIFUGAL_PUMP_POWER_H
 #define SASUD_FORMULADORA_CENTRIFUGAL_PUMP_POWER_H
@@ -63,12 +63,19 @@ static inline double formuladora_centrifugal_pump_power_step(formuladora_centrif
     state->initialized = true;
 
     bool domain_fault = false;
-    const double t_ssa_0 = (si_D_raw * si_D_raw * si_D_raw);
-    if (!isfinite(t_ssa_0)) { domain_fault = true; }
-    double g_den_1 = (t_ssa_0 * si_n_raw);
+    double g_den_1 = si_n_raw;
     if (!isfinite(g_den_1) || fabs(g_den_1) <= 1e-15) { domain_fault = true; g_den_1 = 1.0; }
-    const double g_pw_2 = (0.03832166886932885 - ((si_Q_raw) / g_den_1));
-    const double y_si_out = ((((0.8044398582491697 * si_Q_raw) * si_delta_p_raw) + (((560.7910088628884 * t_ssa_0) * si_mu_raw) * (si_n_raw * si_n_raw))) + ((((4.694135029108293 * si_rho_raw) * (si_D_raw * si_D_raw * si_D_raw * si_D_raw * si_D_raw)) * (si_n_raw * si_n_raw * si_n_raw)) * (0.003573119405017348 + (g_pw_2 * g_pw_2))));
+    const double t_ssa_0 = ((1.0) / g_den_1);
+    if (!isfinite(t_ssa_0)) { domain_fault = true; }
+    double g_den_2 = ((si_D_raw * si_D_raw) * si_rho_raw);
+    if (!isfinite(g_den_2) || fabs(g_den_2) <= 1e-15) { domain_fault = true; g_den_2 = 1.0; }
+    double g_rpb_3 = (((t_ssa_0 * si_mu_raw)) / g_den_2);
+    if (!isfinite(g_rpb_3) || g_rpb_3 <= 1.0e-18) { domain_fault = true; g_rpb_3 = 1.0; }
+    if (fabs((1.191615511045588) * log(g_rpb_3)) > 80.0) { domain_fault = true; g_rpb_3 = 1.0; }
+    double g_den_4 = (si_D_raw * si_D_raw * si_D_raw);
+    if (!isfinite(g_den_4) || fabs(g_den_4) <= 1e-15) { domain_fault = true; g_den_4 = 1.0; }
+    const double g_pw_5 = (0.07183270806178202 - (((t_ssa_0 * si_Q_raw)) / g_den_4));
+    const double y_si_out = (((si_Q_raw * si_delta_p_raw) * ((1.1855663260548381 + (144476.30101797986 * pow(g_rpb_3, 1.191615511045588))) + (112.28930465079809 * (g_pw_5 * g_pw_5)))) + (((0.0025144405710794417 * si_rho_raw) * (si_D_raw * si_D_raw * si_D_raw * si_D_raw * si_D_raw)) * (si_n_raw * si_n_raw * si_n_raw)));
     if (!isfinite(y_si_out)) { domain_fault = true; }
     if (domain_fault) {
         if (quality_code != NULL) { *quality_code = (int)FORMULADORA_CENTRIFUGAL_PUMP_POWER_QUALITY_DOMAIN_GUARD_HOLD; }

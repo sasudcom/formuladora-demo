@@ -13,23 +13,23 @@
 - **[Monografía en Español (`Formuladora_Monografia_stodola_steam_turbine_es.pdf`)](./Formuladora_Monografia_stodola_steam_turbine_es.pdf)**
 - **[Monografia em Português do Brasil (`Formuladora_Monografia_stodola_steam_turbine_pt_BR.pdf`)](./Formuladora_Monografia_stodola_steam_turbine_pt_BR.pdf)**
 - **[Technical Monograph in English (`Formuladora_Monografia_stodola_steam_turbine_en.pdf`)](./Formuladora_Monografia_stodola_steam_turbine_en.pdf)**
-- **Expediente Auditable (`JSON` + `SHA-256`):** [`formuladora_dossier.json`](./formuladora_dossier.json) (`4be902b4468c200802a88bdb...`)
+- **Expediente Auditable (`JSON` + `SHA-256`):** [`formuladora_dossier.json`](./formuladora_dossier.json) (`6bdca9c28dcabed91cc2473f...`)
 
 ## Síntesis Física y Contraste Simétrico (`sealed_ood_extrapolation`)
 
 - **Dictamen:** `CORRELACIÓN TENDENCIAL`
-- **Parámetros Calibrados:** `5` | **Variables Activas:** `x1, x2, x3, x4`
+- **Parámetros Calibrados:** `2` | **Variables Activas:** `x1, x2, x3, x4`
 - **Ecuación Operativa (Unidades de Ingeniería):**
   ```text
-  y [kg/s] = sqrt(x1)*sqrt(x3)*x4*((0.681041*x1/x2 - 0.656917)/(x1/x2 - 0.950125) - 0.308836/(x1**2/x2**2 - 0.279545))
+  y [kg/s] = sqrt(x1)*sqrt(x3)*x4*sqrt(0.461886 - 0.461926*x2**2/x1**2)
   ```
 
 | Estimador (Mismas Filas de Entrenamiento) | $R^2$ Externo | RMSE | MAE | Sesgo Medio |
 | :--- | :---: | :---: | :---: | :---: |
-| **Ecuación Seleccionada (5 parám.)** | **`0.9999`** | **`0.02002`** | **`0.01008`** | `-0.000528` |
-| Gradient Boosting (`GBM`) | `0.6976` | `1.1137` | `0.748` | `-0.5117` |
+| **Ecuación Seleccionada (2 parám.)** | **`0.9999`** | **`0.0199`** | **`0.0100`** | `0.0002` |
+| Gradient Boosting (`GBM`) | `0.6976` | `1.1137` | `0.7480` | `-0.5117` |
 | Random Forest (`RF`) | `0.6502` | `1.1979` | `0.8551` | `-0.4761` |
-| Red Neuronal (`MLP`) | `0.9844` | `0.2532` | `0.1848` | `-0.009992` |
+| Red Neuronal (`MLP`) | `0.9844` | `0.2532` | `0.1848` | `-0.0100` |
 | Regresión Lineal (`Ridge`) | `0.7584` | `0.9955` | `0.7338` | `-0.2924` |
 
 ## Diagnóstico Gráfico Fuera de Muestra

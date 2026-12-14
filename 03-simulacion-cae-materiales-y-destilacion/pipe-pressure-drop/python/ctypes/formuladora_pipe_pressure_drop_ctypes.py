@@ -1,14 +1,14 @@
 """
 SASUD — Sistemas Avanzados de Sudameira | Servicio: Formuladora
 Envoltura Python ctypes de alto rendimiento: formuladora_pipe_pressure_drop_ctypes.py
-Caso: pipe_pressure_drop | SHA-256 Expediente: e0ca27a7c428cfb89ccce78674101e1b67b0038a0a6cdd51768a47497031e9f4
+Caso: pipe_pressure_drop | SHA-256 Expediente: 276470f4bd24bf9bed33860c2ea7d92ed0389394897dfc0f029e185a4103a999
 """
 from __future__ import annotations
 import ctypes
 from pathlib import Path
 import sys
 
-DOSSIER_SHA256 = 'e0ca27a7c428cfb89ccce78674101e1b67b0038a0a6cdd51768a47497031e9f4'
+DOSSIER_SHA256 = '276470f4bd24bf9bed33860c2ea7d92ed0389394897dfc0f029e185a4103a999'
 
 def load_native_lib(lib_path: str | Path | None = None) -> ctypes.CDLL:
     if lib_path is None:

@@ -1,7 +1,7 @@
 """
 SASUD — Sistemas Avanzados de Sudameira | Servicio: Formuladora
 Módulo Python Determinista Autocontenido: formuladora_fem_wind_foundation_mrc.py
-Caso: fem_wind_foundation_mrc | SHA-256 Expediente: d79d6a20c00b2e6d1a9969a3e286ea54ad23f2bf18292d6a6e599a7cacabaa06
+Caso: fem_wind_foundation_mrc | SHA-256 Expediente: 7f3142f84da2f63961e396dcfbe84bf07b653232aef146d1d41f5553cc7c31f9
 
 Códigos de calidad (`quality_code`):
   0 = OK
@@ -17,7 +17,7 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 import math
 
-DOSSIER_SHA256 = 'd79d6a20c00b2e6d1a9969a3e286ea54ad23f2bf18292d6a6e599a7cacabaa06'
+DOSSIER_SHA256 = '7f3142f84da2f63961e396dcfbe84bf07b653232aef146d1d41f5553cc7c31f9'
 NOMINAL_DT_S = 1.0
 SAFE_DEFAULT_OUT = 1.5649400434
 IS_STATEFUL = False
@@ -35,13 +35,16 @@ def init_state(safe_default: float = SAFE_DEFAULT_OUT) -> FormuladoraState:
     return FormuladoraState(initialized=False, last_valid_out=clean_def)
 
 
-def step(state: FormuladoraState, in_Dbot: float, in_Esoil: float, in_H1: float, in_N: float, in_ecc: float, dt_scan_s: float = 1.0, reset: bool = False) -> tuple[float, int]:
+def step(state: FormuladoraState, in_Dbot: float, in_Econc: float, in_Esoil: float, in_H1: float, in_N: float, in_ecc: float, dt_scan_s: float = 1.0, reset: bool = False) -> tuple[float, int]:
     if state is None:
         return SAFE_DEFAULT_OUT, 5
     if not math.isfinite(state.last_valid_out):
         state.last_valid_out = SAFE_DEFAULT_OUT
     in_Dbot = float(in_Dbot)
     if not math.isfinite(in_Dbot):
+        return state.last_valid_out, 1
+    in_Econc = float(in_Econc)
+    if not math.isfinite(in_Econc):
         return state.last_valid_out, 1
     in_Esoil = float(in_Esoil)
     if not math.isfinite(in_Esoil):
@@ -55,39 +58,32 @@ def step(state: FormuladoraState, in_Dbot: float, in_Esoil: float, in_H1: float,
     in_ecc = float(in_ecc)
     if not math.isfinite(in_ecc):
         return state.last_valid_out, 1
-    input_out_of_range = ((in_Dbot < 16.94 or in_Dbot > 23.06) or (in_Esoil < 24.0644806 or in_Esoil > 119.4874594) or (in_H1 < 0.792 or in_H1 > 1.608) or (in_N < 1976.0916532 or in_N > 4414.7430268) or (in_ecc < 0.0 or in_ecc > 26.26))
+    input_out_of_range = ((in_Dbot < 16.94 or in_Dbot > 23.06) or (in_Econc < 29930.0 or in_Econc > 37070.0) or (in_Esoil < 24.0644806 or in_Esoil > 119.4874594) or (in_H1 < 0.792 or in_H1 > 1.608) or (in_N < 1976.0916532 or in_N > 4414.7430268) or (in_ecc < 0.0 or in_ecc > 26.26))
     si_Dbot_raw = in_Dbot
+    si_Econc_raw = (in_Econc * 1000000.0)
     si_Esoil_raw = (in_Esoil * 1000000.0)
     si_H1_raw = in_H1
     si_N_raw = (in_N * 1000.0)
     si_ecc_raw = in_ecc
     state.initialized = True
     domain_fault = False
-    t_ssa_0 = ((si_Dbot_raw) / 20.0)
-    if not math.isfinite(t_ssa_0):
-        domain_fault = True
-    t_ssa_1 = ((si_ecc_raw) / 15.49095)
-    if not math.isfinite(t_ssa_1):
-        domain_fault = True
-    g_sq_1 = (si_Dbot_raw * si_Dbot_raw)
-    g_pw_2 = (t_ssa_0 + (0.1685456674398669 * t_ssa_1))
-    g_sq_3 = (g_pw_2 * g_pw_2)
-    t_ssa_2 = ((((g_sq_1 * g_sq_1) * (g_sq_3 * g_sq_3))) / 160000.0)
-    if not math.isfinite(t_ssa_2):
-        domain_fault = True
-    t_ssa_3 = (t_ssa_1 * ((((si_N_raw) / 2000000.0) + (((0.10018521561894422 * (si_N_raw * si_N_raw))) / 4000000000000.0)) - (((0.18765971815816077 * si_Esoil_raw)) / 70386850.0)))
-    if not math.isfinite(t_ssa_3):
-        domain_fault = True
-    t_ssa_4 = (t_ssa_3 + (0.04206567266386643 * t_ssa_2))
-    if not math.isfinite(t_ssa_4):
-        domain_fault = True
-    g_lg_4 = t_ssa_0
-    if (not math.isfinite(g_lg_4)) or g_lg_4 <= 1e-18:
-        domain_fault = True; g_lg_4 = 1.0
-    g_lg_5 = ((si_H1_raw) / 1.2)
-    if (not math.isfinite(g_lg_5)) or g_lg_5 <= 1e-18:
-        domain_fault = True; g_lg_5 = 1.0
-    y_si_out = (((1427564.0971400049 * t_ssa_3) + (60051.44401697947 * t_ssa_2)) - ((142071.95046135387 * t_ssa_4) * ((t_ssa_4 * math.log(g_lg_4)) + math.log(g_lg_5))))
+    g_den_1 = si_H1_raw
+    if (not math.isfinite(g_den_1)) or abs(g_den_1) <= 1e-15:
+        domain_fault = True; g_den_1 = 1.0
+    g_rpb_2 = ((si_Dbot_raw) / g_den_1)
+    if (not math.isfinite(g_rpb_2)) or g_rpb_2 <= 1.0e-18:
+        domain_fault = True; g_rpb_2 = 1.0
+    if abs((0.11815403616406606) * math.log(g_rpb_2)) > 80.0:
+        domain_fault = True; g_rpb_2 = 1.0
+    g_den_3 = si_Esoil_raw
+    if (not math.isfinite(g_den_3)) or abs(g_den_3) <= 1e-15:
+        domain_fault = True; g_den_3 = 1.0
+    g_rpb_4 = ((si_Econc_raw) / g_den_3)
+    if (not math.isfinite(g_rpb_4)) or g_rpb_4 <= 1.0e-18:
+        domain_fault = True; g_rpb_4 = 1.0
+    if abs((0.07222595231039719) * math.log(g_rpb_4)) > 80.0:
+        domain_fault = True; g_rpb_4 = 1.0
+    y_si_out = (((si_N_raw * math.pow(g_rpb_2, 0.11815403616406606)) * math.pow(g_rpb_4, 0.07222595231039719)) * (0.018156524114422198 + (0.021515020827633694 * si_ecc_raw)))
     if not math.isfinite(y_si_out):
         domain_fault = True
     if domain_fault:
@@ -99,6 +95,6 @@ def step(state: FormuladoraState, in_Dbot: float, in_Esoil: float, in_H1: float,
     return out_plant, (2 if input_out_of_range else 0)
 
 
-def evaluate(in_Dbot: float, in_Esoil: float, in_H1: float, in_N: float, in_ecc: float, safe_default: float = SAFE_DEFAULT_OUT) -> tuple[float, int]:
+def evaluate(in_Dbot: float, in_Econc: float, in_Esoil: float, in_H1: float, in_N: float, in_ecc: float, safe_default: float = SAFE_DEFAULT_OUT) -> tuple[float, int]:
     st = init_state(safe_default)
-    return step(st, in_Dbot, in_Esoil, in_H1, in_N, in_ecc)
+    return step(st, in_Dbot, in_Econc, in_Esoil, in_H1, in_N, in_ecc)

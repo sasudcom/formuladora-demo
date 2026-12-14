@@ -1,5 +1,5 @@
 /* SASUD — Sistemas Avanzados de Sudameira | Servicio: Formuladora */
-/* Puente C99 para Python ctypes / FFI: formuladora_heat_exchanger_deadtime_ctypes.c | SHA-256: 4e17782752405ba8b617e5de */
+/* Puente C99 para Python ctypes / FFI: formuladora_heat_exchanger_deadtime_ctypes.c | SHA-256: 6bc053c8bd618c30bb739f42 */
 #if defined(__has_include) && __has_include("../../c99/formuladora_heat_exchanger_deadtime.h")
 #include "../../c99/formuladora_heat_exchanger_deadtime.h"
 #else

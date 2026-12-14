@@ -13,20 +13,20 @@
 - **[Monografía en Español (`Formuladora_Monografia_gas_turbine_power_15k_es.pdf`)](./Formuladora_Monografia_gas_turbine_power_15k_es.pdf)**
 - **[Monografia em Português do Brasil (`Formuladora_Monografia_gas_turbine_power_15k_pt_BR.pdf`)](./Formuladora_Monografia_gas_turbine_power_15k_pt_BR.pdf)**
 - **[Technical Monograph in English (`Formuladora_Monografia_gas_turbine_power_15k_en.pdf`)](./Formuladora_Monografia_gas_turbine_power_15k_en.pdf)**
-- **Expediente Auditable (`JSON` + `SHA-256`):** [`formuladora_dossier.json`](./formuladora_dossier.json) (`d4d12c733413997be08933a2...`)
+- **Expediente Auditable (`JSON` + `SHA-256`):** [`formuladora_dossier.json`](./formuladora_dossier.json) (`7f9a3f1bd366ec8e16d76f26...`)
 
 ## Síntesis Física y Contraste Simétrico (`test_future`)
 
 - **Dictamen:** `VALIDADO`
-- **Parámetros Calibrados:** `3` | **Variables Activas:** `AP, AT, CDP, TIT`
+- **Parámetros Calibrados:** `4` | **Variables Activas:** `AP, AT, CDP, TIT`
 - **Ecuación Operativa (Unidades de Ingeniería):**
   ```text
-  TEY [MWh] = 0.00180175*CDP*(TIT + 273.15)*(-0.347258*AP + TIT + 273.15)/((0.778991 - 0.000809111*AT)*(AT + 273.15))
+  TEY [MWh] = 18.2313*CDP*((3392.84*sqrt(CDP/AP) - 1.4301e+7*CDP**2/AP**2)*exp(-1000.0*CDP/AP) + (-1.76542*AT + TIT - 209.074)/(TIT + 273.15))
   ```
 
 | Estimador (Mismas Filas de Entrenamiento) | $R^2$ Externo | RMSE | MAE | Sesgo Medio |
 | :--- | :---: | :---: | :---: | :---: |
-| **Ecuación Seleccionada (3 parám.)** | **`0.9906`** | **`1.4512`** | **`1.2032`** | `0.9501` |
+| **Ecuación Seleccionada (4 parám.)** | **`0.9936`** | **`1.1977`** | **`0.9348`** | `0.1770` |
 | Gradient Boosting (`GBM`) | `0.9832` | `1.9385` | `1.5771` | `1.3656` |
 | Random Forest (`RF`) | `0.9821` | `2.0025` | `1.5976` | `1.3725` |
 | Red Neuronal (`MLP`) | `0.9341` | `3.8432` | `3.6126` | `3.5749` |

@@ -7,7 +7,7 @@
 **SASUD — Sistemas Avançados de Sudameira | Serviço: Formuladora**  
 - **Caso:** `fem_wind_foundation_mr_t` — Simulação CAE / Elementos Finitos — Momentos Fletores Acoplados em Sapata Eólica Circular — Mr_t
 - **Cabeçalho:** `formuladora_fem_wind_foundation_mr_t.h` (somente `<math.h>`, `<stdbool.h>`, `<stddef.h>`, compatível `extern "C"`)
-- **Impressão Digital SHA-256 do Dossiê:** `04cadd92bee01b8d1c23a84566a4ded9ce0596db552cdb103b72a93e2851545a`
+- **Impressão Digital SHA-256 do Dossiê:** `b471c382eb3182c8216de0d62509c8f34985042001cbe9e4b1a4e93279d7e52c`
 
 ---
 
@@ -21,7 +21,6 @@
 | Argumento C | Tag Original | Unidade | Faixa Validada | Descrição |
 | :--- | :--- | :---: | :--- | :--- |
 | `in_Dbot` | `Dbot` | `m` | `[16.94, 23.06]` | Diâmetro inferior da sapata circular |
-| `in_Esoil` | `Esoil` | `MPa` | `[24.0645, 119.487]` | Módulo de elasticidade do solo de fundação |
 | `in_H1` | `H1` | `m` | `[0.792, 1.608]` | Espessura da borda perimetral da sapata |
 | `in_H2` | `H2` | `m` | `[0.99, 2.01]` | Altura da zona tronco-cônica da sapata |
 | `in_N` | `N` | `kN` | `[1976.09, 4414.74]` | Carga axial vertical da torre eólica |
@@ -38,7 +37,7 @@ int main(void) {
     formuladora_fem_wind_foundation_mr_t_state_t st;
     int q = -1;
     formuladora_fem_wind_foundation_mr_t_init(&st, -1.3497295);
-    double y = formuladora_fem_wind_foundation_mr_t_step(&st, 23, 25, 0.8, 1.5, 2000, 18, 0.9, 1, false, &q);
+    double y = formuladora_fem_wind_foundation_mr_t_step(&st, 23, 0.8, 1.5, 2000, 18, 0.9, 1, false, &q);
     printf("y = %.9g [MN*m/m] (quality = %d)\n", y, q);
     return 0;
 }
@@ -49,11 +48,11 @@ gcc -std=c99 -O2 -Wall -Wextra -Werror main.c -lm -o app
 ```
 
 ## 4. Vetores de Verificação Determinística
-| Quantil | Entradas (`in_Dbot` [m], `in_Esoil` [MPa], `in_H1` [m], `in_H2` [m], `in_N` [kN], `in_ecc` [m], `in_gammaG` [1]) | Saída `double` (64-bit) (`MN*m/m`) | Saída `float` (32-bit) (`MN*m/m`) |
+| Quantil | Entradas (`in_Dbot` [m], `in_H1` [m], `in_H2` [m], `in_N` [kN], `in_ecc` [m], `in_gammaG` [1]) | Saída `double` (64-bit) (`MN*m/m`) | Saída `float` (32-bit) (`MN*m/m`) |
 | :--- | :--- | ---: | ---: |
-| **P10** | `in_Dbot=20.87429`, `in_Esoil=70.29283`, `in_H1=0.93847`, `in_H2=1.90523`, `in_N=3509.7992`, `in_ecc=18.15044`, `in_gammaG=1.08364` | `-2.49592693` | `-2.495927` |
-| **P50** | `in_Dbot=23`, `in_Esoil=25`, `in_H1=0.8`, `in_H2=1.5`, `in_N=2000`, `in_ecc=18`, `in_gammaG=0.9` | `-1.54975739` | `-1.549757` |
-| **P90** | `in_Dbot=23`, `in_Esoil=25`, `in_H1=0.8`, `in_H2=1`, `in_N=2000`, `in_ecc=0`, `in_gammaG=0.9` | `0.170208278` | `0.1702083` |
+| **P10** | `in_Dbot=20.87429`, `in_H1=0.93847`, `in_H2=1.90523`, `in_N=3509.7992`, `in_ecc=18.15044`, `in_gammaG=1.08364` | `-2.52371931` | `-2.52372` |
+| **P50** | `in_Dbot=23`, `in_H1=0.8`, `in_H2=1.5`, `in_N=2000`, `in_ecc=18`, `in_gammaG=0.9` | `-1.59590911` | `-1.595909` |
+| **P90** | `in_Dbot=23`, `in_H1=0.8`, `in_H2=1`, `in_N=2000`, `in_ecc=0`, `in_gammaG=0.9` | `0.0774814927` | `0.07748149` |
 
 
 ### Variante Ultra-Compacta Sem Estado (`formuladora_fem_wind_foundation_mr_t_lean.h`)

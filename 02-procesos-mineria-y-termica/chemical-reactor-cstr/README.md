@@ -13,7 +13,7 @@
 - **[Monografía en Español (`Formuladora_Monografia_chemical_reactor_cstr_es.pdf`)](./Formuladora_Monografia_chemical_reactor_cstr_es.pdf)**
 - **[Monografia em Português do Brasil (`Formuladora_Monografia_chemical_reactor_cstr_pt_BR.pdf`)](./Formuladora_Monografia_chemical_reactor_cstr_pt_BR.pdf)**
 - **[Technical Monograph in English (`Formuladora_Monografia_chemical_reactor_cstr_en.pdf`)](./Formuladora_Monografia_chemical_reactor_cstr_en.pdf)**
-- **Expediente Auditable (`JSON` + `SHA-256`):** [`formuladora_dossier.json`](./formuladora_dossier.json) (`480ca7524bcc7036600797c1...`)
+- **Expediente Auditable (`JSON` + `SHA-256`):** [`formuladora_dossier.json`](./formuladora_dossier.json) (`041a32a33acf17f638f4063b...`)
 
 ## Síntesis Física y Contraste Simétrico (`sealed_ood_extrapolation`)
 
@@ -21,16 +21,16 @@
 - **Parámetros Calibrados:** `3` | **Variables Activas:** `C_A0, F_feed, T_react, V_liq`
 - **Ecuación Operativa (Unidades de Ingeniería):**
   ```text
-  r_prod [mol/s] = 3967.95*C_A0*V_liq*exp(-4451.97/(T_react + 273.15))/(1 + 2.53286e+8*V_liq*exp(-4451.97/(T_react + 273.15))/F_feed)
+  r_prod [mol/s] = 3968.37*C_A0*V_liq*exp(-4452.01/(T_react + 273.15))/(1 + 2.53313e+8*V_liq*exp(-4452.01/(T_react + 273.15))/F_feed)
   ```
 
 | Estimador (Mismas Filas de Entrenamiento) | $R^2$ Externo | RMSE | MAE | Sesgo Medio |
 | :--- | :---: | :---: | :---: | :---: |
-| **Ecuación Seleccionada (3 parám.)** | **`0.9999`** | **`0.00202`** | **`0.001606`** | `-3.4e-05` |
-| Gradient Boosting (`GBM`) | `0.9957` | `0.01188` | `0.008175` | `0.000821` |
-| Random Forest (`RF`) | `0.9886` | `0.01929` | `0.0129` | `0.002894` |
-| Red Neuronal (`MLP`) | `0.9968` | `0.01029` | `0.008104` | `-0.001744` |
-| Regresión Lineal (`Ridge`) | `0.9217` | `0.05045` | `0.03921` | `0.006654` |
+| **Ecuación Seleccionada (3 parám.)** | **`0.9999`** | **`0.0020`** | **`0.0016`** | `-0.0000` |
+| Gradient Boosting (`GBM`) | `0.9957` | `0.0119` | `0.0082` | `0.0008` |
+| Random Forest (`RF`) | `0.9886` | `0.0193` | `0.0129` | `0.0029` |
+| Red Neuronal (`MLP`) | `0.9968` | `0.0103` | `0.0081` | `-0.0017` |
+| Regresión Lineal (`Ridge`) | `0.9217` | `0.0505` | `0.0392` | `0.0067` |
 
 ## Diagnóstico Gráfico Fuera de Muestra
 

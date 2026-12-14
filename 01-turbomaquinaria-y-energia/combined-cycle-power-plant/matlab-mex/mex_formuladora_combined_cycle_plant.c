@@ -1,7 +1,7 @@
 /* ============================================================================ */
 /* SASUD — Sistemas Avanzados de Sudameira | Servicio: Formuladora              */
 /* Pasarela MATLAB / Simulink MEX (ISO C99): mex_formuladora_combined_cycle_plant.c */
-/* Caso: combined_cycle_plant | SHA-256 Expediente: deba3fcec88a9625eee071f4... */
+/* Caso: combined_cycle_plant | SHA-256 Expediente: 727df5ebf247a323c4ef6ff2... */
 /* Compilacion en MATLAB:  mex mex_formuladora_combined_cycle_plant.c */
 /* Uso: [y, q] = mex_formuladora_combined_cycle_plant(in_AP, in_AT, in_RH, in_V);  % opcional: (..., dt_s, reset) */
 /* ============================================================================ */

@@ -1,6 +1,6 @@
 Attribute VB_Name = "ModFrm_MiningSlurryTms"
 ' SASUD — Sistemas Avanzados de Sudameira | Servicio: Formuladora
-' Modulo VBA Determinista (ModFrm_MiningSlurryTms) | UDF: Formuladora_MiningSlurryTms | Caso: mining_slurry_tms | SHA-256: d2a2ac134fb80d413904bfc4
+' Modulo VBA Determinista (ModFrm_MiningSlurryTms) | UDF: Formuladora_MiningSlurryTms | Caso: mining_slurry_tms | SHA-256: e8b00d2e088d86d3349fcb81
 Option Explicit
 
 Private Function FrmTanh40(ByVal z As Double) As Double
@@ -39,7 +39,7 @@ Public Function Formuladora_MiningSlurryTms(ByVal in_Q_pulp As Double, ByVal in_
     si_Q_pulp_raw = (in_Q_pulp * 0.0002777777777777778) + 0
     si_dP_exc_raw = (in_dP_exc * 1000.0) + 0
     si_dP_fric_raw = (in_dP_fric * 1000.0) + 0
-    y_si_out = ((0.06491090917609064 * si_Q_pulp_raw) * (si_dP_exc_raw - (0.3383334484578687 * si_dP_fric_raw)))
+    y_si_out = (((0.0649109093420207 * si_Q_pulp_raw) * si_dP_exc_raw) * Abs((((si_dP_exc_raw - (0.3383334553898627 * si_dP_fric_raw))) / (si_dP_exc_raw))))
     out_plant = (y_si_out - 0) / 0.2777777777777778
     If (out_plant < 0) Or (out_plant > 6408.557999999999) Then GoTo DomainFault
     Formuladora_MiningSlurryTms = out_plant

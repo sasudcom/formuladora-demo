@@ -1,7 +1,7 @@
 /* ============================================================================ */
 /* SASUD — Sistemas Avanzados de Sudameira | Servicio: Formuladora              */
 /* Cabecera ISO C99 Autocontenida: formuladora_pipe_pressure_drop.h            */
-/* Caso: pipe_pressure_drop | SHA-256 Expediente: e0ca27a7c428cfb89ccce786... */
+/* Caso: pipe_pressure_drop | SHA-256 Expediente: 276470f4bd24bf9bed33860c... */
 /* ============================================================================ */
 #ifndef SASUD_FORMULADORA_PIPE_PRESSURE_DROP_H
 #define SASUD_FORMULADORA_PIPE_PRESSURE_DROP_H
@@ -67,18 +67,15 @@ static inline double formuladora_pipe_pressure_drop_step(formuladora_pipe_pressu
     if (!isfinite(g_den_1) || fabs(g_den_1) <= 1e-15) { domain_fault = true; g_den_1 = 1.0; }
     double g_rpb_2 = (((si_D_raw * si_mu_raw)) / g_den_1);
     if (!isfinite(g_rpb_2) || g_rpb_2 <= 1.0e-18) { domain_fault = true; g_rpb_2 = 1.0; }
-    if (fabs((0.9824140205184129) * log(g_rpb_2)) > 80.0) { domain_fault = true; g_rpb_2 = 1.0; }
+    if (fabs((0.909250904697876) * log(g_rpb_2)) > 80.0) { domain_fault = true; g_rpb_2 = 1.0; }
     double g_den_3 = si_D_raw;
     if (!isfinite(g_den_3) || fabs(g_den_3) <= 1e-15) { domain_fault = true; g_den_3 = 1.0; }
-    double g_rpb_4 = ((si_epsilon_raw) / g_den_3);
-    if (!isfinite(g_rpb_4) || g_rpb_4 <= 1.0e-18) { domain_fault = true; g_rpb_4 = 1.0; }
-    if (fabs((1.0978774702409912) * log(g_rpb_4)) > 80.0) { domain_fault = true; g_rpb_4 = 1.0; }
-    double g_lg_5 = ((4.4001078547774295 * pow(g_rpb_2, 0.9824140205184129)) + (0.19854280883643977 * pow(g_rpb_4, 1.0978774702409912)));
-    if (!isfinite(g_lg_5) || g_lg_5 <= 1e-18) { domain_fault = true; g_lg_5 = 1.0; }
-    const double g_pw_6 = log(g_lg_5);
-    double g_den_7 = ((si_D_raw * si_D_raw * si_D_raw * si_D_raw * si_D_raw) * (g_pw_6 * g_pw_6));
-    if (!isfinite(g_den_7) || fabs(g_den_7) <= 1e-15) { domain_fault = true; g_den_7 = 1.0; }
-    const double y_si_out = (((((1.3578468268803285 * si_L_raw) * si_rho_raw) * (si_Q_raw * si_Q_raw))) / g_den_7);
+    double g_lg_4 = ((4.318778433861608 * pow(g_rpb_2, 0.909250904697876)) + (((0.2199155127389678 * si_epsilon_raw)) / g_den_3));
+    if (!isfinite(g_lg_4) || g_lg_4 <= 1e-18) { domain_fault = true; g_lg_4 = 1.0; }
+    const double g_pw_5 = log(g_lg_4);
+    double g_den_6 = ((si_D_raw * si_D_raw * si_D_raw * si_D_raw * si_D_raw) * (g_pw_5 * g_pw_5));
+    if (!isfinite(g_den_6) || fabs(g_den_6) <= 1e-15) { domain_fault = true; g_den_6 = 1.0; }
+    const double y_si_out = (((((1.1263217889111772 * si_L_raw) * si_rho_raw) * (si_Q_raw * si_Q_raw))) / g_den_6);
     if (!isfinite(y_si_out)) { domain_fault = true; }
     if (domain_fault) {
         if (quality_code != NULL) { *quality_code = (int)FORMULADORA_PIPE_PRESSURE_DROP_QUALITY_DOMAIN_GUARD_HOLD; }

@@ -1,7 +1,7 @@
 (* ============================================================================ *)
 (* SASUD — Sistemas Avanzados de Sudameira | Servicio: Formuladora              *)
 (* Bloque Funcional Determinista IEC 61131-3: FB_Formuladora_KelmarshWindScada  *)
-(* Caso: kelmarsh_wind_scada | SHA-256 Expediente: ccc113ab043311e77d404a92... *)
+(* Caso: kelmarsh_wind_scada | SHA-256 Expediente: 68e7b435dfe88bb8773f58e1... *)
 (* Códigos de calidad (iQualityCode):                                           *)
 (*   0 = OK                  1 = NAN_OR_INF_HOLD     2 = OUT_OF_RANGE_HOLD      *)
 (*   3 = DOMAIN_GUARD_HOLD   4 = DT_MISMATCH_HOLD                               *)
@@ -28,7 +28,7 @@ VAR
     si_T_amb_raw : LREAL := 0.0;
     si_v_wind_raw : LREAL := 0.0;
     g_den_1 : LREAL := 0.0;
-    t_ssa_0 : LREAL := 0.0;
+    g_th_2 : LREAL := 0.0;
     y_si_out : LREAL := 0.0;
     rOutCandidate : LREAL := 0.0;
 END_VAR
@@ -65,10 +65,11 @@ ELSE
     xInitialized := TRUE;
 
     (* 5. Evaluación SSA con guardas de dominio matemático *)
-    t_ssa_0 := ((si_v_wind_raw) / 6.1655);
-    g_den_1 := (38.01339025 * (0.31414893662522925 + (t_ssa_0 * (((si_T_amb_raw) / 283.75) - 0.6126119587564235))));
+    g_den_1 := (si_T_amb_raw * 234.37155758637496);
     IF (g_den_1 <> g_den_1) OR (ABS(g_den_1) <= 1.0E-15) THEN xDomainFault := TRUE; g_den_1 := 1.0; END_IF;
-    y_si_out := (((-(((574426.3201266294 * (si_v_wind_raw * si_v_wind_raw)) * (0.40076814952462025 - t_ssa_0))))) / g_den_1);
+    g_th_2 := (((48.081555401696 * (si_v_wind_raw * si_v_wind_raw * si_v_wind_raw))) / g_den_1);
+    IF (g_th_2 <> g_th_2) THEN xDomainFault := TRUE; g_th_2 := 0.0; ELSIF g_th_2 > 40.0 THEN g_th_2 := 40.0; ELSIF g_th_2 < -40.0 THEN g_th_2 := -40.0; END_IF;
+    y_si_out := ((3112891.7683530645 * ((EXP(2.0 * g_th_2) - 1.0) / (EXP(2.0 * g_th_2) + 1.0))) - 35750.38624651086);
     IF (NOT xDomainFault) AND (y_si_out = y_si_out) AND (ABS(y_si_out) < 1.0E300) THEN
         rOutCandidate := (y_si_out - 0.0) / 1000.0;
         IF (rOutCandidate = rOutCandidate) AND (ABS(rOutCandidate) < 1.0E300) AND (rOutCandidate >= 0.0) AND (rOutCandidate <= 11012.486869999999) THEN

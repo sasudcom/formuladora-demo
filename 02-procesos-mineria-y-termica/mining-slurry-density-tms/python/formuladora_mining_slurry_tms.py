@@ -1,7 +1,7 @@
 """
 SASUD — Sistemas Avanzados de Sudameira | Servicio: Formuladora
 Módulo Python Determinista Autocontenido: formuladora_mining_slurry_tms.py
-Caso: mining_slurry_tms | SHA-256 Expediente: d2a2ac134fb80d413904bfc4f007b602a0200179072b071330717859f70f4b52
+Caso: mining_slurry_tms | SHA-256 Expediente: e8b00d2e088d86d3349fcb814ae6d5ece46a7f27e2a1f363fef69b8287864c08
 
 Códigos de calidad (`quality_code`):
   0 = OK
@@ -17,7 +17,7 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 import math
 
-DOSSIER_SHA256 = 'd2a2ac134fb80d413904bfc4f007b602a0200179072b071330717859f70f4b52'
+DOSSIER_SHA256 = 'e8b00d2e088d86d3349fcb814ae6d5ece46a7f27e2a1f363fef69b8287864c08'
 NOMINAL_DT_S = 1.0
 SAFE_DEFAULT_OUT = 398.32574999999997
 IS_STATEFUL = False
@@ -60,7 +60,10 @@ def step(state: FormuladoraState, in_Q_pulp: float, in_dP_exc: float, in_dP_fric
     si_dP_fric_raw = (in_dP_fric * 1000.0)
     state.initialized = True
     domain_fault = False
-    y_si_out = ((0.06491090917609064 * si_Q_pulp_raw) * (si_dP_exc_raw - (0.3383334484578687 * si_dP_fric_raw)))
+    g_den_1 = si_dP_exc_raw
+    if (not math.isfinite(g_den_1)) or abs(g_den_1) <= 1e-15:
+        domain_fault = True; g_den_1 = 1.0
+    y_si_out = (((0.0649109093420207 * si_Q_pulp_raw) * si_dP_exc_raw) * abs((((si_dP_exc_raw - (0.3383334553898627 * si_dP_fric_raw))) / g_den_1)))
     if not math.isfinite(y_si_out):
         domain_fault = True
     if domain_fault:

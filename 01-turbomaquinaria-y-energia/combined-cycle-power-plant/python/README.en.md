@@ -7,7 +7,7 @@
 **SASUD — Sistemas Avanzados de Sudameira | Service: Formuladora**  
 - **Case:** `combined_cycle_plant` — Combined-Cycle Power Plant — Net Hourly Electrical Output (UCI 294)
 - **Module:** `formuladora_combined_cycle_plant.py` (pure Python 3.10+ standard library, zero third-party dependencies)
-- **Dossier SHA-256 Fingerprint:** `deba3fcec88a9625eee071f4744f5eefc1bd4ba2360b96c0d88552802678b1d9`
+- **Dossier SHA-256 Fingerprint:** `727df5ebf247a323c4ef6ff2c0a656086feaafc70af633ba5f1d7b5d5ba0433c`
 
 ---
 
@@ -34,6 +34,6 @@ print(f"Output = {y_val:.9g} [MW] | quality_code = {q_code}")
 ## 4. Deterministic Verification Vectors
 | Quantile | Inputs (`in_AP` [mbar], `in_AT` [degC], `in_RH` [percent], `in_V` [cmHg]) | 64-bit `float` Output (`MW`) | 32-bit Reference (`MW`) |
 | :--- | :--- | ---: | ---: |
-| **P10** | `in_AP=1011.73`, `in_AT=23.7`, `in_RH=73.18`, `in_V=69.23` | `441.295052` | `441.295` |
-| **P50** | `in_AP=1012.89`, `in_AT=19.4`, `in_RH=75.53`, `in_V=49.69` | `454.518017` | `454.518` |
-| **P90** | `in_AP=1016.54`, `in_AT=10.93`, `in_RH=90.56`, `in_V=39.16` | `473.277914` | `473.278` |
+| **P10** | `in_AP=1011.73`, `in_AT=23.7`, `in_RH=73.18`, `in_V=69.23` | `441.544666` | `441.5446` |
+| **P50** | `in_AP=1012.89`, `in_AT=19.4`, `in_RH=75.53`, `in_V=49.69` | `454.95096` | `454.951` |
+| **P90** | `in_AP=1016.54`, `in_AT=10.93`, `in_RH=90.56`, `in_V=39.16` | `473.199047` | `473.199` |

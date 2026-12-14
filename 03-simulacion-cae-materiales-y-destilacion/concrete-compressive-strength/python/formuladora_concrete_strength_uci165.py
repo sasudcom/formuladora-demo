@@ -1,7 +1,7 @@
 """
 SASUD — Sistemas Avanzados de Sudameira | Servicio: Formuladora
 Módulo Python Determinista Autocontenido: formuladora_concrete_strength_uci165.py
-Caso: concrete_strength_uci165 | SHA-256 Expediente: 07636db6bfcdbf6e5728422d0b12c61060bd2a9594513885c34adc5106893c03
+Caso: concrete_strength_uci165 | SHA-256 Expediente: aec8bf8755088445bbb8dc8dcc7b12e2004081da32e33db37a1bf5b56789f9c2
 
 Códigos de calidad (`quality_code`):
   0 = OK
@@ -17,7 +17,7 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 import math
 
-DOSSIER_SHA256 = '07636db6bfcdbf6e5728422d0b12c61060bd2a9594513885c34adc5106893c03'
+DOSSIER_SHA256 = 'aec8bf8755088445bbb8dc8dcc7b12e2004081da32e33db37a1bf5b56789f9c2'
 NOMINAL_DT_S = 1.0
 SAFE_DEFAULT_OUT = 32.96
 IS_STATEFUL = False
@@ -55,7 +55,7 @@ def step(state: FormuladoraState, in_Age: float, in_Cement: float, in_Fly_Ash: f
     in_Water = float(in_Water)
     if not math.isfinite(in_Water):
         return state.last_valid_out, 1
-    input_out_of_range = ((in_Age < 0.5 or in_Age > 368.64) or (in_Cement < 97.74 or in_Cement > 532.26) or (in_Fly_Ash < 0.0 or in_Fly_Ash > 202.101) or (in_Slag < 0.0 or in_Slag > 362.99399999999997) or (in_Water < 120.548 or in_Water > 248.252))
+    input_out_of_range = ((in_Age < 0.0 or in_Age > 368.64) or (in_Cement < 97.74 or in_Cement > 532.26) or (in_Fly_Ash < 0.0 or in_Fly_Ash > 202.101) or (in_Slag < 0.0 or in_Slag > 362.99399999999997) or (in_Water < 120.548 or in_Water > 248.252))
     si_Age_raw = (in_Age * 86400.0)
     si_Cement_raw = in_Cement
     si_Fly_Ash_raw = in_Fly_Ash
@@ -63,29 +63,21 @@ def step(state: FormuladoraState, in_Age: float, in_Cement: float, in_Fly_Ash: f
     si_Water_raw = in_Water
     state.initialized = True
     domain_fault = False
-    t_ssa_0 = ((si_Cement_raw + (0.576753060641148 * si_Fly_Ash_raw)) + (0.7457829282053078 * si_Slag_raw))
-    if not math.isfinite(t_ssa_0):
-        domain_fault = True
-    g_den_1 = (t_ssa_0 + si_Water_raw)
-    if (not math.isfinite(g_den_1)) or abs(g_den_1) <= 1e-15:
-        domain_fault = True; g_den_1 = 1.0
-    g_rpb_2 = ((t_ssa_0) / g_den_1)
-    if (not math.isfinite(g_rpb_2)) or g_rpb_2 <= 1.0e-18:
-        domain_fault = True; g_rpb_2 = 1.0
-    if abs((3.463700502537962) * math.log(g_rpb_2)) > 80.0:
-        domain_fault = True; g_rpb_2 = 1.0
-    g_den_3 = si_Age_raw
+    g_sq_1 = ((si_Age_raw) / 2419200.0)
+    if (not math.isfinite(g_sq_1)) or g_sq_1 < (-1e-12):
+        domain_fault = True; g_sq_1 = 0.0
+    elif g_sq_1 < 0.0:
+        g_sq_1 = 0.0
+    g_ex_2 = (-((1.1579294839941203 * math.sqrt(g_sq_1))))
+    if (not math.isfinite(g_ex_2)) or abs(g_ex_2) > 80.0:
+        domain_fault = True; g_ex_2 = 0.0
+    g_den_3 = ((si_Cement_raw + (0.5852999193875796 * si_Fly_Ash_raw)) + (0.7642292806443151 * si_Slag_raw))
     if (not math.isfinite(g_den_3)) or abs(g_den_3) <= 1e-15:
         domain_fault = True; g_den_3 = 1.0
-    g_sq_4 = ((2419200.0) / g_den_3)
-    if (not math.isfinite(g_sq_4)) or g_sq_4 < (-1e-12):
-        domain_fault = True; g_sq_4 = 0.0
-    elif g_sq_4 < 0.0:
-        g_sq_4 = 0.0
-    g_ex_5 = (-((0.4487741833779071 * math.sqrt(g_sq_4))))
-    if (not math.isfinite(g_ex_5)) or abs(g_ex_5) > 80.0:
-        domain_fault = True; g_ex_5 = 0.0
-    y_si_out = ((244417947.31569383 * math.pow(g_rpb_2, 3.463700502537962)) * math.exp(g_ex_5))
+    g_ex_4 = (((-((2.323077391679051 * si_Water_raw)))) / g_den_3)
+    if (not math.isfinite(g_ex_4)) or abs(g_ex_4) > 80.0:
+        domain_fault = True; g_ex_4 = 0.0
+    y_si_out = ((175803175.88757226 * (1.0 - math.exp(g_ex_2))) * math.exp(g_ex_4))
     if not math.isfinite(y_si_out):
         domain_fault = True
     if domain_fault:

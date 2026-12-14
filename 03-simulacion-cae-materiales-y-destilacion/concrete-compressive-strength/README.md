@@ -13,7 +13,7 @@
 - **[Monografía en Español (`Formuladora_Monografia_concrete_strength_uci165_es.pdf`)](./Formuladora_Monografia_concrete_strength_uci165_es.pdf)**
 - **[Monografia em Português do Brasil (`Formuladora_Monografia_concrete_strength_uci165_pt_BR.pdf`)](./Formuladora_Monografia_concrete_strength_uci165_pt_BR.pdf)**
 - **[Technical Monograph in English (`Formuladora_Monografia_concrete_strength_uci165_en.pdf`)](./Formuladora_Monografia_concrete_strength_uci165_en.pdf)**
-- **Expediente Auditable (`JSON` + `SHA-256`):** [`formuladora_dossier.json`](./formuladora_dossier.json) (`07636db6bfcdbf6e5728422d...`)
+- **Expediente Auditable (`JSON` + `SHA-256`):** [`formuladora_dossier.json`](./formuladora_dossier.json) (`aec8bf8755088445bbb8dc8d...`)
 
 ## Síntesis Física y Contraste Simétrico (`sealed_ood_extrapolation`)
 
@@ -21,12 +21,12 @@
 - **Parámetros Calibrados:** `5` | **Variables Activas:** `Age, Cement, Fly_Ash, Slag, Water`
 - **Ecuación Operativa (Unidades de Ingeniería):**
   ```text
-  Strength [MPa] = 244.418*((Cement + 0.576753*Fly_Ash + 0.745783*Slag)/(Cement + 0.576753*Fly_Ash + 0.745783*Slag + Water))**3.4637*exp(-2.37469*(1/Age)**0.5)
+  Strength [MPa] = 175.803*(1 - exp(-0.218828*Age**0.5))*exp(-2.32308*Water/(Cement + 0.5853*Fly_Ash + 0.764229*Slag))
   ```
 
 | Estimador (Mismas Filas de Entrenamiento) | $R^2$ Externo | RMSE | MAE | Sesgo Medio |
 | :--- | :---: | :---: | :---: | :---: |
-| **Ecuación Seleccionada (5 parám.)** | **`0.4975`** | **`10.7775`** | **`9.2666`** | `1.9568` |
+| **Ecuación Seleccionada (5 parám.)** | **`0.5202`** | **`10.5319`** | **`9.0112`** | `2.5318` |
 | Gradient Boosting (`GBM`) | `0.5513` | `10.1845` | `9.0371` | `4.7784` |
 | Random Forest (`RF`) | `0.4075` | `11.7029` | `10.3172` | `7.9207` |
 | Red Neuronal (`MLP`) | `0.5269` | `10.4574` | `8.1376` | `0.1207` |

@@ -1,7 +1,7 @@
 /* ============================================================================ */
 /* SASUD — Sistemas Avanzados de Sudameira | Servicio: Formuladora              */
 /* Cabecera ISO C99 Autocontenida: formuladora_nasa_airfoil_ml_distilled.h     */
-/* Caso: nasa_airfoil_ml_distilled | SHA-256 Expediente: 291d57c13225b3bbb84c0674... */
+/* Caso: nasa_airfoil_ml_distilled | SHA-256 Expediente: 5c512f234511052026d62868... */
 /* ============================================================================ */
 #ifndef SASUD_FORMULADORA_NASA_AIRFOIL_ML_DISTILLED_H
 #define SASUD_FORMULADORA_NASA_AIRFOIL_ML_DISTILLED_H
@@ -62,17 +62,18 @@ static inline double formuladora_nasa_airfoil_ml_distilled_step(formuladora_nasa
     state->initialized = true;
 
     bool domain_fault = false;
-    double g_den_1 = si_U_inf_raw;
+    double g_den_1 = si_delta_star_raw;
     if (!isfinite(g_den_1) || fabs(g_den_1) <= 1e-15) { domain_fault = true; g_den_1 = 1.0; }
-    double g_lg_2 = (((si_c_raw * si_f_raw)) / g_den_1);
+    double g_lg_2 = ((si_c_raw) / g_den_1);
     if (!isfinite(g_lg_2) || g_lg_2 <= 1e-18) { domain_fault = true; g_lg_2 = 1.0; }
-    const double t_ssa_0 = log(g_lg_2);
-    if (!isfinite(t_ssa_0)) { domain_fault = true; }
-    const double g_pw_3 = (si_alpha_raw - 11.610322731284363);
-    const double g_pw_4 = (t_ssa_0 + (2.4619819736522914 * si_alpha_raw));
-    double g_den_5 = (si_delta_star_raw * si_f_raw);
-    if (!isfinite(g_den_5) || fabs(g_den_5) <= 1e-15) { domain_fault = true; g_den_5 = 1.0; }
-    const double y_si_out = ((((g_pw_3 * g_pw_3) - (t_ssa_0 * t_ssa_0)) - ((7.110481126151422 * si_alpha_raw) * (g_pw_4 * g_pw_4))) - (((0.11301500686631226 * si_U_inf_raw)) / g_den_5));
+    double g_ex_3 = (2.141549226780266 * si_alpha_raw);
+    if (!isfinite(g_ex_3) || fabs(g_ex_3) > 80.0) { domain_fault = true; g_ex_3 = 0.0; }
+    double g_den_4 = (si_c_raw * si_f_raw);
+    if (!isfinite(g_den_4) || fabs(g_den_4) <= 1e-15) { domain_fault = true; g_den_4 = 1.0; }
+    double g_lg_5 = (((0.4113851620887318 * si_U_inf_raw)) / g_den_4);
+    if (!isfinite(g_lg_5) || g_lg_5 <= 1e-18) { domain_fault = true; g_lg_5 = 1.0; }
+    const double g_pw_6 = (1.0 + (exp(g_ex_3) * log(g_lg_5)));
+    const double y_si_out = ((127.3165310154877 + log(g_lg_2)) - (g_pw_6 * g_pw_6));
     if (!isfinite(y_si_out)) { domain_fault = true; }
     if (domain_fault) {
         if (quality_code != NULL) { *quality_code = (int)FORMULADORA_NASA_AIRFOIL_ML_DISTILLED_QUALITY_DOMAIN_GUARD_HOLD; }

@@ -7,7 +7,7 @@
 **SASUD — Sistemas Avanzados de Sudameira | Servicio: Formuladora**  
 - **Caso:** `gas_turbine_co_kinetics` — Turbina de Gas Industrial — Monitoreo Predictivo de Emisiones de CO en Escape
 - **Archivos:** `formuladora_gas_turbine_co_kinetics_excel.txt` (Excel 365 sin macros) y `formuladora_gas_turbine_co_kinetics.bas` (módulo VBA `ModFrm_GasTurbineCoKinetics`, función `Formuladora_GasTurbineCoKinetics`)
-- **Huella SHA-256 del Expediente:** `ca2959ab3eaf1943593cd09ff425a76a4a66dbb665826b4b629f802eefba809f`
+- **Huella SHA-256 del Expediente:** `7ddfbb2fc5925baae3ab92bfe783f1847c3376b894e8bf873b4c871f1c24ac49`
 
 ---
 
@@ -18,8 +18,8 @@ Abra `formuladora_gas_turbine_co_kinetics_excel.txt` y copie el bloque **A) EXCE
 Pulse `Alt + F11` en Excel -> **Archivo -> Importar archivo...** -> elija `formuladora_gas_turbine_co_kinetics.bas` (módulo `ModFrm_GasTurbineCoKinetics` <= 31 caracteres, separado del nombre de función `Formuladora_GasTurbineCoKinetics` para evitar `#¿NOMBRE?`).
 
 ## 3. Vectores de Verificación Determinista
-| Cuantil | Entradas (`in_AH` [percent], `in_TIT` [degC]) | Excel / VBA (64-bit) (`mg/m3`) | 32-bit (`mg/m3`) |
+| Cuantil | Entradas (`in_TIT` [degC]) | Excel / VBA (64-bit) (`mg/m3`) | 32-bit (`mg/m3`) |
 | :--- | :--- | ---: | ---: |
-| **P10** | `in_AH=59.612`, `in_TIT=1099.9` | `0.939930137` | `0.9399289` |
-| **P50** | `in_AH=95.714`, `in_TIT=1084.7` | `1.88520772` | `1.885208` |
-| **P90** | `in_AH=62.787`, `in_TIT=1047.3` | `5.52250232` | `5.522491` |
+| **P10** | `in_TIT=1099.9` | `1.06544425` | `1.06544` |
+| **P50** | `in_TIT=1084.7` | `1.75163797` | `1.751636` |
+| **P90** | `in_TIT=1047.3` | `6.24983041` | `6.249823` |

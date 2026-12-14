@@ -1,7 +1,7 @@
 /* ============================================================================ */
 /* SASUD — Sistemas Avanzados de Sudameira | Servicio: Formuladora              */
 /* Pasarela MATLAB / Simulink MEX (ISO C99): mex_formuladora_kelmarsh_wind_scada.c */
-/* Caso: kelmarsh_wind_scada | SHA-256 Expediente: ccc113ab043311e77d404a92... */
+/* Caso: kelmarsh_wind_scada | SHA-256 Expediente: 68e7b435dfe88bb8773f58e1... */
 /* Compilacion en MATLAB:  mex mex_formuladora_kelmarsh_wind_scada.c */
 /* Uso: [y, q] = mex_formuladora_kelmarsh_wind_scada(in_T_amb, in_v_wind);  % opcional: (..., dt_s, reset) */
 /* ============================================================================ */

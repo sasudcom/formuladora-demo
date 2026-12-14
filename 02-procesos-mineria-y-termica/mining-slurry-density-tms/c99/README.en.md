@@ -7,7 +7,7 @@
 **SASUD — Sistemas Avanzados de Sudameira | Service: Formuladora**  
 - **Case:** `mining_slurry_tms` — Mineral Processing — Nuclear-Free Hydrocyclone Dry Solids Mass Tonnage (TMS)
 - **Header:** `formuladora_mining_slurry_tms.h` (header-only ISO C99, `extern "C"` C++ ready, zero heap allocation)
-- **Dossier SHA-256 Fingerprint:** `d2a2ac134fb80d413904bfc4f007b602a0200179072b071330717859f70f4b52`
+- **Dossier SHA-256 Fingerprint:** `e8b00d2e088d86d3349fcb814ae6d5ece46a7f27e2a1f363fef69b8287864c08`
 
 ---
 
@@ -48,7 +48,7 @@ gcc -std=c99 -O2 -Wall -Wextra -Werror main.c -lm -o app
 | Quantile | Inputs (`in_Q_pulp` [m3/h], `in_dP_exc` [kPa], `in_dP_fric` [kPa]) | `double` Output (64-bit) (`t/h`) | `float` Output (32-bit) (`t/h`) |
 | :--- | :--- | ---: | ---: |
 | **P10** | `in_Q_pulp=656.13`, `in_dP_exc=5.89912`, `in_dP_fric=2.00335` | `222.375978` | `222.376` |
-| **P50** | `in_Q_pulp=1077.472`, `in_dP_exc=7.41057`, `in_dP_fric=5.19248` | `395.423628` | `395.4237` |
+| **P50** | `in_Q_pulp=1077.472`, `in_dP_exc=7.41057`, `in_dP_fric=5.19248` | `395.423626` | `395.4237` |
 | **P90** | `in_Q_pulp=806.568`, `in_dP_exc=15.24597`, `in_dP_fric=3.84103` | `730.165743` | `730.1658` |
 
 

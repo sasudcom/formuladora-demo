@@ -1,6 +1,6 @@
 Attribute VB_Name = "ModFrm_CentrifugalPumpPower"
 ' SASUD — Sistemas Avanzados de Sudameira | Servicio: Formuladora
-' Modulo VBA Determinista (ModFrm_CentrifugalPumpPower) | UDF: Formuladora_CentrifugalPumpPower | Caso: centrifugal_pump_power | SHA-256: a2845ed0f81b8e0b3fa7a52e
+' Modulo VBA Determinista (ModFrm_CentrifugalPumpPower) | UDF: Formuladora_CentrifugalPumpPower | Caso: centrifugal_pump_power | SHA-256: 90caf6e0839ff60778e0e6c3
 Option Explicit
 
 Private Function FrmTanh40(ByVal z As Double) As Double
@@ -43,8 +43,8 @@ Public Function Formuladora_CentrifugalPumpPower(ByVal in_D As Double, ByVal in_
     si_mu_raw = (in_mu * 1.0) + 0
     si_n_raw = (in_n * 1.0) + 0
     si_rho_raw = (in_rho * 1.0) + 0
-    t_ssa_0 = ((si_D_raw) ^ 3)
-    y_si_out = ((((0.8044398582491697 * si_Q_raw) * si_delta_p_raw) + (((560.7910088628884 * t_ssa_0) * si_mu_raw) * ((si_n_raw) ^ 2))) + ((((4.694135029108293 * si_rho_raw) * ((si_D_raw) ^ 5)) * ((si_n_raw) ^ 3)) * (0.003573119405017348 + (((0.03832166886932885 - ((si_Q_raw) / ((t_ssa_0 * si_n_raw))))) ^ 2))))
+    t_ssa_0 = ((1.0) / (si_n_raw))
+    y_si_out = (((si_Q_raw * si_delta_p_raw) * ((1.1855663260548381 + (144476.30101797986 * (((((t_ssa_0 * si_mu_raw)) / ((((si_D_raw) ^ 2) * si_rho_raw)))) ^ (1.191615511045588)))) + (112.28930465079809 * (((0.07183270806178202 - (((t_ssa_0 * si_Q_raw)) / (((si_D_raw) ^ 3))))) ^ 2)))) + (((0.0025144405710794417 * si_rho_raw) * ((si_D_raw) ^ 5)) * ((si_n_raw) ^ 3)))
     out_plant = (y_si_out - 0) / 1.0
     If (out_plant < 0) Or (out_plant > 460541791745.7853) Then GoTo DomainFault
     Formuladora_CentrifugalPumpPower = out_plant

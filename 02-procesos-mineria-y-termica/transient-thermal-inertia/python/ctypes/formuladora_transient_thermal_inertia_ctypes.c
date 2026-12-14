@@ -1,5 +1,5 @@
 /* SASUD — Sistemas Avanzados de Sudameira | Servicio: Formuladora */
-/* Puente C99 para Python ctypes / FFI: formuladora_transient_thermal_inertia_ctypes.c | SHA-256: 0867f18cabab5f20a4140721 */
+/* Puente C99 para Python ctypes / FFI: formuladora_transient_thermal_inertia_ctypes.c | SHA-256: 0119e7f4c407f911c18bb2fd */
 #if defined(__has_include) && __has_include("../../c99/formuladora_transient_thermal_inertia.h")
 #include "../../c99/formuladora_transient_thermal_inertia.h"
 #else

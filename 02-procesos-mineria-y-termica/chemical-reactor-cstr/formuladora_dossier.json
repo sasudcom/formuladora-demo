@@ -1,7 +1,7 @@
 {
   "organization": "SASUD — Sistemas Avanzados de Sudameira",
   "service": "Formuladora",
-  "generated_utc": "2026-12-07T17:07:18.393799+00:00",
+  "generated_utc": "2026-12-14T00:41:14.487355+00:00",
   "case_id": "chemical_reactor_cstr",
   "title": "Industria Química — Tasa Molar de Producción en Reactor Continuo CSTR",
   "application_mode": "soft_sensor",
@@ -52,14 +52,14 @@
     "decision_rule_en": "\\textbf{VALIDATED} if $R^2_{\\mathrm{sel}} \\ge 0.70$, $R^2_{\\mathrm{ext}} \\ge 0.80$ and analytic continuity holds on the nominal box ($+0\\%$); \\textbf{VALIDATED FOR INTERPOLATION ONLY} if $R^2_{\\mathrm{interp}} \\ge 0.85$ (linear $R^2_{\\mathrm{interp}} \\ge 0.80$, continuous nominal box, out-of-range hold enforced) with $R^2_{\\mathrm{extrap}} < 0.80$; \\textbf{BOUNDED TREND CORRELATION} if $R^2_{\\mathrm{sel}} \\ge 0.45$ and $0.35 \\le R^2_{\\mathrm{ext}} < 0.80$ (with linear $R^2_{\\mathrm{ext}} \\ge 0$ across all external splits) beating trivial references (or if a nominal-box singularity is detected); \\textbf{NOT VALIDATED} otherwise (including any model with $R^2 < 0$ lacking validated interpolation $\\ge 0.85$)."
   },
   "selected_formula": {
-    "expression_si": "C_A0*V_liq*beta_1*kappa_1*exp(-beta_2*(-1 + ref_T_react/T_react))/(1 + V_liq*kappa_1*exp(-beta_2*(-1 + ref_T_react/T_react))/F_feed)",
-    "formula_si": "r_prod = C_A0*V_liq*beta_1*kappa_1*exp(-beta_2*(-1 + ref_T_react/T_react))/(1 + V_liq*kappa_1*exp(-beta_2*(-1 + ref_T_react/T_react))/F_feed)",
-    "formula_plant_units": "r_prod [mol/s] = 3967.95*C_A0*V_liq*exp(-4451.97/(T_react + 273.15))/(1 + 2.53286e+8*V_liq*exp(-4451.97/(T_react + 273.15))/F_feed)",
+    "expression_si": "C_A0*V_liq*beta_2*kappa_1*exp(-beta_1*(-1 + ref_T_react/T_react))/(1 + V_liq*kappa_1*exp(-beta_1*(-1 + ref_T_react/T_react))/F_feed)",
+    "formula_si": "r_prod = C_A0*V_liq*beta_2*kappa_1*exp(-beta_1*(-1 + ref_T_react/T_react))/(1 + V_liq*kappa_1*exp(-beta_1*(-1 + ref_T_react/T_react))/F_feed)",
+    "formula_plant_units": "r_prod [mol/s] = 3968.37*C_A0*V_liq*exp(-4452.01/(T_react + 273.15))/(1 + 2.53313e+8*V_liq*exp(-4452.01/(T_react + 273.15))/F_feed)",
     "equations_latex": {
-      "eq1_symbolic_si_latex": "\\begin{aligned} r_{\\mathrm{prod}} &= \\frac{C_{\\mathrm{a0}} \\cdot \\Psi_{1} \\cdot \\beta_{1}}{1 + \\frac{\\Psi_{1}}{Q_{\\mathrm{ffeed}}}} \\\\ \\Psi_{1} &= x_{\\mathrm{vliq}} \\cdot \\kappa_{1} \\cdot e^{\\beta_{2} \\cdot \\left(1 - \\frac{T_{\\mathrm{react}}^{\\mathrm{ref}}}{T_{\\mathrm{react}}}\\right)} \\end{aligned}",
-      "eq2_numeric_si_latex": "\\begin{aligned} r_{\\mathrm{prod}} &= \\frac{3967.95 \\cdot C_{\\mathrm{a0}} \\cdot \\Psi_{1}}{1 + \\frac{4221.45 \\cdot \\Psi_{1}}{Q_{\\mathrm{ffeed}}}} \\\\ \\Psi_{1} &= x_{\\mathrm{vliq}} \\cdot e^{- \\frac{4451.97}{T_{\\mathrm{react}}}} \\end{aligned}",
-      "eq3_plant_units_latex": "\\begin{aligned} r_{\\mathrm{prod}} &= \\frac{3967.95 \\cdot C_{\\mathrm{a0}} \\cdot \\Psi_{1}}{1 + \\frac{2.53286 \\cdot 10^{8} \\cdot \\Psi_{1}}{Q_{\\mathrm{ffeed}}}} \\\\ \\Psi_{1} &= x_{\\mathrm{vliq}} \\cdot e^{- \\frac{4451.97}{T_{\\mathrm{react}} + 273.15}} \\end{aligned}",
-      "plain_plant_units_str": "r_prod [mol/s] = 3967.95*C_A0*V_liq*exp(-4451.97/(T_react + 273.15))/(1 + 2.53286e+8*V_liq*exp(-4451.97/(T_react + 273.15))/F_feed)"
+      "eq1_symbolic_si_latex": "\\begin{aligned} r_{\\mathrm{prod}} &= \\frac{C_{\\mathrm{a0}} \\cdot \\Psi_{1} \\cdot \\beta_{2}}{1 + \\frac{\\Psi_{1}}{Q_{\\mathrm{ffeed}}}} \\\\ \\Psi_{1} &= x_{\\mathrm{vliq}} \\cdot \\kappa_{1} \\cdot e^{\\beta_{1} \\cdot \\left(1 - \\frac{T_{\\mathrm{react}}^{\\mathrm{ref}}}{T_{\\mathrm{react}}}\\right)} \\end{aligned}",
+      "eq2_numeric_si_latex": "\\begin{aligned} r_{\\mathrm{prod}} &= \\frac{3968.37 \\cdot C_{\\mathrm{a0}} \\cdot \\Psi_{1}}{1 + \\frac{4221.89 \\cdot \\Psi_{1}}{Q_{\\mathrm{ffeed}}}} \\\\ \\Psi_{1} &= x_{\\mathrm{vliq}} \\cdot e^{- \\frac{4452.01}{T_{\\mathrm{react}}}} \\end{aligned}",
+      "eq3_plant_units_latex": "\\begin{aligned} r_{\\mathrm{prod}} &= \\frac{3968.37 \\cdot C_{\\mathrm{a0}} \\cdot \\Psi_{1}}{1 + \\frac{2.53313 \\cdot 10^{8} \\cdot \\Psi_{1}}{Q_{\\mathrm{ffeed}}}} \\\\ \\Psi_{1} &= x_{\\mathrm{vliq}} \\cdot e^{- \\frac{4452.01}{T_{\\mathrm{react}} + 273.15}} \\end{aligned}",
+      "plain_plant_units_str": "r_prod [mol/s] = 3968.37*C_A0*V_liq*exp(-4452.01/(T_react + 273.15))/(1 + 2.53313e+8*V_liq*exp(-4452.01/(T_react + 273.15))/F_feed)"
     },
     "used_features": [
       "C_A0",
@@ -70,9 +70,9 @@
     "n_parameters": 3,
     "n_reference_anchors": 1,
     "parameters_si": {
-      "beta_1": 0.9399494476583885,
-      "kappa_1": 0.015060740068223605,
-      "beta_2": 12.543646911924494
+      "kappa_1": 0.015060759465165925,
+      "beta_1": 12.543658360645187,
+      "beta_2": 0.9399493424871194
     },
     "parameter_uncertainties": {
       "n_fitted_parameters": 3,
@@ -84,30 +84,12 @@
       "well_conditioned": true,
       "parameters": [
         {
-          "name": "beta_1",
-          "estimate_si": 0.9399494476583885,
-          "std_error_si": 0.00039149108840921777,
-          "rel_std_error_pct": 0.042,
-          "ci95_low_si": 0.9391815012825501,
-          "ci95_high_si": 0.9407173940342269,
-          "dimension": [
-            0.0,
-            0.0,
-            0.0,
-            0.0,
-            0.0,
-            0.0,
-            0.0
-          ],
-          "meaning": "Factor de rendimiento estequiométrico efectivo"
-        },
-        {
           "name": "kappa_1",
-          "estimate_si": 0.015060740068223605,
-          "std_error_si": 6.686737997601163e-05,
+          "estimate_si": 0.015060759465165925,
+          "std_error_si": 6.686730653824437e-05,
           "rel_std_error_pct": 0.444,
-          "ci95_low_si": 0.014929573450043239,
-          "ci95_high_si": 0.015191906686403972,
+          "ci95_low_si": 0.014929592991040606,
+          "ci95_high_si": 0.015191925939291244,
           "dimension": [
             0.0,
             0.0,
@@ -120,12 +102,12 @@
           "meaning": "Constante cinética de primer orden a la temperatura de referencia ref_T_react"
         },
         {
-          "name": "beta_2",
-          "estimate_si": 12.543646911924494,
-          "std_error_si": 0.04571916540583977,
+          "name": "beta_1",
+          "estimate_si": 12.543658360645187,
+          "std_error_si": 0.04571911806788106,
           "rel_std_error_pct": 0.364,
-          "ci95_low_si": 12.453964494062987,
-          "ci95_high_si": 12.633329329786001,
+          "ci95_low_si": 12.453976035641514,
+          "ci95_high_si": 12.63334068564886,
           "dimension": [
             0.0,
             0.0,
@@ -135,7 +117,25 @@
             0.0,
             0.0
           ],
-          "meaning": "Energía de activación adimensional E_a / (R * ref_T_react) en la ley de Arrhenius"
+          "meaning": "Energía de activación adimensional E_a / (R * ref_T_react)"
+        },
+        {
+          "name": "beta_2",
+          "estimate_si": 0.9399493424871194,
+          "std_error_si": 0.0003914901476285649,
+          "rel_std_error_pct": 0.042,
+          "ci95_low_si": 0.9391813979567102,
+          "ci95_high_si": 0.9407172870175285,
+          "dimension": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "meaning": "Factor estequiométrico o rendimiento molar efectivo de producto por mol de reactivo"
         }
       ],
       "reference_anchors": [
@@ -170,14 +170,14 @@
           "unit": "mol/m**3",
           "obs_min_unit": 120.012,
           "obs_max_unit": 619.863,
-          "eval_min_unit": 50.0,
+          "eval_min_unit": 20.0,
           "eval_max_unit": 1000.0,
           "obs_min_si": 120.012,
           "obs_max_si": 619.863,
-          "eval_min_si": 50.0,
+          "eval_min_si": 20.0,
           "eval_max_si": 1000.0,
           "source": "contextual_physical",
-          "rationale": "Concentraciones de alimentación diluida a concentrada físicamente viables sin precipitación en fase líquida."
+          "rationale": "Concentraciones líquidas plausibles desde alimentación diluida hasta mezcla reactiva concentrada en planta."
         },
         "F_feed": {
           "unit": "L/min",
@@ -190,33 +190,33 @@
           "eval_min_si": 8.333e-05,
           "eval_max_si": 0.0025,
           "source": "contextual_physical",
-          "rationale": "Rango operativo continuo desde carga mínima estable hasta máxima capacidad de bombeo del reactor."
+          "rationale": "Rango operativo realista de bombeo continuo desde baja carga hasta capacidad máxima nominal."
         },
         "T_react": {
           "unit": "degC",
           "obs_min_unit": 52.107,
           "obs_max_unit": 111.951,
           "eval_min_unit": 20.0,
-          "eval_max_unit": 150.0,
+          "eval_max_unit": 160.0,
           "obs_min_si": 325.257,
           "obs_max_si": 385.101,
           "eval_min_si": 293.15,
-          "eval_max_si": 423.15,
+          "eval_max_si": 433.15,
           "source": "contextual_physical",
-          "rationale": "Envolvente térmica líquida entre arranque templado y operación encamisada presurizada sin ebullición masiva."
+          "rationale": "Temperaturas de operación en fase líquida desde arranque tibio hasta régimen presurizado controlado."
         },
         "V_liq": {
           "unit": "m**3",
           "obs_min_unit": 0.3503,
           "obs_max_unit": 1.1492,
-          "eval_min_unit": 0.1,
-          "eval_max_unit": 2.0,
+          "eval_min_unit": 0.15,
+          "eval_max_unit": 1.5,
           "obs_min_si": 0.3503,
           "obs_max_si": 1.1492,
-          "eval_min_si": 0.1,
-          "eval_max_si": 2.0,
+          "eval_min_si": 0.15,
+          "eval_max_si": 1.5,
           "source": "contextual_physical",
-          "rationale": "Volumen activo de retención entre nivel mínimo de agitación y capacidad útil máxima del tanque."
+          "rationale": "Volumen activo entre nivel mínimo de agitación sumergida y capacidad máxima útil del tanque."
         }
       },
       "domain_healthy": true,
@@ -244,23 +244,25 @@
           "high_si": 0.0025
         },
         "C_A0": {
-          "low_si": 50.0,
+          "low_si": 20.0,
           "high_si": 1000.0
         },
         "T_react": {
           "low_si": 293.15,
-          "high_si": 423.15
+          "high_si": 433.15
         },
         "V_liq": {
-          "low_si": 0.10000000000000003,
-          "high_si": 2.0
+          "low_si": 0.15,
+          "high_si": 1.5
         },
         "RH_amb": {
           "low_si": 0.1,
           "high_si": 0.9500000000000001
         }
       },
-      "applied_domain_constraints": []
+      "applied_domain_constraints": [],
+      "observed_same_dim_strict_orderings": [],
+      "interior_failure_only_outside_observed_ordering": false
     },
     "collinearity_and_partials": {
       "partials_by_feature": {
@@ -268,11 +270,11 @@
           "sign_code": "strictly_increasing",
           "positive_fraction": 1.0,
           "negative_fraction": 0.0,
-          "median_partial_si": 0.0007865191747062942,
-          "p05_partial_si": 0.00031474524705788555,
-          "p95_partial_si": 0.0012511505636614688,
+          "median_partial_si": 0.0007865191862916969,
+          "p05_partial_si": 0.00031474522981945585,
+          "p95_partial_si": 0.0012511505749402104,
           "characteristic_span_si": 479.01383999999996,
-          "characteristic_effect_si": 0.37675357010969285,
+          "characteristic_effect_si": 0.37675357565926104,
           "vif": 1.01,
           "expected_open_loop_sign": "positive",
           "sign_inverted_vs_preflight": false,
@@ -284,11 +286,11 @@
           "sign_code": "strictly_increasing",
           "positive_fraction": 1.0,
           "negative_fraction": 0.0,
-          "median_partial_si": 281.5458656897563,
-          "p05_partial_si": 103.46517858475116,
-          "p95_partial_si": 485.3767478202164,
+          "median_partial_si": 281.5458760620967,
+          "p05_partial_si": 103.46518029981681,
+          "p95_partial_si": 485.3767668323889,
           "characteristic_span_si": 0.0012317974666666667,
-          "characteristic_effect_si": 0.34680748410711537,
+          "characteristic_effect_si": 0.346807496883738,
           "vif": 1.01,
           "expected_open_loop_sign": "positive",
           "sign_inverted_vs_preflight": false,
@@ -300,11 +302,11 @@
           "sign_code": "strictly_increasing",
           "positive_fraction": 1.0,
           "negative_fraction": 0.0,
-          "median_partial_si": 0.0006322366774583928,
-          "p05_partial_si": 7.406724596460432e-05,
-          "p95_partial_si": 0.0035990380557502765,
+          "median_partial_si": 0.0006322366205357786,
+          "p05_partial_si": 7.406719567023794e-05,
+          "p95_partial_si": 0.0035990382607026575,
           "characteristic_span_si": 57.48480000000001,
-          "characteristic_effect_si": 0.03634399895636022,
+          "characteristic_effect_si": 0.03634399568417513,
           "vif": 1.0,
           "expected_open_loop_sign": "positive",
           "sign_inverted_vs_preflight": false,
@@ -316,11 +318,11 @@
           "sign_code": "strictly_increasing",
           "positive_fraction": 1.0,
           "negative_fraction": 0.0,
-          "median_partial_si": 0.02545080597747848,
-          "p05_partial_si": 0.002599891862729483,
-          "p95_partial_si": 0.17538992368146314,
+          "median_partial_si": 0.025450778828263854,
+          "p05_partial_si": 0.0025998865700377345,
+          "p95_partial_si": 0.17538968730023635,
           "characteristic_span_si": 0.7605299999999999,
-          "characteristic_effect_si": 0.019356101470051706,
+          "characteristic_effect_si": 0.019356080822259508,
           "vif": 1.0,
           "expected_open_loop_sign": "positive",
           "sign_inverted_vs_preflight": false,
@@ -340,20 +342,20 @@
       "n_sample_anchors": 1,
       "parameters_si_units": [
         {
-          "name": "beta_1",
-          "si_unit": "1",
-          "si_dimension": "1 (adimensional)",
-          "has_fractional_si_exponents": false,
-          "nnz_si_axes": 0,
-          "dim_l1_norm": 0.0
-        },
-        {
           "name": "kappa_1",
           "si_unit": "s^-1",
           "si_dimension": "T^-1",
           "has_fractional_si_exponents": false,
           "nnz_si_axes": 1,
           "dim_l1_norm": 1.0
+        },
+        {
+          "name": "beta_1",
+          "si_unit": "1",
+          "si_dimension": "1 (adimensional)",
+          "has_fractional_si_exponents": false,
+          "nnz_si_axes": 0,
+          "dim_l1_norm": 0.0
         },
         {
           "name": "beta_2",
@@ -365,6 +367,8 @@
         }
       ],
       "dimensional_sponge_flags": [],
+      "partnered_scale_pin_flags": [],
+      "cross_dimensional_bridge_flags": [],
       "unpaired_same_dim_anchors": [],
       "shared_dimension_scaling": {}
     },
@@ -378,8 +382,8 @@
         "span_plant": 480.43971999999997,
         "perturbation_plant": 4.8043971999999995,
         "perturbation_span_pct": 1.0,
-        "median_output_shift_unit": 0.0037736940874695674,
-        "p95_output_shift_unit": 0.005987366910158699
+        "median_output_shift_unit": 0.0037736940314050185,
+        "p95_output_shift_unit": 0.0059873674745131375
       },
       {
         "feature": "F_feed",
@@ -390,8 +394,8 @@
         "span_plant": 73.84961799999999,
         "perturbation_plant": 0.73849618,
         "perturbation_span_pct": 1.0,
-        "median_output_shift_unit": 0.0034646652514325957,
-        "p95_output_shift_unit": 0.006039837414701394
+        "median_output_shift_unit": 0.003464665353332154,
+        "p95_output_shift_unit": 0.006039837866781977
       },
       {
         "feature": "T_react",
@@ -402,8 +406,8 @@
         "span_plant": 57.52719999999999,
         "perturbation_plant": 0.5752719999999999,
         "perturbation_span_pct": 1.0,
-        "median_output_shift_unit": 0.00037392709077588987,
-        "p95_output_shift_unit": 0.002070480307869635
+        "median_output_shift_unit": 0.00037392698500769705,
+        "p95_output_shift_unit": 0.0020704804259476166
       },
       {
         "feature": "V_liq",
@@ -414,32 +418,32 @@
         "span_plant": 0.7600459999999999,
         "perturbation_plant": 0.007600459999999999,
         "perturbation_span_pct": 1.0,
-        "median_output_shift_unit": 0.00019493251370381048,
-        "p95_output_shift_unit": 0.0013081959682594393
+        "median_output_shift_unit": 0.0001949322749653995,
+        "p95_output_shift_unit": 0.0013081954066654895
       }
     ]
   },
   "alternatives": [
     {
       "rank": 1,
-      "expression_si": "C_A0*F_feed*beta_1*exp(F_feed*(beta_2 + ref_T_react**4*log(T_react/ref_T_react)/T_react**4)/(V_liq*ref_q1))",
-      "n_parameters": 2,
-      "sel_r2": 0.99956,
-      "sel_rmse_unit": 0.003209
+      "expression_si": "C_A0*V_liq*kappa_1*exp(-beta_1*(-1 + ref_T_react/T_react))/(1 + V_liq*kappa_1*exp(-beta_1*(-1 + ref_T_react/T_react))/F_feed + V_liq*kappa_2*exp(-beta_2*(-1 + ref_T_react/T_react))/F_feed)",
+      "n_parameters": 4,
+      "sel_r2": 0.99985,
+      "sel_rmse_unit": 0.001907
     },
     {
       "rank": 2,
-      "expression_si": "C_A0*F_feed*beta_1*exp(F_feed*(T_react*beta_2/ref_T_react + ref_T_react**2*log(T_react/ref_T_react)/T_react**2)/(V_liq*ref_q1))",
+      "expression_si": "C_A0*F_feed*sqrt(F_feed*log(T_react/ref_T_react + beta_2)/(V_liq*ref_q1) + beta_1)",
       "n_parameters": 2,
-      "sel_r2": 0.99927,
-      "sel_rmse_unit": 0.004152
+      "sel_r2": 0.99836,
+      "sel_rmse_unit": 0.006206
     },
     {
       "rank": 3,
-      "expression_si": "C_A0*F_feed*beta_1*exp(F_feed*(beta_2 + ref_T_react**2*log(T_react/ref_T_react)/T_react**2)/(V_liq*ref_q1))",
-      "n_parameters": 2,
-      "sel_r2": 0.99923,
-      "sel_rmse_unit": 0.00426
+      "expression_si": "C_A0*F_feed*beta_1*(1 - exp(-V_liq*kappa_1*exp(-beta_2*(-1 + ref_T_react/T_react))/F_feed))",
+      "n_parameters": 3,
+      "sel_r2": 0.99639,
+      "sel_rmse_unit": 0.00922
     }
   ],
   "benchmarks": {
@@ -604,71 +608,71 @@
   },
   "monograph_prose_by_lang": {
     "es": {
-      "document_subtitle": "Sensor blando semiempírico calibrado de tasa molar de producción para reactor continuo CSTR — Validación externa en extrapolación sellada",
-      "executive_abstract": "Esta monografía técnica presenta el desarrollo, la calibración y la validación externa de un sensor blando semiempírico anclado para estimar en tiempo real la tasa molar de producción $r_{\\mathrm{prod}}$ ($\\mathrm{mol/s}$) en un reactor químico continuo de tanque agitado (CSTR). La estructura seleccionada por el servicio Formuladora de Sistemas Avanzados de Sudameira (SASUD) proviene de una hipótesis estructural de literatura calibrada sobre datos operativos, con tres parámetros ajustados ($\\beta_{1}$, $\\kappa_{1}$ y $\\beta_{2}$) y un ancla térmica de referencia. El modelo vincula la producción molar con el caudal volumétrico de alimentación $Q_{\\mathrm{ffeed}}$, la concentración molar de entrada $C_{\\mathrm{a0}}$, la temperatura interna del líquido $T_{\\mathrm{react}}$ y el volumen activo de retención líquida $x_{\\mathrm{vliq}}$, descartando de forma limpia la humedad relativa ambiente $\\phi_{\\mathrm{rhamb}}$ por carecer de incidencia física directa en el balance de masa del tanque cerrado.\n\nLa ecuación cumple el veredicto de \\textbf{VALIDADO} con desempeño sobresaliente tanto en selección ($R^2 = 0{,}99985$, $\\mathrm{RMSE} = 0{,}001903\\,\\mathrm{mol/s}$) como en el corte externo principal de extrapolación fuera de distribución sellada ($R^2 = 0{,}99987$, $\\mathrm{RMSE} = 0{,}002020\\,\\mathrm{mol/s}$, $\\mathrm{MAE} = 0{,}001606\\,\\mathrm{mol/s}$ y sesgo medio de $-3{,}4\\times 10^{-5}\\,\\mathrm{mol/s}$). Frente a modelos de aprendizaje automático entrenados sobre exactamente las mismas filas, la fórmula paramétrica reduce el error cuadrático medio externo entre cinco y veinticinco veces respecto a MLP ($0{,}010287\\,\\mathrm{mol/s}$), GBM ($0{,}011877\\,\\mathrm{mol/s}$), Random Forest ($0{,}019285\\,\\mathrm{mol/s}$) y regresión Ridge ($0{,}050455\\,\\mathrm{mol/s}$). Todas las variables activas exhiben un efecto estrictamente creciente sobre $r_{\\mathrm{prod}}$, la colinealidad operativa es prácticamente nula ($\\mathrm{VIF}_{\\max} = 1{,}01$) y la continuidad analítica sin polos ni singularidades fue verificada en el $100\\%$ de la envolvente física contextual definida en la Tabla 6.",
-      "section_1_introduction_and_phenomenology": "En la operación industrial de reactores continuos de tanque agitado (CSTR), la medición directa y continua de la tasa molar de producción $r_{\\mathrm{prod}}$ suele depender de analizadores en línea costosos, sujetos a tiempos muertos de muestreo, deriva de calibración o mantenimiento frecuente. La implementación de un sensor blando basado en variables de proceso robustas y de alta disponibilidad permite supervisar el rendimiento del reactor de manera continua, detectar desviaciones operativas tempranas y alimentar lazos de control avanzado sin introducir retardos analíticos.\n\nDesde el punto de vista fenomenológico, un CSTR en fase líquida con mezclado ideal opera bajo un balance molar estacionario entre el flujo convectivo de reactivo que ingresa con caudal $Q_{\\mathrm{ffeed}}$ y concentración $C_{\\mathrm{a0}}$, el consumo químico gobernado por la cinética de reacción dentro del volumen líquido activo $x_{\\mathrm{vliq}}$ y la corriente de salida. La velocidad específica de reacción responde de manera exponencial a la temperatura interna del líquido $T_{\\mathrm{react}}$ conforme a la ley de Arrhenius, mientras que el tiempo espacial de residencia —determinado por la relación entre $x_{\\mathrm{vliq}}$ y $Q_{\\mathrm{ffeed}}$— fija la fracción de conversión alcanzada antes de que la mezcla abandone el recipiente.\n\nEl conjunto de datos operativo abarca variaciones simultáneas de caudal de alimentación, concentración de entrada, volumen de retención y temperatura encamisada, incorporando además el registro de la humedad relativa ambiente $\\phi_{\\mathrm{rhamb}}$ en la nave industrial. Como corresponde a un sistema hidráulicamente cerrado en fase líquida, el proceso de selección estructural confirmó que $\\phi_{\\mathrm{rhamb}}$ no aporta capacidad predictiva genuina y la excluyó de la ecuación final, preservando exclusivamente las cuatro variables físicas que gobiernan el balance de materia y la cinética homogénea del reactor.",
-      "section_2_mathematical_derivation_and_terms": "La formulación presentada en las Ecuaciones (1), (2) y (3) corresponde a una estructura semiempírica anclada, originada a partir de una hipótesis de literatura para un CSTR isotérmico con cinética efectiva de primer orden y calibrada en unidades del Sistema Internacional. A diferencia de una regresión puramente empírica, cada bloque funcional reproduce un mecanismo físico reconocible del balance molar estacionario y respeta la homogeneidad dimensional hasta entregar $r_{\\mathrm{prod}}$ en $\\mathrm{mol/s}$.\n\nEn el numerador de la Ecuación (1), el producto de la concentración de entrada $C_{\\mathrm{a0}}$ por el volumen líquido activo $x_{\\mathrm{vliq}}$ cuantifica el inventario molar de referencia presente en el tanque, mientras que el factor $\\beta_{1}$ (adimensional, estimado en $0{,}939949$ con error estándar relativo de $0{,}042\\%$) actúa como coeficiente de rendimiento estequiométrico efectivo que vincula el reactivo consumido con el producto formado. A este término se acopla la constante cinética de primer orden a la temperatura de referencia $\\kappa_{1}$ (con dimensión de $\\mathrm{s}^{-1}$, estimada en $0{,}015061$ y error relativo de $0{,}444\\%$), modulada por el factor exponencial de Arrhenius parametrizado mediante la energía de activación adimensional $\\beta_{2}$ ($12{,}543647$, error relativo de $0{,}364\\%$) y el ancla térmica de referencia.\n\nEl denominador de la Ecuación (1) introduce la unidad más el número de Damköhler adimensional del reactor, formado por el producto del tiempo espacial ($x_{\\mathrm{vliq}}/Q_{\\mathrm{ffeed}}$ en unidades SI) y la constante cinética dependiente de la temperatura. Esta estructura racional garantiza la saturación física del proceso: cuando la cinética es lenta o el tiempo de residencia es corto, la producción crece de manera aproximadamente proporcional al volumen y a la velocidad de reacción; en cambio, cuando la temperatura es elevada o el caudal es muy bajo, el denominador limita la conversión para que la tasa molar producida nunca supere el flujo molar de alimentación disponible escalado por $\\beta_{1}$.\n\nEl análisis analítico de derivadas parciales confirma que $r_{\\mathrm{prod}}$ es estrictamente creciente con respecto a las cuatro variables activas ($C_{\\mathrm{a0}}$, $Q_{\\mathrm{ffeed}}$, $T_{\\mathrm{react}}$ y $x_{\\mathrm{vliq}}$) en todo el dominio operativo y físico evaluado, sin discrepancias de signo respecto a la física del reactor. En particular, incrementar $Q_{\\mathrm{ffeed}}$ reduce la conversión fraccional por menor tiempo de residencia, pero el aumento neto del flujo molar entrante domina en todo el rango y eleva de forma monótona la producción molar total.",
-      "section_3_sensitivity_collinearity_and_alternatives": "La identificabilidad estadística de los tres parámetros ajustados es excepcionalmente sólida. Los errores estándar relativos se mantienen por debajo del $0{,}45\\%$ en todos los casos ($0{,}042\\%$ para $\\beta_{1}$, $0{,}444\\%$ para $\\kappa_{1}$ y $0{,}364\\%$ para $\\beta_{2}$), lo que indica que el anclaje térmico en la temperatura de referencia desacopla con eficacia la constante cinética preexponencial de la energía de activación adimensional y evita el mal condicionamiento típico de la parametrización clásica de Arrhenius. Asimismo, el factor de inflación de la varianza máximo entre las variables activas alcanza $\\mathrm{VIF}_{\\max} = 1{,}01$, confirmando una ortogonalidad casi perfecta en el diseño de los datos operativos y descartando artefactos de multicolinealidad.\n\nDurante la etapa de selección estructural se evaluaron tres modelos rivales de menor complejidad paramétrica (dos parámetros ajustados y dos anclas de referencia cada uno), todos con el mismo nivel óptimo de colinealidad ($\\mathrm{VIF}_{\\max} = 1{,}01$). Sin embargo, los tres candidatos alternativos presentaron un error cuadrático medio sensiblemente superior en selección: el primer rival obtuvo $R^2 = 0{,}99956$ con $\\mathrm{RMSE} = 0{,}003209\\,\\mathrm{mol/s}$, el segundo alcanzó $R^2 = 0{,}99927$ con $\\mathrm{RMSE} = 0{,}004152\\,\\mathrm{mol/s}$, y el tercero registró $R^2 = 0{,}99923$ con $\\mathrm{RMSE} = 0{,}004260\\,\\mathrm{mol/s}$. Frente a estos valores, la ecuación seleccionada redujo el $\\mathrm{RMSE}$ de selección a $0{,}001903\\,\\mathrm{mol/s}$ ($R^2 = 0{,}99985$), justificando con claridad la incorporación del tercer parámetro físico sin comprometer la parsimonia ni la estabilidad numérica.",
-      "section_4_statistical_validation_and_figures_walkthrough": "La Figura 1a presenta el diagrama de paridad fuera de muestra correspondiente al corte externo principal de extrapolación sellada, donde los valores predichos de $r_{\\mathrm{prod}}$ se alinean con extrema precisión sobre la recta identidad frente a las mediciones experimentales ($R^2 = 0{,}99987$, $\\mathrm{RMSE} = 0{,}002020\\,\\mathrm{mol/s}$ y $\\mathrm{MAE} = 0{,}001606\\,\\mathrm{mol/s}$). La ausencia de curvatura sistemática en los extremos alto y bajo de producción demuestra que la forma racional con cinética de Arrhenius captura la ley de escala del reactor incluso fuera del rango histórico de calibración, manteniéndose además en total consistencia con el desempeño en interpolación interna ($R^2 = 0{,}99984$).\n\nEn la Figura 1b se analiza la distribución de los residuos definidos como $e = y_{\\mathrm{medido}} - y_{\\mathrm{predicho}}$, donde valores positivos indican subestimación del modelo y valores negativos indican sobreestimación. El histograma exhibe una forma simétrica y estrechamente concentrada alrededor de cero, con un sesgo medio prácticamente nulo de $-3{,}4\\times 10^{-5}\\,\\mathrm{mol/s}$, lo que descarta desplazamientos sistemáticos de calibración o colas asimétricas atribuibles a dinámicas omitidas.\n\nLa Figura 2a y la Tabla 5 comparan el error cuadrático medio en el corte externo de extrapolación sellada frente a cuatro algoritmos de aprendizaje automático entrenados sobre exactamente las mismas observaciones. Mientras la ecuación semiempírica alcanza un $\\mathrm{RMSE}$ externo de $0{,}002020\\,\\mathrm{mol/s}$, el perceptrón multicapa (MLP) registra $0{,}010287\\,\\mathrm{mol/s}$, Gradient Boosting (GBM) obtiene $0{,}011877\\,\\mathrm{mol/s}$, Random Forest asciende a $0{,}019285\\,\\mathrm{mol/s}$ y la regresión lineal Ridge llega a $0{,}050455\\,\\mathrm{mol/s}$. Esta brecha de entre cinco y veinticinco veces refleja la ventaja estructural de una ley física anclada cuando el sensor blando debe extrapolar más allá de las combinaciones observadas en entrenamiento.\n\nPor último, la Figura 2b ilustra las curvas de sensibilidad univariada \\emph{ceteris paribus} de $r_{\\mathrm{prod}}$ frente a cada variable activa manteniendo las restantes fijas en su punto nominal. En total concordancia con el análisis de derivadas parciales, las cuatro respuestas son estrictamente crecientes: $C_{\\mathrm{a0}}$ induce una respuesta lineal exacta, mientras que $Q_{\\mathrm{ffeed}}$, $T_{\\mathrm{react}}$ y $x_{\\mathrm{vliq}}$ muestran perfiles crecientes no lineales con curvatura suave y saturación progresiva gobernada por el número de Damköhler, sin oscilaciones ni extremos interiores espurios.",
-      "section_5_validity_domain_and_implementation": "Para el despliegue seguro de este modelo como sensor blando en planta es indispensable distinguir con rigor entre el dominio operativo histórico validado y la envolvente física evaluada de continuidad analítica. La precisión empírica reportada ($\\mathrm{RMSE} = 0{,}002020\\,\\mathrm{mol/s}$) rige dentro del rango histórico de validación y extrapolación observada: $C_{\\mathrm{a0}} \\in [120{,}012;\\, 619{,}863]\\,\\mathrm{mol/m^3}$, $Q_{\\mathrm{ffeed}} \\in [18{,}0958;\\, 94{,}9966]\\,\\mathrm{L/min}$, $T_{\\mathrm{react}} \\in [52{,}107;\\, 111{,}951]\\,^\\circ\\mathrm{C}$ y $x_{\\mathrm{vliq}} \\in [0{,}3503;\\, 1{,}1492]\\,\\mathrm{m^3}$. Por encima de estas cotas, la Tabla 6 documenta la verificación de continuidad matemática sin polos, singularidades ni explosiones numéricas en el $100\\%$ de la envolvente física contextual ampliada ($C_{\\mathrm{a0}} \\in [50{,}0;\\, 1000{,}0]\\,\\mathrm{mol/m^3}$, $Q_{\\mathrm{ffeed}} \\in [5{,}0;\\, 150{,}0]\\,\\mathrm{L/min}$, $T_{\\mathrm{react}} \\in [20{,}0;\\, 150{,}0]\\,^\\circ\\mathrm{C}$ y $x_{\\mathrm{vliq}} \\in [0{,}1;\\, 2{,}0]\\,\\mathrm{m^3}$); dicha verificación garantiza estabilidad algebraica ante transitorios extremos, pero no sustituye la validación empírica si el proceso cambia de régimen cinético o sufre ebullición.\n\nEn el entorno de control distribuido o PLC, las guardas de retención de entrada deben señalar advertencia cuando cualquier señal exceda el rango histórico validado y exigir validación de calidad de instrumento antes de alimentar el cálculo. Dado que la sensibilidad térmica ingresa de forma exponencial a través de $T_{\\mathrm{react}}$, una deriva no detectada en el sensor de temperatura constituye la fuente principal de error propagado hacia $r_{\\mathrm{prod}}$, seguida por desviaciones en el analizador o receta de $C_{\\mathrm{a0}}$, cuya propagación es proporcional. Por ello se recomienda incorporar comprobaciones cruzadas de plausibilidad térmica y de caudal, así como rutinas periódicas de contraste frente a muestras de laboratorio.\n\nAntes de habilitar la emisión en producción, el código desplegado debe someterse a una verificación numérica determinista contra los vectores de prueba exactos consignados en la Tabla 7, comprobando la correcta conversión interna a unidades SI (en especial $Q_{\\mathrm{ffeed}}$ de $\\mathrm{L/min}$ a $\\mathrm{m^3/s}$ y $T_{\\mathrm{react}}$ de $^\\circ\\mathrm{C}$ a $\\mathrm{K}$) y verificando que las diferencias entre la implementación objetivo y la referencia numérica se mantengan dentro de la tolerancia de punto flotante.",
+      "document_subtitle": "Formulación Semiempírica Anclada y Validación Fuera de Muestra para Sensor Virtual de Tasa Molar de Producción en Reactor CSTR",
+      "executive_abstract": "La presente monografía técnica documenta la formulación, calibración y validación externa de una ecuación semiempírica anclada para estimar la tasa molar de producción $r_{\\mathrm{prod}}$ ($\\mathrm{mol/s}$) en un reactor químico continuo de tanque agitado (CSTR) con aplicación de sensor virtual en línea. A partir de una estructura cinética de literatura calibrada sobre datos operativos en unidades del Sistema Internacional, el modelo seleccionado integra tres parámetros ajustados ($\\kappa_{1}$, $\\beta_{1}$ y $\\beta_{2}$) y un ancla térmica de referencia, operando exclusivamente sobre cuatro variables activas: el caudal volumétrico de alimentación $Q_{\\mathrm{ffeed}}$, la concentración molar de entrada $C_{\\mathrm{a0}}$, la temperatura interna del líquido $T_{\\mathrm{react}}$ y el volumen activo de retención líquida $x_{\\mathrm{vliq}}$, descartando de forma consistente la humedad relativa ambiente $\\phi_{\\mathrm{rhamb}}$.\n\nEl veredicto técnico del estudio es \\textbf{VALIDADO}. En el conjunto de selección el modelo alcanza un coeficiente de determinación $R^2 = 0.99985$ con un error cuadrático medio $\\mathrm{RMSE} = 0.001903\\,\\mathrm{mol/s}$. En la prueba externa sellada de extrapolación fuera de distribución, mantiene un desempeño sobresaliente con $R^2 = 0.99987$, $\\mathrm{RMSE} = 0.00202\\,\\mathrm{mol/s}$, $\\mathrm{MAE} = 0.001606\\,\\mathrm{mol/s}$ y un sesgo despreciable de $-0.000034\\,\\mathrm{mol/s}$, superando con amplitud a modelos de aprendizaje automático entrenados sobre idénticas observaciones (MLP, GBM, Random Forest y Ridge). El análisis de monotonicidad confirma que $r_{\\mathrm{prod}}$ es estrictamente creciente respecto de $C_{\\mathrm{a0}}$, $Q_{\\mathrm{ffeed}}$, $T_{\\mathrm{react}}$ y $x_{\\mathrm{vliq}}$, con colinealidad mínima ($\\mathrm{VIF} = 1.01$) y continuidad analítica verificada sin polos ni divergencias en el 100\\% de la envolvente física contextual evaluada en la Tabla 6.",
+      "section_1_introduction_and_phenomenology": "En la industria química de procesos continuos, el reactor de tanque agitado continuo (CSTR) constituye una unidad central para la transformación controlada de reactivos en fase líquida. Su operación cotidiana exige monitorear de manera confiable la tasa molar de producción $r_{\\mathrm{prod}}$ frente a variaciones simultáneas en el caudal volumétrico de alimentación $Q_{\\mathrm{ffeed}}$, la concentración molar de reactivo a la entrada $C_{\\mathrm{a0}}$, la temperatura interna del medio reactivo $T_{\\mathrm{react}}$ regulada por camisa térmica y el volumen activo de retención líquida $x_{\\mathrm{vliq}}$. En planta, la medición directa y continua de la producción molar suele depender de analizadores en línea costosos, con retardos de muestreo o requerimientos frecuentes de mantenimiento, lo que motiva el desarrollo de sensores virtuales robustos basados en instrumentación primaria ya instalada.\n\nDesde el punto de vista fenomenológico, el desempeño de un CSTR en estado estacionario está gobernado por el acoplamiento entre el tiempo espacial de residencia —determinado por la razón entre $x_{\\mathrm{vliq}}$ y $Q_{\\mathrm{ffeed}}$— y la cinética química activada térmicamente por $T_{\\mathrm{react}}$. Un incremento en $C_{\\mathrm{a0}}$ eleva proporcionalmente la disponibilidad de reactivo en el volumen de control, mientras que un aumento en $T_{\\mathrm{react}}$ acelera la constante de velocidad de reacción conforme a una ley exponencial de tipo Arrhenius. Por su parte, la interacción entre $x_{\\mathrm{vliq}}$ y $Q_{\\mathrm{ffeed}}$ define tanto la fracción de conversión alcanzada como el flujo molar total procesado por unidad de tiempo. Adicionalmente, en la instrumentación de nave se registra la humedad relativa ambiente $\\phi_{\\mathrm{rhamb}}$, una variable exógena al volumen de control cerrado del reactor que sirve como prueba de selectividad estructural: un modelo físicamente coherente debe rechazar su inclusión si no existe un mecanismo real de transferencia hacia la fase líquida reaccionante.",
+      "section_2_mathematical_derivation_and_terms": "La estructura seleccionada corresponde a una formulación semiempírica anclada, originada a partir de una hipótesis previa de literatura para reactores CSTR isotérmicos con cinética de primer orden y calibrada numéricamente sobre el conjunto de datos operativos. Como se presenta en el bloque de ecuaciones precedente, el modelo vincula $r_{\\mathrm{prod}}$ con las cuatro variables activas mediante tres parámetros ajustados y una temperatura de referencia que actúa como ancla de condicionamiento numérico.\n\nEl numerador de la expresión representa la tasa potencial de generación de producto en el volumen reactivo antes de la atenuación por agotamiento de reactivo. En él confluyen linealmente el inventario de reactivo a la concentración de entrada $C_{\\mathrm{a0}}$, el volumen útil del tanque $x_{\\mathrm{vliq}}$, el factor estequiométrico o rendimiento molar efectivo $\\beta_{2}$ (adimensional, estimado en $0.93995$ con error estándar relativo de $0.042\\%$) y la constante cinética efectiva a la temperatura de operación. Esta última se expresa como el producto de la constante cinética de primer orden a la temperatura de referencia $\\kappa_{1}$ (con dimensiones de $\\mathrm{s}^{-1}$, estimada en $0.015061\\,\\mathrm{s}^{-1}$ y error relativo de $0.444\\%$) por el factor exponencial de Arrhenius gobernado por la energía de activación adimensional $\\beta_{1}$ (estimada en $12.5437$ con error relativo de $0.364\\%$). El anclaje térmico respecto de la temperatura de referencia reduce drásticamente la correlación entre el factor preexponencial y la energía de activación durante la estimación no lineal.\n\nEl denominador introduce el grupo adimensional de Damköhler, definido por el producto del tiempo de residencia hidráulico (la razón entre $x_{\\mathrm{vliq}}$ y $Q_{\\mathrm{ffeed}}$ en unidades coherentes del Sistema Internacional) y la constante cinética a $T_{\\mathrm{react}}$. Al sumar la unidad a este número de Damköhler, el denominador captura la disminución de la concentración interna del reactivo respecto de $C_{\\mathrm{a0}}$ debido al mezclado perfecto del CSTR. En términos de sensibilidad direccional, la verificación de derivadas parciales confirma que $r_{\\mathrm{prod}}$ es estrictamente creciente respecto de las cuatro variables activas: $C_{\\mathrm{a0}}$, $Q_{\\mathrm{ffeed}}$, $T_{\\mathrm{react}}$ y $x_{\\mathrm{vliq}}$. En particular, aunque un mayor $Q_{\\mathrm{ffeed}}$ reduce el tiempo de residencia y la conversión fraccional, el incremento del flujo molar entrante domina en todo el dominio operativo, elevando la producción molar neta. Asimismo, la variable ambiental $\\phi_{\\mathrm{rhamb}}$ queda excluida de la estructura final, preservando la parsimonia y la fidelidad física del balance de materia.",
+      "section_3_sensitivity_collinearity_and_alternatives": "La estabilidad numérica de la ecuación seleccionada se sustenta en la independencia estadística de sus predictores activos y en la elevada precisión de sus parámetros estimados. El factor de inflación de varianza máximo entre las variables activas es $\\mathrm{VIF} = 1.01$, lo que evidencia ausencia práctica de multicolinealidad en el espacio experimental. Esta ortogonalidad, combinada con la reparametrización centrada en la temperatura de referencia, se traduce en incertidumbres relativas inferiores al $0.45\\%$ para los tres parámetros ($\\kappa_{1}$, $\\beta_{1}$ y $\\beta_{2}$), garantizando identificabilidad robusta sin sobreajuste.\n\nDurante la fase de selección estructural se evaluaron formulaciones competidoras de distinta complejidad. El candidato rival de rango 1, con 4 parámetros ajustados y 1 ancla de referencia, obtuvo un ajuste prácticamente idéntico en selección ($R^2 = 0.99985$ y $\\mathrm{RMSE} = 0.001907\\,\\mathrm{mol/s}$, con $\\mathrm{VIF} = 1.01$), pero fue descartado por introducir mayor complejidad paramétrica dentro de un margen de error equivalente, sin aportar mejora predictiva real. El rival de rango 2, más compacto con 2 parámetros y 2 anclas de referencia ($R^2 = 0.99836$, $\\mathrm{RMSE} = 0.006206\\,\\mathrm{mol/s}$), presentó una ruptura de continuidad dentro de la envolvente física evaluada, lo que compromete su seguridad operativa como sensor virtual. Finalmente, el rival de rango 3, con 3 parámetros y 1 ancla ($R^2 = 0.99639$, $\\mathrm{RMSE} = 0.00922\\,\\mathrm{mol/s}$), exhibió un error cuadrático medio sustancialmente mayor en selección. En consecuencia, la estructura elegida ofrece el equilibrio óptimo entre exactitud, parsimonia y continuidad analítica.",
+      "section_4_statistical_validation_and_figures_walkthrough": "La Figura 1a presenta el diagrama de paridad fuera de muestra correspondiente al corte externo sellado de extrapolación fuera de distribución. Los puntos predichos se alinean con precisión notable a lo largo de la diagonal identidad en todo el intervalo de producción molar, alcanzando un $R^2 = 0.99987$ y un $\\mathrm{RMSE} = 0.00202\\,\\mathrm{mol/s}$, valores plenamente consistentes con el desempeño en interpolación ($R^2 = 0.99984$) y en selección ($R^2 = 0.99985$). Esta estabilidad al proyectar fuera del rango de entrenamiento confirma que la ley semiempírica captura la dinámica subyacente del reactor en lugar de memorizar patrones locales.\n\nLa Figura 1b muestra la distribución empírica de los residuos, definidos como $e = y_{\\mathrm{medido}} - y_{\\mathrm{predicho}}$, donde $e > 0$ indica subestimación y $e < 0$ sobreestimación del modelo. El histograma exhibe una forma estrecha, simétrica y centrada en torno a cero, con un error absoluto medio $\\mathrm{MAE} = 0.001606\\,\\mathrm{mol/s}$ y un sesgo medio prácticamente nulo de $-0.000034\\,\\mathrm{mol/s}$. La ausencia de colas pesadas o asimetrías sistemáticas descarta errores estructurales no modelados en el régimen evaluado.\n\nEn la Figura 2a y la Tabla 5 se contrasta el error cuadrático medio externo de la ecuación seleccionada frente a cuatro modelos de aprendizaje automático entrenados sobre exactamente las mismas filas de datos. Mientras la fórmula semiempírica registra un $\\mathrm{RMSE} = 0.00202\\,\\mathrm{mol/s}$, el perceptrón multicapa (MLP) alcanza $0.010287\\,\\mathrm{mol/s}$, el modelo de potenciamiento por gradiente (GBM) obtiene $0.011877\\,\\mathrm{mol/s}$, Random Forest llega a $0.019285\\,\\mathrm{mol/s}$ y la regresión Ridge se sitúa en $0.050455\\,\\mathrm{mol/s}$. La formulación analítica reduce el error de extrapolación en más de cinco veces respecto del mejor competidor de caja negra, demostrando la superioridad de incorporar estructura cinética y de balance de materia en tareas de extrapolación.\n\nLa Figura 2b ilustra el análisis de sensibilidad univariada \\emph{ceteris paribus}, variando cada entrada activa a lo largo de su rango mientras las restantes permanecen fijas en sus valores nominales. En concordancia exacta con el análisis de derivadas parciales, las cuatro curvas responden de manera estrictamente monótona creciente: $r_{\\mathrm{prod}}$ aumenta linealmente con $C_{\\mathrm{a0}}$ y de forma suave y monótona con $Q_{\\mathrm{ffeed}}$, $T_{\\mathrm{react}}$ y $x_{\\mathrm{vliq}}$, reflejando la saturación gradual asociada al número de Damköhler sin presentar oscilaciones artificiales ni extremos espurios.",
+      "section_5_validity_domain_and_implementation": "Para la implementación en planta como sensor virtual, es indispensable distinguir con rigor entre el dominio operativo histórico validado —donde rigen las métricas empíricas de error reportadas— y la envolvente física contextual evaluada en la Tabla 6. El rango histórico observado abarca $C_{\\mathrm{a0}} \\in [120.012,\\,619.863]\\,\\mathrm{mol/m^3}$, $Q_{\\mathrm{ffeed}} \\in [18.0958,\\,94.9966]\\,\\mathrm{L/min}$, $T_{\\mathrm{react}} \\in [52.107,\\,111.951]\\,^\\circ\\mathrm{C}$ y $x_{\\mathrm{vliq}} \\in [0.3503,\\,1.1492]\\,\\mathrm{m^3}$. Por su parte, la verificación de continuidad analítica confirma que la ecuación está libre de polos, singularidades y divergencias en el 100\\% de la envolvente física contextual extendida ($C_{\\mathrm{a0}} \\in [20.0,\\,1000.0]\\,\\mathrm{mol/m^3}$, $Q_{\\mathrm{ffeed}} \\in [5.0,\\,150.0]\\,\\mathrm{L/min}$, $T_{\\mathrm{react}} \\in [20.0,\\,160.0]\\,^\\circ\\mathrm{C}$ y $x_{\\mathrm{vliq}} \\in [0.15,\\,1.5]\\,\\mathrm{m^3}$). Sin embargo, las garantías de exactitud estadística corresponden estrictamente al dominio validado; por ello, el algoritmo de campo debe incorporar guardas de retención y banderas de advertencia cuando alguna señal supere los límites históricos.\n\nDado su rol de sensor virtual en línea, conviene monitorear la propagación de deriva instrumental en los transmisores primarios. Debido a la dependencia exponencial de la constante cinética con la temperatura absoluta, una deriva sistemática en la termocupla de $T_{\\mathrm{react}}$ constituye la fuente más sensible de sesgo en $r_{\\mathrm{prod}}$, seguida por errores de calibración en el analizador o dosificador que define $C_{\\mathrm{a0}}$ (efecto proporcional directo). Las desviaciones en el caudalímetro de $Q_{\\mathrm{ffeed}}$ y en el transmisor de nivel asociado a $x_{\\mathrm{vliq}}$ se propagan de forma amortiguada a través del término de Damköhler, pero requieren verificación periódica de cero y alcance. Antes de habilitar la ejecución en el controlador lógico programable (PLC) o sistema de control distribuido (DCS), el código desplegado en la arquitectura de SASUD (Sistemas Avanzados de Sudameira) debe someterse a una prueba determinista de concordancia numérica frente a los puntos de referencia de la Tabla 7, asegurando conversión exacta de unidades ($\\mathrm{L/min}$ a $\\mathrm{m^3/s}$ y $^\\circ\\mathrm{C}$ a $\\mathrm{K}$) y reproducibilidad dentro de la tolerancia de punto flotante.",
       "parameter_meanings_localized": [
         {
-          "name": "beta_1",
-          "meaning": "Factor adimensional de rendimiento estequiométrico efectivo del reactor"
+          "name": "kappa_1",
+          "meaning": "Constante cinética de primer orden a la temperatura de referencia del reactor"
         },
         {
-          "name": "kappa_1",
-          "meaning": "Constante cinética de primer orden evaluada a la temperatura de referencia"
+          "name": "beta_1",
+          "meaning": "Energía de activación adimensional normalizada respecto a la temperatura de referencia"
         },
         {
           "name": "beta_2",
-          "meaning": "Energía de activación adimensional normalizada en la ley de Arrhenius"
+          "meaning": "Factor estequiométrico o rendimiento molar efectivo de producto por mol de reactivo"
         }
       ]
     },
     "pt-BR": {
-      "document_subtitle": "Modelagem Semiempírica Ancorada e Validação Externa de Sensor Virtual para a Taxa Molar de Produção em Reator Contínuo CSTR",
-      "executive_abstract": "Esta monografia técnica apresenta o desenvolvimento, a calibração paramétrica e a validação externa de uma equação explícita para estimativa em tempo real da taxa molar de produção $r_{\\mathrm{prod}}$ (em $\\mathrm{mol/s}$) em um reator químico contínuo de tanque agitado (CSTR), destinada à operação em regime de sensor virtual. Partindo de uma hipótese estrutural prévia da literatura de engenharia de reações químicas, a formulação semiempírica ancorada acopla o balanço molar estacionário de reação de primeira ordem à cinética de Arrhenius referenciada, retendo quatro variáveis operacionais ativas — concentração molar de entrada $C_{\\mathrm{a0}}$, vazão volumétrica de alimentação $Q_{\\mathrm{ffeed}}$, temperatura interna do líquido $T_{\\mathrm{react}}$ e volume ativo de retenção $x_{\\mathrm{vliq}}$ — e descartando a umidade relativa ambiente $\\phi_{\\mathrm{rhamb}}$ por ausência de influência física mensurável. O modelo utiliza três parâmetros calibrados ($\\beta_{1}$, $\\kappa_{1}$ e $\\beta_{2}$) e uma âncora de temperatura de referência, apresentando resposta estritamente crescente com relação a todas as quatro variáveis ativas. O veredito de validação é \\textbf{VALIDADO}: no conjunto de seleção obteve-se $R^2 = 0{,}99985$ ($\\mathrm{RMSE} = 0{,}001903\\ \\mathrm{mol/s}$), enquanto no corte externo selado de extrapolação fora da distribuição alcançou-se $R^2 = 0{,}99987$, $\\mathrm{RMSE} = 0{,}00202\\ \\mathrm{mol/s}$, $\\mathrm{MAE} = 0{,}001606\\ \\mathrm{mol/s}$ e viés residual de $-3{,}4 \\times 10^{-5}\\ \\mathrm{mol/s}$, superando amplamente referências de aprendizado de máquina treinadas sobre os mesmos dados. A continuidade analítica livre de polos foi verificada em $100\\%$ da envoltória física contextual avaliada na Tabela 6, mantendo-se a garantia empírica de precisão estritamente restrita à faixa histórica validada.",
-      "section_1_introduction_and_phenomenology": "Em processos contínuos da indústria química conduzidos em reatores de tanque agitado (CSTR), o monitoramento direto e contínuo da taxa molar de produção $r_{\\mathrm{prod}}$ frequentemente exige analisadores de composição em linha de elevado custo de aquisição, latência de amostragem e manutenção intensiva. A implementação de um sensor virtual determinístico, alimentado por instrumentação de campo convencional — vazão volumétrica de alimentação $Q_{\\mathrm{ffeed}}$, concentração molar de reagente na entrada $C_{\\mathrm{a0}}$, temperatura interna do meio reacional encamisado $T_{\\mathrm{react}}$ e volume ativo de retenção líquida $x_{\\mathrm{vliq}}$ — permite inferir $r_{\\mathrm{prod}}$ em tempo real com transparência física e baixa carga computacional. Do ponto de vista fenomenológico, a conversão em um CSTR isotérmico em regime permanente resulta da competição entre o tempo espacial de residência no vaso, governado pela razão entre $x_{\\mathrm{vliq}}$ e $Q_{\\mathrm{ffeed}}$, e a velocidade intrínseca de reação, fortemente dependente de $T_{\\mathrm{react}}$ segundo a lei exponencial de Arrhenius. Elevações em $C_{\\mathrm{a0}}$ ampliam proporcionalmente a força motriz molar de alimentação, enquanto incrementos em $x_{\\mathrm{vliq}}$ ou $T_{\\mathrm{react}}$ aumentam a fração convertida no interior do tanque; por sua vez, o aumento de $Q_{\\mathrm{ffeed}}$ eleva o fluxo molar total alimentado e, embora reduza o tempo de residência individual, resulta em incremento líquido da taxa molar produzida. Embora a umidade relativa ambiente do galpão $\\phi_{\\mathrm{rhamb}}$ conste nos registros de planta, trata-se de uma grandeza externa ao vaso selado sem acoplamento direto com a cinética em fase líquida, razão pela qual foi excluída da estrutura selecionada.",
-      "section_2_mathematical_derivation_and_terms": "As Equações (1), (2) e (3) apresentadas acima correspondem a uma estrutura semiempírica ancorada calibrada a partir de uma hipótese prévia da literatura para reatores CSTR com cinética efetiva de primeira ordem, sem reivindicar derivação analítica integral a partir de primeiros princípios microscópicos. O numerador da expressão combina a carga molar potencial no volume reacional, dada pelo produto $C_{\\mathrm{a0}} \\, x_{\\mathrm{vliq}}$, com o fator de rendimento estequiométrico efetivo adimensional $\\beta_{1}$ e com a taxa cinética específica dependente da temperatura, formada pelo produto de $\\kappa_{1}$ (constante cinética de primeira ordem na temperatura de referência, em $\\mathrm{s^{-1}}$) pelo termo exponencial de Arrhenius parametrizado pela energia de ativação adimensional $\\beta_{2}$ e pela razão entre a temperatura absoluta de referência e $T_{\\mathrm{react}}$ em escala absoluta. No denominador, o grupo adimensional de Damköhler efetivo — composto pelo produto do tempo espacial $x_{\\mathrm{vliq}} / Q_{\\mathrm{ffeed}}$ pela constante cinética térmica — soma-se à unidade, capturando o regime assintótico de diluição e a saturação da conversão em tempos de residência elevados. A ancoragem na temperatura de referência reduz drasticamente a correlação paramétrica entre o fator pré-exponencial $\\kappa_{1}$ e a energia de ativação adimensional $\\beta_{2}$, garantindo excelente condicionamento numérico na estimação. Em conformidade com a análise das derivadas parciais da estrutura calibrada, $r_{\\mathrm{prod}}$ comporta-se de maneira estritamente crescente em relação a $C_{\\mathrm{a0}}$, $Q_{\\mathrm{ffeed}}$, $T_{\\mathrm{react}}$ e $x_{\\mathrm{vliq}}$ em todo o domínio físico avaliado, sem inversões de sinal ou singularidades internas.",
-      "section_3_sensitivity_collinearity_and_alternatives": "A estabilidade estatística da formulação selecionada evidencia-se pela baixa incerteza relativa dos três parâmetros calibrados: $\\beta_{1} = 0{,}939949$ com erro padrão relativo de $0{,}042\\%$, $\\kappa_{1} = 0{,}015061\\ \\mathrm{s^{-1}}$ com erro padrão relativo de $0{,}444\\%$ e $\\beta_{2} = 12{,}543647$ com erro padrão relativo de $0{,}364\\%$. A verificação de colinearidade entre as quatro variáveis operacionais ativas resultou em um fator de inflação de variância máximo de $\\mathrm{VIF} = 1{,}01$, indicando ortogonalidade quase perfeita no espaço experimental e ausência de redundância linear capaz de degradar a identificabilidade paramétrica. A variável ambiental $\\phi_{\\mathrm{rhamb}}$ foi descartada durante a seleção por não contribuir para a redução do erro residual. Na comparação com as três estruturas rivais avaliadas na Tabela 4 — todas com dois parâmetros ajustáveis, duas âncoras de referência e $\\mathrm{VIF} = 1{,}01$ —, a equação selecionada apresentou desempenho consistentemente superior na partição de seleção: seu $\\mathrm{RMSE}$ de $0{,}001903\\ \\mathrm{mol/s}$ ($R^2 = 0{,}99985$) é substancialmente inferior ao do primeiro rival ($\\mathrm{RMSE} = 0{,}003209\\ \\mathrm{mol/s}$, $R^2 = 0{,}99956$), do segundo rival ($\\mathrm{RMSE} = 0{,}004152\\ \\mathrm{mol/s}$, $R^2 = 0{,}99927$) e do terceiro rival ($\\mathrm{RMSE} = 0{,}004260\\ \\mathrm{mol/s}$, $R^2 = 0{,}99923$). Assim, o acréscimo de apenas um parâmetro livre em relação às alternativas rivais justificou-se plenamente pela expressiva redução do erro quadrático médio na seleção, mantendo-se elevada parcimônia estrutural e precisão paramétrica.",
-      "section_4_statistical_validation_and_figures_walkthrough": "A Figura 1a apresenta o gráfico de paridade fora da amostra no corte externo selado de extrapolação, no qual os valores previstos de $r_{\\mathrm{prod}}$ alinham-se de forma estreita à diagonal de identidade em toda a faixa de operação, refletindo $R^2 = 0{,}99987$, $\\mathrm{RMSE} = 0{,}00202\\ \\mathrm{mol/s}$ e $\\mathrm{MAE} = 0{,}001606\\ \\mathrm{mol/s}$, consistentes com o desempenho em interpolação ($R^2 = 0{,}99984$) e na seleção ($R^2 = 0{,}99985$). Na Figura 1b, o histograma de resíduos — definidos como $e = y_{\\mathrm{medido}} - y_{\\mathrm{previsto}}$, em que $e > 0$ indica subestimação e $e < 0$ indica superestimação — exibe distribuição concentrada e aproximadamente simétrica em torno de zero, com viés médio de $-3{,}4 \\times 10^{-5}\\ \\mathrm{mol/s}$, o que caracteriza uma superestimação média desprezível frente à escala do processo e ausência de desvios sistemáticos relevantes. A Figura 2a e a Tabela 5 confrontam o $\\mathrm{RMSE}$ externo da equação selecionada com modelos empíricos de caixa preta treinados sobre exatamente as mesmas linhas de dados: enquanto a formulação semiempírica atinge $0{,}00202\\ \\mathrm{mol/s}$, os modelos MLP ($0{,}010287\\ \\mathrm{mol/s}$), GBM ($0{,}011877\\ \\mathrm{mol/s}$), Random Forest ($0{,}019285\\ \\mathrm{mol/s}$) e Ridge ($0{,}050455\\ \\mathrm{mol/s}$) apresentam erros entre cinco e vinte e cinco vezes superiores sob extrapolação, confirmando a vantagem estrutural do acoplamento físico. Por fim, a Figura 2b ilustra as curvas de sensibilidade univariada ceteris paribus de $r_{\\mathrm{prod}}$ em relação a cada variável ativa, confirmando respostas suaves e estritamente crescentes para $C_{\\mathrm{a0}}$, $Q_{\\mathrm{ffeed}}$, $T_{\\mathrm{react}}$ e $x_{\\mathrm{vliq}}$, em pleno acordo com a análise analítica de monotonicidade e sem oscilações espúrias.",
-      "section_5_validity_domain_and_implementation": "Para a implantação segura em ambiente industrial como sensor virtual pela SASUD (Sistemas Avançados de Sudameira), deve-se distinguir rigorosamente a faixa operacional histórica validada — onde vigora a garantia empírica de $\\mathrm{RMSE} = 0{,}00202\\ \\mathrm{mol/s}$ — da envoltória física contextual avaliada para continuidade analítica. Os guardas de entrada do domínio histórico observado correspondem a $C_{\\mathrm{a0}} \\in [120{,}012;\\ 619{,}863]\\ \\mathrm{mol/m^3}$, $Q_{\\mathrm{ffeed}} \\in [18{,}0958;\\ 94{,}9966]\\ \\mathrm{L/min}$, $T_{\\mathrm{react}} \\in [52{,}107;\\ 111{,}951]\\ ^\\circ\\mathrm{C}$ e $x_{\\mathrm{vliq}} \\in [0{,}3503;\\ 1{,}1492]\\ \\mathrm{m^3}$. A verificação simbólica e numérica de domínio confirmou que $100\\%$ da envoltória física contextual definida na Tabela 6 ($C_{\\mathrm{a0}} \\in [50{,}0;\\ 1000{,}0]\\ \\mathrm{mol/m^3}$, $Q_{\\mathrm{ffeed}} \\in [5{,}0;\\ 150{,}0]\\ \\mathrm{L/min}$, $T_{\\mathrm{react}} \\in [20{,}0;\\ 150{,}0]\\ ^\\circ\\mathrm{C}$ e $x_{\\mathrm{vliq}} \\in [0{,}1;\\ 2{,}0]\\ \\mathrm{m^3}$) é inteiramente livre de polos, singularidades internas ou divergências numéricas; contudo, operações fora da faixa histórica observada devem acionar sinalização de extrapolação no sistema supervisório. Em operação contínua, a sensibilidade exponencial à temperatura $T_{\\mathrm{react}}$ torna a calibração periódica dos sensores térmicos prioritária para evitar deriva sistemática na inferência de $r_{\\mathrm{prod}}$, acompanhada de verificação rotineira dos transmissores de vazão, nível e concentração de entrada. A implementação em CLP ou sistema supervisório deve realizar a conversão explícita de $Q_{\\mathrm{ffeed}}$ para $\\mathrm{m^3/s}$ e de $T_{\\mathrm{react}}$ para escala absoluta em $\\mathrm{K}$ antes da avaliação algébrica, com conferência determinística dos pontos de teste em precisão simples e dupla especificados na Tabela 7.",
+      "document_subtitle": "Monografia Técnica de Engenharia — Sensor Virtual Validado para Taxa Molar de Produção em Reator Contínuo CSTR",
+      "executive_abstract": "Esta monografia técnica apresenta o desenvolvimento, a calibração e a validação externa de uma formulação semiempírica ancorada para estimativa em tempo real da taxa molar de produção $r_{\\mathrm{prod}}$ (em $\\mathrm{mol/s}$) em um reator químico contínuo de tanque agitado (CSTR), desenvolvida pelo serviço Formuladora da SASUD (Sistemas Avançados de Sudameira) para operação em modo de sensor virtual. A estrutura selecionada origina-se de uma hipótese prévia de literatura calibrada com três parâmetros ajustáveis ($\\kappa_{1}$, $\\beta_{1}$ e $\\beta_{2}$) e uma âncora de temperatura de referência, alcançando o veredito \\textbf{VALIDADO} segundo os critérios estatísticos e de continuidade analítica estabelecidos.\n\nNo conjunto de seleção, o modelo atingiu coeficiente de determinação $R^2_{\\mathrm{sel}} = 0{,}99985$ e raiz do erro quadrático médio $\\mathrm{RMSE}_{\\mathrm{sel}} = 0{,}001903\\,\\mathrm{mol/s}$. Na avaliação externa selada em regime de extrapolação fora da distribuição (OOD), o desempenho manteve-se estável, com $R^2_{\\mathrm{ext}} = 0{,}99987$, $\\mathrm{RMSE}_{\\mathrm{ext}} = 0{,}002020\\,\\mathrm{mol/s}$, erro absoluto médio $\\mathrm{MAE}_{\\mathrm{ext}} = 0{,}001606\\,\\mathrm{mol/s}$ e viés desprezível de $-3{,}4 \\times 10^{-5}\\,\\mathrm{mol/s}$, superando amplamente referências de aprendizado de máquina treinadas sobre os mesmos registros (MLP, GBM, Random Forest e Ridge). A resposta prevista de $r_{\\mathrm{prod}}$ é estritamente crescente em relação às quatro variáveis de processo ativas ($Q_{\\mathrm{ffeed}}$, $C_{\\mathrm{a0}}$, $T_{\\mathrm{react}}$ e $x_{\\mathrm{vliq}}$), enquanto a umidade relativa ambiente ($\\phi_{\\mathrm{rhamb}}$) foi descartada por ausência de influência física. A verificação de domínio confirmou continuidade analítica livre de polos em $100\\%$ da envoltória física contextual da Tabela 6, sem falhas interiores, habilitando a emissão determinística de código para implantação como sensor virtual sob guardas operacionais na faixa histórica validada.",
+      "section_1_introduction_and_phenomenology": "Reatores contínuos de tanque agitado (CSTR) constituem unidades fundamentais na indústria química de processo, operando sob mistura perfeita idealizada na qual a composição e a temperatura internas do líquido equivalem às da corrente de saída. O monitoramento contínuo da taxa molar de produção $r_{\\mathrm{prod}}$ é crítico para o controle de qualidade, o balanço de massa da planta e a otimização energética; contudo, analisadores de composição em linha apresentam frequentemente atrasos de transporte, elevados custos de manutenção e suscetibilidade a incrustações. Nesse contexto, a implantação de um sensor virtual baseado em variáveis de processo amplamente instrumentadas — vazão volumétrica de alimentação líquida $Q_{\\mathrm{ffeed}}$, concentração molar do reagente na entrada $C_{\\mathrm{a0}}$, temperatura interna do líquido $T_{\\mathrm{react}}$ e volume ativo de retenção líquida $x_{\\mathrm{vliq}}$ — oferece uma alternativa determinística de baixa latência para inferência contínua.\n\nDo ponto de vista fenomenológico, a produção molar em um CSTR em fase líquida resulta do acoplamento direto entre a cinética química ativada termicamente e o tempo de residência hidráulico do reagente no vaso. O aumento da temperatura interna $T_{\\mathrm{react}}$ acelera exponencialmente a constante cinética de reação, ao passo que o aumento do volume ativo $x_{\\mathrm{vliq}}$ ou da concentração de alimentação $C_{\\mathrm{a0}}$ amplia a massa reagente disponível por unidade de tempo. Por sua vez, a vazão volumétrica $Q_{\\mathrm{ffeed}}$ eleva o suprimento molar de entrada simultaneamente à redução do tempo médio de residência, produzindo um incremento líquido monotônico na taxa de produção dentro do regime operacional estudado. Adicionalmente, a variável ambiental de umidade relativa no galpão ($\\phi_{\\mathrm{rhamb}}$) foi registrada no histórico da planta, mas, por tratar-se de um sistema reagente em fase líquida confinado em vaso encamisado, sua exclusão pelo algoritmo de seleção confirma a aderência física do modelo.",
+      "section_2_mathematical_derivation_and_terms": "As Equações (1), (2) e (3), apresentadas no quadro acima, consolidam a formulação semiempírica ancorada calibrada a partir de uma hipótese estrutural de literatura para cinética de primeira ordem em CSTR ideal. Em vez de recorrer a uma regressão puramente empírica, a estrutura preserva o balanço molar em regime permanente acoplado a uma lei de Arrhenius reparametrizada em torno de uma temperatura absoluta de referência, o que reduz drasticamente a correlação numérica entre o fator pré-exponencial e a energia de ativação durante o ajuste não linear.\n\nNo numerador da expressão, o produto da concentração molar de entrada $C_{\\mathrm{a0}}$ pelo volume ativo de retenção líquida $x_{\\mathrm{vliq}}$, multiplicado pela constante cinética de referência $\\kappa_{1}$ e pelo termo exponencial térmico governado por $\\beta_{1}$, representa a taxa intrínseca de consumo do reagente na ausência de diluição por mistura completa. O fator $\\beta_{2}$ atua como coeficiente estequiométrico ou rendimento molar efetivo, convertendo mols de reagente consumidos em mols de produto formado ($r_{\\mathrm{prod}}$). A dimensão física de $\\kappa_{1}$ corresponde ao inverso do tempo ($\\mathrm{s}^{-1}$), enquanto $\\beta_{1}$ e $\\beta_{2}$ são estritamente adimensionais.\n\nNo denominador, o grupo adimensional formado pela razão entre o produto do volume líquido $x_{\\mathrm{vliq}}$ pela constante cinética ajustada à temperatura $T_{\\mathrm{react}}$ e a vazão volumétrica de alimentação $Q_{\\mathrm{ffeed}}$ equivale ao número de Damköhler de primeira ordem. A soma da unidade a esse grupo adimensional captura o efeito de diluição característico do CSTR: quando o número de Damköhler é pequeno, a taxa de produção aproxima-se do regime limitado pela cinética; quando é elevado, o denominador satura o crescimento cinético e a produção tende ao limite imposto pelo suprimento molar convectivo ($Q_{\\mathrm{ffeed}} C_{\\mathrm{a0}} \\beta_{2}$). Essa arquitetura garante que as derivadas parciais de $r_{\\mathrm{prod}}$ em relação a $C_{\\mathrm{a0}}$, $Q_{\\mathrm{ffeed}}$, $T_{\\mathrm{react}}$ e $x_{\\mathrm{vliq}}$ permaneçam estritamente positivas em toda a região fisicamente admissível, sem polos nem oscilações espúrias.",
+      "section_3_sensitivity_collinearity_and_alternatives": "A estabilidade estatística da calibração foi verificada por meio da análise de colinearidade entre as variáveis ativas e da incerteza relativa dos parâmetros estimados. O fator de inflação de variância máximo entre os preditores ativos situou-se em $\\mathrm{VIF}_{\\max} = 1{,}01$, indicando ortogonalidade quase perfeita no espaço experimental e ausência de multicolinearidade prejudicial. Como consequência direta desse condicionamento favorável e da ancoragem da temperatura de referência, os erros-padrão relativos dos três parâmetros calibrados permaneceram notavelmente reduzidos: $0{,}444\\%$ para $\\kappa_{1}$ ($0{,}01506\\,\\mathrm{s}^{-1}$), $0{,}364\\%$ para $\\beta_{1}$ ($12{,}5437$) e $0{,}042\\%$ para $\\beta_{2}$ ($0{,}93995$).\n\nA análise de monotonicidade das derivadas parciais confirmou coerência física integral em todo o domínio avaliado: $r_{\\mathrm{prod}}$ exibe comportamento estritamente crescente em relação a $C_{\\mathrm{a0}}$, $Q_{\\mathrm{ffeed}}$, $T_{\\mathrm{react}}$ e $x_{\\mathrm{vliq}}$, sem registro de divergências de sinal nos testes prévios de consistência. A exclusão automática de $\\phi_{\\mathrm{rhamb}}$ elimina o risco de propagação de ruído ambiental na estimativa do sensor virtual.\n\nNa comparação com os candidatos rivais consolidados na Tabela 4, a formulação selecionada demonstrou o melhor compromisso entre exatidão, parcimônia e integridade de domínio. O rival de posto 1, estruturado com quatro parâmetros ajustáveis e uma âncora, obteve $R^2_{\\mathrm{sel}} = 0{,}99985$ e $\\mathrm{RMSE}_{\\mathrm{sel}} = 0{,}001907\\,\\mathrm{mol/s}$ ($\\mathrm{VIF}_{\\max} = 1{,}01$), sendo descartado por introduzir maior complexidade paramétrica em margem de erro equivalente (e ligeiramente superior ao $\\mathrm{RMSE}_{\\mathrm{sel}} = 0{,}001903\\,\\mathrm{mol/s}$ do modelo escolhido). O rival de posto 2, com dois parâmetros e duas âncoras, apresentou deterioração de ajuste ($R^2_{\\mathrm{sel}} = 0{,}99836$, $\\mathrm{RMSE}_{\\mathrm{sel}} = 0{,}006206\\,\\mathrm{mol/s}$) e foi rejeitado por apresentar ruptura na envoltória física avaliada. Por fim, o rival de posto 3, com três parâmetros e uma âncora, registrou $R^2_{\\mathrm{sel}} = 0{,}99639$ e $\\mathrm{RMSE}_{\\mathrm{sel}} = 0{,}009220\\,\\mathrm{mol/s}$, sendo preterido em razão do maior erro quadrático médio na seleção.",
+      "section_4_statistical_validation_and_figures_walkthrough": "A Figura 1a apresenta o gráfico de paridade fora da amostra no corte externo selado de extrapolação (OOD), contrastando os valores medidos e previstos de $r_{\\mathrm{prod}}$. Os pontos alinham-se de forma estreita e homogênea sobre a diagonal identidade ao longo de toda a faixa de produção, refletindo $R^2_{\\mathrm{ext}} = 0{,}99987$ (além de $R^2_{\\mathrm{ID}} = 0{,}99984$ na partição interna) e ausência de curvatura sistemática ou perda de aderência nos extremos de operação extrapolados.\n\nA Figura 1b exibe a distribuição dos resíduos definidos como $e = y_{\\mathrm{medido}} - y_{\\mathrm{previsto}}$, nos quais valores positivos indicam subestimação e valores negativos indicam superestimação pelo modelo. O histograma mostra distribuição simétrica e concentrada em torno de zero, com viés externo de apenas $-3{,}4 \\times 10^{-5}\\,\\mathrm{mol/s}$ e $\\mathrm{MAE}_{\\mathrm{ext}} = 0{,}001606\\,\\mathrm{mol/s}$, confirmando que o erro residual remanescente comporta-se como ruído estocástico não enviesado de baixa amplitude.\n\nA Figura 2a e a Tabela 5 confrontam o desempenho de extrapolação externa do modelo analítico selecionado frente a quatro algoritmos de aprendizado de máquina treinados sobre exatamente os mesmos registros históricos. Enquanto a equação selecionada atingiu $\\mathrm{RMSE}_{\\mathrm{ext}} = 0{,}002020\\,\\mathrm{mol/s}$, a rede neural MLP obteve $0{,}010287\\,\\mathrm{mol/s}$ (erro cerca de $5{,}1$ vezes maior), o Gradient Boosting Machine (GBM) registrou $0{,}011877\\,\\mathrm{mol/s}$ ($5{,}9$ vezes maior), o Random Forest alcançou $0{,}019285\\,\\mathrm{mol/s}$ ($9{,}5$ vezes maior) e a regressão Ridge resultou em $0{,}050455\\,\\mathrm{mol/s}$ ($25{,}0$ vezes maior). Essa diferença evidencia a superioridade estrutural da lei cinético-hidráulica na generalização fora da caixa de treinamento.\n\nA Figura 2b ilustra as curvas de sensibilidade univariada \\emph{ceteris paribus} para as quatro variáveis ativas mantidas as demais em seus pontos nominais. Conforme verificado pela análise simbólica das derivadas parciais, todas as respostas são estritamente crescentes e suaves: $r_{\\mathrm{prod}}$ cresce linearmente com $C_{\\mathrm{a0}}$, acelera de forma sigmoidal-exponencial controlada com $T_{\\mathrm{react}}$ devido ao termo de Arrhenius limitado pelo denominador de Damköhler, e exibe crescimento côncavo com saturação assintótica em relação a $Q_{\\mathrm{ffeed}}$ e $x_{\\mathrm{vliq}}$, sem inflexões espúrias ou descontinuidades.",
+      "section_5_validity_domain_and_implementation": "Para a implantação segura em ambiente industrial no modo de sensor virtual, é imperativo distinguir rigorosamente dois domínios de operação. O primeiro corresponde à faixa operacional histórica validada, na qual o erro $\\mathrm{RMSE}_{\\mathrm{ext}} = 0{,}002020\\,\\mathrm{mol/s}$ foi empiricamente comprovado e que deve definir os guardas primários de entrada do algoritmo: $C_{\\mathrm{a0}} \\in [120{,}012;\\,619{,}863]\\,\\mathrm{mol/m^3}$, $Q_{\\mathrm{ffeed}} \\in [18{,}0958;\\,94{,}9966]\\,\\mathrm{L/min}$, $T_{\\mathrm{react}} \\in [52{,}107;\\,111{,}951]\\,^\\circ\\mathrm{C}$ e $x_{\\mathrm{vliq}} \\in [0{,}3503;\\,1{,}1492]\\,\\mathrm{m^3}$. O segundo corresponde à envoltória física contextual detalhada na Tabela 6 ($C_{\\mathrm{a0}} \\in [20{,}0;\\,1000{,}0]\\,\\mathrm{mol/m^3}$, $Q_{\\mathrm{ffeed}} \\in [5{,}0;\\,150{,}0]\\,\\mathrm{L/min}$, $T_{\\mathrm{react}} \\in [20{,}0;\\,160{,}0]\\,^\\circ\\mathrm{C}$ e $x_{\\mathrm{vliq}} \\in [0{,}15;\\,1{,}5]\\,\\mathrm{m^3}$), sobre a qual a verificação analítica confirmou $100\\%$ de continuidade livre de polos, divergências ou falhas interiores. Contudo, fora da faixa histórica validada, a equação garante estabilidade numérica e tendência física coerente, mas as garantias de exatidão empírica permanecem restritas ao domínio validado.\n\nNa operação contínua como sensor virtual, recomenda-se atenção especial à deriva instrumental dos transmissores primários, em particular o sensor de temperatura $T_{\\mathrm{react}}$ — cuja entrada no termo exponencial amplifica erros sistemáticos de calibração — e o medidor de vazão $Q_{\\mathrm{ffeed}}$ em baixas cargas, onde o denominador torna-se mais sensível. A lógica embarcada deve converter rigorosamente todas as leituras para o Sistema Internacional (incluindo $T_{\\mathrm{react}}$ em kelvin e $Q_{\\mathrm{ffeed}}$ em $\\mathrm{m^3/s}$), aplicar verificação de faixa válida e sinalizar alarme de extrapolação caso qualquer leitura ultrapasse os limites históricos. Por fim, a verificação determinística em aritmética de ponto flutuante de precisão simples e dupla documentada na Tabela 7 confirma a reprodutibilidade numérica exata da expressão, autorizando sua implantação direta em CLPs, sistemas supervisórios ou controladores industriais sob monitoramento periódico de resíduos frente a análises laboratoriais de referência.",
       "parameter_meanings_localized": [
-        {
-          "name": "beta_1",
-          "meaning": "Fator de rendimento estequiométrico efetivo adimensional do reator"
-        },
         {
           "name": "kappa_1",
           "meaning": "Constante cinética de primeira ordem na temperatura de referência"
         },
         {
+          "name": "beta_1",
+          "meaning": "Energia de ativação adimensional escalada pela temperatura de referência"
+        },
+        {
           "name": "beta_2",
-          "meaning": "Energia de ativação adimensional na lei exponencial de Arrhenius"
+          "meaning": "Fator estequiométrico ou rendimento molar efetivo de produto"
         }
       ]
     },
     "en": {
-      "document_subtitle": "Anchored Semi-Empirical Soft-Sensor Formulation for Continuous Stirred-Tank Reactor Molar Production Rate",
-      "executive_abstract": "This technical monograph presents the mathematical formulation, statistical validation, and deployment specification of a calibrated semi-empirical soft sensor for estimating the molar production rate $r_{\\mathrm{prod}}$ ($\\mathrm{mol/s}$) in a continuous stirred-tank chemical reactor (CSTR). Originating from a literature-prior reaction-engineering structure calibrated on operational process data, the selected equation combines an Arrhenius kinetic law with an ideal CSTR residence-time conversion balance using three fitted parameters ($\\beta_{1}$, $\\kappa_{1}$, and $\\beta_{2}$) and one temperature reference anchor.\n\nThe formulation achieved a \\textbf{VALIDATED} verdict under the SASUD Formuladora qualification protocol. On the selection dataset, the model attained $R^2_{\\mathrm{sel}} = 0.99985$ and $\\mathrm{RMSE} = 0.001903\\ \\mathrm{mol/s}$. On the sealed out-of-distribution extrapolation split, it achieved $R^2_{\\mathrm{ext}} = 0.99987$, $\\mathrm{RMSE} = 0.002020\\ \\mathrm{mol/s}$, $\\mathrm{MAE} = 0.001606\\ \\mathrm{mol/s}$, and a mean residual bias of $-3.4 \\times 10^{-5}\\ \\mathrm{mol/s}$, outperforming Gradient Boosting, Random Forest, Ridge, and Multi-Layer Perceptron benchmarks by factors of 5.1 to 25.0 in external RMSE.\n\nAcross the entire evaluated domain, $r_{\\mathrm{prod}}$ responds strictly monotonically and positively to all four active process variables: volumetric feed rate $Q_{\\mathrm{ffeed}}$, inlet reactant molar concentration $C_{\\mathrm{a0}}$, reactor internal temperature $T_{\\mathrm{react}}$, and active liquid holdup volume $x_{\\mathrm{vliq}}$, while ambient relative humidity $\\phi_{\\mathrm{rhamb}}$ was correctly excluded as non-governing. Analytic continuity is verified across $100\\%$ of the contextual physical envelope documented in Table 6 without poles or numerical blow-ups, supporting deterministic soft-sensor deployment within the validated historical operating guard.",
-      "section_1_introduction_and_phenomenology": "Continuous stirred-tank reactors are foundational unit operations in industrial chemical processing, where steady-state and transient molar throughput must be monitored continuously for inventory control, yield optimization, and downstream feed-forward regulation. Direct online measurement of molar production rate $r_{\\mathrm{prod}}$ typically requires analytical instrumentation such as process gas chromatography, online spectroscopy, or Coriolis-coupled composition analyzers, which introduce maintenance overhead, sampling lag, and calibration drift. A physics-anchored soft sensor that infers $r_{\\mathrm{prod}}$ from standard, high-reliability field measurements provides a robust primary or redundant estimation channel.\n\nThe instrumented process variables recorded across the reactor operating campaign comprise the volumetric liquid feed flow rate $Q_{\\mathrm{ffeed}}$ ($\\mathrm{L/min}$), inlet reactant molar concentration $C_{\\mathrm{a0}}$ ($\\mathrm{mol/m^3}$), reactor internal liquid temperature $T_{\\mathrm{react}}$ ($^\\circ\\mathrm{C}$), active liquid holdup volume $x_{\\mathrm{vliq}}$ ($\\mathrm{m^3}$), and ambient hall relative humidity $\\phi_{\\mathrm{rhamb}}$ ($\\%$). Phenomenologically, liquid-phase conversion in a jacketed CSTR is governed by the interplay between chemical reaction kinetics—which accelerate exponentially with absolute temperature—and hydrodynamic residence time, defined by the ratio of liquid holdup volume $x_{\\mathrm{vliq}}$ to volumetric feed throughput $Q_{\\mathrm{ffeed}}$.\n\nIn contrast to the four internal process state variables, ambient hall relative humidity $\\phi_{\\mathrm{rhamb}}$ has no direct thermodynamic or kinetic coupling to a closed liquid-phase reaction vessel. Including $\\phi_{\\mathrm{rhamb}}$ in the candidate feature set serves as an empirical specificity test: a physically faithful formulation must isolate the governing mass-balance and kinetic variables while rejecting environmental confounders.",
-      "section_2_mathematical_derivation_and_terms": "The selected soft-sensor equation, displayed in Equations (1)–(3) above, belongs to the anchored semi-empirical structural tier and was instantiated from a calibrated literature-prior hypothesis for a first-order liquid-phase reaction in an ideal CSTR. Rather than fitting an unconstrained black-box surface, the formulation preserves exact dimensional homogeneity in SI units and separates kinetic temperature sensitivity from hydrodynamic residence-time effects.\n\nAt the core of the expression is a reference-anchored Arrhenius factor parameterized by the first-order kinetic rate constant $\\kappa_{1}$ ($\\mathrm{s^{-1}}$) evaluated at the internal reference temperature anchor, together with the dimensionless activation energy $\\beta_{2}$. Expressing the exponential argument relative to the reference temperature anchor improves numerical conditioning during nonlinear parameter estimation and decouples the pre-exponential scale from the activation slope. As $T_{\\mathrm{react}}$ increases (converted internally to absolute temperature in Kelvin), the exponential term rises strictly, accelerating the effective reaction rate.\n\nThe denominator introduces the dimensionless Damk\\\"{o}hler group formed by the product of the temperature-adjusted kinetic rate constant and the mean hydraulic residence time, given by the ratio of active liquid holdup volume $x_{\\mathrm{vliq}}$ to volumetric feed rate $Q_{\\mathrm{ffeed}}$. This rational structure naturally bounds fractional reactant conversion between zero and unity: at low residence times or low temperatures, the denominator approaches unity and production scales linearly with kinetic rate and holdup; at high residence times or elevated temperatures, the denominator grows proportionally to the numerator, and production asymptotically approaches the stoichiometric feed-supply limit.\n\nMultiplying the kinetic conversion group by the inlet molar concentration $C_{\\mathrm{a0}}$, the active liquid holdup volume $x_{\\mathrm{vliq}}$, and the effective stoichiometric yield factor $\\beta_{1}$ yields the molar production rate $r_{\\mathrm{prod}}$ in $\\mathrm{mol/s}$. Every active input exhibits a strictly increasing partial derivative across the operating domain: raising $C_{\\mathrm{a0}}$ scales molar throughput proportionally, raising $T_{\\mathrm{react}}$ or $x_{\\mathrm{vliq}}$ increases fractional conversion, and raising $Q_{\\mathrm{ffeed}}$ supplies additional reactant mass per unit time at a rate that outweighs the corresponding reduction in per-pass conversion. All three fitted parameters are tightly identified, with relative standard errors of $0.042\\%$ for $\\beta_{1}$, $0.444\\%$ for $\\kappa_{1}$, and $0.364\\%$ for $\\beta_{2}$.",
-      "section_3_sensitivity_collinearity_and_alternatives": "Predictor conditioning across the active input space is exceptionally clean, with a maximum active variance inflation factor of $\\mathrm{VIF} = 1.01$. This near-orthogonality confirms that the four retained process variables ($Q_{\\mathrm{ffeed}}$, $C_{\\mathrm{a0}}$, $T_{\\mathrm{react}}$, and $x_{\\mathrm{vliq}}$) vary independently across the experimental campaign, preventing variance inflation in the parameter covariance matrix and ensuring that the estimated sensitivities of $\\beta_{1}$, $\\kappa_{1}$, and $\\beta_{2}$ reflect genuine physical effects rather than collinearity artifacts.\n\nAll four active inputs satisfy strict positive monotonicity across the evaluated domain, with zero preflight sign mismatches between the analytical partial derivatives and physical reaction-engineering expectations. Ambient relative humidity $\\phi_{\\mathrm{rhamb}}$ was cleanly excluded during model selection, confirming that the formulation is invariant to uncoupled environmental fluctuations.\n\nDuring candidate tournament evaluation, the selected three-parameter formulation ($\\mathrm{RMSE}_{\\mathrm{sel}} = 0.001903\\ \\mathrm{mol/s}$, $R^2_{\\mathrm{sel}} = 0.99985$) was compared against three lower-complexity two-parameter rivals (each carrying two reference anchors and $\\mathrm{VIF} = 1.01$). All three rival structures exhibited materially higher selection errors: Rank 1 reached $\\mathrm{RMSE}_{\\mathrm{sel}} = 0.003209\\ \\mathrm{mol/s}$ ($R^2_{\\mathrm{sel}} = 0.99956$), Rank 2 reached $\\mathrm{RMSE}_{\\mathrm{sel}} = 0.004152\\ \\mathrm{mol/s}$ ($R^2_{\\mathrm{sel}} = 0.99927$), and Rank 3 reached $\\mathrm{RMSE}_{\\mathrm{sel}} = 0.004260\\ \\mathrm{mol/s}$ ($R^2_{\\mathrm{sel}} = 0.99923$). Introducing the third fitted parameter reduces selection RMSE by $40.7\\%$ relative to the closest rival while maintaining sub-half-percent parameter uncertainty and full analytic continuity, decisively justifying the selected structure.",
-      "section_4_statistical_validation_and_figures_walkthrough": "Figure 1a displays the out-of-sample parity plot comparing measured $r_{\\mathrm{prod}}$ against model predictions on the sealed out-of-distribution extrapolation split. Data points collapse tightly along the 45-degree identity line across the full production range, yielding $R^2_{\\mathrm{ext}} = 0.99987$ and $\\mathrm{RMSE} = 0.002020\\ \\mathrm{mol/s}$, closely matching both the selection split ($R^2_{\\mathrm{sel}} = 0.99985$, $\\mathrm{RMSE} = 0.001903\\ \\mathrm{mol/s}$) and the in-distribution split ($R^2_{\\mathrm{id}} = 0.99984$). This consistency between interpolation and extrapolation confirms that the anchored CSTR kinetics generalize without structural drift beyond the calibration hull.\n\nFigure 1b presents the distribution of out-of-sample residuals, defined as $e = y_{\\mathrm{measured}} - y_{\\mathrm{predicted}}$ (where $e > 0$ denotes underestimation and $e < 0$ denotes overestimation). The histogram is tightly centered near zero with a mean bias of $-3.4 \\times 10^{-5}\\ \\mathrm{mol/s}$ and a mean absolute error of $0.001606\\ \\mathrm{mol/s}$. The symmetric, narrow dispersion around zero indicates that remaining discrepancies are dominated by small random measurement noise rather than unmodeled systematic curvature.\n\nFigure 2a and Table 5 benchmark the selected equation against four conventional machine-learning regressors trained on identical data rows and evaluated on the same sealed out-of-distribution extrapolation split. While the anchored semi-empirical formula achieves $\\mathrm{RMSE} = 0.002020\\ \\mathrm{mol/s}$, the best-performing black-box alternative, the Multi-Layer Perceptron, incurs $\\mathrm{RMSE} = 0.010287\\ \\mathrm{mol/s}$ (5.1 times higher). Gradient Boosting ($0.011877\\ \\mathrm{mol/s}$, 5.9 times higher), Random Forest ($0.019285\\ \\mathrm{mol/s}$, 9.5 times higher), and Ridge regression ($0.050455\\ \\mathrm{mol/s}$, 25.0 times higher) degrade even further under extrapolation because tree-based and linear surrogates cannot reproduce the coupled rational-Arrhenius asymptotics outside the training box.\n\nFigure 2b illustrates the univariate \\emph{ceteris paribus} sensitivity curves of $r_{\\mathrm{prod}}$ as each active input is swept across its operating range while holding the remaining variables at their nominal reference values. Consistent with the analytical monotonicity audit, all four active variables exhibit strictly increasing responses: $C_{\\mathrm{a0}}$ produces a linear proportionality, $T_{\\mathrm{react}}$ exhibits smooth S-shaped Arrhenius acceleration toward the feed-limited ceiling, and both $Q_{\\mathrm{ffeed}}$ and $x_{\\mathrm{vliq}}$ display concave-increasing curves governed by the hyperbolic residence-time conversion term.",
-      "section_5_validity_domain_and_implementation": "For industrial soft-sensor deployment, a strict distinction must be maintained between the validated historical operating guard and the broader contextual physical continuity envelope documented in Table 6. Empirical accuracy claims ($\\mathrm{RMSE} \\approx 0.0020\\ \\mathrm{mol/s}$) apply strictly within the observed historical operating box: $C_{\\mathrm{a0}} \\in [120.012,\\ 619.863]\\ \\mathrm{mol/m^3}$, $Q_{\\mathrm{ffeed}} \\in [18.0958,\\ 94.9966]\\ \\mathrm{L/min}$, $T_{\\mathrm{react}} \\in [52.107,\\ 111.951]\\ ^\\circ\\mathrm{C}$, and $x_{\\mathrm{vliq}} \\in [0.3503,\\ 1.1492]\\ \\mathrm{m^3}$. Beyond this historical guard, $100\\%$ of the contextual physical envelope—spanning $C_{\\mathrm{a0}} \\in [50.0,\\ 1000.0]\\ \\mathrm{mol/m^3}$, $Q_{\\mathrm{ffeed}} \\in [5.0,\\ 150.0]\\ \\mathrm{L/min}$, $T_{\\mathrm{react}} \\in [20.0,\\ 150.0]\\ ^\\circ\\mathrm{C}$, and $x_{\\mathrm{vliq}} \\in [0.1,\\ 2.0]\\ \\mathrm{m^3}$—has been verified analytically pole-free and bounded, ensuring graceful, singularity-free numerical behavior during startup, turndown, or upset excursions. Runtime software should nevertheless enforce input-range quality flags and hold or alarm when measurements exit the historical validated guard.\n\nFrom an instrumentation perspective, transmitter drift propagates directly through the analytical partial derivatives. Because $r_{\\mathrm{prod}}$ is strictly linear in $C_{\\mathrm{a0}}$, any relative bias in the inlet concentration analyzer transfers one-to-one into the estimated production rate. Temperature transmitter drift in $T_{\\mathrm{react}}$ is amplified by the Arrhenius activation slope $\\beta_{2}$, particularly in the kinetically limited regime where conversion is intermediate, making periodic RTD or thermocouple calibration essential. Conversely, small drifts in $Q_{\\mathrm{ffeed}}$ or $x_{\\mathrm{vliq}}$ are partially damped by the rational denominator when the reactor operates near high conversion.\n\nThe closed-form equation requires only elementary arithmetic and a single exponential evaluation, enabling deterministic execution in PLC, DCS, or edge-computing environments with negligible CPU footprint. All inputs must be converted to SI units ($\\mathrm{m^3/s}$ for $Q_{\\mathrm{ffeed}}$ and Kelvin for $T_{\\mathrm{react}}$) prior to evaluation. Prior to commissioning, the target runtime implementation must be verified against the deterministic 64-bit and 32-bit floating-point test vectors provided in Table 7 to confirm bit-level numerical fidelity and unit-conversion integrity.",
+      "document_subtitle": "Validated Anchored Semi-Empirical Soft Sensor for Continuous Stirred-Tank Reactor Molar Production Rate",
+      "executive_abstract": "This engineering monograph presents the formulation, statistical validation, and deployment specification of a calibrated literature-based semi-empirical soft sensor for the molar production rate $r_{\\mathrm{prod}}$ ($\\mathrm{mol/s}$) in a continuous stirred-tank chemical reactor (CSTR). Operating across varied volumetric feed rates $Q_{\\mathrm{ffeed}}$, inlet reactant molar concentrations $C_{\\mathrm{a0}}$, internal liquid temperatures $T_{\\mathrm{react}}$, and active liquid holdup volumes $x_{\\mathrm{vliq}}$, the selected anchored semi-empirical expression achieves a \\textbf{VALIDATED} verdict under the SASUD (Sistemas Avanzados de Sudameira) Formuladora qualification protocol. With only three fitted parameters ($\\kappa_{1}$, $\\beta_{1}$, and $\\beta_{2}$) and one reference temperature anchor, the model attains a selection coefficient of determination of $R^2_{\\mathrm{sel}} = 0.99985$ ($\\mathrm{RMSE} = 0.001903\\;\\mathrm{mol/s}$) and maintains $R^2_{\\mathrm{ext}} = 0.99987$ ($\\mathrm{RMSE} = 0.00202\\;\\mathrm{mol/s}$, $\\mathrm{MAE} = 0.001606\\;\\mathrm{mol/s}$, bias $= -3.4 \\times 10^{-5}\\;\\mathrm{mol/s}$) on the sealed out-of-distribution extrapolation split. It outperforms all four machine-learning benchmarks trained on identical data, reducing external RMSE by a factor of $5.1$ relative to the best neural baseline (MLP) and by a factor of $25.0$ relative to Ridge regression. Across the entire contextual physical envelope documented in Table 6, the expression is verified $100\\%$ free of poles and numerical blow-ups, exhibits strictly increasing partial derivatives with respect to all four active process variables, and rejects ambient relative humidity $\\phi_{\\mathrm{rhamb}}$ as physically irrelevant. Runtime deployment is authorized with deterministic verification vectors and input-range holding aligned to the validated historical operating box.",
+      "section_1_introduction_and_phenomenology": "Continuous stirred-tank reactors constitute foundational unit operations in chemical manufacturing, where real-time knowledge of the molar production rate $r_{\\mathrm{prod}}$ is essential for throughput control, stoichiometric balancing, and thermal safety supervision. Direct online composition analyzers are frequently subject to sampling lag, fouling, and high maintenance overhead, motivating the deployment of a deterministic soft sensor driven by standard plant instrumentation. In the studied jacketed liquid-phase CSTR, five process signals are continuously logged: volumetric liquid feed flow rate $Q_{\\mathrm{ffeed}}$ ($\\mathrm{L/min}$), inlet reactant molar concentration $C_{\\mathrm{a0}}$ ($\\mathrm{mol/m^3}$), reactor internal liquid temperature $T_{\\mathrm{react}}$ ($^\\circ\\mathrm{C}$), active liquid holdup volume $x_{\\mathrm{vliq}}$ ($\\mathrm{m^3}$), and ambient hall relative humidity $\\phi_{\\mathrm{rhamb}}$ ($\\%$). From reaction engineering phenomenology, steady-state molar production in an ideally mixed CSTR is governed by the interplay between chemical kinetic rate—strongly accelerated by absolute temperature through an Arrhenius exponential law—and hydraulic residence time, defined by the ratio of active liquid holdup volume $x_{\\mathrm{vliq}}$ to volumetric feed flow rate $Q_{\\mathrm{ffeed}}$. At low residence times or low temperatures, conversion is kinetically limited; at high temperatures or large holdup volumes, conversion approaches complete reactant depletion and throughput becomes feed-limited by the molar inflow $C_{\\mathrm{a0}} Q_{\\mathrm{ffeed}}$. Ambient relative humidity $\\phi_{\\mathrm{rhamb}}$ has no physical coupling to the sealed liquid-phase mass balance and serves as a natural decoy variable to verify feature-selection selectivity.",
+      "section_2_mathematical_derivation_and_terms": "The selected soft-sensor formulation originates from a calibrated literature prior hypothesis classified within the anchored semi-empirical structural tier. As typeset in Equations (1) through (3) above, the expression maps the four active SI-converted process inputs to $r_{\\mathrm{prod}}$ using three fitted parameters ($\\kappa_{1}$, $\\beta_{1}$, and $\\beta_{2}$) and a single fixed reference temperature anchor. The numerator combines the inlet molar concentration $C_{\\mathrm{a0}}$, the active liquid holdup volume $x_{\\mathrm{vliq}}$, the effective stoichiometric yield factor $\\beta_{2}$ (dimensionless, estimated at $0.93995$ with $0.042\\%$ relative standard error), and the temperature-dependent first-order kinetic rate constant. This kinetic term is parameterized by the reference-temperature rate constant $\\kappa_{1}$ ($\\mathrm{s}^{-1}$, estimated at $0.015061$ with $0.444\\%$ relative standard error) multiplied by an anchored Arrhenius exponential governed by the dimensionless activation energy $\\beta_{1}$ (estimated at $12.5437$ with $0.364\\%$ relative standard error). Centering the Arrhenius exponent at the reference temperature eliminates severe parameter correlation between pre-exponential frequency factors and activation energy. The denominator adds unity to the dimensionless Damkohler group—formed by multiplying the active holdup volume $x_{\\mathrm{vliq}}$ by the temperature-dependent rate constant and dividing by the volumetric feed rate $Q_{\\mathrm{ffeed}}$. This rational structure naturally enforces mass-conservation asymptotics: when the Damkohler number is small, $r_{\\mathrm{prod}}$ scales linearly with $x_{\\mathrm{vliq}}$ and the kinetic rate; when the Damkohler number is large, $r_{\\mathrm{prod}}$ saturates smoothly toward the stoichiometric feed limit $\\beta_{2} C_{\\mathrm{a0}} Q_{\\mathrm{ffeed}}$. Consistent with the verified monotonicity analysis, $r_{\\mathrm{prod}}$ is strictly increasing with respect to $C_{\\mathrm{a0}}$, $Q_{\\mathrm{ffeed}}$, $T_{\\mathrm{react}}$, and $x_{\\mathrm{vliq}}$ throughout the operating domain, while $\\phi_{\\mathrm{rhamb}}$ is excluded.",
+      "section_3_sensitivity_collinearity_and_alternatives": "Diagnostic analysis confirms exceptional numerical conditioning across the active input space. The maximum Variance Inflation Factor among the active variables is $\\mathrm{VIF} = 1.01$, indicating near-complete orthogonality among $C_{\\mathrm{a0}}$, $Q_{\\mathrm{ffeed}}$, $T_{\\mathrm{react}}$, and $x_{\\mathrm{vliq}}$ in the calibration dataset and ensuring that each fitted parameter is tightly identified (all relative standard errors remain below $0.45\\%$). During model selection, the winning three-parameter formulation ($R^2_{\\mathrm{sel}} = 0.99985$, $\\mathrm{RMSE} = 0.001903\\;\\mathrm{mol/s}$) was evaluated against three competing structural rivals, all sharing the same low collinearity ($\\mathrm{VIF} = 1.01$). Rival 1 achieved an identical selection $R^2_{\\mathrm{sel}} = 0.99985$ and a slightly higher selection RMSE of $0.001907\\;\\mathrm{mol/s}$, but required four fitted parameters and one reference anchor; it was rejected for introducing unnecessary structural complexity within the statistical equivalence band. Rival 2 reduced the parameter count to two (with two reference anchors), but degraded accuracy to $R^2_{\\mathrm{sel}} = 0.99836$ ($\\mathrm{RMSE} = 0.006206\\;\\mathrm{mol/s}$) and suffered a physical envelope breakdown, disqualifying it for plant deployment. Rival 3 matched the three-parameter, one-anchor complexity of the selected model but yielded a substantially higher selection RMSE of $0.00922\\;\\mathrm{mol/s}$ ($R^2_{\\mathrm{sel}} = 0.99639$). The selected anchored semi-empirical expression therefore sits strictly on the Pareto frontier of accuracy, parsimony, and global physical stability.",
+      "section_4_statistical_validation_and_figures_walkthrough": "Figure 1a illustrates out-of-sample parity on the sealed out-of-distribution extrapolation split, plotting measured molar production rate against soft-sensor predictions. Observations collapse tightly along the 45-degree identity line across the full extrapolated production range, confirming $R^2_{\\mathrm{ext}} = 0.99987$ (matching the in-distribution $R^2_{\\mathrm{id}} = 0.99984$) and demonstrating that the calibrated Damkohler-Arrhenius structure generalizes beyond the training envelope without curvature drift. Figure 1b presents the distribution of prediction residuals, defined as $e = y_{\\mathrm{measured}} - y_{\\mathrm{predicted}}$ (where $e > 0$ denotes underestimation and $e < 0$ denotes overestimation). The histogram is narrow, symmetric, and centered practically at zero, with a mean bias of $-3.4 \\times 10^{-5}\\;\\mathrm{mol/s}$ (a negligible overestimation tendency) and a mean absolute error of $0.001606\\;\\mathrm{mol/s}$, confirming the absence of systematic structural bias or unmodeled regime shifts. Figure 2a and Table 5 benchmark the selected equation against four black-box machine-learning regressors trained on identical calibration rows and evaluated on the same sealed out-of-distribution split. Whereas the selected formula achieves an external RMSE of $0.00202\\;\\mathrm{mol/s}$, the multi-layer perceptron (MLP) incurs $0.010287\\;\\mathrm{mol/s}$, gradient boosting (GBM) incurs $0.011877\\;\\mathrm{mol/s}$, Random Forest incurs $0.019285\\;\\mathrm{mol/s}$, and Ridge regression incurs $0.050455\\;\\mathrm{mol/s}$; the analytical physics-anchored structure thus reduces extrapolation error by $5.1\\times$ to $25.0\\times$ while remaining fully transparent. Figure 2b displays the univariate ceteris paribus sensitivity profiles of $r_{\\mathrm{prod}}$ as each active input varies across its range while holding the remaining inputs fixed. In complete agreement with the analytical partial derivatives, all four active variables exhibit strictly increasing monotonic responses: $C_{\\mathrm{a0}}$ drives a linear proportional increase, while $Q_{\\mathrm{ffeed}}$, $T_{\\mathrm{react}}$, and $x_{\\mathrm{vliq}}$ exhibit smooth, physically consistent concave saturation governed by residence-time and kinetic-conversion limits.",
+      "section_5_validity_domain_and_implementation": "For industrial soft-sensor deployment, a strict distinction must be maintained between the validated historical operating box—where empirical accuracy ($\\mathrm{RMSE} = 0.00202\\;\\mathrm{mol/s}$) is statistically verified—and the broader contextual physical continuity envelope documented in Table 6. The observed historical ranges span $C_{\\mathrm{a0}} \\in [120.012, 619.863]\\;\\mathrm{mol/m^3}$, $Q_{\\mathrm{ffeed}} \\in [18.0958, 94.9966]\\;\\mathrm{L/min}$, $T_{\\mathrm{react}} \\in [52.107, 111.951]\\;^\\circ\\mathrm{C}$, and $x_{\\mathrm{vliq}} \\in [0.3503, 1.1492]\\;\\mathrm{m^3}$. Analytic continuity verification confirms that $100\\%$ of the contextual physical envelope ($C_{\\mathrm{a0}} \\in [20.0, 1000.0]\\;\\mathrm{mol/m^3}$, $Q_{\\mathrm{ffeed}} \\in [5.0, 150.0]\\;\\mathrm{L/min}$, $T_{\\mathrm{react}} \\in [20.0, 160.0]\\;^\\circ\\mathrm{C}$, and $x_{\\mathrm{vliq}} \\in [0.15, 1.5]\\;\\mathrm{m^3}$) is free of interior poles, singularities, or numerical blow-ups, with zero origin-pole variables. Nevertheless, empirical accuracy claims remain restricted to the validated historical domain, and runtime PLC or DCS code should enforce input-range monitoring and optional last-valid-value holding or operator alarming whenever any transmitter departs the historical guard. Regarding instrumentation drift, because $r_{\\mathrm{prod}}$ scales directly with $C_{\\mathrm{a0}}$ and exponentially with $T_{\\mathrm{react}}$ in kinetically limited regimes, periodic calibration of the internal temperature transmitter and inlet concentration analyzer carries the highest priority; $Q_{\\mathrm{ffeed}}$ and $x_{\\mathrm{vliq}}$ drift propagates more gently due to Damkohler saturation. All target control-system implementations must be verified against the deterministic 64-bit and 32-bit floating-point test vectors in Table 7 to confirm exact SI unit conversion (particularly converting $Q_{\\mathrm{ffeed}}$ from $\\mathrm{L/min}$ to $\\mathrm{m^3/s}$ and $T_{\\mathrm{react}}$ from $^\\circ\\mathrm{C}$ to $\\mathrm{K}$) prior to commissioning.",
       "parameter_meanings_localized": [
         {
-          "name": "beta_1",
-          "meaning": "Effective dimensionless stoichiometric yield factor scaling molar production rate"
+          "name": "kappa_1",
+          "meaning": "First-order kinetic rate constant at the reference temperature"
         },
         {
-          "name": "kappa_1",
-          "meaning": "First-order kinetic rate constant evaluated at the reference reactor temperature"
+          "name": "beta_1",
+          "meaning": "Dimensionless activation energy scaled by gas constant and reference temperature"
         },
         {
           "name": "beta_2",
-          "meaning": "Dimensionless Arrhenius activation energy normalized by gas constant and reference temperature"
+          "meaning": "Effective stoichiometric factor or molar product yield per mole of reactant"
         }
       ]
     }
@@ -676,7 +680,7 @@
   "verification_vectors": {
     "is_stateful": false,
     "float32_safe": true,
-    "max_f32_rel_error": 4.7e-07,
+    "max_f32_rel_error": 3.1e-07,
     "vectors": [
       {
         "label": "P10",
@@ -686,9 +690,9 @@
           "in_T_react": 67.388,
           "in_V_liq": 0.5128
         },
-        "expected_f64_plant": 0.1072340672240828,
-        "expected_f32_plant": 0.10723406821489334,
-        "rel_diff_f32_vs_f64": 9.239699382571082e-09
+        "expected_f64_plant": 0.107234067688366,
+        "expected_f32_plant": 0.10723407566547394,
+        "rel_diff_f32_vs_f64": 7.438967955339052e-08
       },
       {
         "label": "P50",
@@ -698,9 +702,9 @@
           "in_T_react": 109.429,
           "in_V_liq": 1.0688
         },
-        "expected_f64_plant": 0.2441228127716321,
+        "expected_f64_plant": 0.24412279895306532,
         "expected_f32_plant": 0.24412281811237335,
-        "rel_diff_f32_vs_f64": 2.187727236658708e-08
+        "rel_diff_f32_vs_f64": 7.848225610695855e-08
       },
       {
         "label": "P90",
@@ -710,9 +714,9 @@
           "in_T_react": 93.638,
           "in_V_liq": 1.1309
         },
-        "expected_f64_plant": 0.5126257520905477,
-        "expected_f32_plant": 0.5126257538795471,
-        "rel_diff_f32_vs_f64": 3.489874212864099e-09
+        "expected_f64_plant": 0.5126257374849222,
+        "expected_f32_plant": 0.5126256942749023,
+        "rel_diff_f32_vs_f64": 8.429155373175312e-08
       }
     ],
     "dynamic_check_sequence": []
@@ -774,5 +778,5 @@
       "pdf_path": "Formuladora_Monografia_chemical_reactor_cstr_en.pdf"
     }
   },
-  "dossier_sha256": "480ca7524bcc7036600797c1e44af86f94f0c007872a98af0dbeb0c7f241eb68"
+  "dossier_sha256": "041a32a33acf17f638f4063bb50b57adbc777559f41226217f4d41cf4889b13b"
 }

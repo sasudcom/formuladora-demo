@@ -1,6 +1,6 @@
 Attribute VB_Name = "ModFrm_FemWindFoundationMrc"
 ' SASUD — Sistemas Avanzados de Sudameira | Servicio: Formuladora
-' Modulo VBA Determinista (ModFrm_FemWindFoundationMrc) | UDF: Formuladora_FemWindFoundationMrc | Caso: fem_wind_foundation_mrc | SHA-256: d79d6a20c00b2e6d1a9969a3
+' Modulo VBA Determinista (ModFrm_FemWindFoundationMrc) | UDF: Formuladora_FemWindFoundationMrc | Caso: fem_wind_foundation_mrc | SHA-256: 7f3142f84da2f63961e396dc
 Option Explicit
 
 Private Function FrmTanh40(ByVal z As Double) As Double
@@ -25,32 +25,24 @@ Private Function FrmExpClip(ByVal z As Double) As Double
     End If
 End Function
 
-Public Function Formuladora_FemWindFoundationMrc(ByVal in_Dbot As Double, ByVal in_Esoil As Double, ByVal in_H1 As Double, ByVal in_N As Double, ByVal in_ecc As Double) As Variant
+Public Function Formuladora_FemWindFoundationMrc(ByVal in_Dbot As Double, ByVal in_Econc As Double, ByVal in_Esoil As Double, ByVal in_H1 As Double, ByVal in_N As Double, ByVal in_ecc As Double) As Variant
     On Error GoTo DomainFault
     Dim si_Dbot_raw As Double
+    Dim si_Econc_raw As Double
     Dim si_Esoil_raw As Double
     Dim si_H1_raw As Double
     Dim si_N_raw As Double
     Dim si_ecc_raw As Double
-    Dim t_ssa_0 As Double
-    Dim t_ssa_1 As Double
-    Dim t_ssa_2 As Double
-    Dim t_ssa_3 As Double
-    Dim t_ssa_4 As Double
     Dim y_si_out As Double
     Dim out_plant As Double
 
     si_Dbot_raw = (in_Dbot * 1.0) + 0
+    si_Econc_raw = (in_Econc * 1000000.0) + 0
     si_Esoil_raw = (in_Esoil * 1000000.0) + 0
     si_H1_raw = (in_H1 * 1.0) + 0
     si_N_raw = (in_N * 1000.0) + 0
     si_ecc_raw = (in_ecc * 1.0) + 0
-    t_ssa_0 = ((si_Dbot_raw) / (20.0))
-    t_ssa_1 = ((si_ecc_raw) / (15.49095))
-    t_ssa_2 = (((((si_Dbot_raw) ^ 4) * (((t_ssa_0 + (0.1685456674398669 * t_ssa_1))) ^ 4))) / (160000.0))
-    t_ssa_3 = (t_ssa_1 * ((((si_N_raw) / (2000000.0)) + (((0.10018521561894422 * ((si_N_raw) ^ 2))) / (4000000000000.0))) - (((0.18765971815816077 * si_Esoil_raw)) / (70386850.0))))
-    t_ssa_4 = (t_ssa_3 + (0.04206567266386643 * t_ssa_2))
-    y_si_out = (((1427564.0971400049 * t_ssa_3) + (60051.44401697947 * t_ssa_2)) - ((142071.95046135387 * t_ssa_4) * ((t_ssa_4 * Log(t_ssa_0)) + Log(((si_H1_raw) / (1.2))))))
+    y_si_out = (((si_N_raw * ((((si_Dbot_raw) / (si_H1_raw))) ^ (0.11815403616406606))) * ((((si_Econc_raw) / (si_Esoil_raw))) ^ (0.07222595231039719))) * (0.018156524114422198 + (0.021515020827633694 * si_ecc_raw)))
     out_plant = (y_si_out - 0) / 1000000.0
     If (out_plant < -1032343.2268) Or (out_plant > 7048034.742799999) Then GoTo DomainFault
     Formuladora_FemWindFoundationMrc = out_plant

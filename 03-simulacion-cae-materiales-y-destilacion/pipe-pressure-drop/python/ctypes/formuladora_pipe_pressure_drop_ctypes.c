@@ -1,5 +1,5 @@
 /* SASUD — Sistemas Avanzados de Sudameira | Servicio: Formuladora */
-/* Puente C99 para Python ctypes / FFI: formuladora_pipe_pressure_drop_ctypes.c | SHA-256: e0ca27a7c428cfb89ccce786 */
+/* Puente C99 para Python ctypes / FFI: formuladora_pipe_pressure_drop_ctypes.c | SHA-256: 276470f4bd24bf9bed33860c */
 #if defined(__has_include) && __has_include("../../c99/formuladora_pipe_pressure_drop.h")
 #include "../../c99/formuladora_pipe_pressure_drop.h"
 #else

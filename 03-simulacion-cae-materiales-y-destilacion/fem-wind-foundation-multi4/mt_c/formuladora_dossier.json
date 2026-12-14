@@ -1,7 +1,7 @@
 {
   "organization": "SASUD — Sistemas Avanzados de Sudameira",
   "service": "Formuladora",
-  "generated_utc": "2026-12-07T16:37:00.080978+00:00",
+  "generated_utc": "2026-12-14T01:10:41.998393+00:00",
   "case_id": "fem_wind_foundation_mt_c",
   "title": "Simulación CAE / Elementos Finitos — Momentos Flectores Acoplados en Zapata Eólica Circular — Mt_c",
   "application_mode": "characterization",
@@ -32,16 +32,16 @@
     "verdict_code": "VALIDADO",
     "loss_mode": "mse",
     "primary_external_split": "sealed_ood_extrapolation",
-    "sel_r2": 0.9934,
-    "sel_r2_linear": 0.9934,
-    "id_r2": 0.99298,
-    "ood_r2": 0.98609,
+    "sel_r2": 0.99336,
+    "sel_r2_linear": 0.99336,
+    "id_r2": 0.99332,
+    "ood_r2": 0.98644,
     "future_r2": null,
-    "primary_external_r2": 0.98609,
-    "id_r2_linear": 0.99298,
-    "ood_r2_linear": 0.98609,
+    "primary_external_r2": 0.98644,
+    "id_r2_linear": 0.99332,
+    "ood_r2_linear": 0.98644,
     "future_r2_linear": null,
-    "primary_external_r2_linear": 0.98609,
+    "primary_external_r2_linear": 0.98644,
     "linear_scale_gate_blocked": false,
     "beats_trivial_baselines": true,
     "domain_gate_downgraded": false,
@@ -52,14 +52,14 @@
     "decision_rule_en": "\\textbf{VALIDATED} if $R^2_{\\mathrm{sel}} \\ge 0.70$, $R^2_{\\mathrm{ext}} \\ge 0.80$ and analytic continuity holds on the nominal box ($+0\\%$); \\textbf{VALIDATED FOR INTERPOLATION ONLY} if $R^2_{\\mathrm{interp}} \\ge 0.85$ (linear $R^2_{\\mathrm{interp}} \\ge 0.80$, continuous nominal box, out-of-range hold enforced) with $R^2_{\\mathrm{extrap}} < 0.80$; \\textbf{BOUNDED TREND CORRELATION} if $R^2_{\\mathrm{sel}} \\ge 0.45$ and $0.35 \\le R^2_{\\mathrm{ext}} < 0.80$ (with linear $R^2_{\\mathrm{ext}} \\ge 0$ across all external splits) beating trivial references (or if a nominal-box singularity is detected); \\textbf{NOT VALIDATED} otherwise (including any model with $R^2 < 0$ lacking validated interpolation $\\ge 0.85$)."
   },
   "selected_formula": {
-    "expression_si": "N*kappa_2*sqrt(Dbot*ecc*kappa_1/ref_ecc + H2*beta_1/ref_H2)*(H2*beta_2*(H1/ref_H1)**beta_3/ref_H2 + sqrt(ecc/ref_ecc))/ref_N",
-    "formula_si": "Mt_c = N*kappa_2*sqrt(Dbot*ecc*kappa_1/ref_ecc + H2*beta_1/ref_H2)*(H2*beta_2*(H1/ref_H1)**beta_3/ref_H2 + sqrt(ecc/ref_ecc))/ref_N",
-    "formula_plant_units": "Mt_c [MN*m/m] = 0.00054749*N*sqrt(0.00134873*Dbot*ecc + 0.22507*H2)*(0.0502794*H1**1.6292*H2 + 0.254075*sqrt(ecc))",
+    "expression_si": "N*beta_1*(H1**2*kappa_1*sqrt(H2/ref_H2) + sqrt(ecc/ref_ecc))*sqrt(Dbot*ecc/(ref_Dbot*ref_ecc) + H2/ref_H2)",
+    "formula_si": "Mt_c = N*beta_1*(H1**2*kappa_1*sqrt(H2/ref_H2) + sqrt(ecc/ref_ecc))*sqrt(Dbot*ecc/(ref_Dbot*ref_ecc) + H2/ref_H2)",
+    "formula_plant_units": "Mt_c [MN*m/m] = 0.000341888*N*sqrt(0.0032277*Dbot*ecc + 0.666667*H2)*(0.050886*H1**2*sqrt(H2) + 0.254075*sqrt(ecc))",
     "equations_latex": {
-      "eq1_symbolic_si_latex": "m_{\\mathrm{tc}} = \\frac{\\kappa_{2} \\cdot N \\cdot \\sqrt{\\frac{D_{\\mathrm{bot}} \\cdot \\kappa_{1} \\cdot e}{e^{\\mathrm{ref}}} + \\frac{H_{\\mathrm{2}} \\cdot \\beta_{1}}{H_{\\mathrm{2}}^{\\mathrm{ref}}}} \\cdot \\left(\\frac{H_{\\mathrm{2}} \\cdot \\beta_{2} \\cdot \\left(\\frac{H_{\\mathrm{1}}}{H_{\\mathrm{1}}^{\\mathrm{ref}}}\\right)^{\\beta_{3}}}{H_{\\mathrm{2}}^{\\mathrm{ref}}} + \\sqrt{\\frac{e}{e^{\\mathrm{ref}}}}\\right)}{N^{\\mathrm{ref}}}",
-      "eq2_numeric_si_latex": "m_{\\mathrm{tc}} = 0.54749 \\cdot N \\cdot \\sqrt{0.00134873 \\cdot D_{\\mathrm{bot}} \\cdot e + 0.22507 \\cdot H_{\\mathrm{2}}} \\cdot \\left(0.0502794 \\cdot H_{\\mathrm{1}}^{1.6292} \\cdot H_{\\mathrm{2}} + 0.254075 \\cdot \\sqrt{e}\\right)",
-      "eq3_plant_units_latex": "\\begin{aligned} m_{\\mathrm{tc}} &= 0.00054749 \\cdot N \\cdot \\sqrt{0.00134873 \\cdot D_{\\mathrm{bot}} \\cdot e + 0.22507 \\cdot H_{\\mathrm{2}}} \\\\ &\\quad \\cdot \\left(0.0502794 \\cdot H_{\\mathrm{1}}^{1.6292} \\cdot H_{\\mathrm{2}} + 0.254075 \\cdot \\sqrt{e}\\right) \\end{aligned}",
-      "plain_plant_units_str": "Mt_c [MN*m/m] = 0.00054749*N*sqrt(0.00134873*Dbot*ecc + 0.22507*H2)*(0.0502794*H1**1.6292*H2 + 0.254075*sqrt(ecc))"
+      "eq1_symbolic_si_latex": "m_{\\mathrm{tc}} = \\beta_{1} \\cdot N \\cdot \\left(H_{\\mathrm{1}}^{2} \\cdot \\kappa_{1} \\cdot \\sqrt{\\frac{H_{\\mathrm{2}}}{H_{\\mathrm{2}}^{\\mathrm{ref}}}} + \\sqrt{\\frac{e}{e^{\\mathrm{ref}}}}\\right) \\cdot \\sqrt{\\frac{D_{\\mathrm{bot}} \\cdot e}{D_{\\mathrm{bot}}^{\\mathrm{ref}} \\cdot e^{\\mathrm{ref}}} + \\frac{H_{\\mathrm{2}}}{H_{\\mathrm{2}}^{\\mathrm{ref}}}}",
+      "eq2_numeric_si_latex": "m_{\\mathrm{tc}} = 0.341888 \\cdot N \\cdot \\sqrt{0.0032277 \\cdot D_{\\mathrm{bot}} \\cdot e + 0.666667 \\cdot H_{\\mathrm{2}}} \\cdot \\left(0.050886 \\cdot H_{\\mathrm{1}}^{2} \\cdot \\sqrt{H_{\\mathrm{2}}} + 0.254075 \\cdot \\sqrt{e}\\right)",
+      "eq3_plant_units_latex": "\\begin{aligned} m_{\\mathrm{tc}} &= 0.000341888 \\cdot N \\cdot \\sqrt{0.0032277 \\cdot D_{\\mathrm{bot}} \\cdot e + 0.666667 \\cdot H_{\\mathrm{2}}} \\\\ &\\quad \\cdot \\left(0.050886 \\cdot H_{\\mathrm{1}}^{2} \\cdot \\sqrt{H_{\\mathrm{2}}} + 0.254075 \\cdot \\sqrt{e}\\right) \\end{aligned}",
+      "plain_plant_units_str": "Mt_c [MN*m/m] = 0.000341888*N*sqrt(0.0032277*Dbot*ecc + 0.666667*H2)*(0.050886*H1**2*sqrt(H2) + 0.254075*sqrt(ecc))"
     },
     "used_features": [
       "Dbot",
@@ -68,51 +68,30 @@
       "N",
       "ecc"
     ],
-    "n_parameters": 5,
-    "n_reference_anchors": 4,
+    "n_parameters": 2,
+    "n_reference_anchors": 3,
     "parameters_si": {
-      "beta_1": 0.3376048087461514,
-      "kappa_1": 0.020893022344105373,
-      "beta_2": 0.10150440318636818,
-      "beta_3": 1.6291972277343758,
-      "kappa_2": 1094981.3655736682
+      "kappa_1": 0.06232238448277576,
+      "beta_1": 0.34188831409840964
     },
     "parameter_uncertainties": {
-      "n_fitted_parameters": 5,
-      "n_reference_anchors": 4,
-      "jacobian_condition_number": 1.2099351110302962e+16,
+      "n_fitted_parameters": 2,
+      "n_reference_anchors": 3,
+      "jacobian_condition_number": 3.6106,
       "effective_sample_size": 2900.0,
       "residual_lag1_autocorr": 0.0,
-      "max_relative_std_error_pct": 3.801,
-      "well_conditioned": false,
+      "max_relative_std_error_pct": 1.877,
+      "well_conditioned": true,
       "parameters": [
         {
-          "name": "beta_1",
-          "estimate_si": 0.3376048087461514,
-          "std_error_si": 0.0049620191531374305,
-          "rel_std_error_pct": 1.47,
-          "ci95_low_si": 0.32787536217980934,
-          "ci95_high_si": 0.34733425531249346,
-          "dimension": [
-            0.0,
-            0.0,
-            0.0,
-            0.0,
-            0.0,
-            0.0,
-            0.0
-          ],
-          "meaning": "Parámetro adimensional calibrado (coeficiente)"
-        },
-        {
           "name": "kappa_1",
-          "estimate_si": 0.020893022344105373,
-          "std_error_si": 0.00027809594271834714,
-          "rel_std_error_pct": 1.331,
-          "ci95_low_si": 0.020347736336234188,
-          "ci95_high_si": 0.02143830835197656,
+          "estimate_si": 0.06232238448277576,
+          "std_error_si": 0.0011699837177720567,
+          "rel_std_error_pct": 1.877,
+          "ci95_low_si": 0.060028300404192374,
+          "ci95_high_si": 0.06461646856135914,
           "dimension": [
-            -1.0,
+            -2.0,
             0.0,
             0.0,
             0.0,
@@ -123,12 +102,12 @@
           "meaning": "Coeficiente dimensional calibrado"
         },
         {
-          "name": "beta_2",
-          "estimate_si": 0.10150440318636818,
-          "std_error_si": 0.0034290793518167357,
-          "rel_std_error_pct": 3.378,
-          "ci95_low_si": 0.09478072008567869,
-          "ci95_high_si": 0.10822808628705767,
+          "name": "beta_1",
+          "estimate_si": 0.34188831409840964,
+          "std_error_si": 0.0005711039584379131,
+          "rel_std_error_pct": 0.167,
+          "ci95_low_si": 0.34076850321697,
+          "ci95_high_si": 0.3430081249798493,
           "dimension": [
             0.0,
             0.0,
@@ -139,48 +118,12 @@
             0.0
           ],
           "meaning": "Parámetro adimensional calibrado (coeficiente)"
-        },
-        {
-          "name": "beta_3",
-          "estimate_si": 1.6291972277343758,
-          "std_error_si": 0.06192816556072858,
-          "rel_std_error_pct": 3.801,
-          "ci95_low_si": 1.5077694864904265,
-          "ci95_high_si": 1.750624968978325,
-          "dimension": [
-            0.0,
-            0.0,
-            0.0,
-            0.0,
-            0.0,
-            0.0,
-            0.0
-          ],
-          "meaning": "Parámetro adimensional calibrado (exponente)"
-        },
-        {
-          "name": "kappa_2",
-          "estimate_si": 1094981.3655736682,
-          "std_error_si": 3782.5608272852187,
-          "rel_std_error_pct": 0.345,
-          "ci95_low_si": 1087564.5817368424,
-          "ci95_high_si": 1102398.149410494,
-          "dimension": [
-            1.0,
-            1.0,
-            -2.0,
-            0.0,
-            0.0,
-            0.0,
-            0.0
-          ],
-          "meaning": "Factor de escala calibrado [L * M * T^-2]"
         }
       ],
       "reference_anchors": [
         {
-          "name": "ref_H1",
-          "value_si": 1.2,
+          "name": "ref_Dbot",
+          "value_si": 20.0,
           "dimension": [
             1.0,
             0.0,
@@ -190,9 +133,9 @@
             0.0,
             0.0
           ],
-          "source_col": "H1",
+          "source_col": "Dbot",
           "role": "sample_centering_anchor",
-          "meaning": "Mediana muestral de referencia en entrenamiento para H1 [L]"
+          "meaning": "Mediana muestral de referencia en entrenamiento para Dbot [L]"
         },
         {
           "name": "ref_H2",
@@ -209,22 +152,6 @@
           "source_col": "H2",
           "role": "sample_centering_anchor",
           "meaning": "Mediana muestral de referencia en entrenamiento para H2 [L]"
-        },
-        {
-          "name": "ref_N",
-          "value_si": 2000000.0,
-          "dimension": [
-            1.0,
-            1.0,
-            -2.0,
-            0.0,
-            0.0,
-            0.0,
-            0.0
-          ],
-          "source_col": "N",
-          "role": "sample_centering_anchor",
-          "meaning": "Mediana muestral de referencia en entrenamiento para N [L * M * T^-2]"
         },
         {
           "name": "ref_ecc",
@@ -244,10 +171,10 @@
         }
       ]
     },
-    "sel_r2": 0.9934,
-    "sel_rmse_unit": 0.056878,
-    "sel_mae_unit": 0.041033,
-    "sel_bias_unit": 0.007696
+    "sel_r2": 0.99336,
+    "sel_rmse_unit": 0.057051,
+    "sel_mae_unit": 0.040996,
+    "sel_bias_unit": 0.006516
   },
   "domain_and_sensitivity": {
     "domain_audit": {
@@ -264,7 +191,7 @@
           "eval_min_si": 12.0,
           "eval_max_si": 30.0,
           "source": "contextual_physical",
-          "rationale": "Diámetros constructivos habituales de zapatas circulares para aerogeneradores terrestres modernos."
+          "rationale": "Envolvente constructiva realista de diámetros inferiores para zapatas circulares de aerogeneradores terrestres."
         },
         "H1": {
           "unit": "m",
@@ -277,20 +204,20 @@
           "eval_min_si": 0.5,
           "eval_max_si": 2.5,
           "source": "contextual_physical",
-          "rationale": "Espesores constructivos de borde perimetral en zapatas de hormigón armado."
+          "rationale": "Espesores constructivos plausibles en el borde perimetral de zapatas de gravedad armadas."
         },
         "H2": {
           "unit": "m",
           "obs_min_unit": 1.0,
           "obs_max_unit": 2.0,
           "eval_min_unit": 0.5,
-          "eval_max_unit": 3.0,
+          "eval_max_unit": 3.5,
           "obs_min_si": 1.0,
           "obs_max_si": 2.0,
           "eval_min_si": 0.5,
-          "eval_max_si": 3.0,
+          "eval_max_si": 3.5,
           "source": "contextual_physical",
-          "rationale": "Alturas constructivas de la zona troncocónica de zapata eólica circular."
+          "rationale": "Alturas troncocónicas habituales para proporcionar rigidez y resistencia a cortante y flexión."
         },
         "N": {
           "unit": "kN",
@@ -303,20 +230,20 @@
           "eval_min_si": 1000000.0,
           "eval_max_si": 12000000.0,
           "source": "contextual_physical",
-          "rationale": "Carga axial operativa desde aerogeneradores pequeños hasta turbinas terrestres de gran potencia."
+          "rationale": "Abarca cargas axiales desde turbinas medianas hasta aerogeneradores terrestres de gran potencia."
         },
         "ecc": {
           "unit": "m",
           "obs_min_unit": 0.0,
           "obs_max_unit": 26.0,
           "eval_min_unit": 0.0,
-          "eval_max_unit": 35.0,
+          "eval_max_unit": 40.0,
           "obs_min_si": 0.0,
           "obs_max_si": 26.0,
           "eval_min_si": 0.0,
-          "eval_max_si": 35.0,
+          "eval_max_si": 40.0,
           "source": "contextual_physical",
-          "rationale": "Excentricidad de vuelco desde carga centrada hasta vientos extremos en aerogeneradores terrestres."
+          "rationale": "Cubre desde carga centrada hasta excentricidades extremas de vuelco en aerogeneradores terrestres."
         }
       },
       "domain_healthy": true,
@@ -343,7 +270,7 @@
       "continuity_bounds_si": {
         "ecc": {
           "low_si": 0.0,
-          "high_si": 35.0
+          "high_si": 40.0
         },
         "N": {
           "low_si": 1000000.0,
@@ -371,14 +298,21 @@
         },
         "H2": {
           "low_si": 0.5,
-          "high_si": 3.0
+          "high_si": 3.5
         },
         "H3": {
           "low_si": 0.4,
-          "high_si": 2.5
+          "high_si": 3.0
         }
       },
-      "applied_domain_constraints": []
+      "applied_domain_constraints": [],
+      "observed_same_dim_strict_orderings": [
+        "Dbot > H1",
+        "Dbot > H2",
+        "Dbot > H3",
+        "Econc > Esoil"
+      ],
+      "interior_failure_only_outside_observed_ordering": false
     },
     "collinearity_and_partials": {
       "partials_by_feature": {
@@ -386,11 +320,11 @@
           "sign_code": "predominantly_increasing",
           "positive_fraction": 0.75,
           "negative_fraction": 0.0,
-          "median_partial_si": 16499.811017021624,
+          "median_partial_si": 14857.583209646657,
           "p05_partial_si": 0.0,
-          "p95_partial_si": 33465.08276382299,
+          "p95_partial_si": 30897.62306736133,
           "characteristic_span_si": 6.0,
-          "characteristic_effect_si": 98998.86610212974,
+          "characteristic_effect_si": 89145.49925787994,
           "vif": 1.01,
           "expected_open_loop_sign": "non_monotonic",
           "sign_inverted_vs_preflight": false,
@@ -402,13 +336,13 @@
           "sign_code": "strictly_increasing",
           "positive_fraction": 1.0,
           "negative_fraction": 0.0,
-          "median_partial_si": 134988.39812224527,
-          "p05_partial_si": 54829.963392857804,
-          "p95_partial_si": 270299.7805200867,
+          "median_partial_si": 142230.19242551964,
+          "p05_partial_si": 68183.34387650908,
+          "p95_partial_si": 284458.5378595124,
           "characteristic_span_si": 0.8,
-          "characteristic_effect_si": 107990.71849779622,
+          "characteristic_effect_si": 113784.15394041571,
           "vif": 1.0,
-          "expected_open_loop_sign": "any",
+          "expected_open_loop_sign": "positive",
           "sign_inverted_vs_preflight": false,
           "suspected_closed_loop_inversion": false,
           "is_dead_active_variable": false,
@@ -418,13 +352,13 @@
           "sign_code": "strictly_increasing",
           "positive_fraction": 1.0,
           "negative_fraction": 0.0,
-          "median_partial_si": 215601.2531593819,
-          "p05_partial_si": 38519.25684352486,
-          "p95_partial_si": 428063.88252870017,
+          "median_partial_si": 205038.97692548338,
+          "p05_partial_si": 18182.225033735755,
+          "p95_partial_si": 398923.79653670907,
           "characteristic_span_si": 1.0,
-          "characteristic_effect_si": 215601.2531593819,
+          "characteristic_effect_si": 205038.97692548338,
           "vif": 1.0,
-          "expected_open_loop_sign": "any",
+          "expected_open_loop_sign": "positive",
           "sign_inverted_vs_preflight": false,
           "suspected_closed_loop_inversion": false,
           "is_dead_active_variable": false,
@@ -434,11 +368,11 @@
           "sign_code": "strictly_increasing",
           "positive_fraction": 1.0,
           "negative_fraction": 0.0,
-          "median_partial_si": 0.5009001390685781,
-          "p05_partial_si": 0.01667932748069506,
-          "p95_partial_si": 0.8324858358521094,
+          "median_partial_si": 0.5062393404982721,
+          "p05_partial_si": 0.014633034814712528,
+          "p95_partial_si": 0.8231677174898675,
           "characteristic_span_si": 2264039.34,
-          "characteristic_effect_si": 1134057.6202627318,
+          "characteristic_effect_si": 1146145.7823437431,
           "vif": 1.01,
           "expected_open_loop_sign": "positive",
           "sign_inverted_vs_preflight": false,
@@ -450,11 +384,11 @@
           "sign_code": "strictly_increasing",
           "positive_fraction": 1.0,
           "negative_fraction": 0.0,
-          "median_partial_si": 51090.775657336955,
-          "p05_partial_si": 44191.5157123213,
-          "p95_partial_si": 98657.1605084307,
+          "median_partial_si": 49700.82993631327,
+          "p05_partial_si": 43134.639279732946,
+          "p95_partial_si": 95800.85816153216,
           "characteristic_span_si": 26.0,
-          "characteristic_effect_si": 1328360.1670907608,
+          "characteristic_effect_si": 1292221.5783441449,
           "vif": 1.0,
           "expected_open_loop_sign": "positive",
           "sign_inverted_vs_preflight": false,
@@ -470,9 +404,17 @@
       "spurious_tail_turnaround_flags": []
     },
     "dimensional_purity_and_scaling": {
-      "structural_tier": "anchored_semiempirical",
-      "n_sample_anchors": 4,
+      "structural_tier": "empirical_dimensional_sponge",
+      "n_sample_anchors": 3,
       "parameters_si_units": [
+        {
+          "name": "kappa_1",
+          "si_unit": "m^-2",
+          "si_dimension": "L^-2",
+          "has_fractional_si_exponents": false,
+          "nnz_si_axes": 1,
+          "dim_l1_norm": 2.0
+        },
         {
           "name": "beta_1",
           "si_unit": "1",
@@ -480,41 +422,17 @@
           "has_fractional_si_exponents": false,
           "nnz_si_axes": 0,
           "dim_l1_norm": 0.0
-        },
-        {
-          "name": "kappa_1",
-          "si_unit": "m^-1",
-          "si_dimension": "L^-1",
-          "has_fractional_si_exponents": false,
-          "nnz_si_axes": 1,
-          "dim_l1_norm": 1.0
-        },
-        {
-          "name": "beta_2",
-          "si_unit": "1",
-          "si_dimension": "1 (adimensional)",
-          "has_fractional_si_exponents": false,
-          "nnz_si_axes": 0,
-          "dim_l1_norm": 0.0
-        },
-        {
-          "name": "beta_3",
-          "si_unit": "1",
-          "si_dimension": "1 (adimensional)",
-          "has_fractional_si_exponents": false,
-          "nnz_si_axes": 0,
-          "dim_l1_norm": 0.0
-        },
-        {
-          "name": "kappa_2",
-          "si_unit": "m*kg*s^-2",
-          "si_dimension": "L * M * T^-2",
-          "has_fractional_si_exponents": false,
-          "nnz_si_axes": 3,
-          "dim_l1_norm": 4.0
         }
       ],
-      "dimensional_sponge_flags": [],
+      "dimensional_sponge_flags": [
+        "kappa_1: potencia polinómica no lineal fijada por escala dimensional [m^-2]",
+        "ancla_implicita(ref_Dbot*ref_ecc): potencia polinómica no lineal fijada por escala dimensional [m^-2]"
+      ],
+      "partnered_scale_pin_flags": [
+        "ancla_implicita(ref_H2): fija escala absoluta [m^-1] sobre familia dimensional compartida (ecc, Dbot, H1, H2, H3)",
+        "ancla_implicita(ref_ecc): fija escala absoluta [m^-1] sobre familia dimensional compartida (ecc, Dbot, H1, H2, H3)"
+      ],
+      "cross_dimensional_bridge_flags": [],
       "unpaired_same_dim_anchors": [
         {
           "anchor": "ref_ecc",
@@ -528,7 +446,7 @@
           ]
         },
         {
-          "anchor": "ref_H2",
+          "anchor": "ref_Dbot",
           "si_unit": "m",
           "available_same_dim_features": [
             "ecc",
@@ -539,7 +457,7 @@
           ]
         },
         {
-          "anchor": "ref_H1",
+          "anchor": "ref_H2",
           "si_unit": "m",
           "available_same_dim_features": [
             "ecc",
@@ -562,8 +480,8 @@
         "span_plant": 6.0,
         "perturbation_plant": 0.06,
         "perturbation_span_pct": 1.0,
-        "median_output_shift_unit": 0.00098547085464478,
-        "p95_output_shift_unit": 0.002011060573001858
+        "median_output_shift_unit": 0.0008834667480334174,
+        "p95_output_shift_unit": 0.0018652305117158382
       },
       {
         "feature": "H1",
@@ -574,8 +492,8 @@
         "span_plant": 0.8,
         "perturbation_plant": 0.008,
         "perturbation_span_pct": 1.0,
-        "median_output_shift_unit": 0.001079905318660276,
-        "p95_output_shift_unit": 0.0021623961420480626
+        "median_output_shift_unit": 0.0011378341514382045,
+        "p95_output_shift_unit": 0.002285775006229925
       },
       {
         "feature": "H2",
@@ -586,8 +504,8 @@
         "span_plant": 1.0,
         "perturbation_plant": 0.01,
         "perturbation_span_pct": 1.0,
-        "median_output_shift_unit": 0.002113441831311502,
-        "p95_output_shift_unit": 0.004281270284059211
+        "median_output_shift_unit": 0.0020433131528158556,
+        "p95_output_shift_unit": 0.003998930603405694
       },
       {
         "feature": "N",
@@ -598,8 +516,8 @@
         "span_plant": 2254.2417699999996,
         "perturbation_plant": 22.542417699999994,
         "perturbation_span_pct": 1.0,
-        "median_output_shift_unit": 0.011291500160872004,
-        "p95_output_shift_unit": 0.01889129270164948
+        "median_output_shift_unit": 0.011410432449318351,
+        "p95_output_shift_unit": 0.01867862893748516
       },
       {
         "feature": "ecc",
@@ -610,42 +528,42 @@
         "span_plant": 26.0,
         "perturbation_plant": 0.26,
         "perturbation_span_pct": 1.0,
-        "median_output_shift_unit": 0.013854390759079833,
-        "p95_output_shift_unit": 0.09744200172715121
+        "median_output_shift_unit": 0.013469969301355886,
+        "p95_output_shift_unit": 0.10407632629592027
       }
     ]
   },
   "alternatives": [
     {
       "rank": 1,
-      "expression_si": "N*kappa_2*sqrt(Dbot*ecc*kappa_1/ref_ecc + H2*beta_1/ref_H2)*(H1*beta_2*sqrt(H2/ref_H2)*(H1/ref_H1 + beta_3)/ref_H1 + sqrt(ecc/ref_ecc))/ref_N",
-      "n_parameters": 5,
-      "sel_r2": 0.99346,
-      "sel_rmse_unit": 0.056598
+      "expression_si": "kappa_3*(Dbot*beta_2/ref_Dbot + N*beta_3/ref_N + N*(H2*kappa_2*(H1/ref_H1)**beta_1 + sqrt(ecc/ref_ecc))*sqrt(Dbot*ecc/(ref_Dbot*ref_ecc) + H2*kappa_1)/ref_N)",
+      "n_parameters": 6,
+      "sel_r2": 0.99388,
+      "sel_rmse_unit": 0.054791
     },
     {
       "rank": 2,
-      "expression_si": "kappa_2*sqrt(Dbot*H2*kappa_1/ref_Dbot + beta_1*ecc/ref_ecc)*(Dbot*H1**2*beta_2*sqrt(H3/ref_H3)/(ref_Dbot*ref_H1**2) + N*sqrt(ecc/ref_ecc)/ref_N)",
-      "n_parameters": 4,
-      "sel_r2": 0.99322,
-      "sel_rmse_unit": 0.057666
+      "expression_si": "kappa_3*(N*kappa_4*(H2*kappa_2*(H1/ref_H1)**beta_1 + sqrt(ecc/ref_ecc))*sqrt(Dbot*ecc/(ref_Dbot*ref_ecc) + H2*kappa_1) + 1 + N*kappa_5*ref_Dbot/Dbot)",
+      "n_parameters": 6,
+      "sel_r2": 0.99382,
+      "sel_rmse_unit": 0.055059
     },
     {
       "rank": 3,
-      "expression_si": "N*kappa_2*sqrt(H1*H2*kappa_1/ref_H2 + beta_1*ecc/ref_ecc)*(Dbot**2*H2*beta_2/(ref_Dbot**2*ref_H2) + sqrt(ecc/ref_ecc))/ref_N",
-      "n_parameters": 4,
-      "sel_r2": 0.9932,
-      "sel_rmse_unit": 0.057737
+      "expression_si": "kappa_1*(N*beta_3*(Dbot**2/ref_Dbot**2 + N**2*beta_4/ref_N**2)/ref_N + N*sqrt(Dbot*ecc/(ref_Dbot*ref_ecc) + H2/ref_H2)*(H2*beta_1*(H1/ref_H1)**beta_2/ref_H2 + sqrt(ecc/ref_ecc))/ref_N)",
+      "n_parameters": 5,
+      "sel_r2": 0.99377,
+      "sel_rmse_unit": 0.055267
     }
   ],
   "benchmarks": {
     "selection": {
       "n_rows": 684,
       "selected_equation": {
-        "r2": 0.9934,
-        "rmse": 0.056878,
-        "mae": 0.041033,
-        "bias": 0.007696
+        "r2": 0.99336,
+        "rmse": 0.057051,
+        "mae": 0.040996,
+        "bias": 0.006516
       },
       "gbm_all_features": {
         "r2": 0.99479,
@@ -695,10 +613,10 @@
       "sealed_id_test": {
         "n_rows": 512,
         "selected_equation": {
-          "r2": 0.99298,
-          "rmse": 0.058818,
-          "mae": 0.041236,
-          "bias": 0.007336
+          "r2": 0.99332,
+          "rmse": 0.057368,
+          "mae": 0.040203,
+          "bias": 0.006497
         },
         "gbm_all_features": {
           "r2": 0.99434,
@@ -747,10 +665,10 @@
       "sealed_ood_extrapolation": {
         "n_rows": 2812,
         "selected_equation": {
-          "r2": 0.98609,
-          "rmse": 0.162851,
-          "mae": 0.123305,
-          "bias": -0.100342
+          "r2": 0.98644,
+          "rmse": 0.160758,
+          "mae": 0.123154,
+          "bias": -0.102776
         },
         "gbm_all_features": {
           "r2": 0.84539,
@@ -800,95 +718,59 @@
   },
   "monograph_prose_by_lang": {
     "es": {
-      "document_subtitle": "Caracterización Simbólica Validada del Momento Flector Tangencial de Compresión en Zapatas Eólicas Circulares mediante Simulación 3D por Elementos Finitos",
-      "executive_abstract": "Esta monografía técnica de SASUD (Sistemas Avanzados de Sudameira — servicio Formuladora) presenta la caracterización matemática y la validación externa de una ley semiempírica anclada para predecir el momento flector tangencial de compresión $m_{\\mathrm{tc}}$ (en $\\mathrm{MN\\cdot m/m}$) en zapatas circulares de hormigón armado para aerogeneradores terrestres. La expresión fue descubierta mediante regresión simbólica evolutiva sobre una base determinística de $6\\,224$ simulaciones tridimensionales por elementos finitos (FEM) estructurales-geotécnicas, reservando las cargas axiales elevadas ($N \\ge 4\\,400\\ \\mathrm{kN}$) como partición sellada de extrapolación fuera de dominio.\n\nEl modelo seleccionado acopla cinco variables geométricas y mecánicas activas —carga axial $N$, excentricidad de vuelco $e$, diámetro inferior $D_{\\mathrm{bot}}$, espesor de borde $H_{\\mathrm{1}}$ y altura troncocónica $H_{\\mathrm{2}}$— mediante $5$ parámetros calibrados y $4$ anclajes de referencia. Todas las variables activas exhiben un efecto creciente sobre $m_{\\mathrm{tc}}$ (estrictamente creciente en $N$, $e$, $H_{\\mathrm{1}}$ y $H_{\\mathrm{2}}$, y predominantemente creciente en $D_{\\mathrm{bot}}$), con colinealidad prácticamente nula ($\\mathrm{VIF}_{\\max} = 1{,}01$) y errores estándar relativos paramétricos inferiores al $3{,}81\\%$.\n\nBajo las reglas de decisión de Formuladora, la ecuación alcanza el veredicto \\textbf{VALIDADO}, registrando $R^2_{\\mathrm{sel}} = 0{,}9934$ ($\\mathrm{RMSE} = 0{,}056878\\ \\mathrm{MN\\cdot m/m}$) en selección, $R^2_{\\mathrm{id}} = 0{,}99298$ en interpolación y $R^2_{\\mathrm{ext}} = 0{,}98609$ ($\\mathrm{RMSE} = 0{,}162851\\ \\mathrm{MN\\cdot m/m}$) en la extrapolación sellada de altas cargas axiales. En dicho régimen extremo supera de forma amplia a todos los referentes de aprendizaje automático evaluados sobre las mismas filas (MLP: $0{,}278542$, GBM: $0{,}542916$, Random Forest: $0{,}556990$ y Ridge: $0{,}766023\\ \\mathrm{MN\\cdot m/m}$), verificando además continuidad analítica libre de polos en el $100\\%$ de la envolvente física contextual evaluada.",
-      "section_1_introduction_and_phenomenology": "El diseño estructural de cimentaciones gravitacionales circulares de hormigón armado para aerogeneradores terrestres exige cuantificar con precisión la distribución bidimensional de esfuerzos internos en la losa bajo combinaciones severas de carga axial y momento de vuelco. En particular, el momento flector tangencial en la cara comprimida $m_{\\mathrm{tc}}$ gobierna el dimensionamiento de la armadura circunferencial y condiciona la integridad de la zona troncocónica frente a solicitaciones extremas de viento.\n\nLa base de datos analizada proviene de $6\\,224$ simulaciones determinísticas tridimensionales por elementos finitos (FEM) de interacción suelo-estructura. El estudio se enmarca en un esquema acoplado para caracterizar los cuatro momentos flectores principales de la losa, aislando explícitamente los escenarios de carga axial pesada ($N \\ge 4\\,400\\ \\mathrm{kN}$) como conjunto sellado de extrapolación fuera de dominio. Esta partición reproduce el desafío ingenieril real de proyectar el comportamiento estructural de turbinas terrestres de mayor porte a partir de campañas numéricas calibradas en rangos de carga moderados.\n\nDesde el punto de vista fenomenológico, el espacio de entrada original contempla nueve descriptores físicos: la carga axial vertical $N$, la excentricidad de vuelco $e$, el diámetro inferior de la zapata $D_{\\mathrm{bot}}$, el espesor perimetral $H_{\\mathrm{1}}$, la altura de la zona troncocónica $H_{\\mathrm{2}}$, la altura del pedestal central $H_{\\mathrm{3}}$, el factor parcial de peso propio $\\gamma_{\\mathrm{g}}$, el módulo elástico del suelo $E_{\\mathrm{soil}}$ y el módulo elástico del hormigón $E_{\\mathrm{conc}}$. La caracterización simbólica permite identificar qué subconjunto de variables controla de manera dominante el momento $m_{\\mathrm{tc}}$ y capturar su acoplamiento no lineal con una estructura compacta, transparente y físicamente consistente.",
-      "section_2_mathematical_derivation_and_terms": "La expresión retenida corresponde a una formulación semiempírica anclada obtenida mediante regresión simbólica evolutiva, no a una derivación analítica cerrada desde primeros principios. Su arquitectura, presentada en las Ecuaciones (1)–(3), combina escalamiento lineal en la carga axial con dos factores multiplicativos adimensionales que acoplan la geometría de la losa y la excentricidad de vuelco a través de cuatro anclajes de referencia para $N$, $e$, $H_{\\mathrm{1}}$ y $H_{\\mathrm{2}}$.\n\nEl prefactor lineal $N/N_{\\mathrm{ref}}$ escalado por el coeficiente dimensional $\\kappa_{2}$ (con dimensiones de fuerza $[\\mathrm{L}\\cdot\\mathrm{M}\\cdot\\mathrm{T}^{-2}]$ en el Sistema Internacional) establece la proporcionalidad directa entre el momento flector tangencial $m_{\\mathrm{tc}}$ y la carga axial vertical $N$, reflejando el incremento estricto de las tensiones de compresión y de la solicitación circunferencial a medida que crece el peso y el empuje vertical transmitido por la torre.\n\nEl primer factor estructural adopta la forma de una raíz cuadrada que suma dos contribuciones acopladas: un término geométrico-excéntrico gobernado por el producto $D_{\\mathrm{bot}} (e/e_{\\mathrm{ref}})$ ponderado por el coeficiente dimensional $\\kappa_{1}$, y un aporte puramente geométrico proporcional a $H_{\\mathrm{2}}/H_{\\mathrm{2,ref}}$ escalado por el parámetro adimensional $\\beta_{1}$. Esta estructura garantiza que el radicando permanezca estrictamente positivo en todo el dominio físico operativo, evitando singularidades incluso en condición de carga centrada ($e = 0$).\n\nEl segundo factor multiplicativo superpone un término de rigidez geométrica no lineal —donde la razón $H_{\\mathrm{2}}/H_{\\mathrm{2,ref}}$ modula la potencia $(H_{\\mathrm{1}}/H_{\\mathrm{1,ref}})^{\\beta_{3}}$ con coeficiente $\\beta_{2}$ y exponente $\\beta_{3} \\approx 1{,}629$— junto con la raíz cuadrada de la excentricidad normalizada $\\sqrt{e/e_{\\mathrm{ref}}}$. En conjunto, el modelo refleja fielmente las tendencias monótonas verificadas por derivación parcial: $m_{\\mathrm{tc}}$ crece de forma estricta con $N$, $e$, $H_{\\mathrm{1}}$ y $H_{\\mathrm{2}}$, y de forma predominantemente creciente con $D_{\\mathrm{bot}}$. Las cuatro variables excluidas ($\\gamma_{\\mathrm{g}}$, $E_{\\mathrm{soil}}$, $E_{\\mathrm{conc}}$ y $H_{\\mathrm{3}}$) no aportaron ganancia estructural suficiente para justificar mayor complejidad paramétrica.",
-      "section_3_sensitivity_collinearity_and_alternatives": "El diagnóstico de condicionamiento numérico confirma una arquitectura excepcionalmente estable. El factor de inflación de la varianza máximo entre las variables activas es $\\mathrm{VIF}_{\\max} = 1{,}01$, lo que indica una independencia casi ortogonal en el espacio de diseño FEM y descarta problemas de multicolinealidad. Asimismo, los cinco parámetros calibrados exhiben una incertidumbre estimada muy acotada: el error estándar relativo oscila entre $0{,}345\\%$ para el factor de escala $\\kappa_{2}$ y $3{,}801\\%$ para el exponente $\\beta_{3}$, con valores de $1{,}331\\%$ en $\\kappa_{1}$, $1{,}470\\%$ en $\\beta_{1}$ y $3{,}378\\%$ en $\\beta_{2}$.\n\nDurante la selección en la frontera de Pareto se evaluaron tres formulaciones rivales competitivas con igual nivel de ortogonalidad ($\\mathrm{VIF}_{\\max} = 1{,}01$). El rival de rango 1, con igual cantidad de parámetros ($5$) y anclajes ($4$), registró un ajuste marginalmente superior en el conjunto de selección ($R^2_{\\mathrm{sel}} = 0{,}99346$; $\\mathrm{RMSE} = 0{,}056598\\ \\mathrm{MN\\cdot m/m}$) frente a la ecuación seleccionada ($R^2_{\\mathrm{sel}} = 0{,}99340$; $\\mathrm{RMSE} = 0{,}056878\\ \\mathrm{MN\\cdot m/m}$). Sin embargo, fue descartado por presentar baja identificabilidad paramétrica, un criterio crítico para preservar la estabilidad de los coeficientes fuera de muestra.\n\nLos rivales de rango 2 ($4$ parámetros, $5$ anclajes; $R^2_{\\mathrm{sel}} = 0{,}99322$; $\\mathrm{RMSE} = 0{,}057666\\ \\mathrm{MN\\cdot m/m}$) y rango 3 ($4$ parámetros, $4$ anclajes; $R^2_{\\mathrm{sel}} = 0{,}99320$; $\\mathrm{RMSE} = 0{,}057737\\ \\mathrm{MN\\cdot m/m}$) mostraron tanto un error de selección ligeramente mayor como la misma deficiencia de baja identificabilidad paramétrica. En consecuencia, la ecuación elegida ofrece el mejor compromiso entre precisión, parsimonia y robustez inferencial.",
-      "section_4_statistical_validation_and_figures_walkthrough": "La Figura 1a presenta el diagrama de paridad fuera de muestra correspondiente a la partición sellada de extrapolación ($N \\ge 4\\,400\\ \\mathrm{kN}$). Los puntos se alinean de manera estrecha a lo largo de la diagonal identidad con un coeficiente de determinación $R^2_{\\mathrm{ext}} = 0{,}98609$ y un error cuadrático medio $\\mathrm{RMSE} = 0{,}162851\\ \\mathrm{MN\\cdot m/m}$ ($\\mathrm{MAE} = 0{,}123305\\ \\mathrm{MN\\cdot m/m}$), confirmando que la estructura simbólica generaliza con fidelidad hacia regímenes de carga axial superiores a los observados durante la calibración (donde alcanzó $R^2_{\\mathrm{id}} = 0{,}99298$ en interpolación).\n\nLa Figura 1b muestra la distribución de los residuos definidos como $r = y_{\\mathrm{medido}} - y_{\\mathrm{predicho}}$. En el dominio de extrapolación se observa un sesgo medio de $-0{,}100342\\ \\mathrm{MN\\cdot m/m}$, lo cual indica una leve sobrestimación sistemática de $m_{\\mathrm{tc}}$ bajo cargas axiales elevadas. Desde la perspectiva de la ingeniería estructural, esta tendencia moderadamente conservadora resulta preferible a una subestimación en el régimen extremo, manteniendo la dispersión residual controlada y sin colas anómalas.\n\nLa Figura 2a y la Tabla 5 comparan el desempeño predictivo en extrapolación frente a cuatro modelos de aprendizaje automático entrenados sobre exactamente las mismas filas. La ley simbólica seleccionada ($\\mathrm{RMSE} = 0{,}162851\\ \\mathrm{MN\\cdot m/m}$) reduce el error en un $41{,}5\\%$ respecto de la red neuronal MLP ($0{,}278542\\ \\mathrm{MN\\cdot m/m}$), en un $70{,}0\\%$ frente a GBM ($0{,}542916\\ \\mathrm{MN\\cdot m/m}$), en un $70{,}8\\%$ frente a Random Forest ($0{,}556990\\ \\mathrm{MN\\cdot m/m}$) y en un $78{,}7\\%$ frente a la regresión Ridge ($0{,}766023\\ \\mathrm{MN\\cdot m/m}$). Esta brecha demuestra que el acoplamiento físico-geométrico explícito evita el colapso extrapolativo típico de los ensambles de árboles y modelos lineales.\n\nLa Figura 2b ilustra el análisis de sensibilidad univariada \\emph{ceteris paribus} de cada variable activa manteniendo las restantes fijas en su nivel nominal. Las curvas confirman un comportamiento estrictamente creciente y suave para la carga axial $N$, la excentricidad $e$, el espesor perimetral $H_{\\mathrm{1}}$ y la altura troncocónica $H_{\\mathrm{2}}$, así como una respuesta predominantemente creciente para el diámetro inferior $D_{\\mathrm{bot}}$, sin oscilaciones espurias ni inversiones de pendiente contrarias a la mecánica de losas circulares.",
-      "section_5_validity_domain_and_implementation": "En el marco de caracterización científica e ingenieril de este estudio, resulta fundamental distinguir entre el dominio histórico validado —donde rige la precisión empírica reportada— y la envolvente física contextual evaluada para verificar la continuidad analítica de la fórmula (Tabla 6). El dominio observado en la calibración abarca $D_{\\mathrm{bot}} \\in [17{,}0; 23{,}0]\\ \\mathrm{m}$, $H_{\\mathrm{1}} \\in [0{,}8; 1{,}6]\\ \\mathrm{m}$, $H_{\\mathrm{2}} \\in [1{,}0; 2{,}0]\\ \\mathrm{m}$, $N \\in [2\\,000{,}0; 4\\,390{,}83]\\ \\mathrm{kN}$ y $e \\in [0{,}0; 26{,}0]\\ \\mathrm{m}$, complementado por la validación externa en extrapolación para $N \\ge 4\\,400\\ \\mathrm{kN}$.\n\nPor encima de ese rango experimental, se auditó la continuidad analítica sobre el $100\\%$ de la envolvente física contextual definida en la Tabla 6 ($D_{\\mathrm{bot}} \\in [12{,}0; 30{,}0]\\ \\mathrm{m}$, $H_{\\mathrm{1}} \\in [0{,}5; 2{,}5]\\ \\mathrm{m}$, $H_{\\mathrm{2}} \\in [0{,}5; 3{,}0]\\ \\mathrm{m}$, $N \\in [1\\,000{,}0; 12\\,000{,}0]\\ \\mathrm{kN}$ y $e \\in [0{,}0; 35{,}0]\\ \\mathrm{m}$). La expresión está completamente libre de polos, discontinuidades o divergencias en toda esa envolvente, sin fallas interiores ni singularidades en el origen. No obstante, toda inferencia cuantitativa fuera del dominio validado debe interpretarse como una proyección analítica continua cuya precisión empírica requiere verificación adicional mediante simulaciones FEM específicas.\n\nDebido a la proporcionalidad directa con $N$ y a la potencia moderada en $H_{\\mathrm{1}}$ ($\\beta_{3} \\approx 1{,}629$), una incertidumbre de medición o entrada del $\\pm 1\\%$ en los parámetros geométricos o de carga se propaga de manera acotada y predecible sobre $m_{\\mathrm{tc}}$, sin amplificación inestable. Para garantizar la reproducibilidad numérica exacta en flujos de trabajo de ingeniería estructural, hojas de cálculo técnicas o rutinas de predimensionamiento, cualquier implementación de la Ecuación (1) debe contrastarse sistemáticamente contra los vectores de verificación provistos en la Tabla 7, respetando de forma estricta la conversión al Sistema Internacional antes de expresar el resultado final en $\\mathrm{MN\\cdot m/m}$.",
+      "document_subtitle": "Formulación simbólica validada para el momento flector tangencial de compresión $m_{\\mathrm{tc}}$ en zapatas circulares de aerogeneradores terrestres",
+      "executive_abstract": "El presente estudio técnico documenta la identificación, calibración y validación externa de una ley analítica compacta para predecir el momento flector tangencial de compresión $m_{\\mathrm{tc}}$ (en $\\mathrm{MN\\cdot m/m}$) en zapatas circulares de hormigón armado destinadas a aerogeneradores terrestres. El modelo fue descubierto mediante regresión simbólica evolutiva a partir de 6.224 simulaciones deterministas por elementos finitos tridimensionales (FEM) de interacción suelo-estructura, reservando como corte de extrapolación sellado fuera de dominio los escenarios de carga axial elevada ($N \\ge 4400\\,\\mathrm{kN}$).\n\nLa expresión seleccionada cuenta con únicamente dos parámetros calibrados ($\\beta_{1}$ y $\\kappa_{1}$) y tres anclajes geométricos de referencia, alcanzando un coeficiente de determinación $R^2_{\\mathrm{sel}} = 0.99336$ ($\\mathrm{RMSE} = 0.057051\\,\\mathrm{MN\\cdot m/m}$) en selección y $R^2_{\\mathrm{ext}} = 0.98644$ ($\\mathrm{RMSE} = 0.160758\\,\\mathrm{MN\\cdot m/m}$) en extrapolación externa sellada. Bajo estos criterios, el modelo obtiene el veredicto \\textbf{VALIDADO}, superando ampliamente a modelos de caja negra entrenados sobre los mismos datos (MLP, GBM, Random Forest y regresión Ridge) y demostrando continuidad analítica libre de polos en el $100\\%$ de la envolvente física contextual evaluada.\n\nEn términos fenomenológicos, la formulación confirma que $m_{\\mathrm{tc}}$ depende linealmente de la carga axial vertical $N$ y crece de manera estrictamente monótona con la excentricidad de vuelco $e$, el espesor de borde $H_{\\mathrm{1}}$ y la altura troncocónica $H_{\\mathrm{2}}$, exhibiendo además una tendencia predominantemente creciente con el diámetro inferior $D_{\\mathrm{bot}}$. La ausencia de colinealidad severa ($\\mathrm{VIF}_{\\max} = 1.01$) y la baja incertidumbre paramétrica respaldan su uso como modelo subrogado transparente para caracterización estructural.",
+      "section_1_introduction_and_phenomenology": "El diseño estructural y geotécnico de cimentaciones superficiales por gravedad para aerogeneradores terrestres exige evaluar con precisión los esfuerzos internos inducidos por combinaciones severas de carga axial vertical $N$ y momento de vuelco, caracterizado operativamente mediante la excentricidad $e$. En zapatas circulares de hormigón armado con geometría escalonada o troncocónica, la distribución tridimensional de rigideces y presiones de contacto genera momentos flectores acoplados en las direcciones radial y tangencial. Entre ellos, el momento flector tangencial de compresión $m_{\\mathrm{tc}}$ constituye un indicador clave para verificar la capacidad resistente de la losa y dimensionar el armado circunferencial.\n\nLa base de datos de referencia proviene de un conjunto determinista de 6.224 simulaciones tridimensionales por elementos finitos (FEM) que acoplan el comportamiento estructural del hormigón armado con la respuesta elástica del terreno de cimentación. El espacio de entrada explorado abarca nueve variables físicas: la carga axial vertical $N$, la excentricidad de vuelco $e$, el diámetro inferior de la zapata $D_{\\mathrm{bot}}$, el espesor de borde perimetral $H_{\\mathrm{1}}$, la altura de la zona troncocónica $H_{\\mathrm{2}}$, la altura del pedestal central $H_{\\mathrm{3}}$, los módulos elásticos del suelo $E_{\\mathrm{soil}}$ y del hormigón $E_{\\mathrm{conc}}$, y el factor parcial de peso propio permanente $\\gamma_{\\mathrm{g}}$.\n\nCon el objetivo de someter la capacidad de generalización física a una prueba exigente, el protocolo de partición retuvo deliberadamente fuera del conjunto de entrenamiento todas las configuraciones con cargas axiales pesadas ($N \\ge 4400\\,\\mathrm{kN}$), conformando un corte de extrapolación sellado fuera de dominio. Esta estrategia permite verificar si la ley empírica identificada captura adecuadamente el escalado mecánico de los esfuerzos cuando se proyecta hacia turbinas de mayor potencia, donde los modelos estrictamente interpolativos suelen degradarse.",
+      "section_2_mathematical_derivation_and_terms": "La expresión simbólica seleccionada, presentada en las ecuaciones de cabecera, no fue deducida analíticamente desde primeros principios de la teoría de placas, sino descubierta mediante regresión simbólica evolutiva con normalización por anclajes de referencia. Desde el punto de vista estructural, la formulación responde a un esquema empírico con absorción dimensional en sus coeficientes, combinando cinco variables activas ($N$, $e$, $D_{\\mathrm{bot}}$, $H_{\\mathrm{1}}$ y $H_{\\mathrm{2}}$) y descartando por baja contribución marginal a $\\gamma_{\\mathrm{g}}$, $E_{\\mathrm{soil}}$, $E_{\\mathrm{conc}}$ y $H_{\\mathrm{3}}$.\n\nEl factor multiplicativo principal establece una proporcionalidad directa entre el momento flector tangencial $m_{\\mathrm{tc}}$ y la carga axial vertical $N$, escalada por el parámetro adimensional calibrado $\\beta_{1}$ ($0.341888$, con un error estándar relativo de apenas $0.167\\%$). Esta linealidad respecto de $N$ es mecánicamente consistente con el equilibrio global de la cimentación bajo compresión y flexión acopladas, y explica la sólida capacidad de extrapolación hacia el régimen de cargas axiales elevadas.\n\nEl primer bloque aditivo entre paréntesis acopla dos mecanismos geométricos diferenciados. Por un lado, el término proporcional a $H_{\\mathrm{1}}^2$ modulado por el coeficiente dimensional calibrado $\\kappa_{1}$ ($0.062322$, con un error estándar relativo de $1.877\\%$) y por la raíz cuadrada de la altura troncocónica normalizada refleja el incremento de rigidez flexional de la losa periférica y su capacidad para atraer momentos tangenciales. Por otro lado, la raíz cuadrada de la excentricidad normalizada captura la amplificación no lineal de los esfuerzos cuando el centro de presiones se desplaza hacia el borde de la zapata.\n\nFinalmente, el factor radical externo integra el acoplamiento adimensional entre el producto del diámetro inferior $D_{\\mathrm{bot}}$ por la excentricidad $e$ (normalizados respecto de sus anclajes) y la razón de altura troncocónica $H_{\\mathrm{2}}$. En concordancia exacta con el análisis de derivadas parciales sobre todo el dominio evaluado, la respuesta de $m_{\\mathrm{tc}}$ resulta estrictamente creciente respecto de $N$, $e$, $H_{\\mathrm{1}}$ y $H_{\\mathrm{2}}$, y predominantemente creciente respecto de $D_{\\mathrm{bot}}$, sin registrarse inversiones de signo inesperadas ni singularidades en el origen.",
+      "section_3_sensitivity_collinearity_and_alternatives": "El diagnóstico de condicionamiento numérico confirma que las cinco variables activas de la formulación seleccionada operan con independencia estadística prácticamente perfecta, registrándose un factor de inflación de la varianza máximo de $\\mathrm{VIF}_{\\max} = 1.01$. Esta ausencia de multicolinealidad evita compensaciones espurias entre términos y garantiza que los dos parámetros calibrados ($\\beta_{1}$ y $\\kappa_{1}$) presenten errores estándar relativos reducidos ($0.167\\%$ y $1.877\\%$, respectivamente).\n\nDurante la búsqueda evolutiva se evaluaron múltiples estructuras candidatas competidoras. Los tres modelos rivales mejor posicionados en el ajuste interno obtuvieron coeficientes de determinación marginalmente superiores ($R^2_{\\mathrm{sel}}$ entre $0.99377$ y $0.99388$) y errores cuadráticos medios ligeramente menores en selección ($\\mathrm{RMSE}_{\\mathrm{sel}}$ entre $0.054791$ y $0.055267\\,\\mathrm{MN\\cdot m/m}$, frente a $0.057051\\,\\mathrm{MN\\cdot m/m}$ de la fórmula elegida), manteniendo también un $\\mathrm{VIF}_{\\max} = 1.01$.\n\nSin embargo, dichos candidatos fueron descartados por dos razones técnicas determinantes: en primer lugar, todos ellos introducían exponentes en el Sistema Internacional carentes de sentido físico; en segundo lugar, requerían entre $5$ y $6$ parámetros calibrados junto con $3$ a $5$ anclajes de referencia para lograr una mejora marginal inferior a $0.0023\\,\\mathrm{MN\\cdot m/m}$ en el error interno. La selección de la expresión de dos parámetros privilegia la parsimonia estructural, la interpretabilidad mecánica y la estabilidad fuera de dominio sin sacrificar precisión ingenieril.",
+      "section_4_statistical_validation_and_figures_walkthrough": "La Figura 1a presenta el diagrama de paridad fuera de muestra correspondiente al corte de extrapolación sellado ($N \\ge 4400\\,\\mathrm{kN}$). Se observa una alineación estrecha de los puntos a lo largo de la diagonal de identidad en todo el rango de momentos flectores simulados, lo que se traduce en un $R^2_{\\mathrm{ext}} = 0.98644$ y un $\\mathrm{RMSE} = 0.160758\\,\\mathrm{MN\\cdot m/m}$ ($\\mathrm{MAE} = 0.123154\\,\\mathrm{MN\\cdot m/m}$), confirmando que la estructura simbólica retiene fidelidad predictiva incluso por encima del límite superior de carga axial utilizado durante el ajuste.\n\nLa Figura 1b muestra el histograma de residuos definidos como $e_{\\mathrm{res}} = y_{\\mathrm{med}} - y_{\\mathrm{pred}}$. La distribución exhibe un sesgo medio de $-0.102776\\,\\mathrm{MN\\cdot m/m}$, lo que indica una ligera tendencia a la sobreestimación promedio en el régimen de extrapolación pesada. Desde la perspectiva de la caracterización estructural, este sesgo moderado hacia el lado conservador resulta preferible a una subestimación sistemática de los esfuerzos de flexión tangencial.\n\nEn la Figura 2a y la Tabla 5 se contrasta el desempeño externo de la fórmula simbólica frente a cuatro modelos de aprendizaje automático entrenados sobre exactamente las mismas filas de datos. La ecuación seleccionada ($\\mathrm{RMSE} = 0.160758\\,\\mathrm{MN\\cdot m/m}$) reduce el error de extrapolación en un $42.3\\%$ respecto de la red neuronal perceptrón multicapa (MLP, $0.278542\\,\\mathrm{MN\\cdot m/m}$), en más de un $70\\%$ frente a los ensambles de árboles (GBM con $0.542916\\,\\mathrm{MN\\cdot m/m}$ y Random Forest con $0.55699\\,\\mathrm{MN\\cdot m/m}$) y en un $79.0\\%$ frente a la regresión Ridge ($0.766023\\,\\mathrm{MN\\cdot m/m}$). Esta brecha evidencia la superioridad de la estructura algebraica explícita para extrapolar leyes de escalado mecánico.\n\nPor último, la Figura 2b ilustra las curvas de sensibilidad univariada \\emph{ceteris paribus} para cada variable activa. Las trayectorias confirman un comportamiento suave y libre de oscilaciones espurias: $m_{\\mathrm{tc}}$ responde de forma estrictamente creciente ante incrementos de $N$, $e$, $H_{\\mathrm{1}}$ y $H_{\\mathrm{2}}$, y predominantemente creciente ante variaciones de $D_{\\mathrm{bot}}$, validando visualmente la coherencia física de las derivadas parciales calculadas.",
+      "section_5_validity_domain_and_implementation": "Para la aplicación rigurosa de este modelo en tareas de caracterización científica e ingeniería estructural, debe distinguirse claramente entre el dominio experimental validado y la envolvente física evaluada para continuidad analítica. La precisión empírica documentada ($R^2_{\\mathrm{sel}} = 0.99336$ en interpolación y $R^2_{\\mathrm{ext}} = 0.98644$ en extrapolación de carga axial) rige dentro de los rangos observados en la campaña FEM: $D_{\\mathrm{bot}} \\in [17.0, 23.0]\\,\\mathrm{m}$, $H_{\\mathrm{1}} \\in [0.8, 1.6]\\,\\mathrm{m}$, $H_{\\mathrm{2}} \\in [1.0, 2.0]\\,\\mathrm{m}$, $e \\in [0.0, 26.0]\\,\\mathrm{m}$ y $N \\in [2000.0, 4390.83]\\,\\mathrm{kN}$ en calibración (con extrapolación verificada para $N \\ge 4400\\,\\mathrm{kN}$).\n\nDe forma complementaria, el análisis de continuidad analítica verificó que la expresión se mantiene completamente libre de polos, discontinuidades o divergencias numéricas en el $100\\%$ de la envolvente física contextual detallada en la Tabla 6 ($D_{\\mathrm{bot}} \\in [12.0, 30.0]\\,\\mathrm{m}$, $H_{\\mathrm{1}} \\in [0.5, 2.5]\\,\\mathrm{m}$, $H_{\\mathrm{2}} \\in [0.5, 3.5]\\,\\mathrm{m}$, $N \\in [1000.0, 12000.0]\\,\\mathrm{kN}$ y $e \\in [0.0, 40.0]\\,\\mathrm{m}$). Si bien esta salud analítica garantiza evaluaciones bien condicionadas en estudios paramétricos amplios, cualquier proyección fuera del rango empírico validado debe interpretarse como una estimación exploratoria sujeta a verificación numérica adicional por elementos finitos.\n\nRespecto a la propagación de incertidumbre de medición o de tolerancias constructivas, una perturbación del $\\pm 1\\%$ en la carga axial $N$ se transfiere linealmente en un $\\pm 1\\%$ sobre $m_{\\mathrm{tc}}$, mientras que las perturbaciones en $e$, $D_{\\mathrm{bot}}$ y $H_{\\mathrm{2}}$ se atenúan por efecto de los operadores radicales; por el contrario, la sensibilidad cuadrática local frente a $H_{\\mathrm{1}}$ exige cuidar la precisión geométrica del espesor perimetral. Para asegurar la reproducibilidad exacta al integrar la ecuación en planillas de cálculo o rutinas de análisis estructural, se recomienda contrastar la implementación contra los vectores de verificación numérica de la Tabla 7 respetando estrictamente la conversión al Sistema Internacional.",
       "parameter_meanings_localized": [
         {
-          "name": "beta_1",
-          "meaning": "Coeficiente adimensional calibrado de la altura troncocónica normalizada"
-        },
-        {
           "name": "kappa_1",
-          "meaning": "Coeficiente dimensional calibrado del acoplamiento entre diámetro y excentricidad"
+          "meaning": "Coeficiente dimensional calibrado del acoplamiento de rigidez por espesor de borde"
         },
         {
-          "name": "beta_2",
-          "meaning": "Coeficiente adimensional calibrado del término geométrico de espesores"
-        },
-        {
-          "name": "beta_3",
-          "meaning": "Exponente adimensional calibrado del espesor de borde perimetral"
-        },
-        {
-          "name": "kappa_2",
-          "meaning": "Factor de escala dimensional calibrado del momento tangencial"
+          "name": "beta_1",
+          "meaning": "Factor adimensional calibrado de proporcionalidad global del momento flector tangencial"
         }
       ]
     },
     "pt-BR": {
-      "document_subtitle": "Caracterização Semiempírica Ancorada do Momento Fletor Tangencial $m_{\\mathrm{tc}}$ em Sapatas Circulares de Aerogeradores Terrestres por Regressão Simbólica Dimensional",
-      "executive_abstract": "Esta monografia técnica, elaborada pela SASUD (Sistemas Avançados de Sudameira), apresenta a caracterização analítica do momento fletor tangencial $m_{\\mathrm{tc}}$ (em $\\mathrm{MN\\cdot m/m}$) em sapatas circulares de concreto armado para aerogeradores terrestres, a partir de 6.224 simulações determinísticas tridimensionais pelo Método dos Elementos Finitos (MEF) com acoplamento estrutural-geotécnico. O modelo selecionado, obtido por regressão simbólica evolutiva em estrutura semiempírica ancorada, utiliza cinco parâmetros calibrados ($\\beta_{1}$, $\\beta_{2}$, $\\beta_{3}$, $\\kappa_{1}$ e $\\kappa_{2}$) e quatro âncoras de referência, relacionando $m_{\\mathrm{tc}}$ às variáveis ativas $N$, $e$, $D_{\\mathrm{bot}}$, $H_{\\mathrm{1}}$ e $H_{\\mathrm{2}}$.\n\nO veredito de validação do modelo é \\textbf{VALIDADO}. No conjunto de seleção, a equação atingiu $R^2 = 0{,}9934$ e $\\mathrm{RMSE} = 0{,}056878\\ \\mathrm{MN\\cdot m/m}$, mantendo $R^2 = 0{,}99298$ em interpolação. Na avaliação externa principal — extrapolação selada fora da distribuição para cargas axiais severas ($N \\ge 4400\\ \\mathrm{kN}$) — o modelo alcançou $R^2 = 0{,}98609$, $\\mathrm{RMSE} = 0{,}162851\\ \\mathrm{MN\\cdot m/m}$, $\\mathrm{MAE} = 0{,}123305\\ \\mathrm{MN\\cdot m/m}$ e viés médio de $-0{,}100342\\ \\mathrm{MN\\cdot m/m}$, superando com folga modelos de aprendizado de máquina treinados sobre os mesmos dados (MLP, GBM, Random Forest e Ridge). A expressão preserva resposta estritamente crescente em $N$, $e$, $H_{\\mathrm{1}}$ e $H_{\\mathrm{2}}$ e predominantemente crescente em $D_{\\mathrm{bot}}$, exibindo colinearidade desprezível ($\\mathrm{VIF}_{\\max} = 1{,}01$) e continuidade analítica livre de polos em 100\\% da envoltória física contextual avaliada.",
-      "section_1_introduction_and_phenomenology": "O dimensionamento estrutural de fundações superficiais circulares por gravidade para aerogeradores terrestres envolve forte acoplamento entre a rigidez do concreto armado, a geometria tronco-cônica da laje e a interação solo-estrutura sob carregamentos combinados de força axial vertical $N$ e momento de tombamento expresso pela excentricidade $e$. Embora modelos tridimensionais pelo Método dos Elementos Finitos (MEF) reproduzam com fidelidade a redistribuição de esforços internos, seu custo computacional limita estudos paramétricos extensivos e análises rápidas de sensibilidade nas etapas preliminares de caracterização.\n\nO conjunto de dados analisado compreende 6.224 simulações determinísticas em MEF 3D desenvolvidas para construir um modelo substituto acoplado dos quatro momentos fletores da laje, com foco específico, neste documento, no momento fletor tangencial $m_{\\mathrm{tc}}$. Para testar de forma rigorosa a capacidade de generalização estrutural além do regime de calibração, as simulações correspondentes a cargas axiais elevadas ($N \\ge 4400\\ \\mathrm{kN}$) foram mantidas em reserva como corte externo selado de extrapolação fora da distribuição.\n\nDo ponto de vista fenomenológico, a formulação selecionada identificou cinco variáveis governantes ativas — a carga axial vertical $N$, a excentricidade de tombamento $e$, o diâmetro inferior da sapata $D_{\\mathrm{bot}}$, a espessura da borda perimetral $H_{\\mathrm{1}}$ e a altura da zona tronco-cônica $H_{\\mathrm{2}}$ — enquanto o fator parcial de peso próprio $\\gamma_{\\mathrm{g}}$, os módulos de elasticidade do solo $E_{\\mathrm{soil}}$ e do concreto $E_{\\mathrm{conc}}$ e a altura do pedestal central $H_{\\mathrm{3}}$ mostraram influência secundária e não ingressaram na estrutura final.",
-      "section_2_mathematical_derivation_and_terms": "A expressão selecionada, apresentada nas Equações (1) a (3) acima, não resulta de uma dedução analítica fechada a partir de primeiros princípios da elasticidade, mas sim de regressão simbólica evolutiva em camada semiempírica ancorada, estruturada com quatro âncoras de referência para normalização adimensional das variáveis de entrada e cinco parâmetros calibrados no Sistema Internacional.\n\nO termo frontal escala o momento fletor tangencial $m_{\\mathrm{tc}}$ linearmente com a razão adimensional de carga axial $N$ sobre sua âncora de referência, multiplicada pelo fator de escala dimensional $\\kappa_{2}$ (dimensão $[\\mathrm{L}\\cdot\\mathrm{M}\\cdot\\mathrm{T}^{-2}]$). Essa dependência garante proporcionalidade direta do esforço solicitante com o carregamento vertical da torre eólica, mantendo resposta estritamente crescente em $N$.\n\nO segundo fator, de natureza radical, acopla de maneira aditiva a contribuição geométrico-excêntrica — proporcional ao produto do diâmetro inferior $D_{\\mathrm{bot}}$ pela razão normalizada de excentricidade $e$, ponderada pelo coeficiente dimensional $\\kappa_{1}$ — à contribuição da rigidez geométrica da zona tronco-cônica representada pela razão normalizada de $H_{\\mathrm{2}}$ ponderada por $\\beta_{1}$. Como ambos os termos sob o radical são não negativos em toda a envoltória física, a função permanece real, finita e diferenciável, sem risco de singularidades ou raízes negativas, conferindo crescimento estrito com $e$ e $H_{\\mathrm{2}}$ e comportamento predominantemente crescente com $D_{\\mathrm{bot}}$.\n\nO terceiro fator aditivo combina um termo de potência geométrica envolvendo as razões normalizadas de $H_{\\mathrm{2}}$ e $H_{\\mathrm{1}}$ (com coeficiente adimensional $\\beta_{2}$ e expoente $\\beta_{3} = 1{,}6292$) com a raiz quadrada da razão normalizada de excentricidade $e$. Essa composição captura a transição suave entre o regime de carga centrada ($e = 0$), no qual o momento tangencial permanece governado pela espessura da borda $H_{\\mathrm{1}}$ e pela altura tronco-cônica $H_{\\mathrm{2}}$, e o regime de elevadas excentricidades de tombamento, garantindo monotonicidade estritamente crescente em $H_{\\mathrm{1}}$, $H_{\\mathrm{2}}$ e $e$.",
-      "section_3_sensitivity_collinearity_and_alternatives": "A análise de sensibilidade e condicionamento numérico demonstra excelente estabilidade estatística da formulação escolhida. O fator de inflação de variância máximo entre as variáveis ativas é $\\mathrm{VIF}_{\\max} = 1{,}01$, valor praticamente igual à unidade, o que confirma ausência de multicolinearidade e assegura ortogonalidade efetiva das estimativas. Todos os cinco parâmetros calibrados exibem baixos erros-padrão relativos: $0{,}345\\%$ para $\\kappa_{2}$, $1{,}331\\%$ para $\\kappa_{1}$, $1{,}47\\%$ para $\\beta_{1}$, $3{,}378\\%$ para $\\beta_{2}$ e $3{,}801\\%$ para $\\beta_{3}$, indicando identificabilidade paramétrica robusta.\n\nNo plano físico-direcional, as derivadas parciais calculadas ao longo do domínio operacional confirmam consistência total com o comportamento estrutural esperado, sem discrepâncias de sinal: $m_{\\mathrm{tc}}$ é estritamente crescente com $N$, $e$, $H_{\\mathrm{1}}$ e $H_{\\mathrm{2}}$, e predominantemente crescente com $D_{\\mathrm{bot}}$.\n\nNa comparação com as candidatas rivais avaliadas durante a seleção simbólica (Tabela 4), todas igualmente caracterizadas por $\\mathrm{VIF}_{\\max} = 1{,}01$, observou-se que a rival de posto 1 (5 parâmetros e 4 âncoras) apresentou erro quadrático médio de seleção marginalmente inferior ($\\mathrm{RMSE} = 0{,}056598\\ \\mathrm{MN\\cdot m/m}$ e $R^2 = 0{,}99346$ frente a $0{,}056878\\ \\mathrm{MN\\cdot m/m}$ e $R^2 = 0{,}9934$ da equação selecionada), enquanto as rivais de posto 2 ($\\mathrm{RMSE} = 0{,}057666\\ \\mathrm{MN\\cdot m/m}$, $R^2 = 0{,}99322$, 4 parâmetros e 5 âncoras) e posto 3 ($\\mathrm{RMSE} = 0{,}057737\\ \\mathrm{MN\\cdot m/m}$, $R^2 = 0{,}99320$, 4 parâmetros e 4 âncoras) exibiram erros ligeiramente superiores. Contudo, as três alternativas rivais foram preteridas pelo mesmo critério técnico decisivo: baixa identificabilidade paramétrica, o que comprometeria a estabilidade dos coeficientes e a confiabilidade em extrapolação fora da distribuição.",
-      "section_4_statistical_validation_and_figures_walkthrough": "A Figura 1a apresenta o gráfico de paridade fora da amostra no corte externo selado de extrapolação ($N \\ge 4400\\ \\mathrm{kN}$). Os pontos alinhados junto à reta identidade corroboram o elevado coeficiente de determinação externo ($R^2 = 0{,}98609$), acompanhado de $\\mathrm{RMSE} = 0{,}162851\\ \\mathrm{MN\\cdot m/m}$ e $\\mathrm{MAE} = 0{,}123305\\ \\mathrm{MN\\cdot m/m}$, demonstrando que a estrutura semiempírica ancorada preserva fidelidade quantitativa mesmo sob cargas axiais superiores às observadas na calibração.\n\nA Figura 1b exibe o histograma dos resíduos externos, definidos como $e_{\\mathrm{res}} = y_{\\mathrm{medido}} - y_{\\mathrm{predito}}$. O viés médio registrado de $-0{,}100342\\ \\mathrm{MN\\cdot m/m}$ indica uma ligeira superestimação sistemática média pelo modelo no regime extrapolado (valores preditos discretamente acima dos simulados em MEF), comportamento numericamente moderado e coerente com a dispersão global observada em $\\mathrm{RMSE}$ e $\\mathrm{MAE}$.\n\nA Figura 2a e a Tabela 5 confrontam o desempenho em extrapolação externa da equação selecionada com quatro modelos de aprendizado de máquina treinados sobre exatamente as mesmas linhas de calibração. Enquanto a expressão simbólica obteve $\\mathrm{RMSE} = 0{,}162851\\ \\mathrm{MN\\cdot m/m}$, a rede neural MLP alcançou $0{,}278542\\ \\mathrm{MN\\cdot m/m}$, o Gradient Boosting (GBM) registrou $0{,}542916\\ \\mathrm{MN\\cdot m/m}$, o Random Forest (RF) atingiu $0{,}55699\\ \\mathrm{MN\\cdot m/m}$ e a regressão Ridge resultou em $0{,}766023\\ \\mathrm{MN\\cdot m/m}$. A superioridade expressiva frente a métodos de caixa-preta e lineares evidencia a vantagem estrutural da parametrização dimensional na extrapolação de esforços estruturais.\n\nA Figura 2b ilustra as curvas de sensibilidade univariada \\emph{ceteris paribus} para cada entrada ativa. Em conformidade com a análise de derivadas parciais, as respostas em função de $N$, $e$, $H_{\\mathrm{1}}$ e $H_{\\mathrm{2}}$ apresentam trajetórias suaves e estritamente crescentes, enquanto a variação com $D_{\\mathrm{bot}}$ revela tendência predominantemente crescente ao longo da faixa analisada, sem oscilações espúrias ou inflexões não físicas.",
-      "section_5_validity_domain_and_implementation": "No contexto de caracterização físico-empírica, é essencial distinguir o domínio experimental validado — onde vigoram as métricas de precisão reportadas — da envoltória física contextual avaliada para continuidade analítica (Tabela 6). O domínio observado na calibração abrange $D_{\\mathrm{bot}} \\in [17{,}0;\\ 23{,}0]\\ \\mathrm{m}$, $H_{\\mathrm{1}} \\in [0{,}8;\\ 1{,}6]\\ \\mathrm{m}$, $H_{\\mathrm{2}} \\in [1{,}0;\\ 2{,}0]\\ \\mathrm{m}$, $N \\in [2000{,}0;\\ 4390{,}83]\\ \\mathrm{kN}$ e $e \\in [0{,}0;\\ 26{,}0]\\ \\mathrm{m}$, complementado pela validação externa em extrapolação para $N \\ge 4400\\ \\mathrm{kN}$.\n\nA verificação de continuidade analítica cobriu 100\\% da envoltória física contextual especificada na Tabela 6 ($D_{\\mathrm{bot}} \\in [12{,}0;\\ 30{,}0]\\ \\mathrm{m}$, $H_{\\mathrm{1}} \\in [0{,}5;\\ 2{,}5]\\ \\mathrm{m}$, $H_{\\mathrm{2}} \\in [0{,}5;\\ 3{,}0]\\ \\mathrm{m}$, $N \\in [1000{,}0;\\ 12000{,}0]\\ \\mathrm{kN}$ e $e \\in [0{,}0;\\ 35{,}0]\\ \\mathrm{m}$), sem detecção de polos, divergências ou falhas internas de domínio. Ressalta-se, contudo, que a ausência de singularidades nessa envoltória estendida garante apenas regularidade matemática da função, permanecendo as garantias de acurácia empírica estritamente vinculadas ao domínio histórico validado.\n\nPara aplicações de caracterização e análise de incerteza experimental, a propagação de perturbações de $\\pm 1\\%$ nas grandezas de entrada mantém-se bem condicionada devido à estrutura algébrica suave e à baixa sensibilidade a colinearidade ($\\mathrm{VIF}_{\\max} = 1{,}01$), com contribuição linear direta de $N$ e amplificação moderada pelo expoente $\\beta_{3} = 1{,}6292$ na razão de espessura $H_{\\mathrm{1}}$. A reprodutibilidade numérica da implementação em rotinas de cálculo científico ou planilhas de engenharia deve ser conferida integralmente por meio dos vetores de verificação fornecidos na Tabela 7, respeitando rigorosamente as conversões para o Sistema Internacional.",
+      "document_subtitle": "Caracterização Físico-Empírica do Momento Fletor Tangencial à Compressão em Sapatas Eólicas Circulares via Regressão Simbólica Dimensional — Modelo Validado em Extrapolação de Carga Axial",
+      "executive_abstract": "Esta monografia técnica, elaborada pela SASUD (Sistemas Avançados de Sudameira — serviço Formuladora), apresenta a caracterização físico-empírica do momento fletor tangencial à compressão ($m_{\\mathrm{tc}}$, em $\\mathrm{MN\\cdot m/m}$) em sapatas circulares de concreto armado por gravidade destinadas a aerogeradores terrestres. O estudo fundamenta-se em um conjunto de 6.224 simulações determinísticas tridimensionais pelo Método dos Elementos Finitos (FEM), estruturado para modelagem acoplada dos quatro momentos fletores da laje com validação externa selada em regime de extrapolação para cargas axiais elevadas ($N \\ge 4400\\,\\mathrm{kN}$).\n\nA expressão selecionada, obtida por regressão simbólica evolutiva com estrutura dimensional empírica, emprega apenas dois parâmetros calibrados ($\\beta_{1}$ e $\\kappa_{1}$) e três âncoras de referência geométricas, alcançando coeficiente de determinação $R^{2} = 0,99336$ e erro quadrático médio $\\mathrm{RMSE} = 0,057051\\,\\mathrm{MN\\cdot m/m}$ no conjunto de seleção. No corte externo selado de extrapolação, o modelo mantém desempenho elevado ($R^{2} = 0,98644$, $\\mathrm{RMSE} = 0,160758\\,\\mathrm{MN\\cdot m/m}$, $\\mathrm{MAE} = 0,123154\\,\\mathrm{MN\\cdot m/m}$), superando com ampla margem todas as referências de aprendizado de máquina avaliadas (MLP, GBM, Random Forest e Ridge). O viés médio externo de $-0,102776\\,\\mathrm{MN\\cdot m/m}$ indica uma ligeira superestimação média ($e = y_{\\mathrm{medido}} - y_{\\mathrm{previsto}} < 0$), comportamento conservador sob o ponto de vista estrutural.\n\nA análise de sensibilidade confirma que $m_{\\mathrm{tc}}$ cresce estritamente com a carga axial $N$, a excentricidade $e$, a espessura da borda perimetral $H_{\\mathrm{1}}$ e a altura tronco-cônica $H_{\\mathrm{2}}$, e de forma predominantemente crescente com o diâmetro inferior $D_{\\mathrm{bot}}$. A multicolinearidade entre variáveis ativas é desprezível ($\\mathrm{VIF}_{\\max} = 1,01$) e a continuidade analítica sem polos foi verificada em $100\\%$ da envoltória física contextual especificada na Tabela 6, conferindo ao modelo o veredito oficial de \\textbf{VALIDADO}.",
+      "section_1_introduction_and_phenomenology": "As fundações por gravidade de formato circular em concreto armado constituem a solução estrutural predominante para aerogeradores terrestres de médio e grande porte. Submetidas simultaneamente ao peso próprio da torre e da nacela (carga axial vertical $N$) e a elevados momentos de tombamento aerodinâmicos caracterizados pela excentricidade equivalente $e$, essas sapatas desenvolvem estados tridimensionais complexos de flexão radial e tangencial. O dimensionamento rigoroso da armadura tangencial na zona comprimida exige a quantificação precisa do momento fletor tangencial à compressão $m_{\\mathrm{tc}}$, tradicionalmente obtida por meio de modelos numéricos tridimensionais em elementos finitos (FEM) de elevado custo computacional.\n\nO presente estudo de caracterização apoia-se em uma campanha determinística de 6.224 simulações FEM 3D que acoplam a interação solo-estrutura e a geometria tridimensional da fundação. Além das cinco variáveis governantes que permanecem ativas na formulação selecionada — carga axial $N$, excentricidade $e$, diâmetro inferior da sapata $D_{\\mathrm{bot}}$, espessura da borda perimetral $H_{\\mathrm{1}}$ e altura da zona tronco-cônica $H_{\\mathrm{2}}$ —, o espaço paramétrico original contemplou o fator parcial de peso próprio $\\gamma_{\\mathrm{g}}$, os módulos de elasticidade do solo ($E_{\\mathrm{soil}}$) e do concreto ($E_{\\mathrm{conc}}$) e a altura do pedestal central ($H_{\\mathrm{3}}$). A exclusão dessas quatro variáveis da forma compacta final reflete sua contribuição secundária frente ao domínio exercido pela geometria da laje e pelos esforços solicitantes globais.\n\nPara assegurar rigor na avaliação da capacidade de generalização estrutural, o protocolo experimental segregou um conjunto externo selado de extrapolação correspondente a turbinas sob cargas axiais pesadas ($N \\ge 4400\\,\\mathrm{kN}$), acima do limite superior observado no conjunto de ajuste ($N \\le 4390,83\\,\\mathrm{kN}$). Esse delineamento permite verificar se a lei empírica descoberta preserva a física de escala do problema estrutural quando aplicada a regimes de carregamento mais severos.",
+      "section_2_mathematical_derivation_and_terms": "A formulação apresentada nas Equações (1) a (3) foi descoberta por regressão simbólica evolutiva sob restrição de coerência dimensional (categoria de estrutura empírica com absorção dimensional), não resultando de dedução analítica fechada a partir de primeiros princípios da teoria de placas. Sua arquitetura combina um fator de escala linear na carga axial $N$, um parâmetro adimensional global $\\beta_{1}$ e dois blocos multiplicativos construídos a partir de razões geométricas normalizadas por três âncoras de referência ($D_{\\mathrm{bot}}$, $H_{\\mathrm{2}}$ e $e$).\n\nO primeiro bloco aditivo reúne a contribuição da rigidez geométrica da borda perimetral, proporcional ao quadrado da espessura $H_{\\mathrm{1}}$ ponderado pelo coeficiente dimensional calibrado $\\kappa_{1}$ e pela raiz quadrada da razão normalizada de $H_{\\mathrm{2}}$, somada ao efeito direto da raiz quadrada da excentricidade normalizada $e$. Como tanto $\\beta_{1} = 0,341888$ (erro padrão relativo de $0,167\\%$) quanto $\\kappa_{1} = 0,062322$ (erro padrão relativo de $1,877\\%$) são estritamente positivos e bem determinados, o crescimento de $H_{\\mathrm{1}}$, $H_{\\mathrm{2}}$ ou $e$ eleva monotonicamente a magnitude desse termo.\n\nO segundo bloco atua como um fator de amplificação radial-geométrica sob radical, combinando o produto normalizado entre o diâmetro inferior $D_{\\mathrm{bot}}$ e a excentricidade $e$ com a razão normalizada da altura tronco-cônica $H_{\\mathrm{2}}$. Essa estrutura acoplada reproduz fielmente a intensificação dos esforços tangenciais à medida que a área em balanço da sapata e o braço de alavanca do momento de tombamento aumentam. A monotonicidade das derivadas parciais confirma que $m_{\\mathrm{tc}}$ é estritamente crescente em relação a $N$, $e$, $H_{\\mathrm{1}}$ e $H_{\\mathrm{2}}$, e predominantemente crescente em relação a $D_{\\mathrm{bot}}$ (tornando-se neutro apenas no limite exato de carga perfeitamente centrada $e = 0$, onde o termo $D_{\\mathrm{bot}} e$ se anula sem gerar singularidade). Nenhum desvio de sinal pré-voo foi identificado.",
+      "section_3_sensitivity_collinearity_and_alternatives": "A análise de condicionamento numérico evidencia excelente ortogonalidade entre as variáveis explicativas ativas, com fator de inflação da variância máximo $\\mathrm{VIF}_{\\max} = 1,01$. Esse valor, praticamente igual à unidade, demonstra ausência de multicolinearidade e garante que os dois parâmetros calibrados ($\\beta_{1}$ e $\\kappa_{1}$) possuam estimativas altamente estáveis, com erros padrão relativos inferiores a $2\\%$. Em conjunto com a consistência monotônica em todas as cinco variáveis ativas, o modelo exibe resposta suave e fisicamente interpretável em todo o espaço de projeto.\n\nDurante o processo de seleção, a expressão adotada foi confrontada com três candidatas rivais geradas pela mesma busca evolutiva (Tabela 4). Em termos puramente numéricos no conjunto de seleção, os três modelos rivais apresentaram coeficientes de determinação ligeiramente superiores ($R^{2}$ entre $0,99377$ e $0,99388$) e erros quadráticos médios marginalmente inferiores ($\\mathrm{RMSE}$ entre $0,054791$ e $0,055267\\,\\mathrm{MN\\cdot m/m}$, frente a $0,057051\\,\\mathrm{MN\\cdot m/m}$ da equação escolhida), mantendo o mesmo nível de ortogonalidade ($\\mathrm{VIF}_{\\max} = 1,01$).\n\nApesar dessa diferença residual de aproximadamente $0,002\\,\\mathrm{MN\\cdot m/m}$ no ajuste interno, todas as três candidatas rivais foram formalmente descartadas por apresentarem expoentes não físicos nas grandezas do Sistema Internacional (SI) e maior complexidade paramétrica (entre 5 e 6 parâmetros calibrados e de 3 a 5 âncoras de referência, contra apenas 2 parâmetros e 3 âncoras na formulação selecionada). A escolha priorizou a parcimônia estrutural e a integridade dimensional, fatores decisivos para sustentar a extrapolação segura em cargas axiais elevadas.",
+      "section_4_statistical_validation_and_figures_walkthrough": "A Figura 1a apresenta o gráfico de paridade fora da amostra no corte externo selado de extrapolação ($N \\ge 4400\\,\\mathrm{kN}$), no qual as previsões da equação simbólica alinham-se estreitamente à diagonal de identidade ao longo de toda a faixa de $m_{\\mathrm{tc}}$, atingindo $R^{2} = 0,98644$ e $\\mathrm{RMSE} = 0,160758\\,\\mathrm{MN\\cdot m/m}$. Em comparação com o desempenho em interpolação ($R^{2} = 0,99332$) e na seleção ($R^{2} = 0,99336$), observa-se uma degradação mínima mesmo sob extrapolação explícita de carga axial.\n\nA Figura 1b exibe a distribuição dos resíduos definidos como $e = y_{\\mathrm{medido}} - y_{\\mathrm{previsto}}$. O histograma revela concentração estreita em torno de um viés médio de $-0,102776\\,\\mathrm{MN\\cdot m/m}$, com erro absoluto médio $\\mathrm{MAE} = 0,123154\\,\\mathrm{MN\\cdot m/m}$. O sinal negativo do viés indica uma leve tendência média à superestimação do momento fletor tangencial no regime de cargas elevadas, o que representa um comportamento estruturalmente conservador sem caudas assimétricas severas.\n\nA Figura 2a e a Tabela 5 comparam o $\\mathrm{RMSE}$ externo da equação selecionada com quatro algoritmos de referência treinados exatamente sobre as mesmas observações. Enquanto a fórmula simbólica alcança $0,160758\\,\\mathrm{MN\\cdot m/m}$, o modelo MLP registra $0,278542\\,\\mathrm{MN\\cdot m/m}$, o GBM atinge $0,542916\\,\\mathrm{MN\\cdot m/m}$, o Random Forest apresenta $0,556990\\,\\mathrm{MN\\cdot m/m}$ e a regressão Ridge alcança $0,766023\\,\\mathrm{MN\\cdot m/m}$. A superioridade expressiva frente a métodos baseados em árvores e modelos lineares confirma a incapacidade desses algoritmos de extrapolar adequadamente a lei de escala em $N$, ao passo que a estrutura simbólica preserva a tendência física correta.\n\nPor fim, a Figura 2b ilustra as curvas de sensibilidade univariada \\emph{ceteris paribus} para as cinco variáveis ativas. Em plena concordância com a análise analítica de derivadas parciais, as trajetórias exibem crescimento estritamente monotônico em função de $N$, $e$, $H_{\\mathrm{1}}$ e $H_{\\mathrm{2}}$, e crescimento predominantemente monotônico em função de $D_{\\mathrm{bot}}$, sem oscilações espúrias, inflexões anômalas ou divergências de borda.",
+      "section_5_validity_domain_and_implementation": "No escopo desta caracterização físico-empírica, é indispensável distinguir o domínio experimental validado da envoltória física contextual empregada na verificação de continuidade analítica. A precisão empírica reportada nesta monografia vigora estritamente dentro da faixa coberta pelas simulações FEM de ajuste e pelo corte externo de extrapolação em carga axial: $D_{\\mathrm{bot}} \\in [17,0;\\,23,0]\\,\\mathrm{m}$, $H_{\\mathrm{1}} \\in [0,8;\\,1,6]\\,\\mathrm{m}$, $H_{\\mathrm{2}} \\in [1,0;\\,2,0]\\,\\mathrm{m}$, $e \\in [0,0;\\,26,0]\\,\\mathrm{m}$ e $N \\in [2000,0;\\,4390,83]\\,\\mathrm{kN}$ na calibração, estendendo-se ao regime $N \\ge 4400\\,\\mathrm{kN}$ na validação externa.\n\nAdicionalmente, a estabilidade matemática da equação foi auditada sobre a envoltória física contextual detalhada na Tabela 6 ($D_{\\mathrm{bot}} \\in [12,0;\\,30,0]\\,\\mathrm{m}$, $H_{\\mathrm{1}} \\in [0,5;\\,2,5]\\,\\mathrm{m}$, $H_{\\mathrm{2}} \\in [0,5;\\,3,5]\\,\\mathrm{m}$, $N \\in [1000,0;\\,12000,0]\\,\\mathrm{kN}$ e $e \\in [0,0;\\,40,0]\\,\\mathrm{m}$). Em $100\\%$ dessa envoltória física contextual, a expressão permanece finita, contínua e livre de polos, singularidades ou divergências numéricas, inclusive no limite $e = 0$. Ressalta-se, contudo, que a ausência de singularidades nessa envoltória ampliada não estende automaticamente as garantias de acurácia estatística para além do domínio experimental efetivamente validado.\n\nQuanto à propagação de incertezas de entrada, a dependência linear em $N$ implica que desvios relativos de $\\pm 1\\%$ na carga axial transferem-se na razão de $1:1$ para $m_{\\mathrm{tc}}$, enquanto perturbações equivalentes nas variáveis geométricas sob radical ($D_{\\mathrm{bot}}$, $H_{\\mathrm{2}}$ e $e$) sofrem atenuação natural pelo expoente fracionário. Recomenda-se que qualquer implementação computacional em rotinas de pré-dimensionamento estrutural ou verificação de projetos utilize os vetores de teste da Tabela 7 para assegurar reprodutibilidade numérica exata e mantenha sinalização explícita sempre que as entradas ultrapassarem os limites observados na campanha FEM.",
       "parameter_meanings_localized": [
         {
-          "name": "beta_1",
-          "meaning": "Coeficiente adimensional da parcela de altura tronco-cônica sob o radical"
-        },
-        {
           "name": "kappa_1",
-          "meaning": "Coeficiente dimensional do termo acoplado de diâmetro inferior e excentricidade"
+          "meaning": "Coeficiente dimensional calibrado que pondera o termo geométrico da borda perimetral"
         },
         {
-          "name": "beta_2",
-          "meaning": "Coeficiente adimensional da parcela geométrica de espessura e altura"
-        },
-        {
-          "name": "beta_3",
-          "meaning": "Expoente adimensional da razão normalizada de espessura da borda perimetral"
-        },
-        {
-          "name": "kappa_2",
-          "meaning": "Fator de escala dimensional do momento fletor tangencial"
+          "name": "beta_1",
+          "meaning": "Parâmetro adimensional calibrado de escala global do momento fletor tangencial"
         }
       ]
     },
     "en": {
-      "document_subtitle": "Anchored Semi-Empirical Surrogate for Tangential Slab Bending Moment in Compression in Circular Onshore Wind-Turbine Gravity Foundations",
-      "executive_abstract": "This engineering monograph documents the symbolic discovery, calibration, and external validation of an anchored semi-empirical surrogate model for the tangential slab bending moment in compression, $m_{\\mathrm{tc}}$ (expressed in $\\mathrm{MN\\cdot m/m}$), in circular reinforced-concrete gravity foundations for onshore wind turbines. Derived from 6,224 deterministic three-dimensional finite-element (FEM) structural-geotechnical simulations, the formulation was generated via evolutionary symbolic regression and validated under a strict out-of-distribution (OOD) extrapolation protocol holding out heavy axial loads ($N \\ge 4400\\ \\mathrm{kN}$). The selected five-parameter equation achieves a selection coefficient of determination of $R^2_{\\mathrm{sel}} = 0.9934$ ($\\mathrm{RMSE} = 0.056878\\ \\mathrm{MN\\cdot m/m}$), an in-distribution interpolation score of $R^2_{\\mathrm{id}} = 0.99298$, and a sealed OOD extrapolation performance of $R^2_{\\mathrm{ext}} = 0.98609$ ($\\mathrm{RMSE} = 0.162851\\ \\mathrm{MN\\cdot m/m}$, $\\mathrm{MAE} = 0.123305\\ \\mathrm{MN\\cdot m/m}$), substantially outperforming gradient boosting, random forest, ridge regression, and multilayer perceptron baselines on the identical held-out split.\n\nThe surrogate captures the coupled flexural response using five active design variables—vertical axial load $N$, overturning eccentricity $e$, base diameter $D_{\\mathrm{bot}}$, perimeter edge thickness $H_{\\mathrm{1}}$, and frustum zone height $H_{\\mathrm{2}}$—anchored by four reference scales. Analytic partial derivatives confirm physically consistent behavior across the entire operating domain: $m_{\\mathrm{tc}}$ is strictly increasing with $N$, $e$, $H_{\\mathrm{1}}$, and $H_{\\mathrm{2}}$, and predominantly increasing with $D_{\\mathrm{bot}}$, with negligible predictor collinearity ($\\mathrm{VIF}_{\\max} = 1.01$). Analytic continuity is verified across $100\\%$ of the contextual physical envelope in Table 6 with zero interior singularities or origin poles. Under the formal validation protocol of SASUD (Sistemas Avanzados de Sudameira), the model receives a \\textbf{VALIDATED} verdict for structural-geotechnical characterization within its documented domain.",
-      "section_1_introduction_and_phenomenology": "Circular reinforced-concrete gravity foundations are the predominant substructure solution for modern onshore wind turbines, transferring extreme overturning moments and vertical axial loads into the supporting soil mass without deep piling. During preliminary sizing and parametric structural-geotechnical optimization, engineers must evaluate four coupled slab bending moments—radial and tangential moments in both compression and tension—across wide combinations of foundation geometry and turbine loading. High-fidelity three-dimensional finite-element (FEM) simulations capture soil-structure interaction, foundation uplift, and frustum stiffness transitions accurately, but their computational cost limits rapid design-space exploration.\n\nThe present characterization study focuses on the tangential slab bending moment in compression, $m_{\\mathrm{tc}}$ ($\\mathrm{MN\\cdot m/m}$), drawn from a deterministic dataset of 6,224 3D FEM runs. Nine candidate physical and geometric variables were considered: overturning load eccentricity $e$ ($M/N$), vertical axial load $N$, permanent self-weight partial safety factor $\\gamma_{\\mathrm{g}}$, soil elastic modulus $E_{\\mathrm{soil}}$, concrete elastic modulus $E_{\\mathrm{conc}}$, circular base diameter $D_{\\mathrm{bot}}$, perimeter edge thickness $H_{\\mathrm{1}}$, frustum zone height $H_{\\mathrm{2}}$, and central pedestal height $H_{\\mathrm{3}}$. To test genuine physical generalization rather than mere interpolation, the dataset was partitioned with a sealed out-of-distribution (OOD) extrapolation holdout comprising heavy axial loads ($N \\ge 4400\\ \\mathrm{kN}$), representing the scaling transition toward higher-capacity onshore wind turbines.\n\nEvolutionary symbolic regression identified five governing variables ($N$, $e$, $D_{\\mathrm{bot}}$, $H_{\\mathrm{1}}$, and $H_{\\mathrm{2}}$) as sufficient to explain over $99.3\\%$ of the variance in $m_{\\mathrm{tc}}$, while $\\gamma_{\\mathrm{g}}$, $E_{\\mathrm{soil}}$, $E_{\\mathrm{conc}}$, and $H_{\\mathrm{3}}$ were screened out as secondary within the simulated regime. From a structural mechanics perspective, $N$ and $e$ govern the magnitude and asymmetry of the bearing pressure distribution, whereas $D_{\\mathrm{bot}}$, $H_{\\mathrm{1}}$, and $H_{\\mathrm{2}}$ control the lever arm and flexural stiffness profile of the circular slab and frustum.",
-      "section_2_mathematical_derivation_and_terms": "The selected formulation presented in Equations (1)–(3) above is an anchored semi-empirical expression discovered via evolutionary symbolic regression rather than derived analytically from closed-form plate theory. Its architecture normalizes four active inputs—$N$, $e$, $H_{\\mathrm{1}}$, and $H_{\\mathrm{2}}$—by fixed reference anchors so that the five calibrated parameters remain well-conditioned and interpretable in SI units. All five parameters exhibit tight relative standard errors (between $0.345\\%$ and $3.801\\%$), confirming strong statistical identifiability on the FEM dataset.\n\nAt the outermost level, the tangential bending moment $m_{\\mathrm{tc}}$ scales linearly with the normalized axial load ratio $N / N_{\\mathrm{ref}}$, multiplied by the calibrated dimensional scale factor $\\kappa_{2} = 1.09498 \\times 10^{6}\\ \\mathrm{N}$ (dimensions $[L\\cdot M\\cdot T^{-2}]$ in SI, equivalent to force per unit length times length, matching $\\mathrm{N\\cdot m/m}$). This linear proportionality reflects the direct scaling of contact stresses and resultant slab bending moments with vertical turbine weight when eccentricity and geometry are held constant.\n\nThe axial-load scaling is modulated by the product of two positive structural factors. The first factor is a square-root coupling term combining two dimensionless contributions: a geometric-eccentricity interaction proportional to $D_{\\mathrm{bot}} \\cdot e \\cdot \\kappa_{1} / e_{\\mathrm{ref}}$, where $\\kappa_{1} = 0.020893\\ \\mathrm{m}^{-1}$ is a calibrated dimensional coefficient, and a frustum-height contribution $\\beta_{1} (H_{\\mathrm{2}} / H_{\\mathrm{2,ref}})$, with dimensionless coefficient $\\beta_{1} = 0.33760$. Because both terms under the radical are strictly positive whenever $H_{\\mathrm{2}} > 0$ and $e \\ge 0$, the square root remains smooth, real-valued, and free of branch-cut singularities even at centered loading ($e = 0$).\n\nThe second factor sums a nonlinear slab-stiffness term and a square-root eccentricity term. The stiffness term, $\\beta_{2} (H_{\\mathrm{2}} / H_{\\mathrm{2,ref}}) (H_{\\mathrm{1}} / H_{\\mathrm{1,ref}})^{\\beta_{3}}$, pairs the dimensionless coefficient $\\beta_{2} = 0.10150$ with the dimensionless exponent $\\beta_{3} = 1.62920$, capturing how thickening the perimeter slab ($H_{\\mathrm{1}}$) and raising the frustum ($H_{\\mathrm{2}}$) attract higher tangential bending moments due to increased local flexural rigidity. The additive term $\\sqrt{e / e_{\\mathrm{ref}}}$ captures the sublinear growth of tangential compression moments as overturning eccentricity increases. Consistent with the analytic monotonicity checks, $m_{\\mathrm{tc}}$ is strictly increasing with $N$, $e$, $H_{\\mathrm{1}}$, and $H_{\\mathrm{2}}$, and predominantly increasing with $D_{\\mathrm{bot}}$ across the entire evaluated domain.",
-      "section_3_sensitivity_collinearity_and_alternatives": "Predictor independence in the active five-variable subspace is exceptionally clean, with a maximum active variance inflation factor of $\\mathrm{VIF}_{\\max} = 1.01$. This near-orthogonal design matrix eliminates multicollinearity as a source of parameter drift and ensures that each calibrated coefficient reflects a distinct physical sensitivity rather than compensating algebraic artifacts. Relative parameter standard errors remain below $4\\%$ across all five fitted constants: $0.345\\%$ for $\\kappa_{2}$, $1.331\\%$ for $\\kappa_{1}$, $1.470\\%$ for $\\beta_{1}$, $3.378\\%$ for $\\beta_{2}$, and $3.801\\%$ for $\\beta_{3}$.\n\nDuring evolutionary model selection, three high-performing rival candidate equations were evaluated alongside the selected formula (Table 4). The rank-1 rival, which also used 5 parameters and 4 reference anchors ($\\mathrm{VIF}_{\\max} = 1.01$), achieved a marginally higher selection fit ($R^2_{\\mathrm{sel}} = 0.99346$, $\\mathrm{RMSE} = 0.056598\\ \\mathrm{MN\\cdot m/m}$) than the selected equation ($R^2_{\\mathrm{sel}} = 0.99340$, $\\mathrm{RMSE} = 0.056878\\ \\mathrm{MN\\cdot m/m}$). The rank-2 rival (4 parameters, 5 anchors; $R^2_{\\mathrm{sel}} = 0.99322$, $\\mathrm{RMSE} = 0.057666\\ \\mathrm{MN\\cdot m/m}$) and rank-3 rival (4 parameters, 4 anchors; $R^2_{\\mathrm{sel}} = 0.99320$, $\\mathrm{RMSE} = 0.057737\\ \\mathrm{MN\\cdot m/m}$) offered slightly higher parsimony at a modest cost in training error.\n\nDespite the rank-1 rival's $0.00028\\ \\mathrm{MN\\cdot m/m}$ lower selection RMSE, all three rivals were rejected under the formal selection criterion of low parameter identifiability. In engineering characterization, sacrificing less than $0.5\\%$ in training RMSE to secure well-conditioned, tightly identified parameters ($\\mathrm{RSE} \\le 3.801\\%$) is essential for reliable out-of-distribution extrapolation and reproducible numerical implementation.",
-      "section_4_statistical_validation_and_figures_walkthrough": "Figure 1a displays the out-of-sample parity plot comparing FEM-computed $m_{\\mathrm{tc}}$ against surrogate predictions on the sealed OOD extrapolation split ($N \\ge 4400\\ \\mathrm{kN}$). Data points cluster tightly along the identity diagonal across the full high-load range, yielding $R^2_{\\mathrm{ext}} = 0.98609$ and $\\mathrm{MAE} = 0.123305\\ \\mathrm{MN\\cdot m/m}$. This external accuracy closely tracks the in-distribution interpolation score ($R^2_{\\mathrm{id}} = 0.99298$), confirming that the linear axial-load scaling and coupled geometric factors generalize cleanly beyond the training load ceiling.\n\nFigure 1b presents the distribution of prediction residuals on the sealed OOD split, defined as $e_{\\mathrm{res}} = y_{\\mathrm{measured}} - y_{\\mathrm{predicted}}$. The residual histogram is compact and unimodal, with a mean bias of $-0.100342\\ \\mathrm{MN\\cdot m/m}$ and $\\mathrm{RMSE} = 0.162851\\ \\mathrm{MN\\cdot m/m}$. Because the mean residual is negative, the surrogate exhibits a slight systematic overestimation of $m_{\\mathrm{tc}}$ in the heavy-load extrapolation regime—a conservative tendency from a structural reinforcement sizing standpoint, though it must be accounted for in precision characterization.\n\nFigure 2a and Table 5 benchmark the selected symbolic equation against four standard machine-learning regressors trained on the identical data partition. On the sealed OOD extrapolation split, the symbolic surrogate achieves an RMSE of $0.162851\\ \\mathrm{MN\\cdot m/m}$, outperforming the multilayer perceptron ($0.278542\\ \\mathrm{MN\\cdot m/m}$), gradient boosting ($0.542916\\ \\mathrm{MN\\cdot m/m}$), random forest ($0.556990\\ \\mathrm{MN\\cdot m/m}$), and ridge regression ($0.766023\\ \\mathrm{MN\\cdot m/m}$). Tree-based ensembles (GBM and RF) suffer severe extrapolation degradation above $N = 4400\\ \\mathrm{kN}$ due to their piecewise-constant leaf boundaries, whereas the anchored symbolic structure preserves the underlying physical scaling.\n\nFigure 2b illustrates the univariate ceteris paribus response curves for each active input variable while holding the remaining predictors at their nominal reference values. Every active predictor displays smooth, physically coherent monotonic growth: $m_{\\mathrm{tc}}$ increases strictly with $N$, $e$, $H_{\\mathrm{1}}$, and $H_{\\mathrm{2}}$, and predominantly increases with $D_{\\mathrm{bot}}$. No spurious oscillations, sign reversals, or interior extrema appear across the evaluated ranges.",
-      "section_5_validity_domain_and_implementation": "For rigorous engineering characterization, a clear distinction must be maintained between the validated historical simulation domain and the broader contextual physical continuity envelope documented in Table 6. Empirical accuracy claims ($R^2_{\\mathrm{sel}} = 0.9934$, $R^2_{\\mathrm{id}} = 0.99298$, and OOD $R^2_{\\mathrm{ext}} = 0.98609$) apply strictly within the observed FEM training envelope—$D_{\\mathrm{bot}} \\in [17.0, 23.0]\\ \\mathrm{m}$, $H_{\\mathrm{1}} \\in [0.8, 1.6]\\ \\mathrm{m}$, $H_{\\mathrm{2}} \\in [1.0, 2.0]\\ \\mathrm{m}$, $N \\in [2000.0, 4390.83]\\ \\mathrm{kN}$, and $e \\in [0.0, 26.0]\\ \\mathrm{m}$—and the verified heavy-load OOD extrapolation regime ($N \\ge 4400\\ \\mathrm{kN}$). Analytic continuity, pole freedom, and finite-value stability were further verified across $100\\%$ of the contextual physical envelope in Table 6 ($D_{\\mathrm{bot}} \\in [12.0, 30.0]\\ \\mathrm{m}$, $H_{\\mathrm{1}} \\in [0.5, 2.5]\\ \\mathrm{m}$, $H_{\\mathrm{2}} \\in [0.5, 3.0]\\ \\mathrm{m}$, $N \\in [1000.0, 12000.0]\\ \\mathrm{kN}$, and $e \\in [0.0, 35.0]\\ \\mathrm{m}$), confirming zero interior singularities or origin poles. However, operating outside the historical FEM envelope relies on mathematical extrapolation and should be paired with targeted FEM verification.\n\nBecause the surrogate is smooth and differentiable, standard first-order uncertainty propagation applies directly. A $\\pm 1\\%$ perturbation in axial load $N$ propagates linearly into a $\\pm 1\\%$ shift in $m_{\\mathrm{tc}}$. Perturbations of $\\pm 1\\%$ in $H_{\\mathrm{1}}$ are amplified locally by the exponent $\\beta_{3} = 1.6292$ within the stiffness term, though their net impact on $m_{\\mathrm{tc}}$ is moderated by the additive $\\sqrt{e / e_{\\mathrm{ref}}}$ term; similarly, $\\pm 1\\%$ variations in $D_{\\mathrm{bot}}$, $H_{\\mathrm{2}}$, and $e$ propagate sublinearly through the square-root coupling factors. Users should also note that variations in soil stiffness ($E_{\\mathrm{soil}}$), concrete modulus ($E_{\\mathrm{conc}}$), pedestal height ($H_{\\mathrm{3}}$), and self-weight factor ($\\gamma_{\\mathrm{g}}$) outside the simulated FEM ranges are not explicitly parameterized.\n\nFor numerical implementation in structural design spreadsheets, Python scripts, or parametric CAE workflows, all inputs must be converted consistently to SI units ($N$ in $\\mathrm{N}$, lengths in $\\mathrm{m}$) before evaluating the SI equation, and the resulting moment in $\\mathrm{N\\cdot m/m}$ divided by $10^{6}$ to obtain $\\mathrm{MN\\cdot m/m}$. Implementers should enforce non-negativity guards ($e \\ge 0$, $N > 0$, $D_{\\mathrm{bot}} > 0$, $H_{\\mathrm{1}} > 0$, $H_{\\mathrm{2}} > 0$) and verify bit-level numerical reproducibility against the reference check vectors provided in Table 7 prior to deployment in characterization studies.",
+      "document_subtitle": "Validated Dimensional Symbolic Characterization of Slab Bending Moment $m_{\\mathrm{tc}}$ in Circular Onshore Wind-Turbine Gravity Foundations",
+      "executive_abstract": "This technical monograph documents the empirical dimensional characterization of the slab bending moment $m_{\\mathrm{tc}}$ (in $\\mathrm{MN\\cdot m/m}$) for circular reinforced-concrete gravity foundations supporting onshore wind turbines, developed by SASUD (Sistemas Avanzados de Sudameira). Grounded in 6,224 deterministic 3D finite-element structural-geotechnical simulations, the selected formulation was discovered via evolutionary dimensional symbolic regression and achieves the \\textbf{VALIDATED} verdict under sealed out-of-distribution extrapolation to heavy vertical axial loads ($N \\ge 4400\\ \\mathrm{kN}$).\n\nThe selected two-parameter expression retains five active governing variables—vertical axial load $N$, overturning load eccentricity $e$, circular base diameter $D_{\\mathrm{bot}}$, perimeter edge thickness $H_{\\mathrm{1}}$, and frustum zone height $H_{\\mathrm{2}}$—anchored by three reference scales. Across the selection split, the model achieves $R^2 = 0.99336$ and $\\mathrm{RMSE} = 0.057051\\ \\mathrm{MN\\cdot m/m}$; on the sealed heavy-load extrapolation split, it maintains $R^2 = 0.98644$, $\\mathrm{RMSE} = 0.160758\\ \\mathrm{MN\\cdot m/m}$, $\\mathrm{MAE} = 0.123154\\ \\mathrm{MN\\cdot m/m}$, and a mean residual bias of $-0.102776\\ \\mathrm{MN\\cdot m/m}$ (indicating a modest systematic overestimation at high axial loads). This out-of-distribution accuracy substantially outperforms four benchmark machine-learning regressors trained on identical data, including multilayer perceptron ($0.278542\\ \\mathrm{MN\\cdot m/m}$), gradient boosting ($0.542916\\ \\mathrm{MN\\cdot m/m}$), random forest ($0.556990\\ \\mathrm{MN\\cdot m/m}$), and ridge regression ($0.766023\\ \\mathrm{MN\\cdot m/m}$).\n\nAnalytic continuity is verified pole-free across 100\\% of the contextual physical envelope defined in Table 6, with no interior domain singularities and negligible predictor collinearity (maximum active $\\mathrm{VIF} = 1.01$). Consistent with structural mechanics, $m_{\\mathrm{tc}}$ responds as strictly increasing with $N$, $e$, $H_{\\mathrm{1}}$, and $H_{\\mathrm{2}}$, and predominantly increasing with $D_{\\mathrm{bot}}$. While mathematical continuity holds across the full contextual physical envelope, empirical accuracy claims remain bounded to the validated simulation domain.",
+      "section_1_introduction_and_phenomenology": "Circular reinforced-concrete gravity foundations are the primary substructure for modern onshore wind turbines, transferring severe overturning moments and vertical axial loads from the tower into the supporting soil stratum. Under eccentric wind loading, the foundation slab experiences coupled radial and tangential bending moments across both compression and tension zones. Accurate, closed-form characterization of the slab bending moment $m_{\\mathrm{tc}}$ is essential for rapid parametric sizing, structural sensitivity screening, and geotechnical-structural design verification without invoking full 3D finite-element (FEM) solvers at every iteration.\n\nThe underlying dataset comprises 6,224 deterministic 3D FEM structural-geotechnical simulations spanning circular gravity foundations of varying geometry, material stiffness, and loading conditions. Candidate explanatory variables include vertical axial load $N$, overturning load eccentricity $e$, base diameter $D_{\\mathrm{bot}}$, perimeter edge thickness $H_{\\mathrm{1}}$, frustum zone height $H_{\\mathrm{2}}$, central pedestal height $H_{\\mathrm{3}}$, reinforced concrete elastic modulus $E_{\\mathrm{conc}}$, foundation soil elastic modulus $E_{\\mathrm{soil}}$, and the permanent self-weight partial safety factor $\\gamma_{\\mathrm{g}}$. To test genuine physical generalization rather than mere interpolation, the validation protocol seals all heavy axial-load cases ($N \\ge 4400\\ \\mathrm{kN}$) as an external out-of-distribution extrapolation split.\n\nIn this characterization study, evolutionary dimensional symbolic regression was applied to identify a parsimonious, dimensionally consistent closed-form surrogate for $m_{\\mathrm{tc}}$ that captures the dominant geometric and loading interactions while avoiding the extrapolation breakdown typical of black-box statistical regressors.",
+      "section_2_mathematical_derivation_and_terms": "The selected formulation presented in Equations (1)–(3) was discovered through evolutionary dimensional symbolic regression rather than derived analytically from closed-form plate theory, and it operates as an empirical dimensional structure calibrated to the 3D FEM response surface. Its architecture couples linear axial-load scaling with two multiplicative square-root geometric and eccentricity factors normalized by three reference anchors corresponding to $D_{\\mathrm{bot}}$, $H_{\\mathrm{2}}$, and $e$.\n\nStructurally, the leading factor scales $m_{\\mathrm{tc}}$ linearly with the vertical axial load $N$ through the dimensionless calibrated coefficient $\\beta_{1}$ ($0.341888$, relative standard error $0.167\\%$). In SI units, because bending moment per unit width has dimensions of force ($\\mathrm{N\\cdot m/m} = \\mathrm{N}$), the product of $N$ and $\\beta_{1}$ directly establishes the physical dimension of $m_{\\mathrm{tc}}$, while the remaining bracketed factors are dimensionless.\n\nThe first dimensionless group combines two additive contributions: a normalized eccentricity term driven by the square root of $e$ relative to its reference anchor, and a slab-stiffness geometry term formed by the product of the squared perimeter edge thickness $H_{\\mathrm{1}}^2$, the dimensional calibrated coefficient $\\kappa_{1}$ ($0.062322\\ \\mathrm{m}^{-2}$, relative standard error $1.877\\%$), and the square root of normalized frustum height $H_{\\mathrm{2}}$. Because $\\kappa_{1}$ carries units of inverse area ($\\mathrm{m}^{-2}$), it renders the $H_{\\mathrm{1}}^2$ contribution dimensionless, capturing how thicker slab edges and deeper frustum zones attract greater bending moment under load redistribution.\n\nThe second dimensionless group is a square-root coupling factor that sums the normalized frustum height $H_{\\mathrm{2}}$ with the normalized product of base diameter $D_{\\mathrm{bot}}$ and eccentricity $e$. This interaction captures the combined amplification of bending demand as both foundation footprint and load eccentricity increase. Across the evaluated domain, all five active variables exhibit physically coherent directional effects: $m_{\\mathrm{tc}}$ is strictly increasing with $N$, $e$, $H_{\\mathrm{1}}$, and $H_{\\mathrm{2}}$, and predominantly increasing with $D_{\\mathrm{bot}}$, with zero sign mismatches. Notably, the symbolic search excluded $\\gamma_{\\mathrm{g}}$, $E_{\\mathrm{soil}}$, $E_{\\mathrm{conc}}$, and $H_{\\mathrm{3}}$, indicating that their marginal influence on $m_{\\mathrm{tc}}$ is secondary compared to primary load and slab geometry over the simulated design space.",
+      "section_3_sensitivity_collinearity_and_alternatives": "Diagnostic analysis confirms that the five active predictors ($N$, $e$, $D_{\\mathrm{bot}}$, $H_{\\mathrm{1}}$, and $H_{\\mathrm{2}}$) are virtually orthogonal in the calibration dataset, with a maximum active variance inflation factor of $\\mathrm{VIF} = 1.01$. This absence of multicollinearity ensures well-conditioned parameter estimation, as reflected by the tight relative standard errors on both $\\beta_{1}$ ($0.167\\%$) and $\\kappa_{1}$ ($1.877\\%$), and guarantees that the estimated partial sensitivities are structurally stable rather than artifacts of correlated inputs.\n\nDuring model selection, three top-ranked evolutionary rivals were evaluated alongside the selected expression. All three rivals achieved slightly lower selection RMSE and marginally higher selection $R^2$ than the selected model ($\\mathrm{RMSE} = 0.054791\\ \\mathrm{MN\\cdot m/m}$ with $R^2 = 0.99388$ for Rank 1; $0.055059\\ \\mathrm{MN\\cdot m/m}$ with $R^2 = 0.99382$ for Rank 2; and $0.055267\\ \\mathrm{MN\\cdot m/m}$ with $R^2 = 0.99377$ for Rank 3, versus $0.057051\\ \\mathrm{MN\\cdot m/m}$ and $R^2 = 0.99336$ for the selected model), while sharing the same low collinearity ($\\mathrm{VIF} = 1.01$).\n\nDespite this slight in-sample fit advantage, all three rivals were rejected on physical and parsimony grounds. Each rival required five to six fitted parameters and three to five reference anchors, and critically, all three exhibited non-physical SI exponents that compromise dimensional interpretability and risk unstable extrapolation outside the calibration box. Selecting the two-parameter formulation trades a negligible $0.002\\ \\mathrm{MN\\cdot m/m}$ difference in selection RMSE for strict dimensional coherence, minimal parametric complexity, and verified out-of-distribution generalization.",
+      "section_4_statistical_validation_and_figures_walkthrough": "Figure 1a presents the out-of-sample parity plot comparing FEM-simulated $m_{\\mathrm{tc}}$ against model predictions on the sealed heavy-load extrapolation split ($N \\ge 4400\\ \\mathrm{kN}$). Data points cluster tightly along the 1:1 identity line across the full extrapolated moment range, confirming $R^2 = 0.98644$ (closely tracking the in-domain $R^2 = 0.99332$) and demonstrating that the linear-$N$ and square-root geometric scaling structure generalizes reliably beyond the training axial-load ceiling.\n\nFigure 1b illustrates the distribution of external residuals, defined as $e = y_{\\mathrm{measured}} - y_{\\mathrm{predicted}}$. The histogram is compact and centered slightly below zero, reflecting the reported mean residual bias of $-0.102776\\ \\mathrm{MN\\cdot m/m}$ alongside $\\mathrm{MAE} = 0.123154\\ \\mathrm{MN\\cdot m/m}$ and $\\mathrm{RMSE} = 0.160758\\ \\mathrm{MN\\cdot m/m}$. Because negative residuals correspond to overestimation, the model exhibits a modest conservative tendency in the heavy-load extrapolation regime, with no severe heavy-tailed outliers.\n\nFigure 2a and Table 5 benchmark the selected symbolic model against four standard machine-learning regressors trained on identical calibration rows and evaluated on the same sealed heavy-load extrapolation split. The selected formula achieves an external RMSE of $0.160758\\ \\mathrm{MN\\cdot m/m}$, reducing extrapolation error by 42.3\\% relative to the best black-box baseline, the multilayer perceptron ($0.278542\\ \\mathrm{MN\\cdot m/m}$). Tree-based ensembles suffer pronounced extrapolation degradation—gradient boosting yields $0.542916\\ \\mathrm{MN\\cdot m/m}$ and random forest yields $0.556990\\ \\mathrm{MN\\cdot m/m}$—while linear ridge regression performs worst at $0.766023\\ \\mathrm{MN\\cdot m/m}$ due to its inability to capture multiplicative load-geometry coupling.\n\nFigure 2b displays the univariate ceteris paribus sensitivity sweeps for each active input variable held around nominal operating conditions. Consistent with the partial-derivative diagnostics, $m_{\\mathrm{tc}}$ increases strictly monotonically with $N$, $e$, $H_{\\mathrm{1}}$, and $H_{\\mathrm{2}}$, and exhibits a predominantly increasing response with $D_{\\mathrm{bot}}$. The smooth, pole-free trajectories confirm well-behaved structural gradients across the characterization domain without spurious oscillations or unphysical reversals.",
+      "section_5_validity_domain_and_implementation": "For engineering characterization, a clear boundary must be maintained between the validated simulation domain and the broader contextual physical continuity envelope documented in Table 6. The empirical accuracy metrics ($R^2 = 0.99336$ in selection and $R^2 = 0.98644$ in heavy-load extrapolation) are strictly supported within the observed FEM domain: $D_{\\mathrm{bot}} \\in [17.0, 23.0]\\ \\mathrm{m}$, $H_{\\mathrm{1}} \\in [0.8, 1.6]\\ \\mathrm{m}$, $H_{\\mathrm{2}} \\in [1.0, 2.0]\\ \\mathrm{m}$, $e \\in [0.0, 26.0]\\ \\mathrm{m}$, and $N$ calibrated over $[2000.0, 4390.83]\\ \\mathrm{kN}$ with external validation extending to $N \\ge 4400\\ \\mathrm{kN}$. Analytic continuity without poles, complex values, or numerical blow-ups has been verified across 100\\% of the contextual physical envelope ($D_{\\mathrm{bot}} \\in [12.0, 30.0]\\ \\mathrm{m}$, $H_{\\mathrm{1}} \\in [0.5, 2.5]\\ \\mathrm{m}$, $H_{\\mathrm{2}} \\in [0.5, 3.5]\\ \\mathrm{m}$, $N \\in [1000.0, 12000.0]\\ \\mathrm{kN}$, and $e \\in [0.0, 40.0]\\ \\mathrm{m}$), ensuring mathematical safety during broad parametric sweeps while keeping quantitative accuracy claims tied to the validated domain.\n\nBecause the formulation is smooth and weakly nonlinear in the geometric inputs, first-order measurement or design-input uncertainty propagates predictably. A $\\pm 1\\%$ perturbation in axial load $N$ propagates linearly as a $\\pm 1\\%$ relative shift in $m_{\\mathrm{tc}}$, whereas $\\pm 1\\%$ perturbations in $e$, $D_{\\mathrm{bot}}$, or $H_{\\mathrm{2}}$ are attenuated by the square-root operators to sub-linear relative changes. Sensitivity to $H_{\\mathrm{1}}$ scales quadratically within its additive term, making accurate specification of perimeter edge thickness important when $H_{\\mathrm{1}}$ is large relative to eccentricity.\n\nTo ensure exact numerical reproducibility across spreadsheet, Python, or CAE post-processing implementations, engineers must convert all inputs to consistent SI base units ($N$ in $\\mathrm{N}$, lengths in $\\mathrm{m}$) before evaluating Equations (1)–(3) and converting the resulting bending moment from $\\mathrm{N\\cdot m/m}$ to $\\mathrm{MN\\cdot m/m}$ by dividing by $10^6$. Every implementation should be verified against the reference check vectors provided in Table 7 to confirm machine-precision agreement prior to parametric design use.",
       "parameter_meanings_localized": [
         {
-          "name": "beta_1",
-          "meaning": "Dimensionless coefficient weighting normalized frustum height inside the coupling radical"
-        },
-        {
           "name": "kappa_1",
-          "meaning": "Dimensional coefficient scaling base diameter and normalized eccentricity interaction"
+          "meaning": "Calibrated dimensional geometric coefficient scaling squared perimeter edge thickness"
         },
         {
-          "name": "beta_2",
-          "meaning": "Dimensionless coefficient scaling the coupled frustum and edge-thickness stiffness term"
-        },
-        {
-          "name": "beta_3",
-          "meaning": "Dimensionless exponent governing nonlinear sensitivity to normalized perimeter edge thickness"
-        },
-        {
-          "name": "kappa_2",
-          "meaning": "Calibrated dimensional scale factor in newtons converting normalized response to moment"
+          "name": "beta_1",
+          "meaning": "Calibrated dimensionless constitutive scaling coefficient multiplying axial load"
         }
       ]
     }
@@ -896,7 +778,7 @@
   "verification_vectors": {
     "is_stateful": false,
     "float32_safe": true,
-    "max_f32_rel_error": 3.5e-07,
+    "max_f32_rel_error": 2.4e-07,
     "vectors": [
       {
         "label": "P10",
@@ -907,9 +789,9 @@
           "in_N": 2000.0,
           "in_ecc": 0.0
         },
-        "expected_f64_plant": 0.03335865496139013,
-        "expected_f32_plant": 0.033358652144670486,
-        "rel_diff_f32_vs_f64": 5.113564099640273e-08
+        "expected_f64_plant": 0.02727333755060364,
+        "expected_f32_plant": 0.02727334015071392,
+        "rel_diff_f32_vs_f64": 4.720324445059544e-08
       },
       {
         "label": "P50",
@@ -920,9 +802,9 @@
           "in_N": 2000.0,
           "in_ecc": 18.0
         },
-        "expected_f64_plant": 1.0371808505956355,
-        "expected_f32_plant": 1.0371809005737305,
-        "rel_diff_f32_vs_f64": 4.818648065778405e-08
+        "expected_f64_plant": 1.0626023792803538,
+        "expected_f32_plant": 1.0626024007797241,
+        "rel_diff_f32_vs_f64": 2.0232751877162174e-08
       },
       {
         "label": "P90",
@@ -933,9 +815,9 @@
           "in_N": 2000.0,
           "in_ecc": 26.0
         },
-        "expected_f64_plant": 1.7563806559801034,
-        "expected_f32_plant": 1.7563807964324951,
-        "rel_diff_f32_vs_f64": 7.996694295100251e-08
+        "expected_f64_plant": 1.7283130047607984,
+        "expected_f32_plant": 1.7283129692077637,
+        "rel_diff_f32_vs_f64": 2.0570946721179384e-08
       }
     ],
     "dynamic_check_sequence": []
@@ -994,5 +876,5 @@
       "pdf_path": "Formuladora_Monografia_fem_wind_foundation_mt_c_en.pdf"
     }
   },
-  "dossier_sha256": "7700d64c39b9f7bf18072a3ca2398379d9b0bd3dab18dd383dee304088da8091"
+  "dossier_sha256": "505dd5c14adfc6759c355b09806920245cf0be877184f7590e2edd974d49868d"
 }

@@ -13,24 +13,24 @@
 - **[Monografía en Español (`Formuladora_Monografia_zema_hydraulic_testbench_es.pdf`)](./Formuladora_Monografia_zema_hydraulic_testbench_es.pdf)**
 - **[Monografia em Português do Brasil (`Formuladora_Monografia_zema_hydraulic_testbench_pt_BR.pdf`)](./Formuladora_Monografia_zema_hydraulic_testbench_pt_BR.pdf)**
 - **[Technical Monograph in English (`Formuladora_Monografia_zema_hydraulic_testbench_en.pdf`)](./Formuladora_Monografia_zema_hydraulic_testbench_en.pdf)**
-- **Expediente Auditable (`JSON` + `SHA-256`):** [`formuladora_dossier.json`](./formuladora_dossier.json) (`75cc9e58d6bcb861f9babe61...`)
+- **Expediente Auditable (`JSON` + `SHA-256`):** [`formuladora_dossier.json`](./formuladora_dossier.json) (`980e228c5e5096ece4fbf1a5...`)
 
 ## Síntesis Física y Contraste Simétrico (`test_ood`)
 
 - **Dictamen:** `VALIDADO`
-- **Parámetros Calibrados:** `3` | **Variables Activas:** `P_pump, T_oil`
+- **Parámetros Calibrados:** `4` | **Variables Activas:** `P_pump, Q_work, T_oil`
 - **Ecuación Operativa (Unidades de Ingeniería):**
   ```text
-  P_elec [W] = 30.498*P_pump**0.86644 - 1767.34*log(0.00313605*T_oil + 0.856613)
+  P_elec [W] = 0.0124334*P_pump*Q_work + 13.6474*P_pump - 1442.34 + 549382.0/(T_oil + 273.15)
   ```
 
 | Estimador (Mismas Filas de Entrenamiento) | $R^2$ Externo | RMSE | MAE | Sesgo Medio |
 | :--- | :---: | :---: | :---: | :---: |
-| **Ecuación Seleccionada (3 parám.)** | **`0.9785`** | **`42.6586`** | **`42.0900`** | `42.0900` |
+| **Ecuación Seleccionada (4 parám.)** | **`0.9795`** | **`41.6387`** | **`41.1250`** | `41.1250` |
 | Gradient Boosting (`GBM`) | `0.9972` | `15.3036` | `12.9237` | `11.2173` |
 | Random Forest (`RF`) | `0.9911` | `27.5181` | `21.2971` | `17.8143` |
-| Red Neuronal (`MLP`) | `0.8456` | `114.34` | `76.8122` | `76.7973` |
-| Regresión Lineal (`Ridge`) | `0.5746` | `189.82` | `121.18` | `-82.4956` |
+| Red Neuronal (`MLP`) | `0.8456` | `114.3433` | `76.8122` | `76.7973` |
+| Regresión Lineal (`Ridge`) | `0.5746` | `189.8162` | `121.1840` | `-82.4956` |
 
 ## Diagnóstico Gráfico Fuera de Muestra
 

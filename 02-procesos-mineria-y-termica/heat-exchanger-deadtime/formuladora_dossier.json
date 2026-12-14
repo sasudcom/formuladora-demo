@@ -1,7 +1,7 @@
 {
   "organization": "SASUD — Sistemas Avanzados de Sudameira",
   "service": "Formuladora",
-  "generated_utc": "2026-12-07T17:06:08.137758+00:00",
+  "generated_utc": "2026-12-14T00:39:21.683668+00:00",
   "case_id": "heat_exchanger_deadtime",
   "title": "Procesos Térmicos — Intercambiador de Calor con Tiempo Muerto en Cañería (τ_d = 60 s)",
   "application_mode": "soft_sensor",
@@ -35,16 +35,16 @@
     "verdict_code": "VALIDADO",
     "loss_mode": "mse",
     "primary_external_split": "sealed_ood_extrapolation",
-    "sel_r2": 0.96759,
-    "sel_r2_linear": 0.96759,
-    "id_r2": 0.97475,
-    "ood_r2": 0.99199,
+    "sel_r2": 0.96768,
+    "sel_r2_linear": 0.96768,
+    "id_r2": 0.9752,
+    "ood_r2": 0.99162,
     "future_r2": null,
-    "primary_external_r2": 0.99199,
-    "id_r2_linear": 0.97475,
-    "ood_r2_linear": 0.99199,
+    "primary_external_r2": 0.99162,
+    "id_r2_linear": 0.9752,
+    "ood_r2_linear": 0.99162,
     "future_r2_linear": null,
-    "primary_external_r2_linear": 0.99199,
+    "primary_external_r2_linear": 0.99162,
     "linear_scale_gate_blocked": false,
     "beats_trivial_baselines": true,
     "domain_gate_downgraded": false,
@@ -55,14 +55,14 @@
     "decision_rule_en": "\\textbf{VALIDATED} if $R^2_{\\mathrm{sel}} \\ge 0.70$, $R^2_{\\mathrm{ext}} \\ge 0.80$ and analytic continuity holds on the nominal box ($+0\\%$); \\textbf{VALIDATED FOR INTERPOLATION ONLY} if $R^2_{\\mathrm{interp}} \\ge 0.85$ (linear $R^2_{\\mathrm{interp}} \\ge 0.80$, continuous nominal box, out-of-range hold enforced) with $R^2_{\\mathrm{extrap}} < 0.80$; \\textbf{BOUNDED TREND CORRELATION} if $R^2_{\\mathrm{sel}} \\ge 0.45$ and $0.35 \\le R^2_{\\mathrm{ext}} < 0.80$ (with linear $R^2_{\\mathrm{ext}} \\ge 0$ across all external splits) beating trivial references (or if a nominal-box singularity is detected); \\textbf{NOT VALIDATED} otherwise (including any model with $R^2 < 0$ lacking validated interpolation $\\ge 0.85$)."
   },
   "selected_formula": {
-    "expression_si": "kappa_1*m_dot_hot*(1 - exp(-beta_1*(m_dot_cold/ref_m_dot_cold)**beta_3*(ref_m_dot_hot/m_dot_hot)**beta_2))*(-T_cold_in + T_hot_in)",
-    "formula_si": "Q_duty = kappa_1*m_dot_hot*(1 - exp(-beta_1*(m_dot_cold/ref_m_dot_cold)**beta_3*(ref_m_dot_hot/m_dot_hot)**beta_2))*(-T_cold_in + T_hot_in)",
-    "formula_plant_units": "Q_duty [kW] = 3.74769*m_dot_hot*(1 - exp(-1.61915*m_dot_cold**0.601586*(1/m_dot_hot)**0.576824))*(-T_cold_in + T_hot_in)",
+    "expression_si": "(-T_cold_in + T_hot_in)/(1/(kappa_2*m_dot_cold) + 1/(kappa_1*m_dot_hot))",
+    "formula_si": "Q_duty = (-T_cold_in + T_hot_in)/(1/(kappa_2*m_dot_cold) + 1/(kappa_1*m_dot_hot))",
+    "formula_plant_units": "Q_duty [kW] = 0.001*(-T_cold_in + T_hot_in)/(0.000252877/m_dot_hot + 7.40587e-5/m_dot_cold)",
     "equations_latex": {
-      "eq1_symbolic_si_latex": "\\begin{aligned} \\dot{Q}_{\\mathrm{duty}} &= \\kappa_{1} \\cdot \\dot{m}_{\\mathrm{hot}} \\\\ &\\quad \\cdot \\left(1 - e^{- \\beta_{1} \\cdot \\left(\\frac{\\dot{m}_{\\mathrm{cold}}}{\\dot{m}_{\\mathrm{cold}}^{\\mathrm{ref}}}\\right)^{\\beta_{3}} \\cdot \\left(\\frac{\\dot{m}_{\\mathrm{hot}}^{\\mathrm{ref}}}{\\dot{m}_{\\mathrm{hot}}}\\right)^{\\beta_{2}}}\\right) \\cdot \\left(- T_{\\mathrm{coldin}} + T_{\\mathrm{hotin}}\\right) \\end{aligned}",
-      "eq2_numeric_si_latex": "\\begin{aligned} \\dot{Q}_{\\mathrm{duty}} &= 3747.69 \\cdot \\dot{m}_{\\mathrm{hot}} \\\\ &\\quad \\cdot \\left(1 - e^{- 1.61915 \\cdot \\dot{m}_{\\mathrm{cold}}^{0.601586} \\cdot \\left(\\frac{1}{\\dot{m}_{\\mathrm{hot}}}\\right)^{0.576824}}\\right) \\cdot \\left(- T_{\\mathrm{coldin}} + T_{\\mathrm{hotin}}\\right) \\end{aligned}",
-      "eq3_plant_units_latex": "\\begin{aligned} \\dot{Q}_{\\mathrm{duty}} &= 3.74769 \\cdot \\dot{m}_{\\mathrm{hot}} \\\\ &\\quad \\cdot \\left(1 - e^{- 1.61915 \\cdot \\dot{m}_{\\mathrm{cold}}^{0.601586} \\cdot \\left(\\frac{1}{\\dot{m}_{\\mathrm{hot}}}\\right)^{0.576824}}\\right) \\cdot \\left(- T_{\\mathrm{coldin}} + T_{\\mathrm{hotin}}\\right) \\end{aligned}",
-      "plain_plant_units_str": "Q_duty [kW] = 3.74769*m_dot_hot*(1 - exp(-1.61915*m_dot_cold**0.601586*(1/m_dot_hot)**0.576824))*(-T_cold_in + T_hot_in)"
+      "eq1_symbolic_si_latex": "\\dot{Q}_{\\mathrm{duty}} = \\frac{- T_{\\mathrm{coldin}} + T_{\\mathrm{hotin}}}{\\frac{1}{\\kappa_{2} \\cdot \\dot{m}_{\\mathrm{cold}}} + \\frac{1}{\\kappa_{1} \\cdot \\dot{m}_{\\mathrm{hot}}}}",
+      "eq2_numeric_si_latex": "\\dot{Q}_{\\mathrm{duty}} = \\frac{- T_{\\mathrm{coldin}} + T_{\\mathrm{hotin}}}{\\frac{0.000252877}{\\dot{m}_{\\mathrm{hot}}} + \\frac{7.40587 \\cdot 10^{-5}}{\\dot{m}_{\\mathrm{cold}}}}",
+      "eq3_plant_units_latex": "\\dot{Q}_{\\mathrm{duty}} = \\frac{0.001 \\cdot \\left(- T_{\\mathrm{coldin}} + T_{\\mathrm{hotin}}\\right)}{\\frac{0.000252877}{\\dot{m}_{\\mathrm{hot}}} + \\frac{7.40587 \\cdot 10^{-5}}{\\dot{m}_{\\mathrm{cold}}}}",
+      "plain_plant_units_str": "Q_duty [kW] = 0.001*(-T_cold_in + T_hot_in)/(0.000252877/m_dot_hot + 7.40587e-5/m_dot_cold)"
     },
     "used_features": [
       "T_cold_in",
@@ -70,30 +70,28 @@
       "m_dot_cold",
       "m_dot_hot"
     ],
-    "n_parameters": 4,
-    "n_reference_anchors": 2,
+    "n_parameters": 2,
+    "n_reference_anchors": 0,
     "parameters_si": {
-      "kappa_1": 3747.6878098016027,
-      "beta_1": 2.2896685764551665,
-      "beta_2": 0.5768235607179066,
-      "beta_3": 0.6015863355488338
+      "kappa_1": 3954.489549666046,
+      "kappa_2": 13502.816992602468
     },
     "parameter_uncertainties": {
-      "n_fitted_parameters": 4,
-      "n_reference_anchors": 2,
-      "jacobian_condition_number": 35.5093,
-      "effective_sample_size": 94.6,
-      "residual_lag1_autocorr": 0.8206,
-      "max_relative_std_error_pct": 18.623,
+      "n_fitted_parameters": 2,
+      "n_reference_anchors": 0,
+      "jacobian_condition_number": 6.9464,
+      "effective_sample_size": 94.7,
+      "residual_lag1_autocorr": 0.8204,
+      "max_relative_std_error_pct": 5.756,
       "well_conditioned": true,
       "parameters": [
         {
           "name": "kappa_1",
-          "estimate_si": 3747.6878098016027,
-          "std_error_si": 124.65753557548602,
-          "rel_std_error_pct": 3.326,
-          "ci95_low_si": 3500.0709290083314,
-          "ci95_high_si": 3995.304690594874,
+          "estimate_si": 3954.489549666046,
+          "std_error_si": 52.47004911813402,
+          "rel_std_error_pct": 1.327,
+          "ci95_low_si": 3850.294430928441,
+          "ci95_high_si": 4058.684668403651,
           "dimension": [
             2.0,
             0.0,
@@ -103,102 +101,33 @@
             0.0,
             0.0
           ],
-          "meaning": "Calor especifico efectivo de la corriente caliente"
+          "meaning": "Capacidad calorifica especifica efectiva de la corriente caliente"
         },
         {
-          "name": "beta_1",
-          "estimate_si": 2.2896685764551665,
-          "std_error_si": 0.30860852787454984,
-          "rel_std_error_pct": 13.478,
-          "ci95_low_si": 1.6766556470263996,
-          "ci95_high_si": 2.9026815058839333,
+          "name": "kappa_2",
+          "estimate_si": 13502.816992602468,
+          "std_error_si": 777.2722809547836,
+          "rel_std_error_pct": 5.756,
+          "ci95_low_si": 11959.308286841742,
+          "ci95_high_si": 15046.325698363193,
           "dimension": [
+            2.0,
             0.0,
-            0.0,
-            0.0,
-            0.0,
+            -2.0,
+            -1.0,
             0.0,
             0.0,
             0.0
           ],
-          "meaning": "Numero de unidades de transferencia (NTU) en condicion de referencia"
-        },
-        {
-          "name": "beta_2",
-          "estimate_si": 0.5768235607179066,
-          "std_error_si": 0.10742127923251568,
-          "rel_std_error_pct": 18.623,
-          "ci95_low_si": 0.3634443857520144,
-          "ci95_high_si": 0.7902027356837988,
-          "dimension": [
-            0.0,
-            0.0,
-            0.0,
-            0.0,
-            0.0,
-            0.0,
-            0.0
-          ],
-          "meaning": "Exponente de escala de NTU respecto al caudal caliente"
-        },
-        {
-          "name": "beta_3",
-          "estimate_si": 0.6015863355488338,
-          "std_error_si": 0.10341753961082316,
-          "rel_std_error_pct": 17.191,
-          "ci95_low_si": 0.3961600974997122,
-          "ci95_high_si": 0.8070125735979554,
-          "dimension": [
-            0.0,
-            0.0,
-            0.0,
-            0.0,
-            0.0,
-            0.0,
-            0.0
-          ],
-          "meaning": "Exponente de escala de NTU respecto al caudal frio"
+          "meaning": "Capacidad calorifica especifica efectiva de la corriente fria"
         }
       ],
-      "reference_anchors": [
-        {
-          "name": "ref_m_dot_cold",
-          "value_si": 6.749485,
-          "dimension": [
-            0.0,
-            1.0,
-            -1.0,
-            0.0,
-            0.0,
-            0.0,
-            0.0
-          ],
-          "source_col": "m_dot_cold",
-          "role": "sample_centering_anchor",
-          "meaning": "Mediana muestral de referencia en entrenamiento para m_dot_cold [M * T^-1]"
-        },
-        {
-          "name": "ref_m_dot_hot",
-          "value_si": 4.017725,
-          "dimension": [
-            0.0,
-            1.0,
-            -1.0,
-            0.0,
-            0.0,
-            0.0,
-            0.0
-          ],
-          "source_col": "m_dot_hot",
-          "role": "sample_centering_anchor",
-          "meaning": "Mediana muestral de referencia en entrenamiento para m_dot_hot [M * T^-1]"
-        }
-      ]
+      "reference_anchors": []
     },
-    "sel_r2": 0.96759,
-    "sel_rmse_unit": 60.904486,
-    "sel_mae_unit": 28.123662,
-    "sel_bias_unit": 5.904694
+    "sel_r2": 0.96768,
+    "sel_rmse_unit": 60.823633,
+    "sel_mae_unit": 28.002734,
+    "sel_bias_unit": 5.304
   },
   "domain_and_sensitivity": {
     "domain_audit": {
@@ -209,26 +138,26 @@
           "obs_min_unit": 20.1951,
           "obs_max_unit": 27.8321,
           "eval_min_unit": 5.0,
-          "eval_max_unit": 45.0,
+          "eval_max_unit": 40.0,
           "obs_min_si": 293.3451,
           "obs_max_si": 300.9821,
           "eval_min_si": 278.15,
-          "eval_max_si": 318.15,
+          "eval_max_si": 313.15,
           "source": "contextual_physical",
-          "rationale": "Variaciones estacionales realistas de fluido refrigerante líquido sin congelamiento ni ebullición."
+          "rationale": "Variación estacional realista del fluido de enfriamiento sin congelamiento ni sobrecalentamiento extremo."
         },
         "T_hot_in": {
           "unit": "degC",
           "obs_min_unit": 117.258,
           "obs_max_unit": 158.4673,
-          "eval_min_unit": 60.0,
+          "eval_min_unit": 80.0,
           "eval_max_unit": 220.0,
           "obs_min_si": 390.408,
           "obs_max_si": 431.6173,
-          "eval_min_si": 333.15,
+          "eval_min_si": 353.15,
           "eval_max_si": 493.15,
           "source": "contextual_physical",
-          "rationale": "Excursiones térmicas de proceso industrial en servicio sin extremos criogénicos ni descomposición."
+          "rationale": "Excursiones térmicas plausibles del fluido caliente en servicio industrial sin cambio de fase anómalo."
         },
         "m_dot_cold": {
           "unit": "kg/s",
@@ -241,7 +170,7 @@
           "eval_min_si": 1.0,
           "eval_max_si": 15.0,
           "source": "contextual_physical",
-          "rationale": "Caudal de refrigeración desde régimen mínimo continuo hasta máxima capacidad de bombeo."
+          "rationale": "Caudal másico de utilidad fría en servicio continuo entre régimen mínimo y bombeo pleno."
         },
         "m_dot_hot": {
           "unit": "kg/s",
@@ -254,7 +183,7 @@
           "eval_min_si": 0.5,
           "eval_max_si": 12.0,
           "source": "contextual_physical",
-          "rationale": "Rango operativo desde baja carga continua hasta sobrecarga nominal sin caudal nulo."
+          "rationale": "Rango operativo continuo de caudal másico caliente desde baja carga hasta máxima capacidad nominal."
         }
       },
       "domain_healthy": true,
@@ -282,12 +211,12 @@
           "high_si": 12.0
         },
         "T_hot_in": {
-          "low_si": 333.15,
+          "low_si": 353.15,
           "high_si": 493.15
         },
         "T_cold_in": {
           "low_si": 278.15,
-          "high_si": 318.15
+          "high_si": 313.15
         },
         "m_dot_cold": {
           "low_si": 1.0,
@@ -295,10 +224,14 @@
         },
         "v_shell": {
           "low_si": 0.00010000000000000005,
-          "high_si": 0.015
+          "high_si": 0.012
         }
       },
-      "applied_domain_constraints": []
+      "applied_domain_constraints": [],
+      "observed_same_dim_strict_orderings": [
+        "T_hot_in > T_cold_in"
+      ],
+      "interior_failure_only_outside_observed_ordering": false
     },
     "collinearity_and_partials": {
       "partials_by_feature": {
@@ -306,11 +239,11 @@
           "sign_code": "strictly_decreasing",
           "positive_fraction": 0.0,
           "negative_fraction": 1.0,
-          "median_partial_si": -13510.131890661072,
-          "p05_partial_si": -19091.68293719918,
-          "p95_partial_si": -7997.10010127831,
+          "median_partial_si": -13500.176776275222,
+          "p05_partial_si": -19084.751595623802,
+          "p95_partial_si": -8009.080604465505,
           "characteristic_span_si": 7.183561999999995,
-          "characteristic_effect_si": -97050.87006474097,
+          "characteristic_effect_si": -96979.35688333312,
           "vif": 1.0,
           "expected_open_loop_sign": "negative",
           "sign_inverted_vs_preflight": false,
@@ -322,11 +255,11 @@
           "sign_code": "strictly_increasing",
           "positive_fraction": 1.0,
           "negative_fraction": 0.0,
-          "median_partial_si": 13510.131890661072,
-          "p05_partial_si": 7997.100101278309,
-          "p95_partial_si": 19091.68293719918,
+          "median_partial_si": 13500.176776275222,
+          "p05_partial_si": 8009.080604465505,
+          "p95_partial_si": 19084.751595623802,
           "characteristic_span_si": 38.20511799999997,
-          "characteristic_effect_si": 516156.18307826895,
+          "characteristic_effect_si": 515775.84675845405,
           "vif": 1.02,
           "expected_open_loop_sign": "positive",
           "sign_inverted_vs_preflight": false,
@@ -338,11 +271,11 @@
           "sign_code": "strictly_increasing",
           "positive_fraction": 1.0,
           "negative_fraction": 0.0,
-          "median_partial_si": 38905.125605058085,
-          "p05_partial_si": 10325.752917547336,
-          "p95_partial_si": 80337.58032868661,
+          "median_partial_si": 37157.52711088859,
+          "p05_partial_si": 11366.137853131566,
+          "p95_partial_si": 79466.78847029338,
           "characteristic_span_si": 2.8692850000000005,
-          "characteristic_effect_si": 111629.89332170911,
+          "characteristic_effect_si": 106615.535176366,
           "vif": 1.01,
           "expected_open_loop_sign": "positive",
           "sign_inverted_vs_preflight": false,
@@ -354,11 +287,11 @@
           "sign_code": "strictly_increasing",
           "positive_fraction": 1.0,
           "negative_fraction": 0.0,
-          "median_partial_si": 320476.0709057759,
-          "p05_partial_si": 251875.34960949112,
-          "p95_partial_si": 413056.5253610388,
+          "median_partial_si": 320125.8631736676,
+          "p05_partial_si": 250875.59127655518,
+          "p95_partial_si": 410954.5950332447,
           "characteristic_span_si": 4.3124484,
-          "characteristic_effect_si": 1382036.5192158998,
+          "characteristic_effect_si": 1380526.2664419017,
           "vif": 1.02,
           "expected_open_loop_sign": "positive",
           "sign_inverted_vs_preflight": false,
@@ -375,7 +308,7 @@
     },
     "dimensional_purity_and_scaling": {
       "structural_tier": "anchored_semiempirical",
-      "n_sample_anchors": 2,
+      "n_sample_anchors": 0,
       "parameters_si_units": [
         {
           "name": "kappa_1",
@@ -386,49 +319,21 @@
           "dim_l1_norm": 5.0
         },
         {
-          "name": "beta_1",
-          "si_unit": "1",
-          "si_dimension": "1 (adimensional)",
+          "name": "kappa_2",
+          "si_unit": "m^2*s^-2*K^-1",
+          "si_dimension": "L^2 * T^-2 * Theta^-1",
           "has_fractional_si_exponents": false,
-          "nnz_si_axes": 0,
-          "dim_l1_norm": 0.0
-        },
-        {
-          "name": "beta_2",
-          "si_unit": "1",
-          "si_dimension": "1 (adimensional)",
-          "has_fractional_si_exponents": false,
-          "nnz_si_axes": 0,
-          "dim_l1_norm": 0.0
-        },
-        {
-          "name": "beta_3",
-          "si_unit": "1",
-          "si_dimension": "1 (adimensional)",
-          "has_fractional_si_exponents": false,
-          "nnz_si_axes": 0,
-          "dim_l1_norm": 0.0
+          "nnz_si_axes": 3,
+          "dim_l1_norm": 5.0
         }
       ],
       "dimensional_sponge_flags": [],
-      "unpaired_same_dim_anchors": [
-        {
-          "anchor": "ref_m_dot_hot",
-          "si_unit": "kg*s^-1",
-          "available_same_dim_features": [
-            "m_dot_hot",
-            "m_dot_cold"
-          ]
-        },
-        {
-          "anchor": "ref_m_dot_cold",
-          "si_unit": "kg*s^-1",
-          "available_same_dim_features": [
-            "m_dot_hot",
-            "m_dot_cold"
-          ]
-        }
+      "partnered_scale_pin_flags": [],
+      "cross_dimensional_bridge_flags": [
+        "kappa_1: puente dimensional cruzado [m^2*s^-2*K^-1] fuera del portador constitutivo único",
+        "kappa_2: puente dimensional cruzado [m^2*s^-2*K^-1] fuera del portador constitutivo único"
       ],
+      "unpaired_same_dim_anchors": [],
       "shared_dimension_scaling": {
         "kg*s^-1": {
           "available_features": [
@@ -439,11 +344,12 @@
             "m_dot_hot",
             "m_dot_cold"
           ],
-          "median_scaling_exponent": 1.0066,
-          "p05_scaling_exponent": 1.0032,
-          "p95_scaling_exponent": 1.0095,
-          "two_scale_exponent_drift": 7e-05,
-          "is_power_homogeneous": false
+          "is_decoupled_axis_group": true,
+          "median_scaling_exponent": 1.0,
+          "p05_scaling_exponent": 1.0,
+          "p95_scaling_exponent": 1.0,
+          "two_scale_exponent_drift": 0.0,
+          "is_power_homogeneous": true
         },
         "K": {
           "available_features": [
@@ -454,6 +360,7 @@
             "T_hot_in",
             "T_cold_in"
           ],
+          "is_decoupled_axis_group": true,
           "median_scaling_exponent": 1.0,
           "p05_scaling_exponent": 1.0,
           "p95_scaling_exponent": 1.0,
@@ -472,8 +379,8 @@
         "span_plant": 7.175757999999973,
         "perturbation_plant": 0.07175757999999974,
         "perturbation_span_pct": 1.0,
-        "median_output_shift_unit": 0.9795246953612077,
-        "p95_output_shift_unit": 1.3632585284528091
+        "median_output_shift_unit": 0.9791870305792545,
+        "p95_output_shift_unit": 1.3623227598632104
       },
       {
         "feature": "T_hot_in",
@@ -484,8 +391,8 @@
         "span_plant": 38.397429999999986,
         "perturbation_plant": 0.3839742999999999,
         "perturbation_span_pct": 1.0,
-        "median_output_shift_unit": 5.241429675220861,
-        "p95_output_shift_unit": 7.294786685695004
+        "median_output_shift_unit": 5.239622833374946,
+        "p95_output_shift_unit": 7.2897793946307035
       },
       {
         "feature": "m_dot_cold",
@@ -496,8 +403,8 @@
         "span_plant": 2.8728387999999994,
         "perturbation_plant": 0.028728387999999994,
         "perturbation_span_pct": 1.0,
-        "median_output_shift_unit": 1.1007702584174694,
-        "p95_output_shift_unit": 2.305131043293548
+        "median_output_shift_unit": 1.0542109295619884,
+        "p95_output_shift_unit": 2.2810165054119595
       },
       {
         "feature": "m_dot_hot",
@@ -508,42 +415,42 @@
         "span_plant": 4.325937399999999,
         "perturbation_plant": 0.04325937399999999,
         "perturbation_span_pct": 1.0,
-        "median_output_shift_unit": 13.88148457209277,
-        "p95_output_shift_unit": 17.868573728992356
+        "median_output_shift_unit": 13.871191559121828,
+        "p95_output_shift_unit": 17.750465965482405
       }
     ]
   },
   "alternatives": [
     {
       "rank": 1,
-      "expression_si": "kappa_1*m_dot_cold*m_dot_hot*(T_hot_in/ref_T_hot_in)**beta_2*(-T_cold_in + T_hot_in)/(beta_1*m_dot_cold + m_dot_hot)",
-      "n_parameters": 3,
-      "sel_r2": 0.96747,
-      "sel_rmse_unit": 61.021863
+      "expression_si": "kappa_1*m_dot_hot*(1 - exp(-beta_1*(m_dot_cold/ref_m_dot_cold)**beta_3/(m_dot_hot/ref_m_dot_hot)**beta_2))*(-T_cold_in + T_hot_in)",
+      "n_parameters": 4,
+      "sel_r2": 0.96759,
+      "sel_rmse_unit": 60.904481
     },
     {
       "rank": 2,
-      "expression_si": "T_hot_in**4*kappa_2*(beta_1*m_dot_hot**2/m_dot_cold + kappa_1 + m_dot_hot)",
-      "n_parameters": 3,
-      "sel_r2": 0.95748,
-      "sel_rmse_unit": 69.763178
+      "expression_si": "kappa_1*(T_hot_in/ref_T_hot_in)**beta_3*(m_dot_cold/ref_m_dot_cold)**beta_2*(m_dot_hot/ref_m_dot_hot)**beta_1*(-T_cold_in + T_hot_in)",
+      "n_parameters": 4,
+      "sel_r2": 0.96626,
+      "sel_rmse_unit": 62.140418
     },
     {
       "rank": 3,
-      "expression_si": "kappa_1*(m_dot_hot*(T_hot_in**2/ref_T_hot_in**2 + T_hot_in/ref_T_hot_in + beta_1)/ref_m_dot_hot + (-T_cold_in/ref_T_cold_in + beta_3)**2*(T_hot_in/ref_T_hot_in + beta_2)**2)",
+      "expression_si": "kappa_1*m_dot_hot*((beta_3 + (1 + T_hot_in*beta_1/T_cold_in + T_hot_in*beta_2*m_dot_hot/(T_cold_in*m_dot_cold))**2)**2 - (1 + T_hot_in*beta_1/T_cold_in + T_hot_in*beta_2*m_dot_hot/(T_cold_in*m_dot_cold))**2)",
       "n_parameters": 4,
-      "sel_r2": 0.94026,
-      "sel_rmse_unit": 82.693092
+      "sel_r2": 0.9646,
+      "sel_rmse_unit": 63.658319
     }
   ],
   "benchmarks": {
     "selection": {
       "n_rows": 240,
       "selected_equation": {
-        "r2": 0.96759,
-        "rmse": 60.904486,
-        "mae": 28.123662,
-        "bias": 5.904694
+        "r2": 0.96768,
+        "rmse": 60.823633,
+        "mae": 28.002734,
+        "bias": 5.304
       },
       "gbm_all_features": {
         "r2": 0.9558,
@@ -593,10 +500,10 @@
       "sealed_id_test": {
         "n_rows": 240,
         "selected_equation": {
-          "r2": 0.97475,
-          "rmse": 54.141468,
-          "mae": 26.581205,
-          "bias": 2.145914
+          "r2": 0.9752,
+          "rmse": 53.653359,
+          "mae": 26.742109,
+          "bias": 1.529831
         },
         "gbm_all_features": {
           "r2": 0.96211,
@@ -645,10 +552,10 @@
       "sealed_ood_extrapolation": {
         "n_rows": 260,
         "selected_equation": {
-          "r2": 0.99199,
-          "rmse": 60.650639,
-          "mae": 33.923521,
-          "bias": 5.122696
+          "r2": 0.99162,
+          "rmse": 62.023903,
+          "mae": 34.851481,
+          "bias": 9.317839
         },
         "gbm_all_features": {
           "r2": 0.43899,
@@ -698,83 +605,59 @@
   },
   "monograph_prose_by_lang": {
     "es": {
-      "document_subtitle": "Sensor blando semiempírico anclado para la estimación de carga térmica en intercambiadores de calor en contracorriente con tiempo muerto de transporte (\\tau_d = 60 s)",
-      "executive_abstract": "Esta monografía técnica documenta la formulación, calibración y validación de un sensor blando semiempírico anclado para estimar la carga térmica $\\dot{Q}_{\\mathrm{duty}}$ (en $\\mathrm{kW}$) de un intercambiador de calor industrial en contracorriente operando con un tiempo muerto de transporte de $60\\,\\mathrm{s}$ en la cañería aislada aguas arriba. A partir de una estructura física previa de literatura calibrada sobre datos históricos muestreados cada $10\\,\\mathrm{s}$, el modelo seleccionado vincula el caudal másico caliente $\\dot{m}_{\\mathrm{hot}}$, el caudal másico frío $\\dot{m}_{\\mathrm{cold}}$, la temperatura de entrada caliente $T_{\\mathrm{hotin}}$ y la temperatura de entrada fría $T_{\\mathrm{coldin}}$ mediante cuatro parámetros calibrados y dos anclas de referencia, descartando la velocidad de vibración de carcasa $v_{\\mathrm{shell}}$ por ausencia de aporte explicativo térmico.\n\nEn términos de desempeño predictivo, la ecuación alcanza un coeficiente de determinación $R^2 = 0.96759$ y un $\\mathrm{RMSE} = 60.90\\,\\mathrm{kW}$ en el conjunto de selección, y demuestra una sólida capacidad de generalización en el corte externo sellado de extrapolación fuera de dominio (\\emph{sealed OOD extrapolation}), con $R^2 = 0.99199$, $\\mathrm{RMSE} = 60.65\\,\\mathrm{kW}$, $\\mathrm{MAE} = 33.92\\,\\mathrm{kW}$ y un sesgo medio de $5.12\\,\\mathrm{kW}$. Este rendimiento supera ampliamente a los modelos de caja negra y regresión lineal regularizada evaluados sobre las mismas filas, cuyos errores externos oscilan entre $159.14\\,\\mathrm{kW}$ (Ridge) y $526.35\\,\\mathrm{kW}$ (Random Forest).\n\nEl análisis de derivadas parciales confirma que $\\dot{Q}_{\\mathrm{duty}}$ es estrictamente creciente con respecto a $\\dot{m}_{\\mathrm{hot}}$, $\\dot{m}_{\\mathrm{cold}}$ y $T_{\\mathrm{hotin}}$, y estrictamente decreciente con respecto a $T_{\\mathrm{coldin}}$. Asimismo, la ecuación presenta continuidad analítica libre de polos y singularidades sobre el $100\\%$ de la envolvente física contextual evaluada en la Tabla 6, con una colinealidad despreciable entre variables activas ($\\mathrm{VIF}_{\\max} = 1.02$). Con base en estos resultados, el veredicto de validación de SASUD (Sistemas Avanzados de Sudameira) es \\textbf{VALIDADO}, habilitando la emisión determinista de código para su implementación como sensor blando bajo guardas estrictas de rango operativo.",
-      "section_1_introduction_and_phenomenology": "En plantas de proceso continuo, la medición directa y en tiempo real de la carga térmica transferida $\\dot{Q}_{\\mathrm{duty}}$ en intercambiadores de calor de casco y tubos en contracorriente suele verse afectada por la ubicación física de los transmisores y por la dinámica de transporte en las cañerías. En el caso bajo estudio, los transmisores de la corriente caliente ($\\dot{m}_{\\mathrm{hot}}$ y $T_{\\mathrm{hotin}}$) se encuentran instalados aguas arriba de una cañería aislada que introduce un tiempo muerto de transporte de $\\tau_d = 60\\,\\mathrm{s}$ respecto de la medición de carga térmica en la carcasa, mientras que el sistema de adquisición registra las variables cada $10\\,\\mathrm{s}$.\n\nDesde el punto de vista fenomenológico, la transferencia de calor en régimen continuo está gobernada por el balance energético de la corriente caliente, el salto térmico disponible entre las temperaturas de entrada de ambas corrientes ($T_{\\mathrm{hotin}} - T_{\\mathrm{coldin}}$) y la efectividad térmica del intercambiador. Esta efectividad depende, a su vez, del número de unidades de transferencia ($\\mathrm{NTU}$), el cual escala de manera no lineal con los caudales másicos $\\dot{m}_{\\mathrm{hot}}$ y $\\dot{m}_{\\mathrm{cold}}$ debido a la dependencia de los coeficientes convectivos de película respecto de la velocidad del fluido y del régimen de flujo en tubos y carcasa.\n\nEl conjunto de instrumentación disponible incluye cuatro variables termohidráulicas directas ($\\dot{m}_{\\mathrm{hot}}$, $T_{\\mathrm{hotin}}$, $T_{\\mathrm{coldin}}$ y $\\dot{m}_{\\mathrm{cold}}$) y una variable mecánica auxiliar, la velocidad de vibración de la carcasa $v_{\\mathrm{shell}}$ (en $\\mathrm{mm/s}$). El objetivo del desarrollo en modalidad de sensor blando (\\emph{soft sensor}) es obtener una formulación compacta, dimensionalmente consistente y extrapolable que estime $\\dot{Q}_{\\mathrm{duty}}$ en $\\mathrm{kW}$ a partir de las condiciones de entrada, evitando la fragilidad fuera de rango típica de los modelos puramente empíricos.",
-      "section_2_mathematical_derivation_and_terms": "La estructura seleccionada proviene de una hipótesis previa de literatura calibrada en el nivel estructural semiempírico anclado, combinando el balance entálpico de la corriente de proceso con una parametrización exponencial de la efectividad térmica. En las Ecuaciones (1), (2) y (3) presentadas arriba, la carga térmica $\\dot{Q}_{\\mathrm{duty}}$ resulta del producto de tres factores físicamente interpretables: la capacidad calorífica de la corriente caliente, el salto térmico impulsor entre entradas y un término adimensional de efectividad acotado entre cero y uno.\n\nEl parámetro $\\kappa_1 = 3747.69\\,\\mathrm{J\\,kg^{-1}\\,K^{-1}}$ (con un error estándar relativo de $3.326\\%$) cumple el rol del calor específico efectivo de la corriente caliente. Al multiplicarse por el flujo másico $\\dot{m}_{\\mathrm{hot}}$ y por la diferencia de temperaturas de entrada $T_{\\mathrm{hotin}} - T_{\\mathrm{coldin}}$, establece la cota asintótica máxima de transferencia térmica que se alcanzaría si la corriente caliente lograra enfriarse por completo hasta $T_{\\mathrm{coldin}}$. El análisis de escalamiento dimensional confirma que el grupo de temperaturas en $\\mathrm{K}$ es exactamente homogéneo de grado $1.0$, reflejando la linealidad estricta del modelo respecto del salto térmico impulsor.\n\nEl factor exponencial modela la fracción de calor efectivamente transferida en función de un número de unidades de transferencia efectivo. En él, el parámetro adimensional $\\beta_1 = 2.2897$ (error estándar relativo de $13.478\\%$) representa el $\\mathrm{NTU}$ en la condición de referencia definida por las dos anclas de caudal másico. Las relaciones adimensionales entre cada caudal y su respectiva ancla de referencia están elevadas a los exponentes calibrados $\\beta_2 = 0.5768$ (error estándar relativo de $18.623\\%$, asociado al escalamiento inverso respecto de $\\dot{m}_{\\mathrm{hot}}$) y $\\beta_3 = 0.6016$ (error estándar relativo de $17.191\\%$, asociado al escalamiento directo respecto de $\\dot{m}_{\\mathrm{cold}}$).\n\nEsta arquitectura garantiza un comportamiento direccional coherente con la termodinámica del intercambio de calor: $\\dot{Q}_{\\mathrm{duty}}$ crece de manera estrictamente monótona al aumentar $\\dot{m}_{\\mathrm{hot}}$, $\\dot{m}_{\\mathrm{cold}}$ o $T_{\\mathrm{hotin}}$, y decrece de manera estrictamente monótona al elevarse $T_{\\mathrm{coldin}}$. En el grupo dimensional de caudales másicos ($\\mathrm{kg\\,s^{-1}}$), el exponente mediano de escalamiento conjunto es $1.0066$ (percentiles $5$ y $95$ en $1.0032$ y $1.0095$, con deriva de $7\\times 10^{-5}$), lo que indica una respuesta casi lineal ante el escalamiento simultáneo de ambas corrientes, con una ligera desviación respecto de la homogeneidad exacta debida a la pequeña diferencia entre $\\beta_2$ y $\\beta_3$. Finalmente, la variable mecánica $v_{\\mathrm{shell}}$ queda excluida de la expresión final por no intervenir en el balance energético.",
-      "section_3_sensitivity_collinearity_and_alternatives": "El diagnóstico de colinealidad sobre las cuatro variables activas arroja un factor de inflación de varianza máximo $\\mathrm{VIF}_{\\max} = 1.02$. Este valor, prácticamente igual a la unidad, confirma que $\\dot{m}_{\\mathrm{hot}}$, $\\dot{m}_{\\mathrm{cold}}$, $T_{\\mathrm{hotin}}$ y $T_{\\mathrm{coldin}}$ operan con alta independencia estadística en el conjunto de calibración, lo que evita compensaciones espurias entre los regresores y favorece la estabilidad numérica de los parámetros estimados.\n\nEn cuanto a la precisión paramétrica, $\\kappa_1$ exhibe la mayor identificabilidad ($3.326\\%$ de error estándar relativo), mientras que los parámetros no lineales del bloque de efectividad ($\\beta_1$, $\\beta_2$ y $\\beta_3$) presentan incertidumbres relativas moderadas entre $13.478\\%$ y $18.623\\%$, esperables en modelos exponenciales calibrados bajo ruido de medición y dinámica de transporte. No se registraron discrepancias de signo en las verificaciones previas ni violaciones de continuidad en el dominio operativo.\n\nDurante la etapa de selección estructural se evaluaron tres formulaciones rivales principales reportadas en la Tabla 4. La candidata rival de rango 1, con tres parámetros y una ancla de referencia, obtuvo un ajuste en selección muy cercano al modelo elegido ($R^2_{\\mathrm{sel}} = 0.96747$, $\\mathrm{RMSE}_{\\mathrm{sel}} = 61.02\\,\\mathrm{kW}$ y $\\mathrm{VIF}_{\\max} = 1.02$), pero fue descartada por presentar baja identificabilidad paramétrica. Las candidatas rivales de rango 2 (tres parámetros, sin anclas, $R^2_{\\mathrm{sel}} = 0.95748$, $\\mathrm{RMSE}_{\\mathrm{sel}} = 69.76\\,\\mathrm{kW}$) y rango 3 (cuatro parámetros, tres anclas, $R^2_{\\mathrm{sel}} = 0.94026$, $\\mathrm{RMSE}_{\\mathrm{sel}} = 82.69\\,\\mathrm{kW}$) fueron rechazadas por exhibir un mayor $\\mathrm{RMSE}$ en selección. La ecuación retenida ofrece así el mejor compromiso entre precisión, identificabilidad paramétrica y parsimonia estructural.",
-      "section_4_statistical_validation_and_figures_walkthrough": "La Figura 1a muestra el gráfico de paridad fuera de muestra correspondiente al corte externo sellado de extrapolación fuera de dominio (\\emph{sealed OOD extrapolation}). Los puntos se alinean de forma estrecha y consistente a lo largo de la diagonal identidad a través de todo el rango de carga térmica, alcanzando $R^2 = 0.99199$ y $\\mathrm{RMSE} = 60.65\\,\\mathrm{kW}$ (superando incluso el $R^2 = 0.97475$ observado en interpolación interna y manteniendo un error prácticamente idéntico al $\\mathrm{RMSE} = 60.90\\,\\mathrm{kW}$ de selección). Esta estabilidad demuestra que la estructura semiempírica anclada captura adecuadamente la ley de escalamiento físico más allá de la caja de entrenamiento.\n\nEn la Figura 1b se presenta el histograma de residuos definidos como $e = y_{\\mathrm{medido}} - y_{\\mathrm{predicho}}$. La distribución se concentra en torno a cero con un error absoluto medio $\\mathrm{MAE} = 33.92\\,\\mathrm{kW}$ y un sesgo medio de $5.12\\,\\mathrm{kW}$, lo que refleja una leve subestimación promedio de magnitud reducida frente a la escala operativa del intercambiador. La ausencia de colas asimétricas severas o sesgos sistemáticos crecientes confirma que el modelo no sufre deriva estructural en régimen de extrapolación.\n\nLa Figura 2a y la Tabla 5 contrastan el $\\mathrm{RMSE}$ externo del modelo seleccionado contra cuatro algoritmos de aprendizaje automático y regresión entrenados sobre exactamente las mismas filas. Mientras la formulación semiempírica obtiene $60.65\\,\\mathrm{kW}$, la regresión Ridge registra $159.14\\,\\mathrm{kW}$ ($2.62$ veces más error), el perceptrón multicapa (MLP) alcanza $210.54\\,\\mathrm{kW}$ ($3.47$ veces más), Gradient Boosting Machines (GBM) sube a $507.48\\,\\mathrm{kW}$ ($8.37$ veces más) y Random Forest (RF) llega a $526.35\\,\\mathrm{kW}$ ($8.68$ veces más). La brecha abrumadora frente a los métodos basados en árboles evidencia la incapacidad de estos últimos para extrapolar fuera del soporte histórico, en contraste con la consistencia física de la ecuación seleccionada.\n\nPor último, la Figura 2b ilustra las curvas de sensibilidad univariada \\emph{ceteris paribus} para las cuatro entradas activas. Todas las variables exhiben respuestas estrictamente monótonas y suaves en todo el dominio evaluado: $\\dot{Q}_{\\mathrm{duty}}$ aumenta de forma estrictamente creciente al incrementar $\\dot{m}_{\\mathrm{hot}}$, $\\dot{m}_{\\mathrm{cold}}$ y $T_{\\mathrm{hotin}}$, mientras que disminuye de forma estrictamente decreciente al aumentar $T_{\\mathrm{coldin}}$. Se aprecia, además, la linealidad exacta respecto de ambas temperaturas y la curvatura cóncava decreciente en los caudales másicos propia de la saturación asintótica de la efectividad térmica.",
-      "section_5_validity_domain_and_implementation": "Para el despliegue seguro de este sensor blando en un sistema de control distribuido o historiador de planta, resulta indispensable distinguir entre el rango operativo histórico validado —donde rigen estrictamente las métricas empíricas de precisión reportadas— y la envolvente física contextual verificada para continuidad matemática. El dominio histórico observado comprende $T_{\\mathrm{coldin}} \\in [20.20, 27.83]\\,^\\circ\\mathrm{C}$, $T_{\\mathrm{hotin}} \\in [117.26, 158.47]\\,^\\circ\\mathrm{C}$, $\\dot{m}_{\\mathrm{cold}} \\in [5.20, 8.41]\\,\\mathrm{kg/s}$ y $\\dot{m}_{\\mathrm{hot}} \\in [1.92, 6.58]\\,\\mathrm{kg/s}$. Por su parte, la envolvente física contextual detallada en la Tabla 6 abarca $T_{\\mathrm{coldin}} \\in [5.0, 45.0]\\,^\\circ\\mathrm{C}$, $T_{\\mathrm{hotin}} \\in [60.0, 220.0]\\,^\\circ\\mathrm{C}$, $\\dot{m}_{\\mathrm{cold}} \\in [1.0, 15.0]\\,\\mathrm{kg/s}$ y $\\dot{m}_{\\mathrm{hot}} \\in [0.5, 12.0]\\,\\mathrm{kg/s}$. La ecuación ha sido verificada libre de polos, singularidades y explosiones numéricas en el $100\\%$ de dicha envolvente física contextual, sin variables con polo en el origen dentro del rango continuo de operación; no obstante, cualquier estimación fuera del dominio histórico validado debe señalizarse en el sistema de supervisión mediante guardas de retención o banderas de extrapolación.\n\nEn la operación diaria como sensor blando, la propagación de derivas instrumentales requiere atención específica sobre los transmisores de temperatura y de caudal másico caliente. Dado que $\\dot{Q}_{\\mathrm{duty}}$ es estrictamente lineal en $T_{\\mathrm{hotin}} - T_{\\mathrm{coldin}}$, cualquier error de cero (\\emph{offset}) en cualquiera de los dos sensores de temperatura se propaga de manera proporcional directa a la carga térmica estimada. Asimismo, dado el tiempo muerto de transporte $\\tau_d = 60\\,\\mathrm{s}$ entre los transmisores aguas arriba y la carcasa, se recomienda alinear temporalmente las señales en la capa de preprocesamiento o filtrar transitorios rápidos antes de evaluar la ecuación en lazos de monitoreo. Se debe mantener una guarda estricta de caudal positivo ($\\dot{m}_{\\mathrm{hot}} > 0$ y $\\dot{m}_{\\mathrm{cold}} > 0$) para evitar divisiones por cero en condiciones de parada de bombas.\n\nAntes de poner en servicio el código generado en el entorno productivo, el equipo de ingeniería debe ejecutar la verificación numérica determinista empleando los puntos de prueba de la Tabla 7. Contrastar la salida de la implementación destino frente a los valores de referencia de dicha tabla garantiza la ausencia de errores de conversión de unidades (especialmente entre $^\\circ\\mathrm{C}$ y $\\mathrm{K}$ o entre $\\mathrm{W}$ y $\\mathrm{kW}$), de precedencia de operadores o de precisión de punto flotante.",
+      "document_subtitle": "Sensor virtual validado para la estimación de carga térmica en un intercambiador de calor a contracorriente con tiempo muerto de transporte",
+      "executive_abstract": "Esta monografía técnica, elaborada por Sistemas Avanzados de Sudameira (SASUD) a través de su servicio Formuladora, presenta y valida un modelo semiempírico anclado de dos parámetros para estimar en línea la carga térmica $\\dot{Q}_{\\mathrm{duty}}$ (en $\\mathrm{kW}$) de un intercambiador de calor industrial a contracorriente con retardo de transporte de $60\\ \\mathrm{s}$ en la cañería aguas arriba. La estructura seleccionada surge de una hipótesis previa de literatura calibrada sobre datos muestreados cada $10\\ \\mathrm{s}$, combinando la diferencia de temperaturas de entrada entre la corriente caliente ($T_{\\mathrm{hotin}}$) y la corriente fría ($T_{\\mathrm{coldin}}$) con una resistencia térmica efectiva en serie dependiente de los caudales másicos $\\dot{m}_{\\mathrm{hot}}$ y $\\dot{m}_{\\mathrm{cold}}$, mientras descarta la velocidad de vibración mecánica de carcasa $v_{\\mathrm{shell}}$ por carecer de aporte predictivo.\n\nEl modelo alcanza el veredicto de \\textbf{VALIDADO} bajo el protocolo de evaluación externa sellada en extrapolación fuera de distribución, registrando un coeficiente de determinación $R^2 = 0.99162$ y un error cuadrático medio $\\mathrm{RMSE} = 62.02\\ \\mathrm{kW}$ (con $\\mathrm{MAE} = 34.85\\ \\mathrm{kW}$ y un sesgo medio de $+9.32\\ \\mathrm{kW}$, equivalente a una leve subestimación promedio). Este desempeño supera ampliamente a los referentes de aprendizaje automático entrenados sobre idénticas particiones, reduciendo el error externo en más de un $60\\%$ frente a regresión Ridge ($159.14\\ \\mathrm{kW}$) y en más de un $87\\%$ frente a modelos basados en árboles como GBM ($507.48\\ \\mathrm{kW}$) y Random Forest ($526.35\\ \\mathrm{kW}$). En concordancia con la física de transferencia de calor, $\\dot{Q}_{\\mathrm{duty}}$ responde de forma estrictamente creciente ante $T_{\\mathrm{hotin}}$, $\\dot{m}_{\\mathrm{hot}}$ y $\\dot{m}_{\\mathrm{cold}}$, y estrictamente decreciente ante $T_{\\mathrm{coldin}}$. La continuidad analítica sin polos ni divergencias queda verificada sobre el $100\\%$ de la envolvente física contextual definida en la Tabla 6, habilitando su implementación como sensor virtual industrial con guardas de retención sobre el dominio histórico validado.",
+      "section_1_introduction_and_phenomenology": "En plantas de proceso continuo, la cuantificación en tiempo real de la carga térmica transferida $\\dot{Q}_{\\mathrm{duty}}$ en intercambiadores de calor de carcasa y tubos a contracorriente resulta crítica para el control energético, la detección temprana de ensuciamiento y el balance térmico de planta. Sin embargo, cuando los transmisores de la corriente de proceso caliente se ubican aguas arriba de una cañería aislada de longitud considerable, aparece un tiempo muerto de transporte ($\\tau_d = 60\\ \\mathrm{s}$) entre las variaciones registradas en el flujo másico $\\dot{m}_{\\mathrm{hot}}$ y la temperatura de entrada $T_{\\mathrm{hotin}}$ y su manifestación efectiva en la carcasa del intercambiador.\n\nEl conjunto de datos analizado proviene de una operación industrial continua muestreada cada $10\\ \\mathrm{s}$, registrando simultáneamente las variables termohidráulicas de entrada de ambas corrientes ($\\dot{m}_{\\mathrm{hot}}$, $T_{\\mathrm{hotin}}$, $\\dot{m}_{\\mathrm{cold}}$ y $T_{\\mathrm{coldin}}$) junto con la velocidad de vibración mecánica de la carcasa $v_{\\mathrm{shell}}$. Desde el punto de vista fenomenológico, la transferencia de calor en régimen permanente o cuasiestacionario está gobernada por el potencial térmico disponible entre las temperaturas de entrada y por las capacidades caloríficas por unidad de tiempo de ambas corrientes. En contraste, $v_{\\mathrm{shell}}$ actúa como una variable mecánica auxiliar asociada a solicitaciones hidrodinámicas o estructurales, sin vínculo constitutivo directo con el balance entálpico de la unidad.\n\nEl objetivo de modelado bajo la modalidad de sensor virtual consiste en disponer de una expresión matemática compacta, dimensionalmente consistente y extrapolable fuera del rango de entrenamiento, capaz de reconstruir $\\dot{Q}_{\\mathrm{duty}}$ en $\\mathrm{kW}$ a partir de las mediciones de campo estándar sin degradarse ante excursiones térmicas o de caudal.",
+      "section_2_mathematical_derivation_and_terms": "La estructura seleccionada, presentada en las Ecuaciones (1) a (3), corresponde a una formulación semiempírica anclada originada en una hipótesis previa de literatura y calibrada en unidades del Sistema Internacional con únicamente dos parámetros ajustables, $\\kappa_{1}$ y $\\kappa_{2}$, sin requerir anclas de referencia empíricas adicionales. Su arquitectura reproduce la forma armónica clásica de un balance de resistencias térmicas en serie: el numerador expresa el potencial motriz de transferencia como la diferencia directa entre $T_{\\mathrm{hotin}}$ y $T_{\\mathrm{coldin}}$, mientras que el denominador suma las recíprocas de las capacidades térmicas efectivas de las corrientes caliente y fría, dadas por los productos $\\kappa_{1}\\dot{m}_{\\mathrm{hot}}$ y $\\kappa_{2}\\dot{m}_{\\mathrm{cold}}$.\n\nEl análisis de escalamiento dimensional confirma la homogeneidad exacta de la expresión en dos grupos de ejes desacoplados. Por un lado, los caudales másicos $\\dot{m}_{\\mathrm{hot}}$ y $\\dot{m}_{\\mathrm{cold}}$ (en $\\mathrm{kg/s}$) exhiben un exponente de escalamiento mediano igual a $1.0$ con deriva nula entre escalas, lo que significa que duplicar simultáneamente ambos caudales duplica exactamente la carga térmica predicha. Por otro lado, las temperaturas $T_{\\mathrm{hotin}}$ y $T_{\\mathrm{coldin}}$ (expresadas en $\\mathrm{K}$ en el cálculo interno) presentan igualmente un exponente homogéneo de $1.0$ con deriva nula sobre el diferencial térmico. En consecuencia, los parámetros $\\kappa_{1} = 3954.49\\ \\mathrm{J/(kg\\cdot K)}$ (error estándar relativo de $1.327\\%$) y $\\kappa_{2} = 13502.82\\ \\mathrm{J/(kg\\cdot K)}$ (error estándar relativo de $5.756\\%$) poseen dimensión física de capacidad calorífica específica efectiva, integrando en su valor calibrado tanto el calor específico real de cada fluido como la eficiencia térmica global del intercambio a contracorriente.\n\nEl comportamiento direccional de la ecuación es plenamente consistente con la termodinámica del proceso y no presenta discrepancias de signo en las verificaciones previas. Al mantener constantes las demás variables, $\\dot{Q}_{\\mathrm{duty}}$ es estrictamente creciente con $T_{\\mathrm{hotin}}$, $\\dot{m}_{\\mathrm{hot}}$ y $\\dot{m}_{\\mathrm{cold}}$, y estrictamente decreciente con $T_{\\mathrm{coldin}}$. Asimismo, la variable mecánica $v_{\\mathrm{shell}}$ queda excluida de la estructura final, preservando la parsimonia física y evitando la introducción de ruido correlacionado espurio.",
+      "section_3_sensitivity_collinearity_and_alternatives": "El diagnóstico de colinealidad sobre las cuatro variables activas ($\\dot{m}_{\\mathrm{hot}}$, $T_{\\mathrm{hotin}}$, $\\dot{m}_{\\mathrm{cold}}$ y $T_{\\mathrm{coldin}}$) arroja un factor de inflación de varianza máximo $\\mathrm{VIF} = 1.02$. Este valor, prácticamente igual a la unidad, demuestra que los regresores operan con ortogonalidad casi perfecta en el registro histórico, garantizando que las estimaciones de $\\kappa_{1}$ y $\\kappa_{2}$ sean estables y no sufran de compensación paramétrica. La baja incertidumbre relativa de ambos coeficientes ($1.327\\%$ para $\\kappa_{1}$ y $5.756\\%$ para $\\kappa_{2}$) ratifica la excelente identificabilidad estructural del modelo.\n\nDurante la fase de selección se evaluaron tres estructuras rivales de mayor complejidad, todas con $4$ parámetros libres y el mismo $\\mathrm{VIF}$ máximo de $1.02$. El primer rival, con $2$ anclas de referencia, obtuvo $R^2_{\\mathrm{sel}} = 0.96759$ y un $\\mathrm{RMSE}$ de selección de $60.90\\ \\mathrm{kW}$; el segundo rival, con $3$ anclas de referencia, alcanzó $R^2_{\\mathrm{sel}} = 0.96626$ y $\\mathrm{RMSE} = 62.14\\ \\mathrm{kW}$; y el tercer rival, sin anclas de referencia, registró $R^2_{\\mathrm{sel}} = 0.96460$ y $\\mathrm{RMSE} = 63.66\\ \\mathrm{kW}$.\n\nEn todos los casos, la ecuación seleccionada de $2$ parámetros no solo resultó más parsimoniosa, sino que además alcanzó un menor error de selección ($\\mathrm{RMSE} = 60.82\\ \\mathrm{kW}$, $R^2_{\\mathrm{sel}} = 0.96768$). Los dos primeros rivales fueron descartados por depender de escalas fijadas o puentes empíricos innecesarios, mientras que el tercero fue rechazado por baja identificabilidad paramétrica. De este modo, la estructura adoptada domina tanto en precisión como en compacidad y solidez numérica.",
+      "section_4_statistical_validation_and_figures_walkthrough": "La Figura 1a ilustra el gráfico de paridad entre la carga térmica medida y la predicha sobre la partición externa sellada de extrapolación fuera de distribución. Los puntos se alinean de manera estrecha a lo largo de la diagonal unitaria en todo el espectro de potencia evaluado, respaldando el elevado coeficiente de determinación externo ($R^2 = 0.99162$) y un error cuadrático medio de $62.02\\ \\mathrm{kW}$ ($\\mathrm{MAE} = 34.85\\ \\mathrm{kW}$). Este resultado supera incluso el ajuste en interpolación interna ($R^2 = 0.9752$) y en selección ($R^2 = 0.96768$), confirmando que la ley física capturada preserva su validez al extenderse hacia regímenes térmicos e hidráulicos no observados durante el ajuste.\n\nLa Figura 1b muestra la distribución de los residuos definidos como $e = y_{\\mathrm{medido}} - y_{\\mathrm{predicho}}$ sobre el mismo corte externo. El histograma exhibe una concentración simétrica alrededor de cero con un sesgo medio acotado de $+9.32\\ \\mathrm{kW}$, lo cual indica una leve subestimación promedio respecto de la magnitud total de la carga térmica, sin presencia de colas patológicas ni sesgos estructurales severos que comprometan la confiabilidad del sensor virtual.\n\nLa Figura 2a y la Tabla 5 comparan el desempeño en extrapolación externa de la fórmula seleccionada frente a cuatro modelos de aprendizaje automático entrenados sobre exactamente las mismas filas. Mientras la ecuación semiempírica mantiene un $\\mathrm{RMSE}$ externo de $62.02\\ \\mathrm{kW}$, la regresión Ridge eleva el error a $159.14\\ \\mathrm{kW}$ y la red neuronal MLP alcanza $210.54\\ \\mathrm{kW}$. La degradación es aún más pronunciada en los ensambles de árboles de decisión, incapaces de extrapolar tendencias continuas fuera de su caja de entrenamiento, con errores de $507.48\\ \\mathrm{kW}$ para GBM y $526.35\\ \\mathrm{kW}$ para Random Forest. Esta brecha evidencia el valor operativo de incorporar la estructura de resistencias térmicas en serie frente a aproximadores puramente empíricos.\n\nFinalmente, la Figura 2b presenta el análisis de sensibilidad univariada \\emph{ceteris paribus} de $\\dot{Q}_{\\mathrm{duty}}$ respecto de cada entrada activa. En estricta correspondencia con el análisis de derivadas parciales, las cuatro respuestas son globalmente monótonas: la carga térmica crece de manera lineal y estrictamente creciente con $T_{\\mathrm{hotin}}$, desciende de manera lineal y estrictamente decreciente con $T_{\\mathrm{coldin}}$, y exhibe curvas cóncavas estrictamente crecientes con saturación gradual ante aumentos de $\\dot{m}_{\\mathrm{hot}}$ y $\\dot{m}_{\\mathrm{cold}}$, reflejando el paso hacia el régimen limitado por la corriente opuesta.",
+      "section_5_validity_domain_and_implementation": "Para el despliegue seguro de esta ecuación como sensor virtual en sistemas de control distribuido o historiadores de planta, resulta indispensable distinguir entre el dominio operativo histórico validado y la envolvente física de continuidad analítica. Las métricas de exactitud reportadas ($\\mathrm{RMSE} = 62.02\\ \\mathrm{kW}$ en extrapolación sellada) rigen estrictamente dentro del rango histórico respaldado por datos, donde $T_{\\mathrm{coldin}} \\in [20.20,\\ 27.83]\\ ^\\circ\\mathrm{C}$, $T_{\\mathrm{hotin}} \\in [117.26,\\ 158.47]\\ ^\\circ\\mathrm{C}$, $\\dot{m}_{\\mathrm{cold}} \\in [5.20,\\ 8.41]\\ \\mathrm{kg/s}$ y $\\dot{m}_{\\mathrm{hot}} \\in [1.92,\\ 6.58]\\ \\mathrm{kg/s}$. En operación rutinaria se recomienda implementar guardas de retención o banderas de advertencia cuando las entradas excedan dichos límites históricos.\n\nAdicionalmente, la verificación de continuidad matemática bajo el modo de envolvente física contextual (Tabla 6) confirma que el $100\\%$ de la región operativa ampliada —definida por $T_{\\mathrm{coldin}} \\in [5.0,\\ 40.0]\\ ^\\circ\\mathrm{C}$, $T_{\\mathrm{hotin}} \\in [80.0,\\ 220.0]\\ ^\\circ\\mathrm{C}$, $\\dot{m}_{\\mathrm{cold}} \\in [1.0,\\ 15.0]\\ \\mathrm{kg/s}$ y $\\dot{m}_{\\mathrm{hot}} \\in [0.5,\\ 12.0]\\ \\mathrm{kg/s}$— está completamente libre de polos, singularidades o divergencias numéricas. No obstante, operar fuera del rango histórico validado implica asumir la constancia de las capacidades caloríficas efectivas $\\kappa_{1}$ y $\\kappa_{2}$ sin respaldo empírico directo; en particular, debe garantizarse mediante lógica de protección que ambos caudales másicos se mantengan estrictamente positivos para evitar divisiones por cero en parada de bombas.\n\nRespecto a la propagación de deriva instrumental, la sensibilidad lineal frente a $T_{\\mathrm{hotin}}$ y $T_{\\mathrm{coldin}}$ implica que cualquier sesgo sostenido en los transmisores de temperatura se traslada de forma directa y proporcional a $\\dot{Q}_{\\mathrm{duty}}$, mientras que la deriva en $\\dot{m}_{\\mathrm{hot}}$ o $\\dot{m}_{\\mathrm{cold}}$ se atenúa progresivamente a caudales elevados debido a la forma armónica del denominador. Antes de la puesta en servicio en planta, el código implementado debe superar la prueba de verificación numérica determinista contrastando sus salidas punto a punto contra los vectores de referencia documentados en la Tabla 7.",
       "parameter_meanings_localized": [
         {
           "name": "kappa_1",
-          "meaning": "Calor específico efectivo de la corriente caliente"
+          "meaning": "Capacidad calorífica específica efectiva de la corriente caliente"
         },
         {
-          "name": "beta_1",
-          "meaning": "Número de unidades de transferencia en condición de referencia"
-        },
-        {
-          "name": "beta_2",
-          "meaning": "Exponente de escala del NTU respecto al caudal caliente"
-        },
-        {
-          "name": "beta_3",
-          "meaning": "Exponente de escala del NTU respecto al caudal frío"
+          "name": "kappa_2",
+          "meaning": "Capacidad calorífica específica efectiva de la corriente fría"
         }
       ]
     },
     "pt-BR": {
-      "document_subtitle": "Modelagem Semiempírica Ancorada da Carga Térmica em Trocador de Calor Contracorrente com Tempo Morto em Tubulação — Sensor Virtual Validado para Extrapolação",
-      "executive_abstract": "Esta monografia técnica apresenta o desenvolvimento, a calibração e a validação externa de uma formulação semiempírica ancorada para o monitoramento em tempo real (sensor virtual) da carga térmica $\\dot{Q}_{\\mathrm{duty}}$ em um trocador de calor industrial contracorrente sujeito a atraso de transporte em tubulação isolada a montante ($\\tau_d = 60\\ \\mathrm{s}$). A estrutura matemática selecionada, originada de hipótese prévia da literatura de transferência de calor e calibrada sobre dados operacionais amostrados a cada $10\\ \\mathrm{s}$, relaciona $\\dot{Q}_{\\mathrm{duty}}$ às vazões mássicas $\\dot{m}_{\\mathrm{hot}}$ e $\\dot{m}_{\\mathrm{cold}}$ e às temperaturas de entrada $T_{\\mathrm{hotin}}$ e $T_{\\mathrm{coldin}}$ por meio de quatro parâmetros ajustados ($\\kappa_{1}$, $\\beta_{1}$, $\\beta_{2}$ e $\\beta_{3}$) e duas âncoras de referência, descartando automaticamente a vibração mecânica do casco $v_{\\mathrm{shell}}$. A análise de derivadas parciais confirma coerência fenomenológica estrita: $\\dot{Q}_{\\mathrm{duty}}$ é estritamente crescente com $\\dot{m}_{\\mathrm{hot}}$, $\\dot{m}_{\\mathrm{cold}}$ e $T_{\\mathrm{hotin}}$, e estritamente decrescente com $T_{\\mathrm{coldin}}$. O modelo obteve o veredito \\textbf{VALIDADO}, alcançando $R^2 = 0{,}96759$ e $\\mathrm{RMSE} = 60{,}90\\ \\mathrm{kW}$ no conjunto de seleção, $R^2 = 0{,}97475$ em interpolação e $R^2 = 0{,}99199$ com $\\mathrm{RMSE} = 60{,}65\\ \\mathrm{kW}$ no corte externo selado de extrapolação, superando expressivamente modelos de caixa-preta e regressão linear regularizada (Ridge: $159{,}14\\ \\mathrm{kW}$; MLP: $210{,}54\\ \\mathrm{kW}$; GBM: $507{,}48\\ \\mathrm{kW}$; Random Forest: $526{,}35\\ \\mathrm{kW}$). A continuidade analítica livre de polos foi verificada em $100\\%$ da envoltória física contextual definida na Tabela 6, garantindo estabilidade numérica para implantação em malha de supervisão com guardas de domínio restritos à faixa histórica validada.",
-      "section_1_introduction_and_phenomenology": "Em processos térmicos industriais contínuos, a estimação confiável da taxa de transferência de calor $\\dot{Q}_{\\mathrm{duty}}$ em trocadores de calor contracorrente é fundamental para o acompanhamento de eficiência energética, detecção precoce de incrustação e controle supervisório. No sistema em estudo, a instrumentação de processo registra, em intervalos de $10\\ \\mathrm{s}$, a vazão mássica do fluido de processo quente $\\dot{m}_{\\mathrm{hot}}$, sua temperatura de entrada $T_{\\mathrm{hotin}}$, a temperatura de entrada do fluido frio de utilidade $T_{\\mathrm{coldin}}$, a vazão mássica de utilidade $\\dot{m}_{\\mathrm{cold}}$ e a velocidade de vibração mecânica do casco $v_{\\mathrm{shell}}$. Entretanto, a existência de uma tubulação isolada a montante introduz um tempo morto de transporte ($\\tau_d = 60\\ \\mathrm{s}$) entre os transmissores da corrente quente e a medição efetiva da carga térmica no casco, impondo defasagens dinâmicas que degradam estimadores puramente empíricos não estruturados.\n\nDo ponto de vista fenomenológico, a transferência de calor em regime contracorrente é governada pelo balanço entálpico da corrente quente e pela efetividade térmica do equipamento, a qual depende do número de unidades de transferência (NTU) e da razão de capacidades caloríficas entre as correntes. A variação das vazões mássicas altera simultaneamente a capacidade térmica convectiva e os coeficientes de película internos e externos, modificando o coeficiente global de transferência de calor segundo leis de potência hidrodinâmicas. Em contrapartida, a vibração mecânica do casco $v_{\\mathrm{shell}}$ constitui uma variável de integridade mecânica sem acoplamento direto de primeira ordem com o balanço térmico em regime nominal, servindo como teste de seletividade para o algoritmo de modelagem da SASUD (Sistemas Avançados de Sudameira).\n\nA arquitetura de sensor virtual proposta busca fornecer uma estimativa determinística, auditável e fisicamente consistente de $\\dot{Q}_{\\mathrm{duty}}$ a partir das medições de entrada disponíveis, preservando a capacidade de extrapolação fora da faixa histórica de operação — um requisito crítico em plantas industriais sujeitas a variações sazonais de água de resfriamento e excursões de carga térmica.",
-      "section_2_mathematical_derivation_and_terms": "A formulação selecionada, apresentada nas Equações (1), (2) e (3), pertence à classe de estruturas semiempíricas ancoradas originadas da literatura clássica de trocadores de calor e calibradas numericamente sobre os dados de processo. Em sua arquitetura, a carga térmica $\\dot{Q}_{\\mathrm{duty}}$ é expressa pelo produto de três blocos físicos bem definidos: o fator de capacidade térmica da corrente quente, o diferencial térmico motriz entre as entradas e um fator adimensional de efetividade térmica de forma exponencial saturante.\n\nO primeiro bloco, proporcional ao produto $\\kappa_{1}\\,\\dot{m}_{\\mathrm{hot}}$, representa a taxa de capacidade calorífica da corrente quente, onde o parâmetro $\\kappa_{1}$ assume a dimensão física de calor específico efetivo no Sistema Internacional ($\\mathrm{J/(kg\\cdot K)}$) e incorpora fatores de conversão e eficiência global do balanço térmico. Multiplicando esse termo, o diferencial térmico $(T_{\\mathrm{hotin}} - T_{\\mathrm{coldin}})$ estabelece a força motriz termodinâmica máxima disponível entre as correntes de entrada; conforme verificado na análise de escala dimensional, o grupo de temperaturas em $\\mathrm{K}$ apresenta homogeneidade de potência exata com expoente mediano igual a $1{,}0$ e deriva nula.\n\nO termo exponencial de efetividade incorpora o número de unidades de transferência (NTU) de referência, representado pelo parâmetro adimensional $\\beta_{1}$, modulado pela razão adimensionalizada das vazões mássicas em torno de duas âncoras de referência operacionais. A dependência hidrodinâmica do coeficiente global de transferência de calor em relação às vazões é capturada pelos expoentes $\\beta_{2}$ (associado à vazão quente $\\dot{m}_{\\mathrm{hot}}$ no denominador do argumento exponencial) e $\\beta_{3}$ (associado à vazão fria $\\dot{m}_{\\mathrm{cold}}$ no numerador). A análise de escala conjunta para o grupo dimensional de vazões mássicas ($\\mathrm{kg\\cdot s^{-1}}$) indica um expoente mediano de $1{,}0066$ (intervalo entre percentis $5$ e $95$ de $1{,}0032$ a $1{,}0095$, com deriva de $7\\times 10^{-5}$), refletindo o comportamento quase linear de escala do balanço térmico corrigido pela variação não linear da efetividade.\n\nA verificação analítica das derivadas parciais confirma total aderência às leis da termodinâmica e da transferência de calor: $\\dot{Q}_{\\mathrm{duty}}$ é estritamente crescente em relação a $\\dot{m}_{\\mathrm{hot}}$, $\\dot{m}_{\\mathrm{cold}}$ e $T_{\\mathrm{hotin}}$, e estritamente decrescente em relação a $T_{\\mathrm{coldin}}$, sem nenhuma inversão de sinal registrada na verificação prévia. A ausência de $v_{\\mathrm{shell}}$ na equação final ratifica a rejeição de variáveis espúrias sem papel no balanço energético.",
-      "section_3_sensitivity_collinearity_and_alternatives": "A estabilidade numérica e a identificabilidade dos quatro parâmetros ajustados foram avaliadas por meio da matriz de covariância assintótica e do fator de inflação da variância (VIF). O modelo selecionado apresentou colinearidade praticamente nula entre as variáveis ativas, com $\\mathrm{VIF}_{\\max} = 1{,}02$, o que assegura que as perturbações individuais em $\\dot{m}_{\\mathrm{hot}}$, $\\dot{m}_{\\mathrm{cold}}$, $T_{\\mathrm{hotin}}$ e $T_{\\mathrm{coldin}}$ são ortogonalmente resolvidas. O parâmetro $\\kappa_{1}$ exibiu elevada precisão estatística, com erro padrão relativo de $3{,}326\\%$. Os parâmetros estruturais do termo de efetividade — $\\beta_{1}$ ($13{,}478\\%$), $\\beta_{2}$ ($18{,}623\\%$) e $\\beta_{3}$ ($17{,}191\\%$) — apresentaram incertezas relativas moderadas, comportamento esperado em funções exponenciais saturantes devido ao acoplamento intrínseco entre a amplitude do NTU e seus expoentes de escala na região de operação nominal.\n\nNo processo de seleção estrutural, a equação escolhida ($4$ parâmetros, $2$ âncoras de referência, $R^2_{\\mathrm{sel}} = 0{,}96759$, $\\mathrm{RMSE}_{\\mathrm{sel}} = 60{,}90\\ \\mathrm{kW}$) foi confrontada com três candidatas rivais de destaque, todas apresentando colinearidade controlada ($\\mathrm{VIF}_{\\max} \\le 1{,}02$), mas desempenho inferior nos critérios combinados de ajuste e identificabilidade:\n\nA rival de classificação $1$ ($3$ parâmetros, $1$ âncora de referência) alcançou ajuste muito próximo na seleção ($R^2_{\\mathrm{sel}} = 0{,}96747$, $\\mathrm{RMSE}_{\\mathrm{sel}} = 61{,}02\\ \\mathrm{kW}$), porém foi preterida por apresentar baixa identificabilidade paramétrica, comprometendo a robustez da calibração. A rival de classificação $2$ ($3$ parâmetros, sem âncoras de referência) e a rival de classificação $3$ ($4$ parâmetros, $3$ âncoras de referência) foram descartadas por exibirem maior erro quadrático médio na seleção, registrando respectivamente $\\mathrm{RMSE}_{\\mathrm{sel}} = 69{,}76\\ \\mathrm{kW}$ ($R^2_{\\mathrm{sel}} = 0{,}95748$) e $\\mathrm{RMSE}_{\\mathrm{sel}} = 82{,}69\\ \\mathrm{kW}$ ($R^2_{\\mathrm{sel}} = 0{,}94026$). Assim, a formulação selecionada estabelece o melhor compromisso entre fidelidade fenomenológica, parcimônia e condicionamento estatístico.",
-      "section_4_statistical_validation_and_figures_walkthrough": "A Figura 1a apresenta o diagrama de paridade fora da amostra sobre o corte externo selado de extrapolação, demonstrando alinhamento rigoroso entre os valores medidos e preditos de $\\dot{Q}_{\\mathrm{duty}}$ ao longo de toda a faixa de carga térmica avaliada. O modelo alcançou $R^2 = 0{,}99199$, $\\mathrm{RMSE} = 60{,}65\\ \\mathrm{kW}$ e erro absoluto médio ($\\mathrm{MAE}$) de $33{,}92\\ \\mathrm{kW}$, mantendo desempenho praticamente idêntico ao obtido na seleção ($\\mathrm{RMSE} = 60{,}90\\ \\mathrm{kW}$) e confirmando excelente capacidade de generalização fora da distribuição de treinamento.\n\nA Figura 1b exibe o histograma dos resíduos externos, definidos como $e = y_{\\mathrm{medido}} - y_{\\mathrm{predito}}$, onde valores positivos indicam subestimação e valores negativos indicam superestimação pelo modelo. A distribuição residual mostra-se concentrada em torno de zero, com viés médio reduzido de $+5{,}12\\ \\mathrm{kW}$ (leve tendência à subestimação em relação à magnitude da carga térmica industrial), sem evidências de multimodalidade ou deriva sistemática que sugiram variáveis governantes omitidas em regime permanente.\n\nA Figura 2a e a Tabela 5 confrontam o desempenho de extrapolação da equação semiempírica selecionada frente a quatro modelos de referência treinados exatamente sobre o mesmo conjunto de dados. Enquanto o modelo proposto obteve $\\mathrm{RMSE} = 60{,}65\\ \\mathrm{kW}$, a regressão linear regularizada (Ridge) registrou $159{,}14\\ \\mathrm{kW}$ e a rede neural multicamadas (MLP) atingiu $210{,}54\\ \\mathrm{kW}$. Os algoritmos baseados em árvores de decisão sofreram degradação severa em extrapolação, com $\\mathrm{RMSE} = 507{,}48\\ \\mathrm{kW}$ para o Gradient Boosting Machine (GBM) e $526{,}35\\ \\mathrm{kW}$ para o Random Forest (RF), evidenciando a superioridade estrutural da modelagem física ancorada quando o processo opera além dos limites históricos de treinamento.\n\nA Figura 2b ilustra a análise de sensibilidade univariada \\emph{ceteris paribus}, mantendo-se as demais variáveis fixas em seus valores de referência. Em estrita concordância com a análise de monotonicidade das derivadas parciais, as curvas de resposta são globalmente monótonas para todas as quatro variáveis ativas: $\\dot{Q}_{\\mathrm{duty}}$ cresce de forma estritamente monótona com o aumento de $\\dot{m}_{\\mathrm{hot}}$, $\\dot{m}_{\\mathrm{cold}}$ e $T_{\\mathrm{hotin}}$, e decresce de forma estritamente monótona com o aumento de $T_{\\mathrm{coldin}}$, exibindo curvatura suave e livre de oscilações espúrias em todo o domínio avaliado.",
-      "section_5_validity_domain_and_implementation": "Para a implantação segura da equação como sensor virtual em ambiente industrial, é imprescindível distinguir rigorosamente dois domínios: a faixa operacional histórica validada e a envoltória física contextual de continuidade analítica. A acurácia empírica reportada ($\\mathrm{RMSE} = 60{,}65\\ \\mathrm{kW}$ em extrapolação selada) e o veredito \\textbf{VALIDADO} respaldam a operação confiável sob guardas de entrada alinhados ao histórico observado: $\\dot{m}_{\\mathrm{hot}} \\in [1{,}92;\\ 6{,}58]\\ \\mathrm{kg/s}$, $\\dot{m}_{\\mathrm{cold}} \\in [5{,}20;\\ 8{,}41]\\ \\mathrm{kg/s}$, $T_{\\mathrm{hotin}} \\in [117{,}26;\\ 158{,}47]\\ ^\\circ\\mathrm{C}$ e $T_{\\mathrm{coldin}} \\in [20{,}20;\\ 27{,}83]\\ ^\\circ\\mathrm{C}$. Paralelamente, a auditoria de continuidade analítica verificou a ausência total de polos, singularidades ou divergências em $100\\%$ da envoltória física contextual detalhada na Tabela 6 ($\\dot{m}_{\\mathrm{hot}} \\in [0{,}5;\\ 12{,}0]\\ \\mathrm{kg/s}$, $\\dot{m}_{\\mathrm{cold}} \\in [1{,}0;\\ 15{,}0]\\ \\mathrm{kg/s}$, $T_{\\mathrm{hotin}} \\in [60{,}0;\\ 220{,}0]\\ ^\\circ\\mathrm{C}$ e $T_{\\mathrm{coldin}} \\in [5{,}0;\\ 45{,}0]\\ ^\\circ\\mathrm{C}$), assegurando que excursões transitórias dentro dessa envoltória não provocarão instabilidade numérica, ainda que exijam sinalização de operação fora da faixa histórica.\n\nNo tocante à integridade metrológica, o sensor virtual apresenta sensibilidade direta à deriva instrumental dos transmissores de vazão e temperatura, particularmente em $T_{\\mathrm{hotin}}$ e $T_{\\mathrm{coldin}}$, cujo diferencial entra linearmente no cálculo de $\\dot{Q}_{\\mathrm{duty}}$, e em $\\dot{m}_{\\mathrm{hot}}$, que atua tanto no balanço entálpico quanto no termo de efetividade. Recomenda-se a implementação de rotinas de validação de sinal (faixa física, taxa de variação e congelamento de leitura) e a compensação ou monitoramento explícito do tempo morto de $60\\ \\mathrm{s}$ caso a estimativa seja utilizada em malhas de controle avançado, além de recalibração periódica de $\\kappa_{1}$ e $\\beta_{1}$ diante de incrustação progressiva do casco.\n\nPor fim, a implementação em controlador lógico programável (CLP), sistema digital de controle distribuído (SDCD) ou historiador de planta deve observar a verificação determinística de precisão numérica (precisão simples e dupla) documentada na Tabela 7, garantindo a preservação exata das unidades no Sistema Internacional (com conversão de temperaturas para Kelvin ou uso direto do diferencial em graus Celsius) e a emissão de alertas automáticos sempre que qualquer medição violar os guardas operacionais estabelecidos.",
+      "document_subtitle": "Modelagem Semiempírica Ancorada em Literatura e Validação Externa de Sensor Virtual para Carga Térmica em Trocador de Calor Contracorrente com Tempo Morto de Transporte",
+      "executive_abstract": "Esta monografia técnica documenta a formulação, a calibração e a validação externa de um sensor virtual para estimativa em tempo real da carga térmica ($\\dot{Q}_{\\mathrm{duty}}$, em $\\mathrm{kW}$) em um trocador de calor industrial contracorrente operando em regime contínuo, com amostragem a cada $10\\,\\mathrm{s}$ e tempo morto de transporte de $\\tau_d = 60\\,\\mathrm{s}$ na tubulação isolada a montante. A estrutura matemática selecionada — oriunda de uma hipótese prévia da literatura calibrada no nível estrutural semiempírico ancorado, com apenas dois parâmetros ajustáveis ($\\kappa_1$ e $\\kappa_2$) e nenhuma âncora de referência fixa — atingiu o veredito \\textbf{VALIDADO}. Na etapa de seleção, o modelo alcançou $R^2_{\\mathrm{sel}} = 0,96768$ e $\\mathrm{RMSE} = 60,82\\,\\mathrm{kW}$, enquanto na validação externa selada em extrapolação fora da distribuição (OOD) obteve $R^2_{\\mathrm{ext}} = 0,99162$, $\\mathrm{RMSE} = 62,02\\,\\mathrm{kW}$, $\\mathrm{MAE} = 34,85\\,\\mathrm{kW}$ e viés de $9,32\\,\\mathrm{kW}$, superando amplamente modelos de caixa-preta avaliados nos mesmos dados (como Ridge com $159,14\\,\\mathrm{kW}$, MLP com $210,54\\,\\mathrm{kW}$, GBM com $507,48\\,\\mathrm{kW}$ e Random Forest com $526,35\\,\\mathrm{kW}$). A formulação exibe comportamento físico plenamente consistente: $\\dot{Q}_{\\mathrm{duty}}$ é estritamente crescente com a temperatura de entrada quente ($T_{\\mathrm{hotin}}$), a vazão mássica quente ($\\dot{m}_{\\mathrm{hot}}$) e a vazão mássica fria ($\\dot{m}_{\\mathrm{cold}}$), e estritamente decrescente com a temperatura de entrada fria ($T_{\\mathrm{coldin}}$), descartando a vibração mecânica do casco ($v_{\\mathrm{shell}}$) como variável não determinante. A continuidade analítica livre de polos foi verificada em $100\\%$ da envoltória física contextual definida na Tabela 6, sem falhas no domínio interno, viabilizando a emissão de código determinístico para operação como sensor virtual dentro das guardas históricas validadas.",
+      "section_1_introduction_and_phenomenology": "Em unidades industriais de troca térmica, o monitoramento contínuo da taxa de transferência de calor ($\\dot{Q}_{\\mathrm{duty}}$) é essencial para o controle de processo, o diagnóstico de incrustação e o balanço energético. O sistema analisado pela SASUD (Sistemas Avançados de Sudameira — serviço Formuladora) consiste em um trocador de calor industrial em contracorrente, amostrado a intervalos regulares de $10\\,\\mathrm{s}$. Uma característica fenomenológica crítica desta instalação é a presença de um atraso puro de transporte (tempo morto $\\tau_d = 60\\,\\mathrm{s}$) na tubulação isolada situada entre os transmissores da corrente quente a montante e a medição de carga térmica no casco. O conjunto de variáveis monitoradas compreende a vazão mássica do fluido quente ($\\dot{m}_{\\mathrm{hot}}$, em $\\mathrm{kg/s}$), a temperatura de entrada do fluido quente ($T_{\\mathrm{hotin}}$, em $^\\circ\\mathrm{C}$), a temperatura de entrada do fluido frio de utilidade ($T_{\\mathrm{coldin}}$, em $^\\circ\\mathrm{C}$), a vazão mássica do fluido frio ($\\dot{m}_{\\mathrm{cold}}$, em $\\mathrm{kg/s}$) e a velocidade de vibração mecânica do casco ($v_{\\mathrm{shell}}$, em $\\mathrm{mm/s}$). Do ponto de vista termodinâmico, a transferência de calor em regime estacionário ou quase-estacionário é governada pela diferença de temperatura motriz entre as correntes de entrada e pelas taxas de capacidade calorífica de ambos os fluidos. A variável mecânica $v_{\\mathrm{shell}}$, embora relevante para monitoramento de integridade estrutural, não participa do balanço entálpico direto e foi corretamente excluída da estrutura ativa do sensor virtual. O objetivo da modelagem é fornecer uma expressão analítica fechada, dimensionalmente consistente e robusta à extrapolação operacional, capaz de inferir $\\dot{Q}_{\\mathrm{duty}}$ com precisão superior à de algoritmos puramente empíricos.",
+      "section_2_mathematical_derivation_and_terms": "A expressão selecionada, apresentada nas Equações (1), (2) e (3) acima, provém de uma estrutura canônica da literatura calibrada empiricamente, classificada no nível semiempírico ancorado. Em vez de recorrer a polinômios arbitrários ou a redes neurais opacas, o modelo organiza a transferência térmica como a razão entre o potencial térmico motriz — dado pela diferença direta entre $T_{\\mathrm{hotin}}$ e $T_{\\mathrm{coldin}}$ — e uma resistência térmica efetiva equivalente resultante da associação em série das impedâncias convectivas das correntes quente e fria. Cada termo do denominador representa o inverso da taxa de capacidade calorífica efetiva de sua respectiva corrente: o primeiro envolve o produto $\\kappa_1 \\dot{m}_{\\mathrm{hot}}$ e o segundo o produto $\\kappa_2 \\dot{m}_{\\mathrm{cold}}$. Os dois parâmetros calibrados possuem interpretação física direta e dimensão SI coerente com capacidade calorífica específica ($\\mathrm{J/(kg\\cdot K)}$): $\\kappa_1 = 3954,49$ (erro-padrão relativo de $1,327\\%$) representa a capacidade calorífica específica efetiva da corrente quente, enquanto $\\kappa_2 = 13502,82$ (erro-padrão relativo de $5,756\\%$) corresponde à capacidade calorífica específica efetiva da corrente fria, incorporando implicitamente fatores geométricos e de eficiência global do trocador. A análise de homogeneidade dimensional por grupos de escala compartilhada confirma a solidez física da formulação: tanto o grupo de vazões mássicas ($\\dot{m}_{\\mathrm{hot}}$ e $\\dot{m}_{\\mathrm{cold}}$, em $\\mathrm{kg\\cdot s^{-1}}$) quanto o grupo de temperaturas ($T_{\\mathrm{hotin}}$ e $T_{\\mathrm{coldin}}$, em $\\mathrm{K}$) comportam-se como eixos desacoplados e homogêneos em potência, com expoente de escala mediano igual a $1,0$, percentis P05 e P95 idênticos a $1,0$ e deriva de expoente nula ($0,0$). Consequentemente, a carga térmica estimada escala linearmente com a diferença de temperaturas e de forma harmônica com as vazões mássicas. As derivadas parciais analíticas ratificam integralmente a fenomenologia esperada: $\\dot{Q}_{\\mathrm{duty}}$ é estritamente crescente com $T_{\\mathrm{hotin}}$, $\\dot{m}_{\\mathrm{hot}}$ e $\\dot{m}_{\\mathrm{cold}}$, e estritamente decrescente com $T_{\\mathrm{coldin}}$, sem qualquer discrepância de sinal na verificação prévia.",
+      "section_3_sensitivity_collinearity_and_alternatives": "A estabilidade numérica e a identificabilidade paramétrica do modelo selecionado foram avaliadas em conjunto com as três formulações rivais mais competitivas geradas no processo de busca. Todas as candidatas compartilham um excelente condicionamento entre as variáveis de entrada ativas, evidenciado pelo fator de inflação de variância máximo ($\\mathrm{VIF}$) de apenas $1,02$, o que descarta problemas de multicolinearidade entre vazões e temperaturas. Todavia, a estrutura selecionada destaca-se simultaneamente em acurácia e parcimônia: com apenas $2$ parâmetros livres e $0$ âncoras de referência, obteve $R^2_{\\mathrm{sel}} = 0,96768$ e $\\mathrm{RMSE} = 60,82\\,\\mathrm{kW}$. Em contrapartida, a alternativa de classificação 1 exigiu $4$ parâmetros e $2$ âncoras de referência, apresentando desempenho ligeiramente inferior ($R^2_{\\mathrm{sel}} = 0,96759$; $\\mathrm{RMSE} = 60,90\\,\\mathrm{kW}$) e sendo preterida pelo critério de escala fixa ou ponte empírica. A alternativa de classificação 2 utilizou $4$ parâmetros e $3$ âncoras de referência, com $R^2_{\\mathrm{sel}} = 0,96626$ e $\\mathrm{RMSE} = 62,14\\,\\mathrm{kW}$, incorrendo no mesmo critério de penalização estrutural. Por fim, a alternativa de classificação 3 empregou $4$ parâmetros sem âncoras, mas registrou o maior erro de seleção ($R^2_{\\mathrm{sel}} = 0,96460$; $\\mathrm{RMSE} = 63,66\\,\\mathrm{kW}$) e foi rejeitada por baixa identificabilidade paramétrica. Assim, a escolha da equação de dois parâmetros justifica-se rigorosamente pela superioridade conjunta em precisão de ajuste, ausência de sobreparametrização, baixa incerteza paramétrica ($1,327\\%$ para $\\kappa_1$ e $5,756\\%$ para $\\kappa_2$) e fidelidade à estrutura física de resistências térmicas em série.",
+      "section_4_statistical_validation_and_figures_walkthrough": "Na Figura 1a (gráfico de paridade fora da amostra na partição selada de extrapolação OOD), observa-se alinhamento altamente aderente entre os valores medidos e preditos de $\\dot{Q}_{\\mathrm{duty}}$ ao longo de toda a faixa operacional extrapolada, refletido no coeficiente de determinação externo $R^2_{\\mathrm{ext}} = 0,99162$ (superior inclusive ao $R^2_{\\mathrm{id}} = 0,97520$ em interpolação) e no $\\mathrm{RMSE}$ externo de $62,02\\,\\mathrm{kW}$, praticamente inalterado em relação ao erro de seleção ($60,82\\,\\mathrm{kW}$). Na Figura 1b (histograma de resíduos definidos como $e = y_{\\mathrm{medido}} - y_{\\mathrm{predito}}$), a distribuição dos erros concentra-se de forma compacta em torno de zero, com erro médio absoluto $\\mathrm{MAE} = 34,85\\,\\mathrm{kW}$ e um leve viés positivo de $9,32\\,\\mathrm{kW}$, indicando uma pequena tendência média de subestimação ($e > 0$) compatível com a dinâmica residual do tempo morto de transporte. Na Figura 2a e na Tabela 5, o contraste com algoritmos de aprendizado de máquina treinados sobre exatamente as mesmas linhas de dados evidencia a vantagem estrutural da modelagem física em extrapolação: enquanto o sensor virtual semiempírico manteve $\\mathrm{RMSE} = 62,02\\,\\mathrm{kW}$, a regressão Ridge alcançou $159,14\\,\\mathrm{kW}$, o perceptron multicamadas (MLP) registrou $210,54\\,\\mathrm{kW}$, o Gradient Boosting (GBM) degradou para $507,48\\,\\mathrm{kW}$ e a floresta aleatória (Random Forest) atingiu $526,35\\,\\mathrm{kW}$, demonstrando a incapacidade de modelos baseados em árvores de extrapolar além do envelope de treinamento. Na Figura 2b (curvas de sensibilidade univariada \\emph{ceteris paribus}), todas as quatro variáveis ativas exibem respostas globalmente monótonas e suaves: $\\dot{Q}_{\\mathrm{duty}}$ cresce estritamente com $T_{\\mathrm{hotin}}$, $\\dot{m}_{\\mathrm{hot}}$ e $\\dot{m}_{\\mathrm{cold}}$ — apresentando curvatura assintótica natural nas vazões devido à soma harmônica das resistências — e decresce estritamente e de forma linear com o aumento de $T_{\\mathrm{coldin}}$, confirmando a integridade física do sensor virtual.",
+      "section_5_validity_domain_and_implementation": "Para a implantação segura em ambiente industrial como sensor virtual (\\texttt{soft\\_sensor}), é imprescindível distinguir rigorosamente a faixa operacional histórica validada da envoltória física contextual de continuidade analítica. A acurácia empírica reportada ($\\mathrm{RMSE} = 62,02\\,\\mathrm{kW}$ em extrapolação selada) vigora estritamente dentro das guardas de entrada ancoradas nos dados históricos observados: $T_{\\mathrm{coldin}} \\in [20,20;\\,27,83]\\,^\\circ\\mathrm{C}$, $T_{\\mathrm{hotin}} \\in [117,26;\\,158,47]\\,^\\circ\\mathrm{C}$, $\\dot{m}_{\\mathrm{cold}} \\in [5,20;\\,8,41]\\,\\mathrm{kg/s}$ e $\\dot{m}_{\\mathrm{hot}} \\in [1,92;\\,6,58]\\,\\mathrm{kg/s}$. Paralelamente, a análise de continuidade analítica verificou que $100\\%$ da envoltória física contextual especificada na Tabela 6 — abrangendo $T_{\\mathrm{coldin}} \\in [5,0;\\,40,0]\\,^\\circ\\mathrm{C}$, $T_{\\mathrm{hotin}} \\in [80,0;\\,220,0]\\,^\\circ\\mathrm{C}$, $\\dot{m}_{\\mathrm{cold}} \\in [1,0;\\,15,0]\\,\\mathrm{kg/s}$ e $\\dot{m}_{\\mathrm{hot}} \\in [0,5;\\,12,0]\\,\\mathrm{kg/s}$ — encontra-se completamente livre de polos, singularidades ou divergências numéricas, sem qualquer falha no domínio interno. Embora essa robustez analítica garanta que o código não produzirá exceções numéricas em excursões transitórias dentro da envoltória física, qualquer operação fora das guardas históricas deve acionar alarmes de extrapolação para o operador. Na prática de instrumentação, recomenda-se monitorar periodicamente a deriva dos transmissores de temperatura ($T_{\\mathrm{hotin}}$ e $T_{\\mathrm{coldin}}$), pois erros de calibração afetam linearmente o numerador do balanço térmico, bem como validar os medidores de vazão em baixas cargas, onde a sensibilidade da resistência térmica é mais acentuada. Como o modelo atendeu integralmente aos critérios de validação ($R^2_{\\mathrm{sel}} \\ge 0,70$, $R^2_{\\mathrm{ext}} \\ge 0,80$ e continuidade analítica verificada), a emissão de código embarcado está autorizada, devendo sua implementação em controlador lógico programável (CLP) ou sistema supervisório observar a verificação determinística de precisão simples e dupla documentada na Tabela 7.",
       "parameter_meanings_localized": [
         {
           "name": "kappa_1",
-          "meaning": "Calor específico efetivo da corrente quente de processo"
+          "meaning": "Capacidade calorífica específica efetiva da corrente quente"
         },
         {
-          "name": "beta_1",
-          "meaning": "Número de unidades de transferência (NTU) na condição de referência"
-        },
-        {
-          "name": "beta_2",
-          "meaning": "Expoente de escala do NTU em relação à vazão quente"
-        },
-        {
-          "name": "beta_3",
-          "meaning": "Expoente de escala do NTU em relação à vazão fria"
+          "name": "kappa_2",
+          "meaning": "Capacidade calorífica específica efetiva da corrente fria"
         }
       ]
     },
     "en": {
-      "document_subtitle": "Calibrated Semiempirical Thermal Duty Soft Sensor for a Counterflow Heat Exchanger with Upstream Pipe Transport Lag",
-      "executive_abstract": "This technical monograph documents the formulation, calibration, and external validation of an anchored semiempirical soft sensor developed by SASUD (Sistemas Avanzados de Sudameira) to estimate the thermal duty $\\dot{Q}_{\\mathrm{duty}}$ (in $\\mathrm{kW}$) of a continuous industrial counterflow heat exchanger subject to an upstream insulated pipe transport lag ($\\tau_{d} = 60\\;\\mathrm{s}$). Built from a calibrated literature effectiveness-NTU structure with four fitted parameters and two reference flow anchors, the model links $\\dot{Q}_{\\mathrm{duty}}$ to the hot process mass flow $\\dot{m}_{\\mathrm{hot}}$, cold utility mass flow $\\dot{m}_{\\mathrm{cold}}$, hot inlet temperature $T_{\\mathrm{hotin}}$, and cold inlet temperature $T_{\\mathrm{coldin}}$, while excluding the uninformative shell mechanical vibration velocity $v_{\\mathrm{shell}}$. The formulation achieves a VALIDATED status under the SASUD governance framework: on the selection partition it attains $R^{2}_{\\mathrm{sel}} = 0.96759$ ($\\mathrm{RMSE} = 60.90\\;\\mathrm{kW}$), on in-distribution testing $R^{2}_{\\mathrm{ID}} = 0.97475$, and on the primary sealed out-of-distribution (OOD) extrapolation split $R^{2}_{\\mathrm{ext}} = 0.99199$ with $\\mathrm{RMSE} = 60.65\\;\\mathrm{kW}$, $\\mathrm{MAE} = 33.92\\;\\mathrm{kW}$, and a modest positive bias of $+5.12\\;\\mathrm{kW}$ (indicating slight average underestimation). Under OOD extrapolation, it outperforms Ridge regression ($159.14\\;\\mathrm{kW}$), MLP ($210.54\\;\\mathrm{kW}$), Gradient Boosting ($507.48\\;\\mathrm{kW}$), and Random Forest ($526.35\\;\\mathrm{kW}$) trained on identical rows. Partial-derivative analysis confirms that $\\dot{Q}_{\\mathrm{duty}}$ is strictly increasing with $\\dot{m}_{\\mathrm{hot}}$, $\\dot{m}_{\\mathrm{cold}}$, and $T_{\\mathrm{hotin}}$, and strictly decreasing with $T_{\\mathrm{coldin}}$, with low active collinearity ($\\mathrm{VIF}_{\\max} = 1.02$) and 100% pole-free analytic continuity verified across the contextual physical envelope defined in Table 6.",
-      "section_1_introduction_and_phenomenology": "Industrial counterflow heat exchangers operating in continuous thermal processes require reliable real-time estimation of heat transfer duty $\\dot{Q}_{\\mathrm{duty}}$ for energy accounting, fouling surveillance, and supervisory control. In the investigated unit, process instrumentation is sampled every $10\\;\\mathrm{s}$ and records the upstream hot process mass flow $\\dot{m}_{\\mathrm{hot}}$ (in $\\mathrm{kg/s}$), upstream hot process temperature $T_{\\mathrm{hotin}}$ (in $^\\circ\\mathrm{C}$), cold utility inlet temperature $T_{\\mathrm{coldin}}$ (in $^\\circ\\mathrm{C}$), cold utility mass flow $\\dot{m}_{\\mathrm{cold}}$ (in $\\mathrm{kg/s}$), and shell mechanical vibration velocity $v_{\\mathrm{shell}}$ (in $\\mathrm{mm/s}$). Because an insulated pipe run separates the upstream hot-stream transmitters from the shell-side duty measurement, the thermal response exhibits a transport dead time of $\\tau_{d} = 60\\;\\mathrm{s}$. Deploying a soft sensor in this regime demands a physically structured formulation capable of preserving thermodynamic scaling laws when process loads shift beyond historical operating bounds. Purely data-driven regressors frequently struggle under load excursions because they lack the inherent bilinear temperature-difference and flow-capacity constraints of convective heat transfer. To address this, the Formuladora pipeline evaluated a calibrated literature prior hypothesis anchored to reference mass-flow conditions, yielding a compact four-parameter semiempirical law that isolates the governing thermal variables and automatically rejects $v_{\\mathrm{shell}}$ as mechanically orthogonal to steady-state heat transfer.",
-      "section_2_mathematical_derivation_and_terms": "Equations (1), (2), and (3) displayed above express the selected anchored semiempirical formulation in SI units, grounded in a classical effectiveness-NTU thermal balance calibrated to plant data. The leading multiplicative group combines the fitted parameter $\\kappa_{1}$ (with SI units of specific heat capacity, $\\mathrm{J}\\cdot\\mathrm{kg}^{-1}\\cdot\\mathrm{K}^{-1}$, estimated at $3747.69$ with a relative standard error of $3.326\\%$) with the hot mass flow $\\dot{m}_{\\mathrm{hot}}$ and the driving inlet temperature difference between $T_{\\mathrm{hotin}}$ and $T_{\\mathrm{coldin}}$. This product represents the maximum theoretical heat transfer rate available from the hot process stream under the imposed inlet temperature span, and dimensional scaling diagnostics confirm exact power homogeneity of degree $1.000$ in the temperature group ($T_{\\mathrm{hotin}}$, $T_{\\mathrm{coldin}}$) and near-linear scaling (median exponent $1.0066$, two-scale drift $7\\times 10^{-5}$) in the mass-flow group ($\\dot{m}_{\\mathrm{hot}}$, $\\dot{m}_{\\mathrm{cold}}$). The bounded exponential factor modulates this maximum capacity through a dimensionless thermal effectiveness bounded strictly between zero and unity for positive flows. Inside the exponential argument, $\\beta_{1}$ (dimensionless, estimated at $2.290$ with $13.478\\%$ relative standard error) acts as the reference number of transfer units (NTU) at the two fixed mass-flow anchors. Flow-rate departures from these anchors scale the effective NTU through two dimensionless power-law ratios: the cold-to-reference flow ratio raised to $\\beta_{3}$ (estimated at $0.602$, relative standard error $17.191\\%$) and the inverse hot-to-reference flow ratio raised to $\\beta_{2}$ (estimated at $0.577$, relative standard error $18.623\\%$). Physically, increasing $\\dot{m}_{\\mathrm{cold}}$ raises the cold-side convective conductance and effective NTU, driving $\\dot{Q}_{\\mathrm{duty}}$ strictly upward; increasing $\\dot{m}_{\\mathrm{hot}}$ reduces the hot-side residence time (lowering NTU) but increases the thermal capacity rate $\\kappa_{1}\\dot{m}_{\\mathrm{hot}}$ more strongly, yielding a net strictly increasing response in $\\dot{Q}_{\\mathrm{duty}}$. Consistent with thermodynamic first principles and verified by exact partial derivatives, $\\dot{Q}_{\\mathrm{duty}}$ is strictly increasing with $T_{\\mathrm{hotin}}$, $\\dot{m}_{\\mathrm{hot}}$, and $\\dot{m}_{\\mathrm{cold}}$, and strictly decreasing with $T_{\\mathrm{coldin}}$, with zero preflight sign mismatches.",
-      "section_3_sensitivity_collinearity_and_alternatives": "Multicollinearity among the four active inputs is negligible, with a maximum active variance inflation factor of $\\mathrm{VIF}_{\\max} = 1.02$, ensuring that the empirical covariance structure does not confound thermal capacity effects with inlet temperature excursions. Across the calibrated parameters, the effective specific heat $\\kappa_{1}$ is tightly identified ($3.326\\%$ relative standard error), whereas the reference NTU $\\beta_{1}$ ($13.478\\%$) and the two flow-scaling exponents $\\beta_{2}$ ($18.623\\%$) and $\\beta_{3}$ ($17.191\\%$) exhibit moderate covariance typical of exponential effectiveness surfaces, yet remain well-conditioned for operational soft-sensing. Table 4 compares the selected four-parameter, two-anchor formulation ($R^{2}_{\\mathrm{sel}} = 0.96759$, $\\mathrm{RMSE}_{\\mathrm{sel}} = 60.90\\;\\mathrm{kW}$) against the top three structural rivals evaluated during selection. Rival 1 (three parameters, one reference anchor) achieved a nearly identical selection fit ($R^{2}_{\\mathrm{sel}} = 0.96747$, $\\mathrm{RMSE}_{\\mathrm{sel}} = 61.02\\;\\mathrm{kW}$, $\\mathrm{VIF}_{\\max} = 1.02$) but was rejected due to low parameter identifiability. Rival 2 (three parameters, zero anchors, $\\mathrm{VIF}_{\\max} = 1.02$) incurred a higher selection RMSE of $69.76\\;\\mathrm{kW}$ ($R^{2}_{\\mathrm{sel}} = 0.95748$), while Rival 3 (four parameters, three anchors, $\\mathrm{VIF}_{\\max} = 1.01$) degraded further to $\\mathrm{RMSE}_{\\mathrm{sel}} = 82.69\\;\\mathrm{kW}$ ($R^{2}_{\\mathrm{sel}} = 0.94026$). Selecting the anchored effectiveness-NTU structure therefore maximizes both predictive accuracy and parameter identifiability without introducing collinearity penalties.",
-      "section_4_statistical_validation_and_figures_walkthrough": "Figure 1a illustrates the out-of-sample parity plot comparing measured versus predicted $\\dot{Q}_{\\mathrm{duty}}$ on the primary sealed out-of-distribution (OOD) extrapolation split. The predictions align tightly along the identity diagonal across the extrapolated duty range, achieving $R^{2}_{\\mathrm{ext}} = 0.99199$, $\\mathrm{RMSE} = 60.65\\;\\mathrm{kW}$, and $\\mathrm{MAE} = 33.92\\;\\mathrm{kW}$, confirming that the anchored semiempirical structure generalizes seamlessly beyond the historical calibration box ($R^{2}_{\\mathrm{ID}} = 0.97475$ on in-distribution testing). Figure 1b presents the corresponding out-of-sample residual distribution, where the residual is defined as $e = y_{\\mathrm{measured}} - y_{\\mathrm{predicted}}$. The error histogram is centered near zero with a slight positive mean bias of $+5.12\\;\\mathrm{kW}$, indicating a minor average underestimation of actual thermal duty that remains small relative to the operating load and free of severe structural skew. Figure 2a and Table 5 benchmark the selected equation against four black-box and regularized baselines trained on the exact same data rows under the sealed OOD extrapolation split. While the anchored semiempirical model maintains an external RMSE of $60.65\\;\\mathrm{kW}$, Ridge regression degrades to $159.14\\;\\mathrm{kW}$ and the multilayer perceptron (MLP) reaches $210.54\\;\\mathrm{kW}$, whereas tree-based ensembles suffer severe extrapolation breakdown with Gradient Boosting (GBM) at $507.48\\;\\mathrm{kW}$ and Random Forest (RF) at $526.35\\;\\mathrm{kW}$, demonstrating the decisive advantage of physically bounded effectiveness-NTU scaling. Figure 2b displays the univariate ceteris paribus sensitivity profiles across each active input variable while holding the remaining inputs fixed at nominal levels. Every active variable exhibits a strictly monotonic response matching thermodynamic expectations: $\\dot{Q}_{\\mathrm{duty}}$ increases strictly with $\\dot{m}_{\\mathrm{hot}}$, $\\dot{m}_{\\mathrm{cold}}$, and $T_{\\mathrm{hotin}}$ (showing linear sensitivity in $T_{\\mathrm{hotin}}$ and concave saturation curvature in the mass flows), and decreases strictly and linearly with $T_{\\mathrm{coldin}}$.",
-      "section_5_validity_domain_and_implementation": "Because the model passes all quantitative accuracy gates and exhibits zero interior singularities, it is approved for code emission as an operational soft sensor, subject to a strict distinction between the validated historical operating guard and the broader physical continuity envelope. Empirical accuracy claims ($\\mathrm{RMSE} \\approx 60.65\\;\\mathrm{kW}$) apply strictly within the validated historical operating box ($T_{\\mathrm{coldin}} \\in [20.20, 27.83]\\;^\\circ\\mathrm{C}$, $T_{\\mathrm{hotin}} \\in [117.26, 158.47]\\;^\\circ\\mathrm{C}$, $\\dot{m}_{\\mathrm{cold}} \\in [5.20, 8.41]\\;\\mathrm{kg/s}$, and $\\dot{m}_{\\mathrm{hot}} \\in [1.92, 6.58]\\;\\mathrm{kg/s}$), where runtime input clamping or out-of-range holding should be enforced for safety-critical automation. Independently, 100% of the contextual physical envelope defined in Table 6 ($T_{\\mathrm{coldin}} \\in [5.0, 45.0]\\;^\\circ\\mathrm{C}$, $T_{\\mathrm{hotin}} \\in [60.0, 220.0]\\;^\\circ\\mathrm{C}$, $\\dot{m}_{\\mathrm{cold}} \\in [1.0, 15.0]\\;\\mathrm{kg/s}$, and $\\dot{m}_{\\mathrm{hot}} \\in [0.5, 12.0]\\;\\mathrm{kg/s}$) has been analytically verified free of poles, NaN evaluations, and numerical blow-ups, ensuring graceful mathematical behavior during transient plant excursions provided positive mass flows are maintained. For field deployment, transmitter drift propagation must be monitored: because $\\dot{Q}_{\\mathrm{duty}}$ is linear in $(T_{\\mathrm{hotin}} - T_{\\mathrm{coldin}})$, any systematic offset in either temperature sensor propagates directly and proportionally into the estimated duty, while flow-meter drift enters both the leading capacity term and the fractional-power NTU ratio. Finally, before commissioning the compiled PLC or DCS function block, control engineers must execute the deterministic 64-bit and 32-bit floating-point verification vectors provided in Table 7 to confirm bit-level numerical fidelity between the reference engineering implementation and the target runtime environment.",
+      "document_subtitle": "Calibrated Semiempirical Soft Sensor for Thermal Duty Estimation in an Industrial Counterflow Heat Exchanger with Upstream Transport Lag",
+      "executive_abstract": "This engineering monograph documents the structural identification, statistical validation, and deployment envelope of a calibrated semiempirical soft sensor developed by SASUD (Sistemas Avanzados de Sudameira) for continuous thermal duty estimation ($\\dot{Q}_{\\mathrm{duty}}$, in $\\mathrm{kW}$) in an industrial counterflow heat exchanger subject to an upstream insulated-pipe transport lag ($\\tau_d = 60\\,\\mathrm{s}$). Originating from a calibrated literature prior hypothesis with two free parameters ($\\kappa_{1}$ and $\\kappa_{2}$) and zero reference anchors, the selected formulation relates $\\dot{Q}_{\\mathrm{duty}}$ to the inlet temperature driving potential ($T_{\\mathrm{hotin}} - T_{\\mathrm{coldin}}$) and the harmonic combination of the hot- and cold-stream thermal capacity rates ($\\kappa_{1}\\dot{m}_{\\mathrm{hot}}$ and $\\kappa_{2}\\dot{m}_{\\mathrm{cold}}$), while automatically excluding shell mechanical vibration ($v_{\\mathrm{shell}}$) as thermodynamically irrelevant.\n\nThe candidate equation achieves a \\textbf{VALIDATED} verdict under the strict external-generalization protocol. On the selection partition, the model attains $R^2 = 0.96768$ with an RMSE of $60.82\\,\\mathrm{kW}$. On the primary sealed out-of-distribution (OOD) extrapolation split, it achieves $R^2 = 0.99162$, an RMSE of $62.02\\,\\mathrm{kW}$, an MAE of $34.85\\,\\mathrm{kW}$, and a mean residual bias of $+9.32\\,\\mathrm{kW}$ (indicating a slight average underestimation under the convention $e = y_{\\mathrm{measured}} - y_{\\mathrm{predicted}}$). This out-of-sample accuracy substantially outperforms black-box and linear machine-learning baselines trained on identical rows, including Ridge regression ($159.14\\,\\mathrm{kW}$), Multi-Layer Perceptron ($210.54\\,\\mathrm{kW}$), Gradient Boosting ($507.48\\,\\mathrm{kW}$), and Random Forest ($526.35\\,\\mathrm{kW}$).\n\nAnalytically, the equation exhibits exact first-order power homogeneity across both decoupled dimensional groups ($\\mathrm{kg\\cdot s^{-1}}$ and $\\mathrm{K}$), strictly increasing monotonicity with respect to $T_{\\mathrm{hotin}}$, $\\dot{m}_{\\mathrm{hot}}$, and $\\dot{m}_{\\mathrm{cold}}$, and strictly decreasing monotonicity with respect to $T_{\\mathrm{coldin}}$. Analytic continuity is verified free of poles and numerical blow-ups across $100\\%$ of the contextual physical envelope defined in Table 6, with zero active-feature collinearity issues (maximum active $\\mathrm{VIF} = 1.02$). Empirical accuracy guarantees remain strictly bounded to the validated historical operating box, where deterministic soft-sensor execution and runtime input holding are recommended.",
+      "section_1_introduction_and_phenomenology": "Continuous thermal duty monitoring in industrial counterflow heat exchangers is essential for energy-balance reconciliation, fouling detection, and supervisory process control. In the target industrial installation, process telemetry is sampled at $10\\,\\mathrm{s}$ intervals, recording the upstream hot process fluid mass flow ($\\dot{m}_{\\mathrm{hot}}$), upstream hot process fluid temperature ($T_{\\mathrm{hotin}}$), cold utility inlet temperature ($T_{\\mathrm{coldin}}$), cold utility mass flow ($\\dot{m}_{\\mathrm{cold}}$), and shell mechanical vibration velocity ($v_{\\mathrm{shell}}$) alongside the shell thermal duty ($\\dot{Q}_{\\mathrm{duty}}$). A defining operational feature of this unit is an upstream insulated-pipe transport lag of $\\tau_d = 60\\,\\mathrm{s}$ between the hot-stream field transmitters and the heat-exchanger shell where duty is realized.\n\nFrom a phenomenological standpoint, steady-state and quasi-steady-state heat transfer in a counterflow exchanger is governed by the inlet temperature difference between the hot process stream and the cold cooling utility, moderated by the convective heat capacity rates of both fluids. When either mass flow rate becomes small relative to the other, that stream limits the maximum transferable thermal power, acting as a thermal bottleneck in series with the opposing stream. Conversely, mechanical shell vibration ($v_{\\mathrm{shell}}$) reflects structural or hydrodynamic excitation rather than a primary thermodynamic state variable in the macroscopic energy balance.\n\nDeploying a soft sensor for $\\dot{Q}_{\\mathrm{duty}}$ in this environment requires a mathematical structure that respects dimensional consistency, preserves physically sound monotonic sensitivities under ceteris paribus variations, and extrapolates reliably when plant throughput or utility temperatures shift beyond historical training regimes. Purely empirical black-box regressors often fail under such out-of-distribution excursions because they lack structural inductive bias regarding thermal resistance networks and linear temperature-difference scaling.",
+      "section_2_mathematical_derivation_and_terms": "The selected soft-sensor formulation, displayed in Equations (1) through (3) above, belongs to the anchored semiempirical structural tier and was identified through the calibrated literature prior hypothesis lane. Rather than introducing arbitrary polynomial expansions or empirical reference anchors, the model retains a parsimonious two-parameter rational structure that mirrors the harmonic thermal-capacity resistance of a two-stream heat exchanger.\n\nIn the numerator, the driving thermal potential is represented directly by the inlet temperature difference between $T_{\\mathrm{hotin}}$ and $T_{\\mathrm{coldin}}$. Because both temperatures enter strictly as a difference, the formulation is invariant to uniform temperature offsets in Kelvin or degrees Celsius and exhibits exact first-order scaling in the temperature dimension ($\\mathrm{K}$). Consequently, $\\dot{Q}_{\\mathrm{duty}}$ is strictly increasing with $T_{\\mathrm{hotin}}$ and strictly decreasing with $T_{\\mathrm{coldin}}$ across the entire physical domain.\n\nIn the denominator, the overall thermal resistance is expressed as the sum of two reciprocal capacity-rate terms: one governed by $\\kappa_{1}$ and $\\dot{m}_{\\mathrm{hot}}$, and the other by $\\kappa_{2}$ and $\\dot{m}_{\\mathrm{cold}}$. In SI units, $\\kappa_{1}$ ($3954.49\\,\\mathrm{J/(kg\\cdot K)}$, relative standard error $1.327\\%$) and $\\kappa_{2}$ ($13502.82\\,\\mathrm{J/(kg\\cdot K)}$, relative standard error $5.756\\%$) carry the physical dimensions of specific heat capacity and act as the effective specific heat capacities of the hot and cold streams, respectively. Because both mass flow rates appear in the denominators of positive reciprocal terms inside the main denominator, increasing either $\\dot{m}_{\\mathrm{hot}}$ or $\\dot{m}_{\\mathrm{cold}}$ reduces total thermal resistance and strictly increases $\\dot{Q}_{\\mathrm{duty}}$.\n\nDimensional scaling analysis confirms that both decoupled dimensional groups—mass flow rate ($\\mathrm{kg\\cdot s^{-1}}$) and absolute temperature ($\\mathrm{K}$)—exhibit exact power homogeneity with a median, 5th-percentile, and 95th-percentile scaling exponent of $1.0$ and zero two-scale exponent drift. Furthermore, the variable-selection process excluded $v_{\\mathrm{shell}}$, confirming that shell vibration provides no statistically justified contribution to the thermal duty balance.",
+      "section_3_sensitivity_collinearity_and_alternatives": "Structural diagnostics confirm that the selected two-parameter formulation is exceptionally well-conditioned. The maximum Variance Inflation Factor among the four active input variables ($\\dot{m}_{\\mathrm{hot}}$, $T_{\\mathrm{hotin}}$, $T_{\\mathrm{coldin}}$, and $\\dot{m}_{\\mathrm{cold}}$) is $\\mathrm{VIF} = 1.02$, demonstrating near-orthogonal excitation in the calibration dataset and eliminating multicollinearity-induced parameter inflation. Parameter uncertainty is tightly bounded, with relative standard errors of $1.327\\%$ for $\\kappa_{1}$ and $5.756\\%$ for $\\kappa_{2}$, and zero preflight sign mismatches were detected against physical monotonicity expectations.\n\nAll partial derivatives maintain strict, globally consistent signs across the evaluated physical envelope: $\\dot{Q}_{\\mathrm{duty}}$ is strictly increasing with $T_{\\mathrm{hotin}}$, $\\dot{m}_{\\mathrm{hot}}$, and $\\dot{m}_{\\mathrm{cold}}$, and strictly decreasing with $T_{\\mathrm{coldin}}$. Because the two reciprocal capacity-rate terms add in series, the sensitivity of $\\dot{Q}_{\\mathrm{duty}}$ to a given mass flow rate naturally diminishes as that stream approaches high-flow saturation, shifting thermal control to the opposing stream.\n\nComparison against the top three rival candidate structures documented in Table 4 reinforces the selection. All three rivals required twice as many fitted parameters ($4$ parameters versus $2$) and still yielded higher selection RMSE than the selected equation ($60.82\\,\\mathrm{kW}$, $R^2 = 0.96768$). Specifically, the Rank 1 rival ($4$ parameters, $2$ reference anchors) recorded a selection RMSE of $60.90\\,\\mathrm{kW}$ ($R^2 = 0.96759$) and was rejected due to pinned scale or empirical bridge dependencies; the Rank 2 rival ($4$ parameters, $3$ reference anchors) recorded $62.14\\,\\mathrm{kW}$ ($R^2 = 0.96626$) under the same criterion; and the Rank 3 rival ($4$ parameters, $0$ reference anchors) recorded $63.66\\,\\mathrm{kW}$ ($R^2 = 0.96460$) and was rejected due to low parameter identifiability. Despite sharing the same low active collinearity ($\\mathrm{VIF} = 1.02$), none of the more complex rivals improved upon the parsimonious two-parameter structure.",
+      "section_4_statistical_validation_and_figures_walkthrough": "Figure 1a presents the out-of-sample parity assessment on the primary external split (sealed out-of-distribution extrapolation). Measured and predicted thermal duties align tightly along the $1{:}1$ identity line across the extrapolated load range, yielding an external $R^2$ of $0.99162$ (improving upon the selection $R^2$ of $0.96768$ and the in-distribution $R^2$ of $0.97520$) with an external RMSE of $62.02\\,\\mathrm{kW}$ and an MAE of $34.85\\,\\mathrm{kW}$. This close parity confirms that the harmonic capacity-rate structure captures the governing heat-transfer scaling without degrading under extrapolated operating regimes.\n\nFigure 1b illustrates the distribution of external prediction residuals, defined as $e = y_{\\mathrm{measured}} - y_{\\mathrm{predicted}}$. The error histogram is tightly centered near zero with a modest positive mean bias of $+9.32\\,\\mathrm{kW}$, indicating a slight average underestimation of measured thermal duty on the sealed OOD split. The absence of severe multimodal skew or runaway tail divergence supports the statistical stability of the soft sensor under dynamic plant operation.\n\nFigure 2a and Table 5 benchmark the external OOD RMSE of the selected equation against four conventional machine-learning baselines trained on identical data rows. The selected semiempirical formula achieves an external RMSE of $62.02\\,\\mathrm{kW}$, outperforming Ridge regression ($159.14\\,\\mathrm{kW}$) by a factor of $2.57$, Multi-Layer Perceptron ($210.54\\,\\mathrm{kW}$) by a factor of $3.39$, Gradient Boosting ($507.48\\,\\mathrm{kW}$) by a factor of $8.18$, and Random Forest ($526.35\\,\\mathrm{kW}$) by a factor of $8.49$. Tree-based ensembles in particular suffer severe flat-extrapolation errors outside the training box, whereas the physically structured equation maintains high fidelity.\n\nFigure 2b displays the univariate ceteris paribus sensitivity profiles of $\\dot{Q}_{\\mathrm{duty}}$ with respect to each active input variable held at nominal conditions. Every active variable exhibits a strictly monotonic response consistent with heat-exchanger thermodynamics: $\\dot{Q}_{\\mathrm{duty}}$ rises linearly with $T_{\\mathrm{hotin}}$, declines linearly with $T_{\\mathrm{coldin}}$, and increases smoothly with concave saturation as either $\\dot{m}_{\\mathrm{hot}}$ or $\\dot{m}_{\\mathrm{cold}}$ increases. No spurious oscillations, interior extrema, or non-physical sign reversals appear anywhere in the sensitivity curves.",
+      "section_5_validity_domain_and_implementation": "For industrial soft-sensor deployment, a strict distinction must be maintained between the validated historical operating guard and the broader contextual physical continuity envelope documented in Table 6. Empirical accuracy claims ($\\mathrm{RMSE} = 62.02\\,\\mathrm{kW}$ externally) apply strictly within the observed historical ranges: $T_{\\mathrm{coldin}} \\in [20.20, 27.83]\\,^\\circ\\mathrm{C}$, $T_{\\mathrm{hotin}} \\in [117.26, 158.47]\\,^\\circ\\mathrm{C}$, $\\dot{m}_{\\mathrm{cold}} \\in [5.20, 8.41]\\,\\mathrm{kg/s}$, and $\\dot{m}_{\\mathrm{hot}} \\in [1.92, 6.58]\\,\\mathrm{kg/s}$. Beyond this historical box, analytic continuity has been verified free of poles, singularities, and numerical blow-ups across $100\\%$ of the contextual physical envelope ($T_{\\mathrm{coldin}} \\in [5.0, 40.0]\\,^\\circ\\mathrm{C}$, $T_{\\mathrm{hotin}} \\in [80.0, 220.0]\\,^\\circ\\mathrm{C}$, $\\dot{m}_{\\mathrm{cold}} \\in [1.0, 15.0]\\,\\mathrm{kg/s}$, and $\\dot{m}_{\\mathrm{hot}} \\in [0.5, 12.0]\\,\\mathrm{kg/s}$), with no interior domain failures and no origin-pole variables active within the guarded domain.\n\nIn runtime DCS or PLC implementation, input-range guards should flag excursions outside the historical operating box while enforcing strictly positive lower bounds on $\\dot{m}_{\\mathrm{hot}}$ and $\\dot{m}_{\\mathrm{cold}}$ to prevent division by zero during unit shutdown or pump trip events. Because the upstream hot-stream transmitters experience a $60\\,\\mathrm{s}$ transport lag ($\\tau_d = 60\\,\\mathrm{s}$) relative to the shell duty measurement, time-alignment buffers or dead-time compensation should be preserved in supervisory diagnostics whenever rapid feed-temperature or flow-rate transients occur. Regarding transmitter drift propagation, zero-offset drift in $T_{\\mathrm{hotin}}$ or $T_{\\mathrm{coldin}}$ propagates linearly into $\\dot{Q}_{\\mathrm{duty}}$ scaled by the effective harmonic capacity rate, whereas multiplicative span drift in $\\dot{m}_{\\mathrm{hot}}$ or $\\dot{m}_{\\mathrm{cold}}$ propagates nonlinearly with greatest impact on whichever stream currently has the smaller capacity rate.\n\nBecause the validation verdict is \\textbf{VALIDATED} and code emission is authorized, the formula may be deployed directly in 64-bit or 32-bit floating-point arithmetic. Before commissioning in production control logic, integrators must verify bit-exact or tolerance-compliant numerical agreement against the deterministic verification vectors provided in Table 7 to confirm unit conversions (specifically Celsius-to-Kelvin or direct temperature-difference handling and $\\mathrm{W}$-to-$\\mathrm{kW}$ scaling) across target runtime environments.",
       "parameter_meanings_localized": [
         {
           "name": "kappa_1",
           "meaning": "Effective specific heat capacity of the hot process stream"
         },
         {
-          "name": "beta_1",
-          "meaning": "Reference number of transfer units at anchor flow conditions"
-        },
-        {
-          "name": "beta_2",
-          "meaning": "Scaling exponent of NTU with respect to hot mass flow"
-        },
-        {
-          "name": "beta_3",
-          "meaning": "Scaling exponent of NTU with respect to cold mass flow"
+          "name": "kappa_2",
+          "meaning": "Effective specific heat capacity of the cold utility stream"
         }
       ]
     }
@@ -782,7 +665,7 @@
   "verification_vectors": {
     "is_stateful": true,
     "float32_safe": true,
-    "max_f32_rel_error": 4.5e-07,
+    "max_f32_rel_error": 4.1e-07,
     "vectors": [
       {
         "label": "P10",
@@ -792,9 +675,9 @@
           "in_m_dot_cold": 8.15034,
           "in_m_dot_hot": 2.32261
         },
-        "expected_f64_plant": 1022.778033553277,
-        "expected_f32_plant": 1022.77783203125,
-        "rel_diff_f32_vs_f64": 1.9703398043749344e-07
+        "expected_f64_plant": 1026.5214954122173,
+        "expected_f32_plant": 1026.521240234375,
+        "rel_diff_f32_vs_f64": 2.485849964483803e-07
       },
       {
         "label": "P50",
@@ -804,9 +687,9 @@
           "in_m_dot_cold": 6.04523,
           "in_m_dot_hot": 4.89257
         },
-        "expected_f64_plant": 1595.4102360084794,
-        "expected_f32_plant": 1595.4102783203125,
-        "rel_diff_f32_vs_f64": 2.652097382715906e-08
+        "expected_f64_plant": 1596.7056757218663,
+        "expected_f32_plant": 1596.705810546875,
+        "rel_diff_f32_vs_f64": 8.4439487328289e-08
       },
       {
         "label": "P90",
@@ -816,9 +699,9 @@
           "in_m_dot_cold": 6.56419,
           "in_m_dot_hot": 5.62947
         },
-        "expected_f64_plant": 2127.937895332155,
-        "expected_f32_plant": 2127.93798828125,
-        "rel_diff_f32_vs_f64": 4.3680360682611226e-08
+        "expected_f64_plant": 2128.045764190657,
+        "expected_f32_plant": 2128.0458984375,
+        "rel_diff_f32_vs_f64": 6.308456583810233e-08
       }
     ],
     "dynamic_check_sequence": [
@@ -826,61 +709,61 @@
         "step_idx": 0,
         "reset": true,
         "inputs_label": "P10",
-        "expected_f64_plant": 1022.778033553277
+        "expected_f64_plant": 1026.5214954122173
       },
       {
         "step_idx": 1,
         "reset": false,
         "inputs_label": "P90",
-        "expected_f64_plant": 992.3601100139629
+        "expected_f64_plant": 994.0894875343758
       },
       {
         "step_idx": 2,
         "reset": false,
         "inputs_label": "P90",
-        "expected_f64_plant": 992.3601100139629
+        "expected_f64_plant": 994.0894875343758
       },
       {
         "step_idx": 3,
         "reset": false,
         "inputs_label": "P90",
-        "expected_f64_plant": 992.3601100139629
+        "expected_f64_plant": 994.0894875343758
       },
       {
         "step_idx": 4,
         "reset": false,
         "inputs_label": "P90",
-        "expected_f64_plant": 992.3601100139629
+        "expected_f64_plant": 994.0894875343758
       },
       {
         "step_idx": 5,
         "reset": false,
         "inputs_label": "P90",
-        "expected_f64_plant": 992.3601100139629
+        "expected_f64_plant": 994.0894875343758
       },
       {
         "step_idx": 6,
         "reset": false,
         "inputs_label": "P90",
-        "expected_f64_plant": 992.3601100139629
+        "expected_f64_plant": 994.0894875343758
       },
       {
         "step_idx": 7,
         "reset": false,
         "inputs_label": "P90",
-        "expected_f64_plant": 2125.2139532062656
+        "expected_f64_plant": 2125.321683983422
       },
       {
         "step_idx": 8,
         "reset": false,
         "inputs_label": "P90",
-        "expected_f64_plant": 2127.937895332155
+        "expected_f64_plant": 2128.045764190657
       },
       {
         "step_idx": 9,
         "reset": false,
         "inputs_label": "P90",
-        "expected_f64_plant": 2127.937895332155
+        "expected_f64_plant": 2128.045764190657
       }
     ]
   },
@@ -938,5 +821,5 @@
       "pdf_path": "Formuladora_Monografia_heat_exchanger_deadtime_en.pdf"
     }
   },
-  "dossier_sha256": "4e17782752405ba8b617e5deaa8d48f6460d5e81416396a8d176c929f87b86e8"
+  "dossier_sha256": "6bc053c8bd618c30bb739f42fe8d2672bca44d69403e39cac288d48e15792f81"
 }

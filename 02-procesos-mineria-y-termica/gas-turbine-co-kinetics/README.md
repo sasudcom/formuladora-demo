@@ -13,23 +13,23 @@
 - **[Monografía en Español (`Formuladora_Monografia_gas_turbine_co_kinetics_es.pdf`)](./Formuladora_Monografia_gas_turbine_co_kinetics_es.pdf)**
 - **[Monografia em Português do Brasil (`Formuladora_Monografia_gas_turbine_co_kinetics_pt_BR.pdf`)](./Formuladora_Monografia_gas_turbine_co_kinetics_pt_BR.pdf)**
 - **[Technical Monograph in English (`Formuladora_Monografia_gas_turbine_co_kinetics_en.pdf`)](./Formuladora_Monografia_gas_turbine_co_kinetics_en.pdf)**
-- **Expediente Auditable (`JSON` + `SHA-256`):** [`formuladora_dossier.json`](./formuladora_dossier.json) (`ca2959ab3eaf1943593cd09f...`)
+- **Expediente Auditable (`JSON` + `SHA-256`):** [`formuladora_dossier.json`](./formuladora_dossier.json) (`7ddfbb2fc5925baae3ab92bf...`)
 
 ## Síntesis Física y Contraste Simétrico (`test_future`)
 
 - **Dictamen:** `CORRELACIÓN TENDENCIAL`
-- **Parámetros Calibrados:** `2` | **Variables Activas:** `AH, TIT`
+- **Parámetros Calibrados:** `2` | **Variables Activas:** `TIT`
 - **Ecuación Operativa (Unidades de Ingeniería):**
   ```text
-  CO [mg/m3] = 4.77597e-20*(0.01*AH + 1)*exp(60357.3/(TIT + 273.15))
+  CO [mg/m3] = 5.48897e-20*exp(60980.4/(TIT + 273.15))
   ```
 
 | Estimador (Mismas Filas de Entrenamiento) | $R^2$ Externo | RMSE | MAE | Sesgo Medio |
 | :--- | :---: | :---: | :---: | :---: |
-| **Ecuación Seleccionada (2 parám.)** | **`0.5888`** | **`1.4039`** | **`0.8663`** | `0.0384` |
-| Gradient Boosting (`GBM`) | `0.4275` | `1.6565` | `0.923` | `0.2894` |
+| **Ecuación Seleccionada (2 parám.)** | **`0.6115`** | **`1.3646`** | **`0.8276`** | `-0.0469` |
+| Gradient Boosting (`GBM`) | `0.4275` | `1.6565` | `0.9230` | `0.2894` |
 | Random Forest (`RF`) | `0.5704` | `1.4350` | `0.8516` | `0.1156` |
-| Red Neuronal (`MLP`) | `0.5533` | `1.4633` | `0.9589` | `-0.09892` |
+| Red Neuronal (`MLP`) | `0.5533` | `1.4633` | `0.9589` | `-0.0989` |
 | Regresión Lineal (`Ridge`) | `0.2345` | `1.9155` | `1.3163` | `1.0720` |
 
 ## Diagnóstico Gráfico Fuera de Muestra

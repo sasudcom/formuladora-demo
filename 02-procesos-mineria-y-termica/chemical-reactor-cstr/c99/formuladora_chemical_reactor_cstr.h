@@ -1,7 +1,7 @@
 /* ============================================================================ */
 /* SASUD — Sistemas Avanzados de Sudameira | Servicio: Formuladora              */
 /* Cabecera ISO C99 Autocontenida: formuladora_chemical_reactor_cstr.h         */
-/* Caso: chemical_reactor_cstr | SHA-256 Expediente: 480ca7524bcc7036600797c1... */
+/* Caso: chemical_reactor_cstr | SHA-256 Expediente: 041a32a33acf17f638f4063b... */
 /* ============================================================================ */
 #ifndef SASUD_FORMULADORA_CHEMICAL_REACTOR_CSTR_H
 #define SASUD_FORMULADORA_CHEMICAL_REACTOR_CSTR_H
@@ -66,15 +66,15 @@ static inline double formuladora_chemical_reactor_cstr_step(formuladora_chemical
     bool domain_fault = false;
     double g_den_1 = si_T_react_raw;
     if (!isfinite(g_den_1) || fabs(g_den_1) <= 1e-15) { domain_fault = true; g_den_1 = 1.0; }
-    double g_ex_2 = (((-4451.991161980241)) / g_den_1);
+    double g_ex_2 = (((-4451.99522536019)) / g_den_1);
     if (!isfinite(g_ex_2) || fabs(g_ex_2) > 80.0) { domain_fault = true; g_ex_2 = 0.0; }
     const double t_ssa_0 = (si_V_liq_raw * exp(g_ex_2));
     if (!isfinite(t_ssa_0)) { domain_fault = true; }
     double g_den_3 = si_F_feed_raw;
     if (!isfinite(g_den_3) || fabs(g_den_3) <= 1e-15) { domain_fault = true; g_den_3 = 1.0; }
-    double g_den_4 = (1.0 + (((4221.657048265968 * t_ssa_0)) / g_den_3));
+    double g_den_4 = (1.0 + (((4221.71081830973 * t_ssa_0)) / g_den_3));
     if (!isfinite(g_den_4) || fabs(g_den_4) <= 1e-15) { domain_fault = true; g_den_4 = 1.0; }
-    const double y_si_out = ((((3968.14421072074 * t_ssa_0) * si_C_A0_raw)) / g_den_4);
+    const double y_si_out = ((((3968.1943078409895 * t_ssa_0) * si_C_A0_raw)) / g_den_4);
     if (!isfinite(y_si_out)) { domain_fault = true; }
     if (domain_fault) {
         if (quality_code != NULL) { *quality_code = (int)FORMULADORA_CHEMICAL_REACTOR_CSTR_QUALITY_DOMAIN_GUARD_HOLD; }

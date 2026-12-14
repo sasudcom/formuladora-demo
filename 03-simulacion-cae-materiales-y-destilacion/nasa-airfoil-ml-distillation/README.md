@@ -13,24 +13,24 @@
 - **[Monografía en Español (`Formuladora_Monografia_nasa_airfoil_ml_distilled_es.pdf`)](./Formuladora_Monografia_nasa_airfoil_ml_distilled_es.pdf)**
 - **[Monografia em Português do Brasil (`Formuladora_Monografia_nasa_airfoil_ml_distilled_pt_BR.pdf`)](./Formuladora_Monografia_nasa_airfoil_ml_distilled_pt_BR.pdf)**
 - **[Technical Monograph in English (`Formuladora_Monografia_nasa_airfoil_ml_distilled_en.pdf`)](./Formuladora_Monografia_nasa_airfoil_ml_distilled_en.pdf)**
-- **Expediente Auditable (`JSON` + `SHA-256`):** [`formuladora_dossier.json`](./formuladora_dossier.json) (`291d57c13225b3bbb84c0674...`)
+- **Expediente Auditable (`JSON` + `SHA-256`):** [`formuladora_dossier.json`](./formuladora_dossier.json) (`5c512f234511052026d62868...`)
 
 ## Síntesis Física y Contraste Simétrico (`sealed_ood_extrapolation`)
 
 - **Dictamen:** `CORRELACIÓN TENDENCIAL`
-- **Parámetros Calibrados:** `4` | **Variables Activas:** `U_inf, alpha, c, delta_star, f`
+- **Parámetros Calibrados:** `2` | **Variables Activas:** `U_inf, alpha, c, delta_star, f`
 - **Ecuación Operativa (Unidades de Ingeniería):**
   ```text
-  SSPL [dB] = -0.113015*U_inf/(delta_star*f) - 0.124101*alpha*(-0.0429697*alpha - log(c*f/U_inf))**2 + (0.0174533*alpha - 11.6103)**2 - log(c*f/U_inf)**2
+  SSPL [dB] = -(exp(0.0373771*alpha)*log(0.411385*U_inf/(c*f)) + 1)**2 + log(c/delta_star) + 127.317
   ```
 
 | Estimador (Mismas Filas de Entrenamiento) | $R^2$ Externo | RMSE | MAE | Sesgo Medio |
 | :--- | :---: | :---: | :---: | :---: |
-| **Ecuación Seleccionada (4 parám.)** | **`0.7188`** | **`3.2453`** | **`2.4813`** | `-1.9051` |
+| **Ecuación Seleccionada (2 parám.)** | **`0.7154`** | **`3.2650`** | **`2.2445`** | `-1.6734` |
 | Gradient Boosting (`GBM`) | `0.8650` | `2.2487` | `1.7691` | `-1.3338` |
 | Random Forest (`RF`) | `0.8322` | `2.5068` | `1.9369` | `-1.5597` |
 | Red Neuronal (`MLP`) | `0.5780` | `3.9754` | `3.2832` | `-3.2036` |
-| Regresión Lineal (`Ridge`) | `0.7153` | `3.2655` | `2.5612` | `0.635` |
+| Regresión Lineal (`Ridge`) | `0.7153` | `3.2655` | `2.5612` | `0.6350` |
 
 ## Diagnóstico Gráfico Fuera de Muestra
 

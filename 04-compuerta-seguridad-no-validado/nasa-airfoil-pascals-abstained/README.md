@@ -13,20 +13,20 @@
 - **[Monografía en Español (`Formuladora_Monografia_nasa_airfoil_pascals_ood_es.pdf`)](./Formuladora_Monografia_nasa_airfoil_pascals_ood_es.pdf)**
 - **[Monografia em Português do Brasil (`Formuladora_Monografia_nasa_airfoil_pascals_ood_pt_BR.pdf`)](./Formuladora_Monografia_nasa_airfoil_pascals_ood_pt_BR.pdf)**
 - **[Technical Monograph in English (`Formuladora_Monografia_nasa_airfoil_pascals_ood_en.pdf`)](./Formuladora_Monografia_nasa_airfoil_pascals_ood_en.pdf)**
-- **Expediente Auditable (`JSON` + `SHA-256`):** [`formuladora_dossier.json`](./formuladora_dossier.json) (`d74a6d23bf92b3a9d6796cf3...`)
+- **Expediente Auditable (`JSON` + `SHA-256`):** [`formuladora_dossier.json`](./formuladora_dossier.json) (`f9e4f08b1fac874efe7eff66...`)
 
 ## Síntesis Física y Contraste Simétrico (`sealed_ood_extrapolation`)
 
 - **Dictamen:** `NO VALIDADO — Código Bloqueado`
-- **Parámetros Calibrados:** `6` | **Variables Activas:** `U_inf, alpha, c, delta_star, f`
+- **Parámetros Calibrados:** `2` | **Variables Activas:** `U_inf, c, delta_star, f`
 - **Ecuación Operativa (Unidades de Ingeniería):**
   ```text
-  p_rms [Pa] = 5.78312*U_inf*(0.962913 - 0.958442*exp(15.2584*(-log(c*f/U_inf) + c*f/U_inf)/((1.00594 - 0.0174533*alpha)*(-c/delta_star - 10.6986))))*(exp(15.2584*(-log(c*f/U_inf) + c*f/U_inf)/((1.00594 - 0.0174533*alpha)*(-c/delta_star - 10.6986))) + 0.0386954)
+  p_rms [Pa] = 1.05235*U_inf/sqrt(0.749293*U_inf/(c*f) + c*delta_star*f**2/U_inf**2)
   ```
 
 | Estimador (Mismas Filas de Entrenamiento) | $R^2$ Externo | RMSE | MAE | Sesgo Medio |
 | :--- | :---: | :---: | :---: | :---: |
-| **Ecuación Seleccionada (6 parám.)** | **`-0.6525`** | **`23.1328`** | **`15.9836`** | `-12.7636` |
+| **Ecuación Seleccionada (2 parám.)** | **`-1.4105`** | **`27.9391`** | **`19.2249`** | `-14.6517` |
 | Gradient Boosting (`GBM`) | `0.6963` | `9.9173` | `6.9238` | `-5.2412` |
 | Random Forest (`RF`) | `0.7591` | `8.8326` | `6.5098` | `-4.6028` |
 | Red Neuronal (`MLP`) | `0.9364` | `4.5402` | `3.4412` | `-2.0603` |
@@ -38,4 +38,4 @@
 
 ## Bloqueo Preventivo de Código Ejecutable
 
-> Al no superarse la validación cuantitativa fuera de muestra (`NO_VALIDADO`) (en interpolación `sealed_id_test` alcanzó $R^2 = 0.4818$, pero cayó en extrapolación `sealed_ood_extrapolation` a $R^2 = -0.6525$), se bloqueó preventivamente la emisión de subdirectorios ejecutables (`plc-iec61131/`, `c99/`, `fmu/`, `matlab-mex/`, `python/`, `excel-vba/`), conservando únicamente las monografías de diagnóstico físico.
+> Al no superarse la validación cuantitativa fuera de muestra (`NO_VALIDADO`), se bloqueó preventivamente la emisión de subdirectorios ejecutables (`plc-iec61131/`, `c99/`, `fmu/`, `matlab-mex/`, `python/`, `excel-vba/`), conservando únicamente las monografías de diagnóstico físico.

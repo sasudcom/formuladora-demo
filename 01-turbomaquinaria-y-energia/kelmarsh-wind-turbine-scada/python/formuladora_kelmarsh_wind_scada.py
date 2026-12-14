@@ -1,7 +1,7 @@
 """
 SASUD — Sistemas Avanzados de Sudameira | Servicio: Formuladora
 Módulo Python Determinista Autocontenido: formuladora_kelmarsh_wind_scada.py
-Caso: kelmarsh_wind_scada | SHA-256 Expediente: ccc113ab043311e77d404a92410eb43750772e9bc42d42bfe32f31aef757cbad
+Caso: kelmarsh_wind_scada | SHA-256 Expediente: 68e7b435dfe88bb8773f58e108051afebf42c41c7b019a5050acf172e6bfe5bb
 
 Códigos de calidad (`quality_code`):
   0 = OK
@@ -17,7 +17,7 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 import math
 
-DOSSIER_SHA256 = 'ccc113ab043311e77d404a92410eb43750772e9bc42d42bfe32f31aef757cbad'
+DOSSIER_SHA256 = '68e7b435dfe88bb8773f58e108051afebf42c41c7b019a5050acf172e6bfe5bb'
 NOMINAL_DT_S = 600.0
 SAFE_DEFAULT_OUT = 494.45598000000007
 IS_STATEFUL = False
@@ -54,13 +54,15 @@ def step(state: FormuladoraState, in_T_amb: float, in_v_wind: float, dt_scan_s: 
     si_v_wind_raw = in_v_wind
     state.initialized = True
     domain_fault = False
-    t_ssa_0 = ((si_v_wind_raw) / 6.1655)
-    if not math.isfinite(t_ssa_0):
-        domain_fault = True
-    g_den_1 = (38.01339025 * (0.31414893662522925 + (t_ssa_0 * (((si_T_amb_raw) / 283.75) - 0.6126119587564235))))
+    g_den_1 = (si_T_amb_raw * 234.37155758637496)
     if (not math.isfinite(g_den_1)) or abs(g_den_1) <= 1e-15:
         domain_fault = True; g_den_1 = 1.0
-    y_si_out = (((-(((574426.3201266294 * (si_v_wind_raw * si_v_wind_raw)) * (0.40076814952462025 - t_ssa_0))))) / g_den_1)
+    g_th_2 = (((48.081555401696 * (si_v_wind_raw * si_v_wind_raw * si_v_wind_raw))) / g_den_1)
+    if not math.isfinite(g_th_2):
+        domain_fault = True; g_th_2 = 0.0
+    else:
+        g_th_2 = max(-40.0, min(40.0, g_th_2))
+    y_si_out = ((3112891.7683530645 * math.tanh(g_th_2)) - 35750.38624651086)
     if not math.isfinite(y_si_out):
         domain_fault = True
     if domain_fault:

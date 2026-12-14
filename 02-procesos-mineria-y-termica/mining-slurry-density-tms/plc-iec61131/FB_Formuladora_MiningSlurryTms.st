@@ -1,7 +1,7 @@
 (* ============================================================================ *)
 (* SASUD — Sistemas Avanzados de Sudameira | Servicio: Formuladora              *)
 (* Bloque Funcional Determinista IEC 61131-3: FB_Formuladora_MiningSlurryTms    *)
-(* Caso: mining_slurry_tms | SHA-256 Expediente: d2a2ac134fb80d413904bfc4... *)
+(* Caso: mining_slurry_tms | SHA-256 Expediente: e8b00d2e088d86d3349fcb81... *)
 (* Códigos de calidad (iQualityCode):                                           *)
 (*   0 = OK                  1 = NAN_OR_INF_HOLD     2 = OUT_OF_RANGE_HOLD      *)
 (*   3 = DOMAIN_GUARD_HOLD   4 = DT_MISMATCH_HOLD                               *)
@@ -29,6 +29,7 @@ VAR
     si_Q_pulp_raw : LREAL := 0.0;
     si_dP_exc_raw : LREAL := 0.0;
     si_dP_fric_raw : LREAL := 0.0;
+    g_den_1 : LREAL := 0.0;
     y_si_out : LREAL := 0.0;
     rOutCandidate : LREAL := 0.0;
 END_VAR
@@ -68,7 +69,9 @@ ELSE
     xInitialized := TRUE;
 
     (* 5. Evaluación SSA con guardas de dominio matemático *)
-    y_si_out := ((0.06491090917609064 * si_Q_pulp_raw) * (si_dP_exc_raw - (0.3383334484578687 * si_dP_fric_raw)));
+    g_den_1 := si_dP_exc_raw;
+    IF (g_den_1 <> g_den_1) OR (ABS(g_den_1) <= 1.0E-15) THEN xDomainFault := TRUE; g_den_1 := 1.0; END_IF;
+    y_si_out := (((0.0649109093420207 * si_Q_pulp_raw) * si_dP_exc_raw) * ABS((((si_dP_exc_raw - (0.3383334553898627 * si_dP_fric_raw))) / g_den_1)));
     IF (NOT xDomainFault) AND (y_si_out = y_si_out) AND (ABS(y_si_out) < 1.0E300) THEN
         rOutCandidate := (y_si_out - 0.0) / 0.2777777777777778;
         IF (rOutCandidate = rOutCandidate) AND (ABS(rOutCandidate) < 1.0E300) AND (rOutCandidate >= 0.0) AND (rOutCandidate <= 6408.557999999999) THEN

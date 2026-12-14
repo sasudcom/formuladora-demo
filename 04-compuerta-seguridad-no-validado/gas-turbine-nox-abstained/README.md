@@ -13,20 +13,20 @@
 - **[Monografía en Español (`Formuladora_Monografia_gas_turbine_nox_es.pdf`)](./Formuladora_Monografia_gas_turbine_nox_es.pdf)**
 - **[Monografia em Português do Brasil (`Formuladora_Monografia_gas_turbine_nox_pt_BR.pdf`)](./Formuladora_Monografia_gas_turbine_nox_pt_BR.pdf)**
 - **[Technical Monograph in English (`Formuladora_Monografia_gas_turbine_nox_en.pdf`)](./Formuladora_Monografia_gas_turbine_nox_en.pdf)**
-- **Expediente Auditable (`JSON` + `SHA-256`):** [`formuladora_dossier.json`](./formuladora_dossier.json) (`694dd427a6d27d954ee7b0be...`)
+- **Expediente Auditable (`JSON` + `SHA-256`):** [`formuladora_dossier.json`](./formuladora_dossier.json) (`ea290711c2471ee7e65c53b7...`)
 
 ## Síntesis Física y Contraste Simétrico (`test_future`)
 
 - **Dictamen:** `NO VALIDADO — Código Bloqueado`
-- **Parámetros Calibrados:** `2` | **Variables Activas:** `AT, AT_lpf, TEY`
+- **Parámetros Calibrados:** `5` | **Variables Activas:** `AH, AP, AT, AT_lpf, GTEP, TIT`
 - **Ecuación Operativa (Unidades de Ingeniería):**
   ```text
-  NOX [mg/m3] = 0.497591*TEY + 66.5678*(-0.00747496*TEY + 7.25373e+9*(1.38811e-10*(AT + 273.15)**4 + 1.17414e-5*(AT_lpf + 273.15)**2)/((AT_lpf + 273.15)**4*(0.00747496*TEY + 1.91365e-20*(AT + 273.15)**4*(AT_lpf + 273.15)**4)))*(0.00747496*TEY - 2.20997 + 1.45075e+10*(1.38811e-10*(AT + 273.15)**4 + 1.17414e-5*(AT_lpf + 273.15)**2)/((AT_lpf + 273.15)**4*(0.00747496*TEY + 1.91365e-20*(AT + 273.15)**4*(AT_lpf + 273.15)**4)))
+  NOX [mg/m3] = 0.00929463*((TIT + 273.15)/(AT + 273.15))**4.5*exp(-0.00197757*AH)/((GTEP/AP)**0.576061*((AT_lpf + 273.15)/(AT + 273.15))**2.48939)
   ```
 
 | Estimador (Mismas Filas de Entrenamiento) | $R^2$ Externo | RMSE | MAE | Sesgo Medio |
 | :--- | :---: | :---: | :---: | :---: |
-| **Ecuación Seleccionada (2 parám.)** | **`-0.3456`** | **`12.2689`** | **`11.0560`** | `-10.1153` |
+| **Ecuación Seleccionada (5 parám.)** | **`-0.1139`** | **`11.1627`** | **`9.3540`** | `-7.5943` |
 | Gradient Boosting (`GBM`) | `-0.2822` | `11.9764` | `10.6939` | `-9.2151` |
 | Random Forest (`RF`) | `-0.2525` | `11.8370` | `10.3295` | `-9.6558` |
 | Red Neuronal (`MLP`) | `-0.7178` | `13.8625` | `11.2344` | `-9.6859` |

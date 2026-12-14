@@ -13,24 +13,24 @@
 - **[Monografía en Español (`Formuladora_Monografia_pipe_pressure_drop_es.pdf`)](./Formuladora_Monografia_pipe_pressure_drop_es.pdf)**
 - **[Monografia em Português do Brasil (`Formuladora_Monografia_pipe_pressure_drop_pt_BR.pdf`)](./Formuladora_Monografia_pipe_pressure_drop_pt_BR.pdf)**
 - **[Technical Monograph in English (`Formuladora_Monografia_pipe_pressure_drop_en.pdf`)](./Formuladora_Monografia_pipe_pressure_drop_en.pdf)**
-- **Expediente Auditable (`JSON` + `SHA-256`):** [`formuladora_dossier.json`](./formuladora_dossier.json) (`e0ca27a7c428cfb89ccce786...`)
+- **Expediente Auditable (`JSON` + `SHA-256`):** [`formuladora_dossier.json`](./formuladora_dossier.json) (`276470f4bd24bf9bed33860c...`)
 
 ## Síntesis Física y Contraste Simétrico (`sealed_ood_extrapolation`)
 
 - **Dictamen:** `VALIDADO`
-- **Parámetros Calibrados:** `5` | **Variables Activas:** `D, L, Q, epsilon, mu, rho`
+- **Parámetros Calibrados:** `4` | **Variables Activas:** `D, L, Q, epsilon, mu, rho`
 - **Ecuación Operativa (Unidades de Ingeniería):**
   ```text
-  delta_p [Pa] = 1.35785*L*Q**2*rho/(D**5*log(0.198543*(epsilon/D)**1.09788 + 4.40011*(D*mu/(Q*rho))**0.982414)**2)
+  delta_p [Pa] = 1.12632*L*Q**2*rho/(D**5*log(4.31878*(D*mu/(Q*rho))**0.909251 + 0.219916*epsilon/D)**2)
   ```
 
 | Estimador (Mismas Filas de Entrenamiento) | $R^2$ Externo | RMSE | MAE | Sesgo Medio |
 | :--- | :---: | :---: | :---: | :---: |
-| **Ecuación Seleccionada (5 parám.)** | **`0.9999`** | **`1541.47`** | **`730.35`** | `109.99` |
-| Gradient Boosting (`GBM`) | `0.1639` | `145011.42` | `73347.74` | `36702.99` |
-| Random Forest (`RF`) | `0.1028` | `150218.79` | `84178.83` | `21744.35` |
-| Red Neuronal (`MLP`) | `0.9067` | `48451.91` | `16845.09` | `13203.30` |
-| Regresión Lineal (`Ridge`) | `0.9510` | `35106.78` | `10698.07` | `8748.50` |
+| **Ecuación Seleccionada (4 parám.)** | **`0.9997`** | **`2550.5244`** | **`893.5049`** | `453.1970` |
+| Gradient Boosting (`GBM`) | `0.1639` | `145011.4202` | `73347.7428` | `36702.9947` |
+| Random Forest (`RF`) | `0.1028` | `150218.7886` | `84178.8334` | `21744.3502` |
+| Red Neuronal (`MLP`) | `0.9067` | `48451.9094` | `16845.0941` | `13203.2998` |
+| Regresión Lineal (`Ridge`) | `0.9510` | `35106.7818` | `10698.0729` | `8748.5046` |
 
 ## Diagnóstico Gráfico Fuera de Muestra
 

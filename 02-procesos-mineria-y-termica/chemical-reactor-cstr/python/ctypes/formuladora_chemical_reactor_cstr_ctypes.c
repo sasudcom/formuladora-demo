@@ -1,5 +1,5 @@
 /* SASUD — Sistemas Avanzados de Sudameira | Servicio: Formuladora */
-/* Puente C99 para Python ctypes / FFI: formuladora_chemical_reactor_cstr_ctypes.c | SHA-256: 480ca7524bcc7036600797c1 */
+/* Puente C99 para Python ctypes / FFI: formuladora_chemical_reactor_cstr_ctypes.c | SHA-256: 041a32a33acf17f638f4063b */
 #if defined(__has_include) && __has_include("../../c99/formuladora_chemical_reactor_cstr.h")
 #include "../../c99/formuladora_chemical_reactor_cstr.h"
 #else

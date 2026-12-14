@@ -1,7 +1,7 @@
 """
 SASUD — Sistemas Avanzados de Sudameira | Servicio: Formuladora
 Módulo Python Determinista Autocontenido: formuladora_heat_exchanger_deadtime.py
-Caso: heat_exchanger_deadtime | SHA-256 Expediente: 4e17782752405ba8b617e5deaa8d48f6460d5e81416396a8d176c929f87b86e8
+Caso: heat_exchanger_deadtime | SHA-256 Expediente: 6bc053c8bd618c30bb739f42fe8d2672bca44d69403e39cac288d48e15792f81
 
 Códigos de calidad (`quality_code`):
   0 = OK
@@ -17,7 +17,7 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 import math
 
-DOSSIER_SHA256 = '4e17782752405ba8b617e5deaa8d48f6460d5e81416396a8d176c929f87b86e8'
+DOSSIER_SHA256 = '6bc053c8bd618c30bb739f42fe8d2672bca44d69403e39cac288d48e15792f81'
 NOMINAL_DT_S = 10.0
 SAFE_DEFAULT_OUT = 1577.43065
 IS_STATEFUL = True
@@ -96,23 +96,16 @@ def step(state: FormuladoraState, in_T_cold_in: float, in_T_hot_in: float, in_m_
         read_fifo_m_dot_hot = (state.head_fifo_m_dot_hot + 1) % 7
         si_m_dot_hot = state.buf_fifo_m_dot_hot[read_fifo_m_dot_hot]
     domain_fault = False
-    g_rpb_1 = ((si_m_dot_cold_raw) / 6.749485)
-    if (not math.isfinite(g_rpb_1)) or g_rpb_1 <= 1.0e-18:
-        domain_fault = True; g_rpb_1 = 1.0
-    if abs((0.6015863355488338) * math.log(g_rpb_1)) > 80.0:
-        domain_fault = True; g_rpb_1 = 1.0
+    g_den_1 = si_m_dot_cold_raw
+    if (not math.isfinite(g_den_1)) or abs(g_den_1) <= 1e-15:
+        domain_fault = True; g_den_1 = 1.0
     g_den_2 = si_m_dot_hot
     if (not math.isfinite(g_den_2)) or abs(g_den_2) <= 1e-15:
         domain_fault = True; g_den_2 = 1.0
-    g_rpb_3 = ((4.017725) / g_den_2)
-    if (not math.isfinite(g_rpb_3)) or g_rpb_3 <= 1.0e-18:
-        domain_fault = True; g_rpb_3 = 1.0
-    if abs((0.5768235607179066) * math.log(g_rpb_3)) > 80.0:
-        domain_fault = True; g_rpb_3 = 1.0
-    g_ex_4 = (-(((2.2896685764551665 * math.pow(g_rpb_1, 0.6015863355488338)) * math.pow(g_rpb_3, 0.5768235607179066))))
-    if (not math.isfinite(g_ex_4)) or abs(g_ex_4) > 80.0:
-        domain_fault = True; g_ex_4 = 0.0
-    y_si_out = (-((((3747.6878098016027 * si_m_dot_hot) * (1.0 - math.exp(g_ex_4))) * (si_T_cold_in_raw - si_T_hot_in))))
+    g_den_3 = (((7.40586205491677e-05) / g_den_1) + ((0.0002528771381086212) / g_den_2))
+    if (not math.isfinite(g_den_3)) or abs(g_den_3) <= 1e-15:
+        domain_fault = True; g_den_3 = 1.0
+    y_si_out = (((-((si_T_cold_in_raw - si_T_hot_in)))) / g_den_3)
     if not math.isfinite(y_si_out):
         domain_fault = True
     if domain_fault:

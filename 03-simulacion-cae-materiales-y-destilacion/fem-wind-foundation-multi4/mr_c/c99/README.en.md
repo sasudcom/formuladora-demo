@@ -7,7 +7,7 @@
 **SASUD — Sistemas Avanzados de Sudameira | Service: Formuladora**  
 - **Case:** `fem_wind_foundation_mr_c` — CAE / 3D Finite Element Simulation — Coupled Circular Wind Foundation Bending Moments — Mr_c
 - **Header:** `formuladora_fem_wind_foundation_mr_c.h` (header-only ISO C99, `extern "C"` C++ ready, zero heap allocation)
-- **Dossier SHA-256 Fingerprint:** `a6d27baa1d1579e139e0e903e8b785151f04d8ae5ed9695923b8a5f21b517526`
+- **Dossier SHA-256 Fingerprint:** `6cce0cd49d212710b4f957856704d3eb1ca4f8cc14fcabc27b0456e0da64dfac`
 
 ---
 
@@ -21,6 +21,7 @@
 | C Parameter | Source Tag | Unit | Validated Range | Description |
 | :--- | :--- | :---: | :--- | :--- |
 | `in_Dbot` | `Dbot` | `m` | `[16.94, 23.06]` | Circular foundation base diameter |
+| `in_Econc` | `Econc` | `MPa` | `[29930, 37070]` | Reinforced concrete elastic modulus |
 | `in_Esoil` | `Esoil` | `MPa` | `[24.0645, 119.487]` | Foundation soil elastic modulus |
 | `in_H1` | `H1` | `m` | `[0.792, 1.608]` | Foundation perimeter edge thickness |
 | `in_N` | `N` | `kN` | `[1976.09, 4414.74]` | Wind-turbine vertical axial load |
@@ -36,7 +37,7 @@ int main(void) {
     formuladora_fem_wind_foundation_mr_c_state_t st;
     int q = -1;
     formuladora_fem_wind_foundation_mr_c_init(&st, 1.56494);
-    double y = formuladora_fem_wind_foundation_mr_c_step(&st, 20, 75, 1.6, 2000, 18, 1, false, &q);
+    double y = formuladora_fem_wind_foundation_mr_c_step(&st, 20, 30000, 75, 1.6, 2000, 18, 1, false, &q);
     printf("y = %.9g [MN*m/m] (quality = %d)\n", y, q);
     return 0;
 }
@@ -47,11 +48,11 @@ gcc -std=c99 -O2 -Wall -Wextra -Werror main.c -lm -o app
 ```
 
 ## 4. Deterministic Verification Vectors
-| Quantile | Inputs (`in_Dbot` [m], `in_Esoil` [MPa], `in_H1` [m], `in_N` [kN], `in_ecc` [m]) | `double` Output (64-bit) (`MN*m/m`) | `float` Output (32-bit) (`MN*m/m`) |
+| Quantile | Inputs (`in_Dbot` [m], `in_Econc` [MPa], `in_Esoil` [MPa], `in_H1` [m], `in_N` [kN], `in_ecc` [m]) | `double` Output (64-bit) (`MN*m/m`) | `float` Output (32-bit) (`MN*m/m`) |
 | :--- | :--- | ---: | ---: |
-| **P10** | `in_Dbot=23`, `in_Esoil=25`, `in_H1=1.2`, `in_N=2000`, `in_ecc=0` | `0.18336995` | `0.1833699` |
-| **P50** | `in_Dbot=20`, `in_Esoil=75`, `in_H1=1.6`, `in_N=2000`, `in_ecc=18` | `1.56981959` | `1.56982` |
-| **P90** | `in_Dbot=23`, `in_Esoil=25`, `in_H1=1.2`, `in_N=2000`, `in_ecc=26` | `2.8360954` | `2.836096` |
+| **P10** | `in_Dbot=23`, `in_Econc=37000`, `in_Esoil=25`, `in_H1=1.2`, `in_N=2000`, `in_ecc=0` | `0.09907415` | `0.09907416` |
+| **P50** | `in_Dbot=20`, `in_Econc=30000`, `in_Esoil=75`, `in_H1=1.6`, `in_N=2000`, `in_ecc=18` | `1.67699433` | `1.676994` |
+| **P90** | `in_Dbot=23`, `in_Econc=37000`, `in_Esoil=25`, `in_H1=1.2`, `in_N=2000`, `in_ecc=26` | `2.78955608` | `2.789556` |
 
 
 ### Stateless Ultra-Lean Variant (`formuladora_fem_wind_foundation_mr_c_lean.h`)

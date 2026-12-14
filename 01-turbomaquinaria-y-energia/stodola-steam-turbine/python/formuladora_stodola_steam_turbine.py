@@ -1,7 +1,7 @@
 """
 SASUD — Sistemas Avanzados de Sudameira | Servicio: Formuladora
 Módulo Python Determinista Autocontenido: formuladora_stodola_steam_turbine.py
-Caso: stodola_steam_turbine | SHA-256 Expediente: 4be902b4468c200802a88bdb610b11fec580952d475dc2cd0e0c107a5e02c6dc
+Caso: stodola_steam_turbine | SHA-256 Expediente: 6bdca9c28dcabed91cc2473fd0a68c3563ac95ab30fd414c8f3b794e04a6e5c2
 
 Códigos de calidad (`quality_code`):
   0 = OK
@@ -17,7 +17,7 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 import math
 
-DOSSIER_SHA256 = '4be902b4468c200802a88bdb610b11fec580952d475dc2cd0e0c107a5e02c6dc'
+DOSSIER_SHA256 = '6bdca9c28dcabed91cc2473fd0a68c3563ac95ab30fd414c8f3b794e04a6e5c2'
 NOMINAL_DT_S = 1.0
 SAFE_DEFAULT_OUT = 3.4436868063676824
 IS_STATEFUL = False
@@ -66,32 +66,25 @@ def step(state: FormuladoraState, in_x1: float, in_x2: float, in_x3: float, in_x
     si_x4_raw = in_x4
     state.initialized = True
     domain_fault = False
-    g_den_1 = si_x2_raw
-    if (not math.isfinite(g_den_1)) or abs(g_den_1) <= 1e-15:
-        domain_fault = True; g_den_1 = 1.0
-    t_ssa_0 = ((si_x1_raw) / g_den_1)
-    if not math.isfinite(t_ssa_0):
-        domain_fault = True
-    g_sq_2 = si_x1_raw
+    g_sq_1 = si_x1_raw
+    if (not math.isfinite(g_sq_1)) or g_sq_1 < (-1e-12):
+        domain_fault = True; g_sq_1 = 0.0
+    elif g_sq_1 < 0.0:
+        g_sq_1 = 0.0
+    g_sq_2 = si_x3_raw
     if (not math.isfinite(g_sq_2)) or g_sq_2 < (-1e-12):
         domain_fault = True; g_sq_2 = 0.0
     elif g_sq_2 < 0.0:
         g_sq_2 = 0.0
-    g_sq_3 = si_x3_raw
-    if (not math.isfinite(g_sq_3)) or g_sq_3 < (-1e-12):
-        domain_fault = True; g_sq_3 = 0.0
-    elif g_sq_3 < 0.0:
-        g_sq_3 = 0.0
-    g_den_4 = (t_ssa_0 - 0.9501245593975466)
-    if (not math.isfinite(g_den_4)) or abs(g_den_4) <= 1e-15:
-        domain_fault = True; g_den_4 = 1.0
-    g_den_5 = (si_x2_raw * si_x2_raw)
-    if (not math.isfinite(g_den_5)) or abs(g_den_5) <= 1e-15:
-        domain_fault = True; g_den_5 = 1.0
-    g_den_6 = ((((si_x1_raw * si_x1_raw)) / g_den_5) - 0.27954503010590015)
-    if (not math.isfinite(g_den_6)) or abs(g_den_6) <= 1e-15:
-        domain_fault = True; g_den_6 = 1.0
-    y_si_out = (((si_x4_raw * math.sqrt(g_sq_2)) * math.sqrt(g_sq_3)) * (((((0.6810405703093613 * t_ssa_0) - 0.6569166186078248)) / g_den_4) - ((0.3088361791192223) / g_den_6)))
+    g_den_3 = (si_x1_raw * si_x1_raw)
+    if (not math.isfinite(g_den_3)) or abs(g_den_3) <= 1e-15:
+        domain_fault = True; g_den_3 = 1.0
+    g_sq_4 = (0.46188615970594243 - (((0.46192595592167457 * (si_x2_raw * si_x2_raw))) / g_den_3))
+    if (not math.isfinite(g_sq_4)) or g_sq_4 < (-1e-12):
+        domain_fault = True; g_sq_4 = 0.0
+    elif g_sq_4 < 0.0:
+        g_sq_4 = 0.0
+    y_si_out = (((si_x4_raw * math.sqrt(g_sq_1)) * math.sqrt(g_sq_2)) * math.sqrt(g_sq_4))
     if not math.isfinite(y_si_out):
         domain_fault = True
     if domain_fault:

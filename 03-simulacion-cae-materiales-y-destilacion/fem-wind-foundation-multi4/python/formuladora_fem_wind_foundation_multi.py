@@ -1,14 +1,14 @@
 """
 SASUD — Sistemas Avanzados de Sudameira | Servicio: Formuladora
 Módulo Python Multi-Salida Unificado: formuladora_fem_wind_foundation_multi.py
-SHA-256 Combinado: 616ee207d7f40726d67da9496baf3a92541f8cf6cc88de85a8745bcfd4adee35
+SHA-256 Combinado: f2ae9e790a07dea5523bcfdf3277741341bdbbedabe3142594ad8f863d804c17
 """
 from __future__ import annotations
 import importlib.util
 from pathlib import Path
 import sys
 
-COMBINED_SHA256 = '616ee207d7f40726d67da9496baf3a92541f8cf6cc88de85a8745bcfd4adee35'
+COMBINED_SHA256 = 'f2ae9e790a07dea5523bcfdf3277741341bdbbedabe3142594ad8f863d804c17'
 TARGETS = ['Mr_c', 'Mr_t', 'Mt_c', 'Mt_t']
 
 def _load_sub(sub_slug: str, fname: str, name: str):
@@ -40,10 +40,10 @@ def reset_states() -> None:
     for _k in list(_STATES.keys()):
         _STATES[_k] = _SUBMODULES[_k].init_state()
 
-def evaluate_all(in_Dbot: float, in_Esoil: float, in_H1: float, in_N: float, in_ecc: float, in_H2: float, in_gammaG: float, *, dt_scan_s: float = 1.0, reset: bool = False) -> dict[str, tuple[float, int]]:
+def evaluate_all(in_Dbot: float, in_Econc: float, in_Esoil: float, in_H1: float, in_N: float, in_ecc: float, in_H2: float, in_gammaG: float, in_H3: float, *, dt_scan_s: float = 1.0, reset: bool = False) -> dict[str, tuple[float, int]]:
     out: dict[str, tuple[float, int]] = {}
-    out['Mr_c'] = _SUBMODULES['Mr_c'].evaluate(in_Dbot=in_Dbot, in_Esoil=in_Esoil, in_H1=in_H1, in_N=in_N, in_ecc=in_ecc)
-    out['Mr_t'] = _SUBMODULES['Mr_t'].evaluate(in_Dbot=in_Dbot, in_Esoil=in_Esoil, in_H1=in_H1, in_H2=in_H2, in_N=in_N, in_ecc=in_ecc, in_gammaG=in_gammaG)
+    out['Mr_c'] = _SUBMODULES['Mr_c'].evaluate(in_Dbot=in_Dbot, in_Econc=in_Econc, in_Esoil=in_Esoil, in_H1=in_H1, in_N=in_N, in_ecc=in_ecc)
+    out['Mr_t'] = _SUBMODULES['Mr_t'].evaluate(in_Dbot=in_Dbot, in_H1=in_H1, in_H2=in_H2, in_N=in_N, in_ecc=in_ecc, in_gammaG=in_gammaG)
     out['Mt_c'] = _SUBMODULES['Mt_c'].evaluate(in_Dbot=in_Dbot, in_H1=in_H1, in_H2=in_H2, in_N=in_N, in_ecc=in_ecc)
-    out['Mt_t'] = _SUBMODULES['Mt_t'].evaluate(in_Dbot=in_Dbot, in_H1=in_H1, in_H2=in_H2, in_N=in_N, in_ecc=in_ecc)
+    out['Mt_t'] = _SUBMODULES['Mt_t'].evaluate(in_Dbot=in_Dbot, in_H1=in_H1, in_H2=in_H2, in_H3=in_H3, in_N=in_N, in_ecc=in_ecc)
     return out

@@ -1,7 +1,7 @@
 /* ============================================================================ */
 /* SASUD — Sistemas Avanzados de Sudameira | Servicio: Formuladora              */
 /* Cabecera ISO C99 Autocontenida: formuladora_concrete_strength_uci165.h      */
-/* Caso: concrete_strength_uci165 | SHA-256 Expediente: 07636db6bfcdbf6e5728422d... */
+/* Caso: concrete_strength_uci165 | SHA-256 Expediente: aec8bf8755088445bbb8dc8d... */
 /* ============================================================================ */
 #ifndef SASUD_FORMULADORA_CONCRETE_STRENGTH_UCI165_H
 #define SASUD_FORMULADORA_CONCRETE_STRENGTH_UCI165_H
@@ -52,7 +52,7 @@ static inline double formuladora_concrete_strength_uci165_step(formuladora_concr
         if (quality_code != NULL) { *quality_code = (int)FORMULADORA_CONCRETE_STRENGTH_UCI165_QUALITY_NAN_OR_INF_HOLD; }
         return state->last_valid_out;
     }
-    const bool input_out_of_range = ((in_Age < 0.5) || (in_Age > 368.64) || (in_Cement < 97.74) || (in_Cement > 532.26) || (in_Fly_Ash < 0.0) || (in_Fly_Ash > 202.101) || (in_Slag < 0.0) || (in_Slag > 362.99399999999997) || (in_Water < 120.548) || (in_Water > 248.252));
+    const bool input_out_of_range = ((in_Age < 0.0) || (in_Age > 368.64) || (in_Cement < 97.74) || (in_Cement > 532.26) || (in_Fly_Ash < 0.0) || (in_Fly_Ash > 202.101) || (in_Slag < 0.0) || (in_Slag > 362.99399999999997) || (in_Water < 120.548) || (in_Water > 248.252));
 
     const double si_Age_raw = (in_Age * 86400.0);
     const double si_Cement_raw = in_Cement;
@@ -62,20 +62,15 @@ static inline double formuladora_concrete_strength_uci165_step(formuladora_concr
     state->initialized = true;
 
     bool domain_fault = false;
-    const double t_ssa_0 = ((si_Cement_raw + (0.576753060641148 * si_Fly_Ash_raw)) + (0.7457829282053078 * si_Slag_raw));
-    if (!isfinite(t_ssa_0)) { domain_fault = true; }
-    double g_den_1 = (t_ssa_0 + si_Water_raw);
-    if (!isfinite(g_den_1) || fabs(g_den_1) <= 1e-15) { domain_fault = true; g_den_1 = 1.0; }
-    double g_rpb_2 = ((t_ssa_0) / g_den_1);
-    if (!isfinite(g_rpb_2) || g_rpb_2 <= 1.0e-18) { domain_fault = true; g_rpb_2 = 1.0; }
-    if (fabs((3.463700502537962) * log(g_rpb_2)) > 80.0) { domain_fault = true; g_rpb_2 = 1.0; }
-    double g_den_3 = si_Age_raw;
+    double g_sq_1 = ((si_Age_raw) / 2419200.0);
+    if (!isfinite(g_sq_1) || g_sq_1 < (-1e-12)) { domain_fault = true; g_sq_1 = 0.0; } else if (g_sq_1 < 0.0) { g_sq_1 = 0.0; }
+    double g_ex_2 = (-((1.1579294839941203 * sqrt(g_sq_1))));
+    if (!isfinite(g_ex_2) || fabs(g_ex_2) > 80.0) { domain_fault = true; g_ex_2 = 0.0; }
+    double g_den_3 = ((si_Cement_raw + (0.5852999193875796 * si_Fly_Ash_raw)) + (0.7642292806443151 * si_Slag_raw));
     if (!isfinite(g_den_3) || fabs(g_den_3) <= 1e-15) { domain_fault = true; g_den_3 = 1.0; }
-    double g_sq_4 = ((2419200.0) / g_den_3);
-    if (!isfinite(g_sq_4) || g_sq_4 < (-1e-12)) { domain_fault = true; g_sq_4 = 0.0; } else if (g_sq_4 < 0.0) { g_sq_4 = 0.0; }
-    double g_ex_5 = (-((0.4487741833779071 * sqrt(g_sq_4))));
-    if (!isfinite(g_ex_5) || fabs(g_ex_5) > 80.0) { domain_fault = true; g_ex_5 = 0.0; }
-    const double y_si_out = ((244417947.31569383 * pow(g_rpb_2, 3.463700502537962)) * exp(g_ex_5));
+    double g_ex_4 = (((-((2.323077391679051 * si_Water_raw)))) / g_den_3);
+    if (!isfinite(g_ex_4) || fabs(g_ex_4) > 80.0) { domain_fault = true; g_ex_4 = 0.0; }
+    const double y_si_out = ((175803175.88757226 * (1.0 - exp(g_ex_2))) * exp(g_ex_4));
     if (!isfinite(y_si_out)) { domain_fault = true; }
     if (domain_fault) {
         if (quality_code != NULL) { *quality_code = (int)FORMULADORA_CONCRETE_STRENGTH_UCI165_QUALITY_DOMAIN_GUARD_HOLD; }

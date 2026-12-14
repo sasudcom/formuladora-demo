@@ -13,24 +13,24 @@
 - **[Monografía en Español (`Formuladora_Monografia_heat_exchanger_deadtime_es.pdf`)](./Formuladora_Monografia_heat_exchanger_deadtime_es.pdf)**
 - **[Monografia em Português do Brasil (`Formuladora_Monografia_heat_exchanger_deadtime_pt_BR.pdf`)](./Formuladora_Monografia_heat_exchanger_deadtime_pt_BR.pdf)**
 - **[Technical Monograph in English (`Formuladora_Monografia_heat_exchanger_deadtime_en.pdf`)](./Formuladora_Monografia_heat_exchanger_deadtime_en.pdf)**
-- **Expediente Auditable (`JSON` + `SHA-256`):** [`formuladora_dossier.json`](./formuladora_dossier.json) (`4e17782752405ba8b617e5de...`)
+- **Expediente Auditable (`JSON` + `SHA-256`):** [`formuladora_dossier.json`](./formuladora_dossier.json) (`6bc053c8bd618c30bb739f42...`)
 
 ## Síntesis Física y Contraste Simétrico (`sealed_ood_extrapolation`)
 
 - **Dictamen:** `VALIDADO`
-- **Parámetros Calibrados:** `4` | **Variables Activas:** `T_cold_in, T_hot_in, m_dot_cold, m_dot_hot`
+- **Parámetros Calibrados:** `2` | **Variables Activas:** `T_cold_in, T_hot_in, m_dot_cold, m_dot_hot`
 - **Ecuación Operativa (Unidades de Ingeniería):**
   ```text
-  Q_duty [kW] = 3.74769*m_dot_hot*(1 - exp(-1.61915*m_dot_cold**0.601586*(1/m_dot_hot)**0.576824))*(-T_cold_in + T_hot_in)
+  Q_duty [kW] = 0.001*(-T_cold_in + T_hot_in)/(0.000252877/m_dot_hot + 7.40587e-5/m_dot_cold)
   ```
 
 | Estimador (Mismas Filas de Entrenamiento) | $R^2$ Externo | RMSE | MAE | Sesgo Medio |
 | :--- | :---: | :---: | :---: | :---: |
-| **Ecuación Seleccionada (4 parám.)** | **`0.9920`** | **`60.6506`** | **`33.9235`** | `5.1227` |
-| Gradient Boosting (`GBM`) | `0.4390` | `507.48` | `376.94` | `363.72` |
-| Random Forest (`RF`) | `0.3965` | `526.35` | `394.30` | `382.68` |
-| Red Neuronal (`MLP`) | `0.9034` | `210.54` | `157.86` | `144.82` |
-| Regresión Lineal (`Ridge`) | `0.9448` | `159.14` | `116.23` | `99.0625` |
+| **Ecuación Seleccionada (2 parám.)** | **`0.9916`** | **`62.0239`** | **`34.8515`** | `9.3178` |
+| Gradient Boosting (`GBM`) | `0.4390` | `507.4790` | `376.9372` | `363.7168` |
+| Random Forest (`RF`) | `0.3965` | `526.3545` | `394.3010` | `382.6840` |
+| Red Neuronal (`MLP`) | `0.9034` | `210.5421` | `157.8569` | `144.8181` |
+| Regresión Lineal (`Ridge`) | `0.9448` | `159.1440` | `116.2304` | `99.0625` |
 
 ## Diagnóstico Gráfico Fuera de Muestra
 
