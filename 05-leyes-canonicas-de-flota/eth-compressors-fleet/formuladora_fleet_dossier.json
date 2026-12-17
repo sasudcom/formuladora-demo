@@ -1,0 +1,377 @@
+{
+  "organization": "SASUD — Sistemas Avanzados de Sudameira",
+  "service": "Formuladora",
+  "mode": "fleet_canonical_law",
+  "case_id": "r5_eth_exp_compressors",
+  "title": "Banco experimental de compresores reciprocantes multi-refrigerante (18 configuraciones)",
+  "validation_mode": "random",
+  "target_loss_mode": "mse",
+  "out_of_range_policy": "hold",
+  "languages": [
+    "es",
+    "pt-BR",
+    "en"
+  ],
+  "fleet_dossier_sha256": "d90cb3bd006fdd8909a80b4442258499526a529c16d94e7ee0e48f69169ca258",
+  "validation_verdict": {
+    "verdict_code": "VALIDADO",
+    "allow_code_emission": true,
+    "selection_intra_median_r2": 0.97286,
+    "selection_intra_p10_r2": 0.81295,
+    "sealed_ood_median_r2": 0.89692,
+    "sealed_ood_worst_r2": 0.87639,
+    "blocking_reasons": []
+  },
+  "selected_formula": {
+    "expression_si": "c0*(-c_cl*(p_dis/p_suc - 1.0) + 1.0) - c_T*(T_suc/ref_T_suc - 1.0) - k_leak*(p_dis - p_suc)",
+    "formula_plant_units": null,
+    "equations_latex": {},
+    "used_features": [
+      "p_suc",
+      "p_dis",
+      "T_suc"
+    ],
+    "target_variable": "eta_vol",
+    "target_unit": "1",
+    "n_class_params": 3,
+    "n_asset_params": 1,
+    "class_params_frozen": [
+      {
+        "name": "c0",
+        "value_si": 0.9602223005071211,
+        "si_unit": "1"
+      },
+      {
+        "name": "c_T",
+        "value_si": -0.30661166984680976,
+        "si_unit": "1"
+      },
+      {
+        "name": "k_leak",
+        "value_si": 5.0249049856064166e-08,
+        "si_unit": "m*kg^-1*s^2"
+      }
+    ],
+    "asset_params_spec": [
+      {
+        "name": "c_cl",
+        "si_unit": "1",
+        "fleet_min_si": 0.023774686951422055,
+        "fleet_max_si": 0.037858225539920444,
+        "commissioning_min_si": 0.017944569442124934,
+        "commissioning_max_si": 0.060459182206446145,
+        "hard_min_si": 0.0,
+        "hard_max_si": 0.3
+      }
+    ],
+    "inputs_envelope": [
+      {
+        "name": "p_suc",
+        "c_name": "in_p_suc",
+        "unit": "bar",
+        "valid_min_plant": 0.4726,
+        "valid_max_plant": 45.2266
+      },
+      {
+        "name": "p_dis",
+        "c_name": "in_p_dis",
+        "unit": "bar",
+        "valid_min_plant": 2.1003,
+        "valid_max_plant": 95.1423
+      },
+      {
+        "name": "T_suc",
+        "c_name": "in_T_suc",
+        "unit": "degC",
+        "valid_min_plant": 3.4499999999999886,
+        "valid_max_plant": 102.09000000000003
+      }
+    ]
+  },
+  "symmetric_benchmarks": {
+    "intra_fleet_selection": {
+      "selected_fleet_law": {
+        "r2": 0.980946357318094,
+        "rmse": 0.015912550275714643,
+        "mae": 0.01181856875880462,
+        "bias": -7.863274337488029e-05,
+        "median_asset_r2": 0.9728612648216701
+      },
+      "homogeneous_physical_law": {
+        "r2": 0.9535131649251507,
+        "rmse": 0.02485511462322951,
+        "mae": 0.018370246075022804,
+        "bias": -0.0015652405588165608,
+        "median_asset_r2": 0.9044187914690606
+      },
+      "gbm_asset_aware": {
+        "r2": 0.8520614345440403,
+        "rmse": 0.04433957051436716,
+        "mae": 0.026599907647875575,
+        "bias": 0.0002492781178578952,
+        "median_asset_r2": 0.8266417935332909
+      },
+      "gbm_dev": {
+        "r2": 0.8425496050138915,
+        "rmse": 0.04574279081030735,
+        "mae": 0.02574607690413928,
+        "bias": -0.00023065419297491475,
+        "median_asset_r2": 0.8690070006306192
+      },
+      "rf_dev": {
+        "r2": 0.8026464918049441,
+        "rmse": 0.051212173247533736,
+        "mae": 0.031117939015790633,
+        "bias": -0.0015972759983674787,
+        "median_asset_r2": 0.7840783918103766
+      },
+      "mlp_neural": {
+        "r2": -0.7756060653401502,
+        "rmse": 0.15361162750333052,
+        "mae": 0.10228068110733975,
+        "bias": -0.03096782638845697,
+        "median_asset_r2": -1.301387035135638
+      },
+      "ridge_linear": {
+        "r2": 0.4309145634843349,
+        "rmse": 0.0869640018114808,
+        "mae": 0.05963152325360238,
+        "bias": -0.002885766847529694,
+        "median_asset_r2": 0.3115174824166258
+      },
+      "historical_mean": {
+        "r2": -0.008063044961927668,
+        "rmse": 0.11574297140666485,
+        "mae": 0.08294414075394471,
+        "bias": 0.010351429325939162,
+        "median_asset_r2": -1.1283081250622313
+      }
+    },
+    "blind_new_units": {
+      "selected_fleet_law": {
+        "r2": 0.948356042287212,
+        "rmse": 0.020332882195043464,
+        "mae": 0.015177223100883265,
+        "bias": -0.007262073007900662,
+        "median_asset_r2": 0.8969240956291196
+      },
+      "homogeneous_physical_law": {
+        "r2": 0.8933554879578381,
+        "rmse": 0.029218535326831337,
+        "mae": 0.022420714727066724,
+        "bias": -0.020148138925962986,
+        "median_asset_r2": 0.8250065224842883
+      },
+      "gbm_dev_plus_comm": {
+        "r2": 0.800334882176668,
+        "rmse": 0.03997976945393293,
+        "mae": 0.027723456671561997,
+        "bias": -0.0012907294621049491,
+        "median_asset_r2": 0.7233683924279577
+      },
+      "gbm_dev": {
+        "r2": 0.7712489020463574,
+        "rmse": 0.04279280745527747,
+        "mae": 0.03415729953993577,
+        "bias": 0.0037827182915223584,
+        "median_asset_r2": 0.6632618793723792
+      },
+      "rf_dev": {
+        "r2": 0.7390726484707237,
+        "rmse": 0.04570345045545985,
+        "mae": 0.031134339594304866,
+        "bias": 0.0048257239712447535,
+        "median_asset_r2": 0.6655779576620305
+      },
+      "mlp_neural": {
+        "r2": 0.7692070768988043,
+        "rmse": 0.042983366798913736,
+        "mae": 0.03316703344215716,
+        "bias": -0.007671700907761205,
+        "median_asset_r2": 0.5713476900852879
+      },
+      "ridge_linear": {
+        "r2": 0.5839949919181058,
+        "rmse": 0.057708324534820714,
+        "mae": 0.044818367671007074,
+        "bias": -0.02453937920092424,
+        "median_asset_r2": 0.15207067289622767
+      },
+      "historical_mean": {
+        "r2": -0.0008555290829281859,
+        "rmse": 0.08951068534991674,
+        "mae": 0.07497873134328356,
+        "bias": -0.002617017186793299,
+        "median_asset_r2": -0.3112571311951482
+      }
+    }
+  },
+  "verification_vectors": [
+    {
+      "label": "K_MIN_P10",
+      "kappa_si": {
+        "c_cl": 0.023774686951422055
+      },
+      "inputs_plant": {
+        "in_p_suc": 2.9959,
+        "in_p_dis": 27.5133,
+        "in_T_suc": 13.4
+      },
+      "expected_f64_plant": 0.6078437980996156,
+      "expected_f32_plant": 0.607843816280365,
+      "rel_diff_f32_vs_f64": 2.991e-08
+    },
+    {
+      "label": "K_MIN_P50",
+      "kappa_si": {
+        "c_cl": 0.023774686951422055
+      },
+      "inputs_plant": {
+        "in_p_suc": 3.0789,
+        "in_p_dis": 16.1168,
+        "in_T_suc": 86.27
+      },
+      "expected_f64_plant": 0.8228805030004406,
+      "expected_f32_plant": 0.8228805065155029,
+      "rel_diff_f32_vs_f64": 4.272e-09
+    },
+    {
+      "label": "K_MIN_P90",
+      "kappa_si": {
+        "c_cl": 0.023774686951422055
+      },
+      "inputs_plant": {
+        "in_p_suc": 4.8323,
+        "in_p_dis": 17.0989,
+        "in_T_suc": 51.48
+      },
+      "expected_f64_plant": 0.8333941007137484,
+      "expected_f32_plant": 0.8333941698074341,
+      "rel_diff_f32_vs_f64": 8.291e-08
+    },
+    {
+      "label": "K_MED_P10",
+      "kappa_si": {
+        "c_cl": 0.03384376721618049
+      },
+      "inputs_plant": {
+        "in_p_suc": 2.9959,
+        "in_p_dis": 27.5133,
+        "in_T_suc": 13.4
+      },
+      "expected_f64_plant": 0.5287197150021302,
+      "expected_f32_plant": 0.5287197232246399,
+      "rel_diff_f32_vs_f64": 1.555e-08
+    },
+    {
+      "label": "K_MED_P50",
+      "kappa_si": {
+        "c_cl": 0.03384376721618049
+      },
+      "inputs_plant": {
+        "in_p_suc": 3.0789,
+        "in_p_dis": 16.1168,
+        "in_T_suc": 86.27
+      },
+      "expected_f64_plant": 0.7819380694508342,
+      "expected_f32_plant": 0.7819380760192871,
+      "rel_diff_f32_vs_f64": 8.4e-09
+    },
+    {
+      "label": "K_MED_P90",
+      "kappa_si": {
+        "c_cl": 0.03384376721618049
+      },
+      "inputs_plant": {
+        "in_p_suc": 4.8323,
+        "in_p_dis": 17.0989,
+        "in_T_suc": 51.48
+      },
+      "expected_f64_plant": 0.8088508600491243,
+      "expected_f32_plant": 0.808850884437561,
+      "rel_diff_f32_vs_f64": 3.015e-08
+    },
+    {
+      "label": "K_MAX_P10",
+      "kappa_si": {
+        "c_cl": 0.037858225539920444
+      },
+      "inputs_plant": {
+        "in_p_suc": 2.9959,
+        "in_p_dis": 27.5133,
+        "in_T_suc": 13.4
+      },
+      "expected_f64_plant": 0.49717360297929464,
+      "expected_f32_plant": 0.49717360734939575,
+      "rel_diff_f32_vs_f64": 8.79e-09
+    },
+    {
+      "label": "K_MAX_P50",
+      "kappa_si": {
+        "c_cl": 0.037858225539920444
+      },
+      "inputs_plant": {
+        "in_p_suc": 3.0789,
+        "in_p_dis": 16.1168,
+        "in_T_suc": 86.27
+      },
+      "expected_f64_plant": 0.765614662661373,
+      "expected_f32_plant": 0.7656146287918091,
+      "rel_diff_f32_vs_f64": 4.424e-08
+    },
+    {
+      "label": "K_MAX_P90",
+      "kappa_si": {
+        "c_cl": 0.037858225539920444
+      },
+      "inputs_plant": {
+        "in_p_suc": 4.8323,
+        "in_p_dis": 17.0989,
+        "in_T_suc": 51.48
+      },
+      "expected_f64_plant": 0.7990656746908847,
+      "expected_f32_plant": 0.7990657091140747,
+      "rel_diff_f32_vs_f64": 4.308e-08
+    }
+  ],
+  "artifact_sha256": {
+    "assets/diagnostico.png": "2f71ca300acd826433aab3f1ef64e57875c5739b1d5e83f4c6ffa7ff87c875b6",
+    "c99/formuladora_fleet_r5_eth_exp_compressors.h": "b46f9284938ba29366b45d770ba1a247778eb96089337c1193e3e7b48b5f2e62",
+    "c99/README.en.md": "dd2a9014a80a364dcc989e87f8c90c6d33b477a0dbb86ac51b6d4c4f742dddf0",
+    "c99/README.md": "0219be398d7ca4b637eb885fba1be67b7bb8131a85613abd169df513e1f5b40e",
+    "c99/README.pt-BR.md": "36de8e8eaca2de4c29573c6e914d13372469970cd6c0efa812309d56ae0ea133",
+    "excel-vba/formuladora_fleet_r5_eth_exp_compressors.bas": "010f8133151d227e644821740aaa28adc1346120bf8aa37c74635976cd31ca38",
+    "excel-vba/formuladora_fleet_r5_eth_exp_compressors_excel.txt": "0049c9b136caa25dab130e3f9da7d4ea20ff9e40d431614036a8c5e2801d4c6e",
+    "excel-vba/README.en.md": "93bfa563a2ef1f4330fed58a1d5a65f8505cc88c836873ae80a703b2acf7ae77",
+    "excel-vba/README.md": "8a400203cb7b32620cd5db7695177886257c1c1fffe9616d034a3c6e2a507d8c",
+    "excel-vba/README.pt-BR.md": "61b61d64b300bbf2cae8c049f3a4abb35ca51fb76080623f2a9e3556443cb829",
+    "fmu/formuladora_fleet_r5_eth_exp_compressors.fmu": "38dc875aea57fc0a3b96e21668a9ade12132f1d70c3b343f812b5b092b726efd",
+    "fmu/modelDescription_r5_eth_exp_compressors.xml": "0b2cfd091138a32c88d6c9d6cb28f9d8e2c711c2f8abdd83f95ba9ad63acecf4",
+    "fmu/README.en.md": "ae9a59223247311dfcae358347db90a86e93cc39ae6315ea53349ddac0fe18a0",
+    "fmu/README.md": "6ffb49263c339d191d5bbeb9371e4eb6e594e70481c91a7084560be3a99474b2",
+    "fmu/README.pt-BR.md": "934d547d123f7abea4df37cd577d52467d15f1642fbb8bfefa1e210664035338",
+    "Formuladora_Flota_r5_eth_exp_compressors_en.pdf": "e65560ff5b76a61cda35b8be00f2ec14c98f9ce5e5043ff51d245f68cc235d74",
+    "Formuladora_Flota_r5_eth_exp_compressors_es.pdf": "acd3886a0b9c8c1f92502e488ff698e3438bee956eab2a72a89f7db15ee22ecb",
+    "Formuladora_Flota_r5_eth_exp_compressors_pt_BR.pdf": "3d295570d02972ed750031e0f6cf6a6e0b7a909c75671d73a3ef3fcfacd6238b",
+    "matlab-mex/formuladora_fleet_r5_eth_exp_compressors_matlab.m": "15e30af825e55ba5f8ef79a3a032fd49c6f90e538d8b8da49d6cb9c66d30f495",
+    "matlab-mex/mex_formuladora_fleet_r5_eth_exp_compressors.c": "9782e0dbab33b121ee3d9f8b67b0d8255a20c7b6adfcaf5265ca01b20d4f2e9c",
+    "matlab-mex/README.en.md": "000babd2a4efbd504c66f6f94e52967626b78b2f6716daf41e8c38f8e2efe197",
+    "matlab-mex/README.md": "64818c5756375974361c88eadf917890c651426033ae6141565ec6c8060112e9",
+    "matlab-mex/README.pt-BR.md": "86eda7ca5bac61e875866eabe5c05b6503267c26f76293130980b87275d8179f",
+    "plc-iec61131/FB_Fleet_R5EthExpCompressors.st": "45f80ca86129c141b368c050c7890566e32c9b93deeaac2c6ba04a6dc55ac164",
+    "plc-iec61131/README.en.md": "78d887c3adfe8b968188dddd533f8a189548baf0ff9be8584598c45d6647ec5a",
+    "plc-iec61131/README.md": "350729757bdbb402c3f08e4a0efda51c0bb5a58eb7dc7ba4177855cdafd1f529",
+    "plc-iec61131/README.pt-BR.md": "4ce143c45622a77dd5015546b2ef8da3cd7b9cce08ce775072b756a0eeebb9ad",
+    "python/ctypes/formuladora_fleet_r5_eth_exp_compressors_ctypes.c": "7a89687b31bbd44dcea261ed5b43650a9a9146bda93c51c8104b4faacaa4f402",
+    "python/ctypes/formuladora_fleet_r5_eth_exp_compressors_ctypes.dll": "b5f0fc0f65bfd9dc7376ae37552c75fd41e06419c2eb2ec0a944b96af4ce81bd",
+    "python/ctypes/formuladora_fleet_r5_eth_exp_compressors_ctypes.py": "5b234c341b782bbd34d4b3735ae0e1dd90c361cb5daf8fe70ccc9989cd553855",
+    "python/ctypes/README.en.md": "091dc43d925cb82bcd11986c7f4502bbe19529c7b82f0c8f3ef184bd5434e060",
+    "python/ctypes/README.md": "56340e80eaa1388df8452b6f8e725fad691b8fd676dd918bee63cb52577c8901",
+    "python/ctypes/README.pt-BR.md": "0f7568c16591f83e867fd87b6cc5cfa28f6e2672292606a2455611d4e144e76b",
+    "python/formuladora_fleet_r5_eth_exp_compressors.py": "8eb64e7c4ad6d177d96bcba9501e5a088f828caf44e831fca26757815ef445f2",
+    "python/README.en.md": "8d716306784576caba9e02b44ef12d00ff55e61873ae09c5512e42796e29fe5a",
+    "python/README.md": "557795793d84c800c61fbda9faf8bcc964f7a2e035c8813bd477d5946d29d91b",
+    "python/README.pt-BR.md": "23181f8097435e3911f5da3d7e5688d3715757441e5ae66e37ce251d935e6032",
+    "README.md": "db7e489f6572a468c320d0e6c44b375b063a26aa45a3c902934c714297e575ee"
+  }
+}

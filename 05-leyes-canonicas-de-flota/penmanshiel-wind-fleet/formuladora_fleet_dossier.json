@@ -1,0 +1,367 @@
+{
+  "organization": "SASUD — Sistemas Avanzados de Sudameira",
+  "service": "Formuladora",
+  "mode": "fleet_canonical_law",
+  "case_id": "r4_penmanshiel_full",
+  "title": "Parque eólico Penmanshiel (envolvente completa 3.5-22 m/s) — Senvion MM82 de 2.05 MW (14 unidades)",
+  "validation_mode": "temporal",
+  "target_loss_mode": "mse",
+  "out_of_range_policy": "hold",
+  "languages": [
+    "es",
+    "pt-BR",
+    "en"
+  ],
+  "fleet_dossier_sha256": "9b7de9bf9da3b5c91c96a906077388f9af74de6b9a467e0777c90ff219c9d00e",
+  "validation_verdict": {
+    "verdict_code": "VALIDADO",
+    "allow_code_emission": true,
+    "selection_intra_median_r2": 0.99402,
+    "selection_intra_p10_r2": 0.99236,
+    "sealed_ood_median_r2": 0.99223,
+    "sealed_ood_worst_r2": 0.9887,
+    "blocking_reasons": []
+  },
+  "selected_formula": {
+    "expression_si": "P_rated*(c_1 + exp((c_3 + R_rotor**2*c_4*rho_std*v_wind**3/P_rated)/(c_2 - log(T_amb/T_std))))**2",
+    "formula_plant_units": null,
+    "equations_latex": {},
+    "used_features": [
+      "v_wind",
+      "T_amb"
+    ],
+    "target_variable": "P_act",
+    "target_unit": "kW",
+    "n_class_params": 3,
+    "n_asset_params": 1,
+    "class_params_frozen": [
+      {
+        "name": "c_1",
+        "value_si": -0.999540524718945,
+        "si_unit": "1"
+      },
+      {
+        "name": "c_3",
+        "value_si": 0.05276900204021813,
+        "si_unit": "1"
+      },
+      {
+        "name": "c_4",
+        "value_si": 0.7530746985837489,
+        "si_unit": "1"
+      }
+    ],
+    "asset_params_spec": [
+      {
+        "name": "c_2",
+        "si_unit": "1",
+        "fleet_min_si": -0.49331252579653856,
+        "fleet_max_si": -0.4574535636659512,
+        "commissioning_min_si": -0.5232309119167708,
+        "commissioning_max_si": -0.4319101146449064,
+        "hard_min_si": -12.947082203024609,
+        "hard_max_si": 11.99194117646293
+      }
+    ],
+    "inputs_envelope": [
+      {
+        "name": "v_wind",
+        "c_name": "in_v_wind",
+        "unit": "m/s",
+        "valid_min_plant": 3.5,
+        "valid_max_plant": 21.81
+      },
+      {
+        "name": "T_amb",
+        "c_name": "in_T_amb",
+        "unit": "degC",
+        "valid_min_plant": -2.990000000000009,
+        "valid_max_plant": 28.24000000000001
+      }
+    ]
+  },
+  "symmetric_benchmarks": {
+    "intra_fleet_selection": {
+      "selected_fleet_law": {
+        "r2": 0.9937689873512746,
+        "rmse": 50.275826750263974,
+        "mae": 37.789087123058906,
+        "bias": 1.4485515947611016,
+        "median_asset_r2": 0.9940211015984192
+      },
+      "homogeneous_physical_law": {
+        "r2": 0.993039167459374,
+        "rmse": 53.13864763278743,
+        "mae": 40.7077875482859,
+        "bias": 1.1124047274265418,
+        "median_asset_r2": 0.9931360921750708
+      },
+      "gbm_asset_aware": {
+        "r2": 0.9975357289262055,
+        "rmse": 31.617253707460126,
+        "mae": 20.728231192892967,
+        "bias": -2.55371005707101,
+        "median_asset_r2": 0.9976152782969632
+      },
+      "gbm_dev": {
+        "r2": 0.997282846898893,
+        "rmse": 33.19991406147427,
+        "mae": 21.70312814663813,
+        "bias": -2.2919363243386615,
+        "median_asset_r2": 0.9973478643219008
+      },
+      "rf_dev": {
+        "r2": 0.9970743095590883,
+        "rmse": 34.45038588909355,
+        "mae": 22.254751303148502,
+        "bias": -2.0682514961738385,
+        "median_asset_r2": 0.9971610873580815
+      },
+      "mlp_neural": {
+        "r2": 0.995359007307325,
+        "rmse": 43.389570067158594,
+        "mae": 32.65145294688685,
+        "bias": 1.4875487376482255,
+        "median_asset_r2": 0.9954121543712436
+      },
+      "ridge_linear": {
+        "r2": 0.9528491056350665,
+        "rmse": 138.3008572345814,
+        "mae": 108.26240743668319,
+        "bias": -6.960602119898281,
+        "median_asset_r2": 0.9524092129457369
+      },
+      "historical_mean": {
+        "r2": -0.0001025621384358466,
+        "rmse": 636.9453545463442,
+        "mae": 542.7780919065407,
+        "bias": -6.4502038218707165,
+        "median_asset_r2": -0.0027095211505102634
+      }
+    },
+    "blind_new_units": {
+      "selected_fleet_law": {
+        "r2": 0.9921072760673941,
+        "rmse": 58.68522190758444,
+        "mae": 43.85565771496053,
+        "bias": -4.169670904809071,
+        "median_asset_r2": 0.9922272664781226
+      },
+      "homogeneous_physical_law": {
+        "r2": 0.9915515869101622,
+        "rmse": 60.715959868517224,
+        "mae": 45.50327677694562,
+        "bias": 12.715570186129854,
+        "median_asset_r2": 0.9917254062618537
+      },
+      "gbm_dev_plus_comm": {
+        "r2": 0.9969401027082782,
+        "rmse": 36.54001484582274,
+        "mae": 23.38372003420081,
+        "bias": -0.016109196461336968,
+        "median_asset_r2": 0.996991643677139
+      },
+      "gbm_dev": {
+        "r2": 0.9968382103288127,
+        "rmse": 37.14341092614807,
+        "mae": 23.629896601933577,
+        "bias": 5.947003555437393,
+        "median_asset_r2": 0.9969188842510837
+      },
+      "rf_dev": {
+        "r2": 0.9966248856267621,
+        "rmse": 38.375985562801304,
+        "mae": 24.326356113405023,
+        "bias": 5.665901239495146,
+        "median_asset_r2": 0.9967472149816623
+      },
+      "mlp_neural": {
+        "r2": 0.994942265898013,
+        "rmse": 46.97786674503036,
+        "mae": 33.05591267847758,
+        "bias": 11.322257648257807,
+        "median_asset_r2": 0.9949369399527541
+      },
+      "ridge_linear": {
+        "r2": 0.9486417450161552,
+        "rmse": 149.699525725455,
+        "mae": 112.00953259523942,
+        "bias": 10.396322629653405,
+        "median_asset_r2": 0.9495116838978621
+      },
+      "historical_mean": {
+        "r2": -0.0025693398976327497,
+        "rmse": 661.4126614826807,
+        "mae": 563.4208255538268,
+        "bias": 33.483132022671676,
+        "median_asset_r2": -0.001507273120739172
+      }
+    }
+  },
+  "verification_vectors": [
+    {
+      "label": "K_MIN_P10",
+      "kappa_si": {
+        "c_2": -0.49331252579653856
+      },
+      "inputs_plant": {
+        "in_v_wind": 4.82,
+        "in_T_amb": 10.72
+      },
+      "expected_f64_plant": 127.43933254692259,
+      "expected_f32_plant": 127.43933868408203,
+      "rel_diff_f32_vs_f64": 4.816e-08
+    },
+    {
+      "label": "K_MIN_P50",
+      "kappa_si": {
+        "c_2": -0.49331252579653856
+      },
+      "inputs_plant": {
+        "in_v_wind": 7.16,
+        "in_T_amb": 3.07
+      },
+      "expected_f64_plant": 551.9724573527017,
+      "expected_f32_plant": 551.972412109375,
+      "rel_diff_f32_vs_f64": 8.197e-08
+    },
+    {
+      "label": "K_MIN_P90",
+      "kappa_si": {
+        "c_2": -0.49331252579653856
+      },
+      "inputs_plant": {
+        "in_v_wind": 11.69,
+        "in_T_amb": 3.39
+      },
+      "expected_f64_plant": 1803.9434367271426,
+      "expected_f32_plant": 1803.943115234375,
+      "rel_diff_f32_vs_f64": 1.782e-07
+    },
+    {
+      "label": "K_MED_P10",
+      "kappa_si": {
+        "c_2": -0.48176929072114
+      },
+      "inputs_plant": {
+        "in_v_wind": 4.82,
+        "in_T_amb": 10.72
+      },
+      "expected_f64_plant": 132.92821172472676,
+      "expected_f32_plant": 132.92816162109375,
+      "rel_diff_f32_vs_f64": 3.769e-07
+    },
+    {
+      "label": "K_MED_P50",
+      "kappa_si": {
+        "c_2": -0.48176929072114
+      },
+      "inputs_plant": {
+        "in_v_wind": 7.16,
+        "in_T_amb": 3.07
+      },
+      "expected_f64_plant": 571.6332427206503,
+      "expected_f32_plant": 571.6331176757812,
+      "rel_diff_f32_vs_f64": 2.188e-07
+    },
+    {
+      "label": "K_MED_P90",
+      "kappa_si": {
+        "c_2": -0.48176929072114
+      },
+      "inputs_plant": {
+        "in_v_wind": 11.69,
+        "in_T_amb": 3.39
+      },
+      "expected_f64_plant": 1820.640638686167,
+      "expected_f32_plant": 1820.640380859375,
+      "rel_diff_f32_vs_f64": 1.416e-07
+    },
+    {
+      "label": "K_MAX_P10",
+      "kappa_si": {
+        "c_2": -0.4574535636659512
+      },
+      "inputs_plant": {
+        "in_v_wind": 4.82,
+        "in_T_amb": 10.72
+      },
+      "expected_f64_plant": 145.70627475497196,
+      "expected_f32_plant": 145.70628356933594,
+      "rel_diff_f32_vs_f64": 6.049e-08
+    },
+    {
+      "label": "K_MAX_P50",
+      "kappa_si": {
+        "c_2": -0.4574535636659512
+      },
+      "inputs_plant": {
+        "in_v_wind": 7.16,
+        "in_T_amb": 3.07
+      },
+      "expected_f64_plant": 616.4544194575612,
+      "expected_f32_plant": 616.454345703125,
+      "rel_diff_f32_vs_f64": 1.196e-07
+    },
+    {
+      "label": "K_MAX_P90",
+      "kappa_si": {
+        "c_2": -0.4574535636659512
+      },
+      "inputs_plant": {
+        "in_v_wind": 11.69,
+        "in_T_amb": 3.39
+      },
+      "expected_f64_plant": 1854.787409532412,
+      "expected_f32_plant": 1854.787353515625,
+      "rel_diff_f32_vs_f64": 3.02e-08
+    }
+  ],
+  "artifact_sha256": {
+    "assets/diagnostico.png": "29513d8eb555ff66f5598795d3b9f566e833fe052abda9626b3ed851baa6dafe",
+    "c99/formuladora_fleet_r4_penmanshiel_full.h": "0eb5853ac02f6e5f82be2662f67ae2419dcd42b47ae27fe22235ee73e82f8f05",
+    "c99/README.en.md": "340b47386fc9f0fdfdce5cf67b4206677d9acd96a1bcd8fd4a44fc4160dc7784",
+    "c99/README.md": "bbe2b000cc33b76dbaa93fa0adbb0d5b192309d27b1be1e18f181ca5cdcf8f4c",
+    "c99/README.pt-BR.md": "e7c46c16851c2ec2fd21e8b3b8ea52fa9a9d8c8d34bfcd831937b5c7acf99daa",
+    "excel-vba/formuladora_fleet_r4_penmanshiel_full.bas": "e2a07ae249c595a3fd35412432d68ed6f8adf8e446653b2205ea62240c03ecbf",
+    "excel-vba/formuladora_fleet_r4_penmanshiel_full_excel.txt": "7b6d63d58214e9993081a728e6d1918e998b308f0c283932463d7e1f6b37f84b",
+    "excel-vba/README.en.md": "9fb732028cff239cb29a0d6167300048a70ee0672aec80a374c514618c4ffbf7",
+    "excel-vba/README.md": "fed120f2e8bf2ec853a3dea37c4e856fdc46a4b5370e40001dc1749572b319b9",
+    "excel-vba/README.pt-BR.md": "b91524ba7ef4ed6d6917a74d29cc0d257a433c5509b498f27737df6c5e072314",
+    "fmu/formuladora_fleet_r4_penmanshiel_full.fmu": "31116a50ff787ef72d9f6b1d40df1822f4de1bf1815c67645602a68d2b836189",
+    "fmu/modelDescription_r4_penmanshiel_full.xml": "92f12b94b7f58badfd40086969b2d23328560080446333982561cf70611cd470",
+    "fmu/README.en.md": "3d9214e5de41e975221eb9e1d8e3767bcddce79b977aba2024b2dcd2eb97d43a",
+    "fmu/README.md": "b8e5e71634a515dfa5f65231c91c8ce3bab951a8cea17b10bbf15e316e19bf34",
+    "fmu/README.pt-BR.md": "09447028b029d60100baae0b3e81674d754890c346ab932277ed3af61bd992ed",
+    "Formuladora_Flota_r4_penmanshiel_full_en.pdf": "d3e4e50ce6822dc87d2e6e894786c598914d5c33ec9c75013b3912c59ff56bb2",
+    "Formuladora_Flota_r4_penmanshiel_full_es.pdf": "ffd79784e8d4487d07f9994fe2ae40b259698d6d36ccd29c675b7416e34ec0db",
+    "Formuladora_Flota_r4_penmanshiel_full_pt_BR.pdf": "902170ceb59e0767e4cfaf7e7dee790616afdb01b9b2235cd9e95d815466a350",
+    "matlab-mex/formuladora_fleet_r4_penmanshiel_full_matlab.m": "9ed46bc5b6de6171b824be92478fb539f1602d28003279fc6e0b39247e865ec2",
+    "matlab-mex/mex_formuladora_fleet_r4_penmanshiel_full.c": "daaf55f565208d10c5e99241d22c8aadf1590e61196e4ba42ec79c3bc53a0cc7",
+    "matlab-mex/README.en.md": "1b9b31870202c42a35485c3443b8cb46e2579818d39803b752e5edb34fd1a939",
+    "matlab-mex/README.md": "3c2c82768c3a93c25869a221aecd0311a022f7955d84c66df70a663e5bcfb821",
+    "matlab-mex/README.pt-BR.md": "2538c52ec38ee53a4b2f782ca02569cba95a87b9299d7ee5d2325d1fda964f60",
+    "plc-iec61131/FB_Fleet_R4PenmanshielFull.st": "73f02f52bc178cd293688e6d5f7538ea94d6862b16cc551ec850b98556544200",
+    "plc-iec61131/README.en.md": "a8562f2cbc2db29b3ac2cb4875a79410ce20697cb55a8cbdf60a926c0016b64c",
+    "plc-iec61131/README.md": "33d52165f70e58a154c3f277b8cbd3a5e5f53619f0fd6b7664d4082bc6215bb8",
+    "plc-iec61131/README.pt-BR.md": "2a04505909dbf42ba9a820f4b7895c97e55eeea2e66adb58b94295c08b447b41",
+    "python/ctypes/formuladora_fleet_r4_penmanshiel_full_ctypes.c": "e8751681e768497a7b125cf239fce94d3b21a84eb544d0813898366aec05e56a",
+    "python/ctypes/formuladora_fleet_r4_penmanshiel_full_ctypes.dll": "720375a451de545bd2a0a2134afd86d2efe439e3f9950894594c4865cc7d0e72",
+    "python/ctypes/formuladora_fleet_r4_penmanshiel_full_ctypes.py": "d78f500d7ccf9728440b6b2fd1773f9f9e63b8f731b10935dbcb287c5055475c",
+    "python/ctypes/README.en.md": "4bd1345f387c66388bafc856289a8e17754e326a98aca885ccb820acc281b472",
+    "python/ctypes/README.md": "32dc1dd0c254c5fff36fb6ed01298c39c5320305b291a7ea3d89010f7c931775",
+    "python/ctypes/README.pt-BR.md": "76024def7185a2bf6511839d2b8b666e5223603c5ec81c6b68bfb96aff556697",
+    "python/formuladora_fleet_r4_penmanshiel_full.py": "d5884d9cdd9252d6ea6ee858b566bde3012db7971120f1d1c57211409999055b",
+    "python/README.en.md": "3a782895a1fbb585120859b438e42318d988275e0100f27fd7bd2b58cbc9c8ea",
+    "python/README.md": "8833b3156e85fe8b48c6ef5700d954522aa956df1370e8c303b24d5e24a15cad",
+    "python/README.pt-BR.md": "936b91d69e30a651c79f941d15252375d891ef2b553a9e592e1f352c350c4356",
+    "README.md": "0d5e4936246041123c60035f66c17b904cbf93e3c0a8091d1414dfcaa8f19fdb",
+    "seguimiento-salud/Formuladora_Seguimiento_WT13_en.pdf": "3fac8cefaf99199e4e572eb5866629913a07c62306fc0e83f586833c739d38db",
+    "seguimiento-salud/Formuladora_Seguimiento_WT13_es.pdf": "2728d00265a73f43ebb5337cb42d0b09227532df3ae747815ad34e07c3f6d9f4",
+    "seguimiento-salud/Formuladora_Seguimiento_WT13_pt_BR.pdf": "0c3083a795d57c11bbf6ae1aa96fa31847fa028afbc5f7b7147eccbe5f8752eb",
+    "seguimiento-salud/README.md": "93278211ee6990fa55b0aee871182f4a8e1b4672ed02f5d55f9cde5e81392798",
+    "seguimiento-salud/seguimiento_WT13_en.png": "db6edbc4edefdfa810943a05c0394880a12982759b5408f51f468f90fd84a78d",
+    "seguimiento-salud/seguimiento_WT13_es.png": "41e2465c9eb4f8b8bae718dad680c52eff2eae2f64a970dd3d2c67697dada999",
+    "seguimiento-salud/seguimiento_WT13_pt_BR.png": "38c98f1a7461743f62931aa4016f4e5d6d77ec03fe36d132626db79d054473ba"
+  }
+}

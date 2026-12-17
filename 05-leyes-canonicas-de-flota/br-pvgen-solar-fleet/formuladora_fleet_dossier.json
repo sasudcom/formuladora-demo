@@ -1,0 +1,276 @@
+{
+  "organization": "SASUD — Sistemas Avanzados de Sudameira",
+  "service": "Formuladora",
+  "mode": "fleet_canonical_law",
+  "case_id": "r2_br_pvgen_solar",
+  "title": "Flota de plantas solares fotovoltaicas con seguidor en Brasil (16 unidades)",
+  "validation_mode": "temporal",
+  "target_loss_mode": "log_relative",
+  "out_of_range_policy": "hold",
+  "languages": [
+    "es",
+    "pt-BR",
+    "en"
+  ],
+  "fleet_dossier_sha256": "adeacec2bed076e106e05090b4aaa652a7b941cbf6651defb2a8306ede0ef92d",
+  "validation_verdict": {
+    "verdict_code": "VALIDADO",
+    "allow_code_emission": true,
+    "selection_intra_median_r2": 0.87768,
+    "selection_intra_p10_r2": 0.80195,
+    "sealed_ood_median_r2": 0.87877,
+    "sealed_ood_worst_r2": 0.82206,
+    "blocking_reasons": []
+  },
+  "selected_formula": {
+    "expression_si": "A_array*G_poa*eta_eff/((G_poa*c_rs/ref_G_poa + 1)*((A_array*G_poa*eta_eff/(P_nom*(G_poa*c_rs/ref_G_poa + 1)))**k_clip + 1)**(1/k_clip))",
+    "formula_plant_units": null,
+    "equations_latex": {},
+    "used_features": [
+      "G_poa",
+      "A_array",
+      "P_nom"
+    ],
+    "target_variable": "P_ac",
+    "target_unit": "W",
+    "n_class_params": 3,
+    "n_asset_params": 0,
+    "class_params_frozen": [
+      {
+        "name": "c_rs",
+        "value_si": 0.19537343559595913,
+        "si_unit": "1"
+      },
+      {
+        "name": "eta_eff",
+        "value_si": 0.21030892623950137,
+        "si_unit": "1"
+      },
+      {
+        "name": "k_clip",
+        "value_si": 8.978029322678996,
+        "si_unit": "1"
+      }
+    ],
+    "asset_params_spec": [],
+    "inputs_envelope": [
+      {
+        "name": "G_poa",
+        "c_name": "in_G_poa",
+        "unit": "W/m**2",
+        "valid_min_plant": 80.07340467961728,
+        "valid_max_plant": 1384.4341433835373
+      },
+      {
+        "name": "A_array",
+        "c_name": "in_A_array",
+        "unit": "m2",
+        "valid_min_plant": 6150.57696,
+        "valid_max_plant": 31040.82432
+      },
+      {
+        "name": "P_nom",
+        "c_name": "in_P_nom",
+        "unit": "W",
+        "valid_min_plant": 1000000.0,
+        "valid_max_plant": 5000000.0
+      }
+    ]
+  },
+  "symmetric_benchmarks": {
+    "intra_fleet_selection": {
+      "selected_fleet_law": {
+        "r2": 0.9395673356716114,
+        "r2_log": 0.9265642581748437,
+        "rmse": 291744.7985104208,
+        "mae": 175498.3406193151,
+        "bias": 12343.831185716768,
+        "median_asset_r2": 0.8604750630284894
+      },
+      "gbm_asset_aware": {
+        "r2": 0.9348112286964319,
+        "r2_log": 0.9226500057964256,
+        "rmse": 303007.6886859105,
+        "mae": 193966.9965968868,
+        "bias": 47445.01153654562,
+        "median_asset_r2": 0.8617352608423217
+      },
+      "gbm_dev": {
+        "r2": 0.9331616241412943,
+        "r2_log": 0.9226832678596357,
+        "rmse": 306817.548150228,
+        "mae": 196494.71164558872,
+        "bias": 49940.088390096775,
+        "median_asset_r2": 0.8619924689038846
+      },
+      "rf_dev": {
+        "r2": 0.9294974084316046,
+        "r2_log": 0.9179428500683391,
+        "rmse": 315115.5186471403,
+        "mae": 197637.72297127644,
+        "bias": 48041.67596951375,
+        "median_asset_r2": 0.8469576188328478
+      },
+      "mlp_neural": {
+        "r2": 0.9084562483618428,
+        "r2_log": 0.893355135731398,
+        "rmse": 359072.0525969653,
+        "mae": 230451.6532193625,
+        "bias": 8386.1689457347,
+        "median_asset_r2": 0.7932552080032339
+      },
+      "ridge_linear": {
+        "r2": 0.9188504011127936,
+        "r2_log": 0.9124263544307489,
+        "rmse": 338072.96282016777,
+        "mae": 228996.46972077715,
+        "bias": 71457.41489735382,
+        "median_asset_r2": 0.8406665911712816
+      },
+      "historical_mean": {
+        "r2": -0.1472285541245264,
+        "r2_log": -0.00021898514915918987,
+        "rmse": 1271136.6038575952,
+        "mae": 969298.01779516,
+        "bias": 455368.8034347866,
+        "median_asset_r2": -1.5675312682391442
+      }
+    },
+    "blind_new_units": {
+      "selected_fleet_law": {
+        "r2": 0.9208303667975437,
+        "r2_log": 0.926922677821262,
+        "rmse": 347628.97646604816,
+        "mae": 211667.21754098206,
+        "bias": 31749.230403776044,
+        "median_asset_r2": 0.8662669323502907
+      },
+      "gbm_dev_plus_comm": {
+        "r2": 0.8973589806542489,
+        "r2_log": 0.9245518331793291,
+        "rmse": 395819.4504740253,
+        "mae": 262938.9595747624,
+        "bias": 137528.65265878837,
+        "median_asset_r2": 0.8520924347684165
+      },
+      "gbm_dev": {
+        "r2": 0.9185073242717515,
+        "r2_log": 0.9227260332190116,
+        "rmse": 352692.2706831116,
+        "mae": 219990.68197524655,
+        "bias": -2019.862906791936,
+        "median_asset_r2": 0.8694526617660399
+      },
+      "rf_dev": {
+        "r2": 0.9126977862196448,
+        "r2_log": 0.9179828846632622,
+        "rmse": 365047.41848076024,
+        "mae": 229794.18232126237,
+        "bias": 939.39783488931,
+        "median_asset_r2": 0.86339313542632
+      },
+      "mlp_neural": {
+        "r2": 0.8850463635528648,
+        "r2_log": 0.9110783247118968,
+        "rmse": 418888.08803250437,
+        "mae": 273739.02094246715,
+        "bias": 20166.702513556793,
+        "median_asset_r2": 0.8093437683264522
+      },
+      "ridge_linear": {
+        "r2": 0.9082341299361866,
+        "r2_log": 0.9204925592753423,
+        "rmse": 374263.30348565936,
+        "mae": 246240.69376823818,
+        "bias": 73416.46560347453,
+        "median_asset_r2": 0.8459303714331384
+      },
+      "historical_mean": {
+        "r2": -0.28463239816056873,
+        "r2_log": -0.026616828614407506,
+        "rmse": 1400316.1210165487,
+        "mae": 1112389.719237494,
+        "bias": 659141.7478380842,
+        "median_asset_r2": -1.4542747199559367
+      }
+    }
+  },
+  "verification_vectors": [
+    {
+      "label": "HOMOG_P10",
+      "kappa_si": {},
+      "inputs_plant": {
+        "in_G_poa": 301.01387,
+        "in_A_array": 6709.7203,
+        "in_P_nom": 1000000.0
+      },
+      "expected_f64_plant": 387686.1339138656,
+      "expected_f32_plant": 387686.0625,
+      "rel_diff_f32_vs_f64": 1.842e-07
+    },
+    {
+      "label": "HOMOG_P50",
+      "kappa_si": {},
+      "inputs_plant": {
+        "in_G_poa": 251.74537,
+        "in_A_array": 24874.465,
+        "in_P_nom": 4000000.0
+      },
+      "expected_f64_plant": 1219443.0734643594,
+      "expected_f32_plant": 1219443.0,
+      "rel_diff_f32_vs_f64": 6.024e-08
+    },
+    {
+      "label": "HOMOG_P90",
+      "kappa_si": {},
+      "inputs_plant": {
+        "in_G_poa": 961.27995,
+        "in_A_array": 24602.308,
+        "in_P_nom": 4000000.0
+      },
+      "expected_f64_plant": 3604433.1025399445,
+      "expected_f32_plant": 3604433.0,
+      "rel_diff_f32_vs_f64": 2.845e-08
+    }
+  ],
+  "artifact_sha256": {
+    "assets/diagnostico.png": "711b0c6d86df3791e8e33f04ff735e49680d5c5cd45bd321e2db367b1eaf1935",
+    "c99/formuladora_fleet_r2_br_pvgen_solar.h": "8a0d2776407016489c0a63ee2a0ae75d22816a70167c6f3d90f3a9f72e0450ae",
+    "c99/README.en.md": "6fb6f741379d7fe2c80815bd5d2e0399d8f2b58e58a35b01c3d95b2df9f6687f",
+    "c99/README.md": "65c0c5c76fc08702d762f486043dd2eca94e3951e551b1e49b9fda1197779480",
+    "c99/README.pt-BR.md": "822ae5e53c9a9e2999b074ba9de565f73ac3a47b7873380abc533b28f93d03e8",
+    "excel-vba/formuladora_fleet_r2_br_pvgen_solar.bas": "7e1f2b34fcf04ececd6a1d52de4d84f1921bc58fca39c9e6988c182f424b87ea",
+    "excel-vba/formuladora_fleet_r2_br_pvgen_solar_excel.txt": "aabff74d33af21805b40bdfd815c3559a5d7c35a15cbb11b48b586b8ddc9bc9a",
+    "excel-vba/README.en.md": "9f8e7c7485cb6a6180da3d6af7b1595ebab16f91dad2ce0d6c6b80926fe358bc",
+    "excel-vba/README.md": "06c73b846b4e47c9aba49c4c1d8bb82e165ba5bd53b5b9d8eb3cfedeb4541490",
+    "excel-vba/README.pt-BR.md": "513b3422c69105bcd50230f38b7b98d6046ec001eb785f43ac45ab60100197a3",
+    "fmu/formuladora_fleet_r2_br_pvgen_solar.fmu": "d85e73e5a597acdcb6e74d3dcc5e77abf2c07a5e3e71ad55d14116d296fcd52f",
+    "fmu/modelDescription_r2_br_pvgen_solar.xml": "7fd6b17bd8f47a3f311fd4b2ede073ef1e5b2e6a0344dcd17eb0917c653fdf29",
+    "fmu/README.en.md": "3b03c6f2eea823663a8ca4482a2017281f66eb4ec84b77945c58a9d84a04a4e5",
+    "fmu/README.md": "5bbbf0a45bf9b1b43e119274063da204973c60ab0b1a61b7e9cf63a8d285ee63",
+    "fmu/README.pt-BR.md": "e1151b1d2dfeb70e3b23f8104c47e78b5903e2e5b5976b715a12bb532b644ba1",
+    "Formuladora_Flota_r2_br_pvgen_solar_en.pdf": "b3508c62da9def64ba4ce662aafee301c7acf29584de501eb00f41fb29779b8d",
+    "Formuladora_Flota_r2_br_pvgen_solar_es.pdf": "7726b94f307c2ca24c95276a505ea991adc4da810217a52ce913c53331b8e09b",
+    "Formuladora_Flota_r2_br_pvgen_solar_pt_BR.pdf": "4311f6af48c130065fc862481fdeed89e9679768117b351d9f9bcb1137ec8479",
+    "matlab-mex/formuladora_fleet_r2_br_pvgen_solar_matlab.m": "549c39081be3c3f511e45b6d48975e491f595a591ecda2626e28c3aa738f3561",
+    "matlab-mex/mex_formuladora_fleet_r2_br_pvgen_solar.c": "97f50a2bf60857b8629d80a5a6a2cd0691001d13cc0a522376c59c3eb6635977",
+    "matlab-mex/README.en.md": "3f56a71bc5450aed2061c10f0f0c4e19c58d64801f2fa511ed783363a9cbbb8a",
+    "matlab-mex/README.md": "4113afbca9e15fb5b55837ac6d9c49e30f552d03f5976a1e4c57f39742380780",
+    "matlab-mex/README.pt-BR.md": "6e954d711e23331c126153bff1e4fc833b131611cb0c462b1f80f33661162c91",
+    "plc-iec61131/FB_Fleet_R2BrPvgenSolar.st": "3d123c16bba59fa896dbec6b100ac79a0aee6feb042aad19ca2b6ace1e0e8ec1",
+    "plc-iec61131/README.en.md": "f7bbaa373407bbe5ee011b4898b5dc2b7eefdf7a2d16881da3e674d9f2a86504",
+    "plc-iec61131/README.md": "b9f188fa3947da52b810b6f4de185c9210834807eab4c54df3d362bf93e69659",
+    "plc-iec61131/README.pt-BR.md": "2a698597501e73e91dbe4c9d5f2f7507e9950366921c45dd44a9e22a4668ac97",
+    "python/ctypes/formuladora_fleet_r2_br_pvgen_solar_ctypes.c": "80c2db836561fed5e2e598c56e22e3699aca756e58be69195d49fca142f301b2",
+    "python/ctypes/formuladora_fleet_r2_br_pvgen_solar_ctypes.dll": "46f0c7889473e2968f111237f909eab7928afb0754b6f0b57531355dc7bf8621",
+    "python/ctypes/formuladora_fleet_r2_br_pvgen_solar_ctypes.py": "3663f3083bb010395bf7002af6de3aed29d8aae0e81f7aea4e7e3d51723a2892",
+    "python/ctypes/README.en.md": "2b93035ccd42c4ff15a205e5172d04573de4ad339dd7c568cc7df2b9d84e959d",
+    "python/ctypes/README.md": "f7eeb251fa2a98bc7bef8e6bf12a06aaaa992e6ed856b713821a78bb23eb80f3",
+    "python/ctypes/README.pt-BR.md": "a9ecb639876cc5b1fceee370070f178c62eba0e142893de75989c6dbdaf0118b",
+    "python/formuladora_fleet_r2_br_pvgen_solar.py": "ea3444db5b82301d47f26d9e7feac928863a3d0742d12d4f696fa6bbfa4c4958",
+    "python/README.en.md": "3407e50525692ae13674341d2172c6ab0e6d90f4f590336bd84f6fb8f375c955",
+    "python/README.md": "c8f9dde0a0aaaf53edb751f70ee91d7642e09a03d71719227245291934d49043",
+    "python/README.pt-BR.md": "4ec92958f58e982698c49145ad1d8887c77df1ee7e26852783beee64943f258a",
+    "README.md": "7949b8896b9d5241b0b884ffe7d49d46eed74808183031673d09a9307666f8d0"
+  }
+}

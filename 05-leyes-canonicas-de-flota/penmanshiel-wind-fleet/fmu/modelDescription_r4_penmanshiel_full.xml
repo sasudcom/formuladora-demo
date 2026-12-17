@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<fmiModelDescription fmiVersion="2.0" modelName="FormuladoraFleet_R4PenmanshielFull" guid="{9b7de9bf-9da3-b5c9-1c96-a906077388f9}" description="Parque eólico Penmanshiel (envolvente completa 3.5-22 m/s) — Senvion MM82 de 2.05 MW (14 unidades) | Fleet SHA256=9b7de9bf9da3b5c91c96a906077388f9af74de6b9a467e0777c90ff219c9d00e" author="SASUD — Sistemas Avanzados de Sudameira (Formuladora)" generationTool="SASUD Formuladora Fleet" variableNamingConvention="structured">
+  <CoSimulation modelIdentifier="formuladora_fleet_r4_penmanshiel_full" canHandleVariableCommunicationStepSize="true" canInterpolateInputs="false" canRunAsynchronuously="false" canBeInstantiatedOnlyOncePerProcess="false" canNotUseMemoryManagementFunctions="true" canGetAndSetFMUstate="true" canSerializeFMUstate="true">
+    <SourceFiles>
+      <File name="fmu_model.c" />
+    </SourceFiles>
+  </CoSimulation>
+  <UnitDefinitions>
+    <Unit name="m/s" />
+    <Unit name="degC" />
+    <Unit name="kW" />
+    <Unit name="1" />
+  </UnitDefinitions>
+  <DefaultExperiment startTime="0.0" stopTime="10.0" stepSize="1.0" />
+  <ModelVariables>
+    <ScalarVariable name="v_wind" valueReference="0" causality="input" variability="continuous" description="Nacelle anemometer horizontal wind speed [m/s]">
+      <Real start="7.34" min="3.5" max="21.81" unit="m/s" />
+    </ScalarVariable>
+    <ScalarVariable name="T_amb" valueReference="1" causality="input" variability="continuous" description="External ambient air temperature at nacelle [degC]">
+      <Real start="10.04000000000002" min="-2.990000000000009" max="28.24000000000001" unit="degC" />
+    </ScalarVariable>
+    <ScalarVariable name="shadow_enable" valueReference="2" causality="input" variability="continuous" description="Shadow Mode DNV-RP-A204 enable flag (&gt;= 0.5 enables EWMA discrepancy monitoring)">
+      <Real start="0.0" min="0.0" max="1.0" unit="1" />
+    </ScalarVariable>
+    <ScalarVariable name="shadow_y_meas" valueReference="3" causality="input" variability="continuous" description="Measured plant target for Shadow Mode [kW]">
+      <Real start="594.59003" unit="kW" />
+    </ScalarVariable>
+    <ScalarVariable name="asset.c_2" valueReference="4" causality="parameter" variability="tunable" description="Per-asset physical latent parameter (prior=linear, mu=-0.477571, omega=0.00983488, fleet_observed=[-0.493313, -0.457454])">
+      <Real start="-0.48176929072114" min="-0.5232309119167708" max="-0.4319101146449064" unit="1" />
+    </ScalarVariable>
+    <ScalarVariable name="class_frozen.c_1" valueReference="5" causality="parameter" variability="fixed" description="Frozen universal fleet class parameter">
+      <Real start="-0.999540524718945" unit="1" />
+    </ScalarVariable>
+    <ScalarVariable name="class_frozen.c_3" valueReference="6" causality="parameter" variability="fixed" description="Frozen universal fleet class parameter">
+      <Real start="0.05276900204021813" unit="1" />
+    </ScalarVariable>
+    <ScalarVariable name="class_frozen.c_4" valueReference="7" causality="parameter" variability="fixed" description="Frozen universal fleet class parameter">
+      <Real start="0.7530746985837489" unit="1" />
+    </ScalarVariable>
+    <ScalarVariable name="P_act" valueReference="8" causality="output" variability="continuous" initial="calculated" description="Active electrical power output at turbine terminals [kW]">
+      <Real min="0.0" max="5122.7402999999995" unit="kW" />
+    </ScalarVariable>
+    <ScalarVariable name="quality_code" valueReference="9" causality="output" variability="discrete" initial="calculated" description="0=OK, 1=NaN, 2=InOOR, 3=DomGuard, 6=ParamHold, 7=ShadowWarn, 8=ParamPriorWarn">
+      <Integer />
+    </ScalarVariable>
+    <ScalarVariable name="shadow_rmse_ratio" valueReference="10" causality="output" variability="continuous" initial="calculated" description="EWMA residual RMS divided by fleet baseline sigma">
+      <Real unit="1" />
+    </ScalarVariable>
+  </ModelVariables>
+  <ModelStructure>
+    <Outputs>
+      <Unknown index="9" dependencies="1 2" />
+      <Unknown index="10" dependencies="1 2 3 4" />
+      <Unknown index="11" dependencies="1 2 3 4" />
+    </Outputs>
+    <InitialUnknowns>
+      <Unknown index="9" dependencies="1 2 5" />
+      <Unknown index="10" dependencies="1 2 3 4 5" />
+      <Unknown index="11" dependencies="1 2 3 4 5" />
+    </InitialUnknowns>
+  </ModelStructure>
+</fmiModelDescription>

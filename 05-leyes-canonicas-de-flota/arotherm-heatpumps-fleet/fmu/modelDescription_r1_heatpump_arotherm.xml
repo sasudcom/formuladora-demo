@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<fmiModelDescription fmiVersion="2.0" modelName="FormuladoraFleet_R1HeatpumpArotherm" guid="{36bd1194-638b-cea3-89ef-70a3f2cdd34b}" description="Flota de bombas de calor aire-agua R290 en operación (15 unidades) | Fleet SHA256=36bd1194638bcea389ef70a3f2cdd34b8603ef0a31f46bf2c43a864f27aff3de" author="SASUD — Sistemas Avanzados de Sudameira (Formuladora)" generationTool="SASUD Formuladora Fleet" variableNamingConvention="structured">
+  <CoSimulation modelIdentifier="formuladora_fleet_r1_heatpump_arotherm" canHandleVariableCommunicationStepSize="true" canInterpolateInputs="false" canRunAsynchronuously="false" canBeInstantiatedOnlyOncePerProcess="false" canNotUseMemoryManagementFunctions="true" canGetAndSetFMUstate="true" canSerializeFMUstate="true">
+    <SourceFiles>
+      <File name="fmu_model.c" />
+    </SourceFiles>
+  </CoSimulation>
+  <UnitDefinitions>
+    <Unit name="W" />
+    <Unit name="degC" />
+    <Unit name="1" />
+  </UnitDefinitions>
+  <DefaultExperiment startTime="0.0" stopTime="10.0" stepSize="1.0" />
+  <ModelVariables>
+    <ScalarVariable name="Q_heat" valueReference="0" causality="input" variability="continuous" description="Mean thermal heating power delivered to hydronic circuit [W]">
+      <Real start="2776.8" min="560.9" max="7279.0" unit="W" />
+    </ScalarVariable>
+    <ScalarVariable name="T_flow" valueReference="1" causality="input" variability="continuous" description="Mean supply water flow temperature [degC]">
+      <Real start="30.170000000000016" min="17.30000000000001" max="54.18000000000001" unit="degC" />
+    </ScalarVariable>
+    <ScalarVariable name="T_outside" valueReference="2" causality="input" variability="continuous" description="Mean outdoor ambient air temperature [degC]">
+      <Real start="7.639999999999986" min="-8.480000000000018" max="19.180000000000007" unit="degC" />
+    </ScalarVariable>
+    <ScalarVariable name="P_nom" valueReference="3" causality="input" variability="continuous" description="Nameplate rated thermal capacity of the heat pump unit [W]">
+      <Real start="5000.0" min="5000.0" max="10000.0" unit="W" />
+    </ScalarVariable>
+    <ScalarVariable name="shadow_enable" valueReference="4" causality="input" variability="continuous" description="Shadow Mode DNV-RP-A204 enable flag (&gt;= 0.5 enables EWMA discrepancy monitoring)">
+      <Real start="0.0" min="0.0" max="1.0" unit="1" />
+    </ScalarVariable>
+    <ScalarVariable name="shadow_y_meas" valueReference="5" causality="input" variability="continuous" description="Measured plant target for Shadow Mode [W]">
+      <Real start="596.1500000000001" unit="W" />
+    </ScalarVariable>
+    <ScalarVariable name="asset.c_comp" valueReference="6" causality="parameter" variability="tunable" description="Per-asset physical latent parameter (prior=log, mu=-1.32737, omega=0.0793033, fleet_observed=[0.231005, 0.40035])">
+      <Real start="0.27004734101621497" min="0.1835307511264101" max="0.4003501172390231" unit="1" />
+    </ScalarVariable>
+    <ScalarVariable name="class_frozen.c_aux" valueReference="7" causality="parameter" variability="fixed" description="Frozen universal fleet class parameter">
+      <Real start="0.020334989618151385" unit="1" />
+    </ScalarVariable>
+    <ScalarVariable name="class_frozen.c_plr" valueReference="8" causality="parameter" variability="fixed" description="Frozen universal fleet class parameter">
+      <Real start="0.07428540840113035" unit="1" />
+    </ScalarVariable>
+    <ScalarVariable name="class_frozen.gamma" valueReference="9" causality="parameter" variability="fixed" description="Frozen universal fleet class parameter">
+      <Real start="5.0" unit="1" />
+    </ScalarVariable>
+    <ScalarVariable name="P_elec" valueReference="10" causality="output" variability="continuous" initial="calculated" description="Mean electrical power consumed by the heat pump unit [W]">
+      <Real min="0.0" max="8120.422197271595" unit="W" />
+    </ScalarVariable>
+    <ScalarVariable name="quality_code" valueReference="11" causality="output" variability="discrete" initial="calculated" description="0=OK, 1=NaN, 2=InOOR, 3=DomGuard, 6=ParamHold, 7=ShadowWarn, 8=ParamPriorWarn">
+      <Integer />
+    </ScalarVariable>
+    <ScalarVariable name="shadow_rmse_ratio" valueReference="12" causality="output" variability="continuous" initial="calculated" description="EWMA residual RMS divided by fleet baseline sigma">
+      <Real unit="1" />
+    </ScalarVariable>
+  </ModelVariables>
+  <ModelStructure>
+    <Outputs>
+      <Unknown index="11" dependencies="1 2 3 4" />
+      <Unknown index="12" dependencies="1 2 3 4 5 6" />
+      <Unknown index="13" dependencies="1 2 3 4 5 6" />
+    </Outputs>
+    <InitialUnknowns>
+      <Unknown index="11" dependencies="1 2 3 4 7" />
+      <Unknown index="12" dependencies="1 2 3 4 5 6 7" />
+      <Unknown index="13" dependencies="1 2 3 4 5 6 7" />
+    </InitialUnknowns>
+  </ModelStructure>
+</fmiModelDescription>

@@ -1,0 +1,50 @@
+SASUD — Sistemas Avanzados de Sudameira | Servicio: Formuladora (Flota)
+Fórmulas Excel 365 LAMBDA de Flota — Caso: r1_heatpump_arotherm
+SHA-256 Expediente Flota: 36bd1194638bcea389ef70a3f2cdd34b8603ef0a31f46bf2c43a864f27aff3de
+
+==============================================================================
+A) EXCEL EN ESPAÑOL (Hispanoamérica / España — separador ';' y coma decimal ',')
+   Fórmulas -> Administrador de nombres -> Nuevo -> Nombre: FormuladoraFl_R1HeatpumpArother
+==============================================================================
+=LAMBDA(in_Q_heat; in_T_flow; in_T_outside; in_P_nom; kappa_c_comp; LET(si_Q_heat_raw; in_Q_heat; si_T_flow_raw; (in_T_flow+273,15); si_T_outside_raw; (in_T_outside+273,15); si_P_nom_raw; in_P_nom; kp_si_c_comp; kappa_c_comp; y_si_out; (((0,020334989618151385*si_P_nom_raw)+(((0,07428540840113035*((si_Q_heat_raw)^2)))/(si_P_nom_raw)))+((si_Q_heat_raw*kp_si_c_comp)*(POTENCIA(((si_T_flow_raw)/(si_T_outside_raw));5,0)-1,0))); out_plant; y_si_out; SI.ERROR(SI(O(kappa_c_comp<0,1835307511264101;kappa_c_comp>0,4003501172390231;in_Q_heat<560,9;in_Q_heat>7279,0;in_T_flow<17,30000000000001;in_T_flow>54,18000000000001;in_T_outside<-8,480000000000018;in_T_outside>19,180000000000007;in_P_nom<5000,0;in_P_nom>10000,0;NO(si_T_flow_raw>si_T_outside_raw);out_plant<0;out_plant>8120,422197271595); NOD(); out_plant); NOD())))
+
+==============================================================================
+B) EXCEL EM PORTUGUÊS DO BRASIL (separador ';' e vírgula decimal ',')
+   Fórmulas -> Gerenciador de Nomes -> Novo -> Nome: FormuladoraFl_R1HeatpumpArother
+==============================================================================
+=LAMBDA(in_Q_heat; in_T_flow; in_T_outside; in_P_nom; kappa_c_comp; LET(si_Q_heat_raw; in_Q_heat; si_T_flow_raw; (in_T_flow+273,15); si_T_outside_raw; (in_T_outside+273,15); si_P_nom_raw; in_P_nom; kp_si_c_comp; kappa_c_comp; y_si_out; (((0,020334989618151385*si_P_nom_raw)+(((0,07428540840113035*((si_Q_heat_raw)^2)))/(si_P_nom_raw)))+((si_Q_heat_raw*kp_si_c_comp)*(POTÊNCIA(((si_T_flow_raw)/(si_T_outside_raw));5,0)-1,0))); out_plant; y_si_out; SEERRO(SE(OU(kappa_c_comp<0,1835307511264101;kappa_c_comp>0,4003501172390231;in_Q_heat<560,9;in_Q_heat>7279,0;in_T_flow<17,30000000000001;in_T_flow>54,18000000000001;in_T_outside<-8,480000000000018;in_T_outside>19,180000000000007;in_P_nom<5000,0;in_P_nom>10000,0;NÃO(si_T_flow_raw>si_T_outside_raw);out_plant<0;out_plant>8120,422197271595); NÃO.DISP(); out_plant); NÃO.DISP())))
+
+==============================================================================
+C) EXCEL IN ENGLISH / INTERNATIONAL (separator ',' and decimal point '.')
+   Formulas -> Name Manager -> New -> Name: FormuladoraFl_R1HeatpumpArother
+==============================================================================
+=LAMBDA(in_Q_heat, in_T_flow, in_T_outside, in_P_nom, kappa_c_comp, LET(si_Q_heat_raw, in_Q_heat, si_T_flow_raw, (in_T_flow+273.15), si_T_outside_raw, (in_T_outside+273.15), si_P_nom_raw, in_P_nom, kp_si_c_comp, kappa_c_comp, y_si_out, (((0.020334989618151385*si_P_nom_raw)+(((0.07428540840113035*((si_Q_heat_raw)^2)))/(si_P_nom_raw)))+((si_Q_heat_raw*kp_si_c_comp)*(POWER(((si_T_flow_raw)/(si_T_outside_raw)),5.0)-1.0))), out_plant, y_si_out, IFERROR(IF(OR(kappa_c_comp<0.1835307511264101,kappa_c_comp>0.4003501172390231,in_Q_heat<560.9,in_Q_heat>7279.0,in_T_flow<17.30000000000001,in_T_flow>54.18000000000001,in_T_outside<-8.480000000000018,in_T_outside>19.180000000000007,in_P_nom<5000.0,in_P_nom>10000.0,NOT(si_T_flow_raw>si_T_outside_raw),out_plant<0,out_plant>8120.422197271595), NA(), out_plant), NA())))
+
+Entradas de planta y parámetros por activo / Inputs & Per-Asset Parameters:
+  - in_Q_heat [W]: Mean thermal heating power delivered to hydronic circuit (rango validado: [560.9, 7279])
+  - in_T_flow [degC]: Mean supply water flow temperature (rango validado: [17.3, 54.18])
+  - in_T_outside [degC]: Mean outdoor ambient air temperature (rango validado: [-8.48, 19.18])
+  - in_P_nom [W]: Nameplate rated thermal capacity of the heat pump unit (rango validado: [5000, 10000])
+  - kappa_c_comp [SI: 1]: parámetro por activo 'c_comp' (banda flota: [0.231005, 0.40035] | prior creíble: [0.183531, 0.40035])
+  - Salida [W]: Mean electrical power consumed by the heat pump unit
+  - Política fuera de rango: hold
+
+Vectores deterministas de verificación producto (X x kappa):
+  - K_MIN_P10 (EN): =FormuladoraFl_R1HeatpumpArother(2823.5, 26.04, 9.37, 5000, 0.23100535)  -->  436.633048 [W]
+  - K_MIN_P50 (EN): =FormuladoraFl_R1HeatpumpArother(3561.4, 28.81, 10.59, 7000, 0.23100535)  -->  577.26194 [W]
+  - K_MIN_P90 (EN): =FormuladoraFl_R1HeatpumpArother(4547.2, 31.3, 8.12, 7000, 0.23100535)  -->  872.080283 [W]
+  - K_MED_P10 (EN): =FormuladoraFl_R1HeatpumpArother(2823.5, 26.04, 9.37, 5000, 0.27004734)  -->  473.22607 [W]
+  - K_MED_P50 (EN): =FormuladoraFl_R1HeatpumpArother(3561.4, 28.81, 10.59, 7000, 0.27004734)  -->  628.018128 [W]
+  - K_MED_P90 (EN): =FormuladoraFl_R1HeatpumpArother(4547.2, 31.3, 8.12, 7000, 0.27004734)  -->  958.326705 [W]
+  - K_MAX_P10 (EN): =FormuladoraFl_R1HeatpumpArother(2823.5, 26.04, 9.37, 5000, 0.40035012)  -->  595.355404 [W]
+  - K_MAX_P50 (EN): =FormuladoraFl_R1HeatpumpArother(3561.4, 28.81, 10.59, 7000, 0.40035012)  -->  797.417075 [W]
+  - K_MAX_P90 (EN): =FormuladoraFl_R1HeatpumpArother(4547.2, 31.3, 8.12, 7000, 0.40035012)  -->  1246.17443 [W]
+  - K_MIN_P10 (ES/PT-BR): =FormuladoraFl_R1HeatpumpArother(2823,5; 26,04; 9,37; 5000; 0,23100535)  -->  436.633048 [W]
+  - K_MIN_P50 (ES/PT-BR): =FormuladoraFl_R1HeatpumpArother(3561,4; 28,81; 10,59; 7000; 0,23100535)  -->  577.26194 [W]
+  - K_MIN_P90 (ES/PT-BR): =FormuladoraFl_R1HeatpumpArother(4547,2; 31,3; 8,12; 7000; 0,23100535)  -->  872.080283 [W]
+  - K_MED_P10 (ES/PT-BR): =FormuladoraFl_R1HeatpumpArother(2823,5; 26,04; 9,37; 5000; 0,27004734)  -->  473.22607 [W]
+  - K_MED_P50 (ES/PT-BR): =FormuladoraFl_R1HeatpumpArother(3561,4; 28,81; 10,59; 7000; 0,27004734)  -->  628.018128 [W]
+  - K_MED_P90 (ES/PT-BR): =FormuladoraFl_R1HeatpumpArother(4547,2; 31,3; 8,12; 7000; 0,27004734)  -->  958.326705 [W]
+  - K_MAX_P10 (ES/PT-BR): =FormuladoraFl_R1HeatpumpArother(2823,5; 26,04; 9,37; 5000; 0,40035012)  -->  595.355404 [W]
+  - K_MAX_P50 (ES/PT-BR): =FormuladoraFl_R1HeatpumpArother(3561,4; 28,81; 10,59; 7000; 0,40035012)  -->  797.417075 [W]
+  - K_MAX_P90 (ES/PT-BR): =FormuladoraFl_R1HeatpumpArother(4547,2; 31,3; 8,12; 7000; 0,40035012)  -->  1246.17443 [W]

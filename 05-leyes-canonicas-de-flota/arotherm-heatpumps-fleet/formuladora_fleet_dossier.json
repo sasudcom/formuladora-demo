@@ -1,0 +1,394 @@
+{
+  "organization": "SASUD — Sistemas Avanzados de Sudameira",
+  "service": "Formuladora",
+  "mode": "fleet_canonical_law",
+  "case_id": "r1_heatpump_arotherm",
+  "title": "Flota de bombas de calor aire-agua R290 en operación (15 unidades)",
+  "validation_mode": "temporal",
+  "target_loss_mode": "mse",
+  "out_of_range_policy": "hold",
+  "languages": [
+    "es",
+    "pt-BR",
+    "en"
+  ],
+  "fleet_dossier_sha256": "36bd1194638bcea389ef70a3f2cdd34b8603ef0a31f46bf2c43a864f27aff3de",
+  "validation_verdict": {
+    "verdict_code": "VALIDADO",
+    "allow_code_emission": true,
+    "selection_intra_median_r2": 0.88508,
+    "selection_intra_p10_r2": 0.66285,
+    "sealed_ood_median_r2": 0.8949,
+    "sealed_ood_worst_r2": 0.2598,
+    "blocking_reasons": []
+  },
+  "selected_formula": {
+    "expression_si": "P_nom*c_aux + Q_heat*c_comp*((T_flow/T_outside)**gamma - 1.0) + Q_heat**2*c_plr/P_nom",
+    "formula_plant_units": null,
+    "equations_latex": {},
+    "used_features": [
+      "Q_heat",
+      "T_flow",
+      "T_outside",
+      "P_nom"
+    ],
+    "target_variable": "P_elec",
+    "target_unit": "W",
+    "n_class_params": 3,
+    "n_asset_params": 1,
+    "class_params_frozen": [
+      {
+        "name": "c_aux",
+        "value_si": 0.020334989618151385,
+        "si_unit": "1"
+      },
+      {
+        "name": "c_plr",
+        "value_si": 0.07428540840113035,
+        "si_unit": "1"
+      },
+      {
+        "name": "gamma",
+        "value_si": 5.0,
+        "si_unit": "1"
+      }
+    ],
+    "asset_params_spec": [
+      {
+        "name": "c_comp",
+        "si_unit": "1",
+        "fleet_min_si": 0.23100534973243392,
+        "fleet_max_si": 0.4003501172390231,
+        "commissioning_min_si": 0.1835307511264101,
+        "commissioning_max_si": 0.4003501172390231,
+        "hard_min_si": 0.1,
+        "hard_max_si": 10.0
+      }
+    ],
+    "inputs_envelope": [
+      {
+        "name": "Q_heat",
+        "c_name": "in_Q_heat",
+        "unit": "W",
+        "valid_min_plant": 560.9,
+        "valid_max_plant": 7279.0
+      },
+      {
+        "name": "T_flow",
+        "c_name": "in_T_flow",
+        "unit": "degC",
+        "valid_min_plant": 17.30000000000001,
+        "valid_max_plant": 54.18000000000001
+      },
+      {
+        "name": "T_outside",
+        "c_name": "in_T_outside",
+        "unit": "degC",
+        "valid_min_plant": -8.480000000000018,
+        "valid_max_plant": 19.180000000000007
+      },
+      {
+        "name": "P_nom",
+        "c_name": "in_P_nom",
+        "unit": "W",
+        "valid_min_plant": 5000.0,
+        "valid_max_plant": 10000.0
+      }
+    ]
+  },
+  "symmetric_benchmarks": {
+    "intra_fleet_selection": {
+      "selected_fleet_law": {
+        "r2": 0.9512365226009114,
+        "rmse": 58.01801128891974,
+        "mae": 37.82333532737551,
+        "bias": 10.790150975890354,
+        "median_asset_r2": 0.8850768952711717
+      },
+      "homogeneous_physical_law": {
+        "r2": 0.9293182582297543,
+        "rmse": 69.85043669260865,
+        "mae": 50.20416221174637,
+        "bias": 13.894754649455795,
+        "median_asset_r2": 0.8164110982180871
+      },
+      "gbm_asset_aware": {
+        "r2": 0.9449309388929265,
+        "rmse": 61.655147365005625,
+        "mae": 39.42480552545276,
+        "bias": -7.130270446986201,
+        "median_asset_r2": 0.8633171265976534
+      },
+      "gbm_dev": {
+        "r2": 0.9035487641817078,
+        "rmse": 81.59610015491317,
+        "mae": 49.27373619662045,
+        "bias": -16.157610649814135,
+        "median_asset_r2": 0.8232461043658177
+      },
+      "rf_dev": {
+        "r2": 0.9074149896958785,
+        "rmse": 79.94399434661142,
+        "mae": 46.19377353181216,
+        "bias": -11.752279540974122,
+        "median_asset_r2": 0.874077614261807
+      },
+      "mlp_neural": {
+        "r2": 0.936992727348512,
+        "rmse": 65.94939937025502,
+        "mae": 45.109120425348465,
+        "bias": -3.7005708177585386,
+        "median_asset_r2": 0.8359827173858633
+      },
+      "ridge_linear": {
+        "r2": 0.904402843104486,
+        "rmse": 81.23402873443008,
+        "mae": 56.15651232786318,
+        "bias": 7.683839468113131,
+        "median_asset_r2": 0.6633338306221761
+      },
+      "historical_mean": {
+        "r2": -0.00014982650829198363,
+        "rmse": 262.75321340686213,
+        "mae": 201.76320997205576,
+        "bias": 3.2159540382277894,
+        "median_asset_r2": -1.851091125099106
+      }
+    },
+    "blind_new_units": {
+      "selected_fleet_law": {
+        "r2": 0.9611418791440886,
+        "rmse": 71.06015408947454,
+        "mae": 53.24642001240697,
+        "bias": -20.347807098870515,
+        "median_asset_r2": 0.8949040118712721
+      },
+      "homogeneous_physical_law": {
+        "r2": 0.9144846728557321,
+        "rmse": 105.41616878647822,
+        "mae": 77.07674041661464,
+        "bias": 56.311338158890926,
+        "median_asset_r2": 0.7140272797540803
+      },
+      "gbm_dev_plus_comm": {
+        "r2": 0.9108535985453269,
+        "rmse": 107.63094563779595,
+        "mae": 62.100538157820814,
+        "bias": -24.169638391289258,
+        "median_asset_r2": 0.8274151178672593
+      },
+      "gbm_dev": {
+        "r2": 0.8771951158526438,
+        "rmse": 126.32609384077524,
+        "mae": 71.84920516883305,
+        "bias": 59.44844975919986,
+        "median_asset_r2": 0.6640488208076689
+      },
+      "rf_dev": {
+        "r2": 0.8745000866966994,
+        "rmse": 127.70472331058625,
+        "mae": 73.09716533064474,
+        "bias": 64.11566984687633,
+        "median_asset_r2": 0.685965553552453
+      },
+      "mlp_neural": {
+        "r2": 0.9217894081261201,
+        "rmse": 100.81334706147287,
+        "mae": 71.18042728841519,
+        "bias": 70.13521721030894,
+        "median_asset_r2": 0.7905992471746304
+      },
+      "ridge_linear": {
+        "r2": 0.8040751076590553,
+        "rmse": 159.5622148220951,
+        "mae": 103.04082750906149,
+        "bias": 80.17150926987418,
+        "median_asset_r2": 0.4768007346444672
+      },
+      "historical_mean": {
+        "r2": -0.521642767613858,
+        "rmse": 444.67386028377405,
+        "mae": 341.3080371574707,
+        "bias": 260.35854915084656,
+        "median_asset_r2": -3.260584972715836
+      }
+    }
+  },
+  "verification_vectors": [
+    {
+      "label": "K_MIN_P10",
+      "kappa_si": {
+        "c_comp": 0.23100534973243392
+      },
+      "inputs_plant": {
+        "in_Q_heat": 2823.5,
+        "in_T_flow": 26.04,
+        "in_T_outside": 9.37,
+        "in_P_nom": 5000.0
+      },
+      "expected_f64_plant": 436.63304791376993,
+      "expected_f32_plant": 436.633056640625,
+      "rel_diff_f32_vs_f64": 1.999e-08
+    },
+    {
+      "label": "K_MIN_P50",
+      "kappa_si": {
+        "c_comp": 0.23100534973243392
+      },
+      "inputs_plant": {
+        "in_Q_heat": 3561.4,
+        "in_T_flow": 28.81,
+        "in_T_outside": 10.59,
+        "in_P_nom": 7000.0
+      },
+      "expected_f64_plant": 577.2619404551144,
+      "expected_f32_plant": 577.2620849609375,
+      "rel_diff_f32_vs_f64": 2.503e-07
+    },
+    {
+      "label": "K_MIN_P90",
+      "kappa_si": {
+        "c_comp": 0.23100534973243392
+      },
+      "inputs_plant": {
+        "in_Q_heat": 4547.2,
+        "in_T_flow": 31.3,
+        "in_T_outside": 8.12,
+        "in_P_nom": 7000.0
+      },
+      "expected_f64_plant": 872.0802829847107,
+      "expected_f32_plant": 872.0810546875,
+      "rel_diff_f32_vs_f64": 8.849e-07
+    },
+    {
+      "label": "K_MED_P10",
+      "kappa_si": {
+        "c_comp": 0.27004734101621497
+      },
+      "inputs_plant": {
+        "in_Q_heat": 2823.5,
+        "in_T_flow": 26.04,
+        "in_T_outside": 9.37,
+        "in_P_nom": 5000.0
+      },
+      "expected_f64_plant": 473.2260700437544,
+      "expected_f32_plant": 473.22607421875,
+      "rel_diff_f32_vs_f64": 8.822e-09
+    },
+    {
+      "label": "K_MED_P50",
+      "kappa_si": {
+        "c_comp": 0.27004734101621497
+      },
+      "inputs_plant": {
+        "in_Q_heat": 3561.4,
+        "in_T_flow": 28.81,
+        "in_T_outside": 10.59,
+        "in_P_nom": 7000.0
+      },
+      "expected_f64_plant": 628.0181283084859,
+      "expected_f32_plant": 628.018310546875,
+      "rel_diff_f32_vs_f64": 2.902e-07
+    },
+    {
+      "label": "K_MED_P90",
+      "kappa_si": {
+        "c_comp": 0.27004734101621497
+      },
+      "inputs_plant": {
+        "in_Q_heat": 4547.2,
+        "in_T_flow": 31.3,
+        "in_T_outside": 8.12,
+        "in_P_nom": 7000.0
+      },
+      "expected_f64_plant": 958.3267050492026,
+      "expected_f32_plant": 958.3275756835938,
+      "rel_diff_f32_vs_f64": 9.085e-07
+    },
+    {
+      "label": "K_MAX_P10",
+      "kappa_si": {
+        "c_comp": 0.4003501172390231
+      },
+      "inputs_plant": {
+        "in_Q_heat": 2823.5,
+        "in_T_flow": 26.04,
+        "in_T_outside": 9.37,
+        "in_P_nom": 5000.0
+      },
+      "expected_f64_plant": 595.3554035416705,
+      "expected_f32_plant": 595.3554077148438,
+      "rel_diff_f32_vs_f64": 7.01e-09
+    },
+    {
+      "label": "K_MAX_P50",
+      "kappa_si": {
+        "c_comp": 0.4003501172390231
+      },
+      "inputs_plant": {
+        "in_Q_heat": 3561.4,
+        "in_T_flow": 28.81,
+        "in_T_outside": 10.59,
+        "in_P_nom": 7000.0
+      },
+      "expected_f64_plant": 797.4170746815962,
+      "expected_f32_plant": 797.4173583984375,
+      "rel_diff_f32_vs_f64": 3.558e-07
+    },
+    {
+      "label": "K_MAX_P90",
+      "kappa_si": {
+        "c_comp": 0.4003501172390231
+      },
+      "inputs_plant": {
+        "in_Q_heat": 4547.2,
+        "in_T_flow": 31.3,
+        "in_T_outside": 8.12,
+        "in_P_nom": 7000.0
+      },
+      "expected_f64_plant": 1246.1744265601683,
+      "expected_f32_plant": 1246.1756591796875,
+      "rel_diff_f32_vs_f64": 9.891e-07
+    }
+  ],
+  "artifact_sha256": {
+    "assets/diagnostico.png": "cfc23d55da4b344ef84da22a1b18751f3dce4290b418e1cb227334760fd544c6",
+    "c99/formuladora_fleet_r1_heatpump_arotherm.h": "969503c7aaa3776aaac015e13ba4dc69f0d4437111b44e4ba3b61ef2ed63bdbf",
+    "c99/README.en.md": "6738b8f36f90223f80260baf5a1dcb46216320867fc206911d7c084c7601ae17",
+    "c99/README.md": "96ee3b6cf26fe31ee0a8a5d62f6ecfe76ef48fa27ad516a2e19dbbc9a7462e7e",
+    "c99/README.pt-BR.md": "b3d525572209e1ac3f66182a26a430df740490162e07ee4cc5e40689fe3ec33e",
+    "excel-vba/formuladora_fleet_r1_heatpump_arotherm.bas": "7308a9a632a54e9a34d5ebbf9682a8a3f4fe8de07acf54e69e85b9e7e94bb21d",
+    "excel-vba/formuladora_fleet_r1_heatpump_arotherm_excel.txt": "defb32667e8446d688cbb7d62f60c96b3eb68d5b745d953b09ead8a8e2f53eb8",
+    "excel-vba/README.en.md": "6b8d966530d69e7c17b2a24124e95a6c88304fc5fbdf4271d2ce4b8ed61d693e",
+    "excel-vba/README.md": "05b4b1aae76412fd20a5095d5ebb8e020e987aee20297d3e4b35170d6dde2a0b",
+    "excel-vba/README.pt-BR.md": "75b868a7cc1a2816df615b744896aca5192b74aa4d1aaf794a14b284ee75f216",
+    "fmu/formuladora_fleet_r1_heatpump_arotherm.fmu": "0fa98519ad2638f457a3345f67d1e5c70d067cd91822587e9eb3f896772c893a",
+    "fmu/modelDescription_r1_heatpump_arotherm.xml": "7ecc25a0cb1de24bf9383566808db9d3db93338e2e0caa98ce620f8cb2001589",
+    "fmu/README.en.md": "08ffcc5452c188235758afcf3e1582e080718fd1150e9a978c31606fb5d6a2e2",
+    "fmu/README.md": "7561a23ebfe74d1f33da4e0e466b81c171475075f27f5bb4a9fafca2188e630d",
+    "fmu/README.pt-BR.md": "f24927cf3921eda635f09a36b0b1d8415e01db039b6469389a5b11a049a1cbf3",
+    "Formuladora_Flota_r1_heatpump_arotherm_en.pdf": "5e514aae78ba473e3326bcc17d6ea781a723822772d4130fa9a0806700d151d0",
+    "Formuladora_Flota_r1_heatpump_arotherm_es.pdf": "2be2351133f5170cd4c8da122788895430a2d40b07d480a8d044bd159704d401",
+    "Formuladora_Flota_r1_heatpump_arotherm_pt_BR.pdf": "09783332c498c683c8a1363c52816e9b89597012dc8e7f6961f652b7ae76b4bd",
+    "matlab-mex/formuladora_fleet_r1_heatpump_arotherm_matlab.m": "bbcbefa1b6b27ce179042f134689cf405d0a3d9e5d772e600fc152a6d9d395dc",
+    "matlab-mex/mex_formuladora_fleet_r1_heatpump_arotherm.c": "dc6fd835ac7aaf593f7f50ed77be5f9bec5b68579e6af36705a9d27a08f72c6a",
+    "matlab-mex/README.en.md": "242468e370bf1ece76757c886d555c032415e825ece4803a9d9383b98837d5aa",
+    "matlab-mex/README.md": "4082f1de591f1b0d8e07e46bfb06b8cc485ecaebba316bd3f0f65142ed310edf",
+    "matlab-mex/README.pt-BR.md": "5a97006d6798ffed0478d592687c51797fb7038be23ca35943d3a01d2c9111f4",
+    "plc-iec61131/FB_Fleet_R1HeatpumpArotherm.st": "ec95a559f48e43fa6ed2f5ff19d76bf6e8f6254b4ace3b2701469fd90deb51eb",
+    "plc-iec61131/README.en.md": "05cbb060dde4b6933f3b8d11c5766bc79899a73633266d06c66608bc6808c1b2",
+    "plc-iec61131/README.md": "19d2333aaff60bccf323a15e9eb150adb59c69288dafba9325b1575ea9cd130a",
+    "plc-iec61131/README.pt-BR.md": "4c9fe245349a780ab3652da66f7a11bdde29ef351ad1eb2a5b2ab5cfa098c16e",
+    "python/ctypes/formuladora_fleet_r1_heatpump_arotherm_ctypes.c": "063ad48e18db2235f8fcb73b3429d925fbfe6527904658c4ec56800b337b3ea2",
+    "python/ctypes/formuladora_fleet_r1_heatpump_arotherm_ctypes.dll": "2689e76ca1ac65f8bd20a69391d3bc9509d094f0e791c21c0b5be2e796f1017d",
+    "python/ctypes/formuladora_fleet_r1_heatpump_arotherm_ctypes.py": "7f2b9158384a2278d8b43b70289c31c3daaa824d3c225a4b7caebe3c3ff34e5d",
+    "python/ctypes/README.en.md": "673a54f113e919446145c6738e6d57bb26854b487bbffa73ac759d6110b7eebd",
+    "python/ctypes/README.md": "ce557a732401a50546e7af9f60a2d52a278130c34b4add6152f66a1000b24e62",
+    "python/ctypes/README.pt-BR.md": "57bb6c010d070dff7c0c8d350dc7379b1ee249a8c0158f05caaa85cf59611aec",
+    "python/formuladora_fleet_r1_heatpump_arotherm.py": "a4907f9d8071c631afe6388cd84d9b058fd755e5752733642300e7cc5571b910",
+    "python/README.en.md": "c473a4ceecf138bfcf4ac256123316cf7692d7cba8e97b7b2ed73b93c4f79311",
+    "python/README.md": "862598b7ed2348a913195e5ee971bb6be667ff6037fa7255c861ff7029948866",
+    "python/README.pt-BR.md": "08cc503edede479f7d2c3975e3269a0d6e343457a90a528e9ae71ca9a86e20f0",
+    "README.md": "c8ae299a98fa21e2e5dc23410a19fe315c0109399f3fdef579dc7d9184e28d4c"
+  }
+}

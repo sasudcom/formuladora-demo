@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<fmiModelDescription fmiVersion="2.0" modelName="FormuladoraFleet_R5EthExpCompressors" guid="{d90cb3bd-006f-dd89-09a8-0b4442258499}" description="Banco experimental de compresores reciprocantes multi-refrigerante (18 configuraciones) | Fleet SHA256=d90cb3bd006fdd8909a80b4442258499526a529c16d94e7ee0e48f69169ca258" author="SASUD — Sistemas Avanzados de Sudameira (Formuladora)" generationTool="SASUD Formuladora Fleet" variableNamingConvention="structured">
+  <CoSimulation modelIdentifier="formuladora_fleet_r5_eth_exp_compressors" canHandleVariableCommunicationStepSize="true" canInterpolateInputs="false" canRunAsynchronuously="false" canBeInstantiatedOnlyOncePerProcess="false" canNotUseMemoryManagementFunctions="true" canGetAndSetFMUstate="true" canSerializeFMUstate="true">
+    <SourceFiles>
+      <File name="fmu_model.c" />
+    </SourceFiles>
+  </CoSimulation>
+  <UnitDefinitions>
+    <Unit name="bar" />
+    <Unit name="degC" />
+    <Unit name="1" />
+    <Unit name="m*kg^-1*s^2" />
+  </UnitDefinitions>
+  <DefaultExperiment startTime="0.0" stopTime="10.0" stepSize="1.0" />
+  <ModelVariables>
+    <ScalarVariable name="p_suc" valueReference="0" causality="input" variability="continuous" description="Compressor suction pressure [bar]">
+      <Real start="3.0131" min="0.4726" max="45.2266" unit="bar" />
+    </ScalarVariable>
+    <ScalarVariable name="p_dis" valueReference="1" causality="input" variability="continuous" description="Compressor discharge pressure [bar]">
+      <Real start="15.6339" min="2.1003" max="95.1423" unit="bar" />
+    </ScalarVariable>
+    <ScalarVariable name="T_suc" valueReference="2" causality="input" variability="continuous" description="Suction gas temperature at compressor inlet [degC]">
+      <Real start="56.724999999999994" min="3.4499999999999886" max="102.09000000000003" unit="degC" />
+    </ScalarVariable>
+    <ScalarVariable name="shadow_enable" valueReference="3" causality="input" variability="continuous" description="Shadow Mode DNV-RP-A204 enable flag (&gt;= 0.5 enables EWMA discrepancy monitoring)">
+      <Real start="0.0" min="0.0" max="1.0" unit="1" />
+    </ScalarVariable>
+    <ScalarVariable name="shadow_y_meas" valueReference="4" causality="input" variability="continuous" description="Measured plant target for Shadow Mode [1]">
+      <Real start="0.774" unit="1" />
+    </ScalarVariable>
+    <ScalarVariable name="asset.c_cl" valueReference="5" causality="parameter" variability="tunable" description="Per-asset physical latent parameter (prior=log, mu=-3.41313, omega=0.130623, fleet_observed=[0.0237747, 0.0378582])">
+      <Real start="0.03384376721618049" min="0.017944569442124934" max="0.060459182206446145" unit="1" />
+    </ScalarVariable>
+    <ScalarVariable name="class_frozen.c0" valueReference="6" causality="parameter" variability="fixed" description="Frozen universal fleet class parameter">
+      <Real start="0.9602223005071211" unit="1" />
+    </ScalarVariable>
+    <ScalarVariable name="class_frozen.c_T" valueReference="7" causality="parameter" variability="fixed" description="Frozen universal fleet class parameter">
+      <Real start="-0.30661166984680976" unit="1" />
+    </ScalarVariable>
+    <ScalarVariable name="class_frozen.k_leak" valueReference="8" causality="parameter" variability="fixed" description="Frozen universal fleet class parameter">
+      <Real start="5.0249049856064166e-08" unit="m*kg^-1*s^2" />
+    </ScalarVariable>
+    <ScalarVariable name="eta_vol" valueReference="9" causality="output" variability="continuous" initial="calculated" description="Measured compressor volumetric efficiency [1]">
+      <Real min="-1.4922" max="2.549" unit="1" />
+    </ScalarVariable>
+    <ScalarVariable name="quality_code" valueReference="10" causality="output" variability="discrete" initial="calculated" description="0=OK, 1=NaN, 2=InOOR, 3=DomGuard, 6=ParamHold, 7=ShadowWarn, 8=ParamPriorWarn">
+      <Integer />
+    </ScalarVariable>
+    <ScalarVariable name="shadow_rmse_ratio" valueReference="11" causality="output" variability="continuous" initial="calculated" description="EWMA residual RMS divided by fleet baseline sigma">
+      <Real unit="1" />
+    </ScalarVariable>
+  </ModelVariables>
+  <ModelStructure>
+    <Outputs>
+      <Unknown index="10" dependencies="1 2 3" />
+      <Unknown index="11" dependencies="1 2 3 4 5" />
+      <Unknown index="12" dependencies="1 2 3 4 5" />
+    </Outputs>
+    <InitialUnknowns>
+      <Unknown index="10" dependencies="1 2 3 6" />
+      <Unknown index="11" dependencies="1 2 3 4 5 6" />
+      <Unknown index="12" dependencies="1 2 3 4 5 6" />
+    </InitialUnknowns>
+  </ModelStructure>
+</fmiModelDescription>

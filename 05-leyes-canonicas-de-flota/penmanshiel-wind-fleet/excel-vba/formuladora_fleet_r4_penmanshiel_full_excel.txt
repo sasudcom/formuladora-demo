@@ -1,0 +1,48 @@
+SASUD — Sistemas Avanzados de Sudameira | Servicio: Formuladora (Flota)
+Fórmulas Excel 365 LAMBDA de Flota — Caso: r4_penmanshiel_full
+SHA-256 Expediente Flota: 9b7de9bf9da3b5c91c96a906077388f9af74de6b9a467e0777c90ff219c9d00e
+
+==============================================================================
+A) EXCEL EN ESPAÑOL (Hispanoamérica / España — separador ';' y coma decimal ',')
+   Fórmulas -> Administrador de nombres -> Nuevo -> Nombre: FormuladoraFl_R4PenmanshielFull
+==============================================================================
+=LAMBDA(in_v_wind; in_T_amb; kappa_c_2; LET(si_v_wind_raw; in_v_wind; si_T_amb_raw; (in_T_amb+273,15); kp_si_c_2; kappa_c_2; y_si_out; (2049999,9999999998*(((EXP((((0,05276900204021813+(((1550,7502461911204*((si_v_wind_raw)^3)))/(2049999,9999999998))))/((kp_si_c_2-LN(((si_T_amb_raw)/(288,15)))))))-0,999540524718945))^2)); out_plant; (y_si_out/1000,0); SI.ERROR(SI(O(kappa_c_2<-0,5232309119167708;kappa_c_2>-0,4319101146449064;in_v_wind<3,5;in_v_wind>21,81;in_T_amb<-2,990000000000009;in_T_amb>28,24000000000001;out_plant<0;out_plant>5122,7402999999995); NOD(); out_plant); NOD())))
+
+==============================================================================
+B) EXCEL EM PORTUGUÊS DO BRASIL (separador ';' e vírgula decimal ',')
+   Fórmulas -> Gerenciador de Nomes -> Novo -> Nome: FormuladoraFl_R4PenmanshielFull
+==============================================================================
+=LAMBDA(in_v_wind; in_T_amb; kappa_c_2; LET(si_v_wind_raw; in_v_wind; si_T_amb_raw; (in_T_amb+273,15); kp_si_c_2; kappa_c_2; y_si_out; (2049999,9999999998*(((EXP((((0,05276900204021813+(((1550,7502461911204*((si_v_wind_raw)^3)))/(2049999,9999999998))))/((kp_si_c_2-LN(((si_T_amb_raw)/(288,15)))))))-0,999540524718945))^2)); out_plant; (y_si_out/1000,0); SEERRO(SE(OU(kappa_c_2<-0,5232309119167708;kappa_c_2>-0,4319101146449064;in_v_wind<3,5;in_v_wind>21,81;in_T_amb<-2,990000000000009;in_T_amb>28,24000000000001;out_plant<0;out_plant>5122,7402999999995); NÃO.DISP(); out_plant); NÃO.DISP())))
+
+==============================================================================
+C) EXCEL IN ENGLISH / INTERNATIONAL (separator ',' and decimal point '.')
+   Formulas -> Name Manager -> New -> Name: FormuladoraFl_R4PenmanshielFull
+==============================================================================
+=LAMBDA(in_v_wind, in_T_amb, kappa_c_2, LET(si_v_wind_raw, in_v_wind, si_T_amb_raw, (in_T_amb+273.15), kp_si_c_2, kappa_c_2, y_si_out, (2049999.9999999998*(((EXP((((0.05276900204021813+(((1550.7502461911204*((si_v_wind_raw)^3)))/(2049999.9999999998))))/((kp_si_c_2-LN(((si_T_amb_raw)/(288.15)))))))-0.999540524718945))^2)), out_plant, (y_si_out/1000.0), IFERROR(IF(OR(kappa_c_2<-0.5232309119167708,kappa_c_2>-0.4319101146449064,in_v_wind<3.5,in_v_wind>21.81,in_T_amb<-2.990000000000009,in_T_amb>28.24000000000001,out_plant<0,out_plant>5122.7402999999995), NA(), out_plant), NA())))
+
+Entradas de planta y parámetros por activo / Inputs & Per-Asset Parameters:
+  - in_v_wind [m/s]: Nacelle anemometer horizontal wind speed (rango validado: [3.5, 21.81])
+  - in_T_amb [degC]: External ambient air temperature at nacelle (rango validado: [-2.99, 28.24])
+  - kappa_c_2 [SI: 1]: parámetro por activo 'c_2' (banda flota: [-0.493313, -0.457454] | prior creíble: [-0.523231, -0.43191])
+  - Salida [kW]: Active electrical power output at turbine terminals
+  - Política fuera de rango: hold
+
+Vectores deterministas de verificación producto (X x kappa):
+  - K_MIN_P10 (EN): =FormuladoraFl_R4PenmanshielFull(4.82, 10.72, -0.49331253)  -->  127.439333 [kW]
+  - K_MIN_P50 (EN): =FormuladoraFl_R4PenmanshielFull(7.16, 3.07, -0.49331253)  -->  551.972457 [kW]
+  - K_MIN_P90 (EN): =FormuladoraFl_R4PenmanshielFull(11.69, 3.39, -0.49331253)  -->  1803.94344 [kW]
+  - K_MED_P10 (EN): =FormuladoraFl_R4PenmanshielFull(4.82, 10.72, -0.48176929)  -->  132.928212 [kW]
+  - K_MED_P50 (EN): =FormuladoraFl_R4PenmanshielFull(7.16, 3.07, -0.48176929)  -->  571.633243 [kW]
+  - K_MED_P90 (EN): =FormuladoraFl_R4PenmanshielFull(11.69, 3.39, -0.48176929)  -->  1820.64064 [kW]
+  - K_MAX_P10 (EN): =FormuladoraFl_R4PenmanshielFull(4.82, 10.72, -0.45745356)  -->  145.706275 [kW]
+  - K_MAX_P50 (EN): =FormuladoraFl_R4PenmanshielFull(7.16, 3.07, -0.45745356)  -->  616.454419 [kW]
+  - K_MAX_P90 (EN): =FormuladoraFl_R4PenmanshielFull(11.69, 3.39, -0.45745356)  -->  1854.78741 [kW]
+  - K_MIN_P10 (ES/PT-BR): =FormuladoraFl_R4PenmanshielFull(4,82; 10,72; -0,49331253)  -->  127.439333 [kW]
+  - K_MIN_P50 (ES/PT-BR): =FormuladoraFl_R4PenmanshielFull(7,16; 3,07; -0,49331253)  -->  551.972457 [kW]
+  - K_MIN_P90 (ES/PT-BR): =FormuladoraFl_R4PenmanshielFull(11,69; 3,39; -0,49331253)  -->  1803.94344 [kW]
+  - K_MED_P10 (ES/PT-BR): =FormuladoraFl_R4PenmanshielFull(4,82; 10,72; -0,48176929)  -->  132.928212 [kW]
+  - K_MED_P50 (ES/PT-BR): =FormuladoraFl_R4PenmanshielFull(7,16; 3,07; -0,48176929)  -->  571.633243 [kW]
+  - K_MED_P90 (ES/PT-BR): =FormuladoraFl_R4PenmanshielFull(11,69; 3,39; -0,48176929)  -->  1820.64064 [kW]
+  - K_MAX_P10 (ES/PT-BR): =FormuladoraFl_R4PenmanshielFull(4,82; 10,72; -0,45745356)  -->  145.706275 [kW]
+  - K_MAX_P50 (ES/PT-BR): =FormuladoraFl_R4PenmanshielFull(7,16; 3,07; -0,45745356)  -->  616.454419 [kW]
+  - K_MAX_P90 (ES/PT-BR): =FormuladoraFl_R4PenmanshielFull(11,69; 3,39; -0,45745356)  -->  1854.78741 [kW]
